@@ -18,8 +18,8 @@ final class Validate extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You can retrieve the IDs associated with all your reverse DNS records using the "Retrieve all reverse DNS records" endpoint.
      */
-    public static function post(string $id, ?\SendGridSDK\PostParams\V3\Whitelabel\Ips\ById\Validate $params = null): \SendGridSDK\Responses\V3\Whitelabel\Ips\ById\Validate\Post
+    public static function post(string $id, ?\SendGridSDK\Headers\V3\Whitelabel\Ips\ById\Validate\Post $headers = null): \SendGridSDK\Responses\V3\Whitelabel\Ips\ById\Validate\Post
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Ips\ById\Validate::class)->post($id, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Ips\ById\Validate::class)->post($id, $headers);
     }
 }

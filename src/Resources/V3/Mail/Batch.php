@@ -69,10 +69,10 @@ final class Batch extends \SendGridSDK\Client
      * A batch ID that's associated with a mail send can be used to access and modify the associated send. For example, you can pause or cancel a send using its batch ID. See the [Scheduled Sends API](https://www.twilio.com/docs/sendgrid/api-reference/cancel-scheduled-sends) for more information about pausing and cancelling a mail send.
      *
      */
-    public function post(?\SendGridSDK\PostParams\V3\Mail\Batch $params = null): \SendGridSDK\DTOs\Mail\Batch\Response
+    public function post(?\SendGridSDK\Headers\V3\Mail\Batch\Post $headers = null): \SendGridSDK\DTOs\Mail\Batch\Response
     {
         /** @var \SendGridSDK\DTOs\Mail\Batch\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), headers: $headers);
         return $result;
     }
 
@@ -125,10 +125,10 @@ final class Batch extends \SendGridSDK\Client
      * If you provide an invalid batch ID, you will receive a `400` level status code and an error message.
      * A batch ID does not need to be assigned to a send to be considered valid. A successful response means only that the batch ID has been created, but it does not indicate that the ID has been assigned to a send.
      */
-    public function getByBatchId(string $batch_id, ?\SendGridSDK\GetParams\V3\Mail\Batch\ByBatchId $params = null): \SendGridSDK\DTOs\Mail\Batch\Response
+    public function getByBatchId(string $batch_id, ?\SendGridSDK\Headers\V3\Mail\Batch\ByBatchId\Get $headers = null): \SendGridSDK\DTOs\Mail\Batch\Response
     {
         /** @var \SendGridSDK\DTOs\Mail\Batch\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_BATCH_ID), path: ['batch_id' => $batch_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_BATCH_ID), path: ['batch_id' => $batch_id], headers: $headers);
         return $result;
     }
 }

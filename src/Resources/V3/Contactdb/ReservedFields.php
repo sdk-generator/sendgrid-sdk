@@ -31,10 +31,10 @@ final class ReservedFields extends \SendGridSDK\Client
      *
      * **This endpoint allows you to list all fields that are reserved and can't be used for custom field names.**
      */
-    public function get(?\SendGridSDK\GetParams\V3\Contactdb\ReservedFields $params = null): \SendGridSDK\Responses\V3\Contactdb\ReservedFields\Get
+    public function get(?\SendGridSDK\Headers\V3\Contactdb\ReservedFields\Get $headers = null): \SendGridSDK\Responses\V3\Contactdb\ReservedFields\Get
     {
         /** @var \SendGridSDK\Responses\V3\Contactdb\ReservedFields\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), headers: $headers);
         return $result;
     }
 }

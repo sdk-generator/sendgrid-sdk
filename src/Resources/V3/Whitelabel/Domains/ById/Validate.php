@@ -31,10 +31,10 @@ final class Validate extends \SendGridSDK\Client
      *
      * **This endpoint allows you to validate an authenticated domain. If it fails, it will return an error message describing why the domain could not be validated.**
      */
-    public function post(int $id, ?\SendGridSDK\PostParams\V3\Whitelabel\Domains\ById\Validate $params = null): \SendGridSDK\Responses\V3\Whitelabel\Domains\ById\Validate\Post
+    public function post(int $id, ?\SendGridSDK\Headers\V3\Whitelabel\Domains\ById\Validate\Post $headers = null): \SendGridSDK\Responses\V3\Whitelabel\Domains\ById\Validate\Post
     {
         /** @var \SendGridSDK\Responses\V3\Whitelabel\Domains\ById\Validate\Post $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['id' => $id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['id' => $id], headers: $headers);
         return $result;
     }
 }

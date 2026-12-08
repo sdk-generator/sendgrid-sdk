@@ -17,8 +17,8 @@ final class PartnerSettings extends \SendGridSDK\TwilioSendGridV3APISDK
      * Use the `offset` query parameter to control the position in the list from which to start retrieving additional items.'
      *
      */
-    public static function get(?\SendGridSDK\GetParams\V3\PartnerSettings $params = null): \SendGridSDK\Responses\V3\PartnerSettings\Get
+    public static function get(?\SendGridSDK\Params\Query\V3\PartnerSettings\Get $query = null, ?\SendGridSDK\Headers\V3\PartnerSettings\Get $headers = null): \SendGridSDK\Responses\V3\PartnerSettings\Get
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\PartnerSettings::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\PartnerSettings::class)->get($query, $headers);
     }
 }

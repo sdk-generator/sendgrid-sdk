@@ -45,10 +45,10 @@ final class Search extends \SendGridSDK\Client
      * Mon, 02 Feb 2015 00:06:40 GMT, but internally the system will search from Mon, 02 Feb 2015 00:00:00 GMT through
      * Mon, 02 Feb 2015 23:59:59 GMT.
      */
-    public function get(?\SendGridSDK\GetParams\V3\Contactdb\Recipients\Search $params = null): \SendGridSDK\Responses\V3\Contactdb\Recipients\Search\Get
+    public function get(?\SendGridSDK\Params\Query\V3\Contactdb\Recipients\Search\Get $query = null, ?\SendGridSDK\Headers\V3\Contactdb\Recipients\Search\Get $headers = null): \SendGridSDK\Responses\V3\Contactdb\Recipients\Search\Get
     {
         /** @var \SendGridSDK\Responses\V3\Contactdb\Recipients\Search\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 
@@ -71,7 +71,7 @@ final class Search extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\Responses\\V3\\Contactdb\\Recipients\\Search\\Post',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Contactdb\\Recipients\\Search\\Post',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Contactdb\\Recipients\\Search\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -106,10 +106,10 @@ final class Search extends \SendGridSDK\Client
      *
      * The first condition in the conditions list must have an empty `"and_or"`, and subsequent conditions must all specify an `"and_or"`.
      */
-    public function post(?\SendGridSDK\Requests\V3\Contactdb\Recipients\Search\Post $payload = null): \SendGridSDK\Responses\V3\Contactdb\Recipients\Search\Post
+    public function post(\SendGridSDK\DTOs\V3\Contactdb\Recipients\Search\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\Responses\V3\Contactdb\Recipients\Search\Post
     {
         /** @var \SendGridSDK\Responses\V3\Contactdb\Recipients\Search\Post $result */
-        $result = func_num_args() > 0 ? $this->executeBody(self::operation(self::POST), $payload) : $this->executeArguments(self::operation(self::POST));
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

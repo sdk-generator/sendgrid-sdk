@@ -53,10 +53,10 @@ final class Integrations extends \SendGridSDK\Client
      *
      * The IDs returned by this endpoint can be used by the APIs additional endpoints to modify your SSO integrations.
      */
-    public function get(?\SendGridSDK\GetParams\V3\Sso\Integrations $params = null): \SendGridSDK\Collections\V3\Sso\Integrations\Get\SsoIntegrationsCollection
+    public function get(?\SendGridSDK\Params\Query\V3\Sso\Integrations\Get $query = null): \SendGridSDK\Collections\V3\Sso\Integrations\Get\SsoIntegrationsCollection
     {
         /** @var \SendGridSDK\Collections\V3\Sso\Integrations\Get\SsoIntegrationsCollection $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -111,10 +111,10 @@ final class Integrations extends \SendGridSDK\Client
      *
      * **This endpoint allows you to create an SSO integration.**
      */
-    public function post(?\SendGridSDK\DTOs\Post\PatchIntegration\Request $payload = null): \SendGridSDK\DTOs\Sso\Integration
+    public function post(\SendGridSDK\DTOs\Post\PatchIntegration\Request|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\Sso\Integration
     {
         /** @var \SendGridSDK\DTOs\Sso\Integration $result */
-        $result = func_num_args() > 0 ? $this->executeBody(self::operation(self::POST), $payload) : $this->executeArguments(self::operation(self::POST));
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -169,7 +169,7 @@ final class Integrations extends \SendGridSDK\Client
      */
     public function deleteById(string $id): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_ID), path: ['id' => $id]);
+        $this->executeInputs(self::operation(self::DELETE_BY_ID), path: ['id' => $id]);
         return;
     }
 
@@ -220,10 +220,10 @@ final class Integrations extends \SendGridSDK\Client
      *
      * You can retrieve the IDs for your configurations from the response provided by the "Get All SSO Integrations" endpoint.
      */
-    public function getById(string $id, ?\SendGridSDK\GetParams\V3\Sso\Integrations\ById $params = null): \SendGridSDK\DTOs\Sso\Integration
+    public function getById(string $id, ?\SendGridSDK\Params\Query\V3\Sso\Integrations\ById\Get $query = null): \SendGridSDK\DTOs\Sso\Integration
     {
         /** @var \SendGridSDK\DTOs\Sso\Integration $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: ['id' => $id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id], query: $query);
         return $result;
     }
 
@@ -280,10 +280,10 @@ final class Integrations extends \SendGridSDK\Client
      *
      * You can retrieve the IDs for your configurations from the response provided by the "Get All SSO Integrations" endpoint.
      */
-    public function patchById(string $id, ?\SendGridSDK\PatchParams\V3\Sso\Integrations\ById $params = null): \SendGridSDK\DTOs\Sso\Integration
+    public function patchById(string $id, \SendGridSDK\DTOs\Post\PatchIntegration\Request|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Params\Query\V3\Sso\Integrations\ById\Patch $query = null): \SendGridSDK\DTOs\Sso\Integration
     {
         /** @var \SendGridSDK\DTOs\Sso\Integration $result */
-        $result = $this->executeArguments(self::operation(self::PATCH_BY_ID), path: ['id' => $id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::PATCH_BY_ID), path: ['id' => $id], body: $body, query: $query);
         return $result;
     }
 }

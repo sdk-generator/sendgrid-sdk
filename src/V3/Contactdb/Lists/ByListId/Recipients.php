@@ -12,9 +12,9 @@ final class Recipients extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to retrieve all recipients on the list with the given ID.**
      */
-    public static function get(int $list_id, ?\SendGridSDK\GetParams\V3\Contactdb\Lists\ByListId\Recipients $params = null): \SendGridSDK\Responses\V3\Contactdb\Lists\ByListId\Recipients\Get
+    public static function get(int $list_id, ?\SendGridSDK\Params\Query\V3\Contactdb\Lists\ByListId\Recipients\Get $query = null, ?\SendGridSDK\Headers\V3\Contactdb\Lists\ByListId\Recipients\Get $headers = null): \SendGridSDK\Responses\V3\Contactdb\Lists\ByListId\Recipients\Get
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Contactdb\Lists\ByListId\Recipients::class)->get($list_id, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Contactdb\Lists\ByListId\Recipients::class)->get($list_id, $query, $headers);
     }
 
     /** POST /v3/contactdb/lists/{list_id}/recipients [operationId: AddRecipientsToContactDbList] */
@@ -25,9 +25,9 @@ final class Recipients extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Adds existing recipients to a list, passing in the recipient IDs to add. Recipient IDs (base64-encoded email addresses) should be passed exactly as they are returned from recipient endpoints.
      */
-    public static function post(int $list_id, ?\SendGridSDK\PostParams\V3\Contactdb\Lists\ByListId\Recipients $params = null): mixed
+    public static function post(int $list_id, \SendGridSDK\Collections\StringCollection|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Contactdb\Lists\ByListId\Recipients\Post $headers = null): mixed
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Contactdb\Lists\ByListId\Recipients::class)->post($list_id, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Contactdb\Lists\ByListId\Recipients::class)->post($list_id, $body, $headers);
     }
 
     /** DELETE /v3/contactdb/lists/{list_id}/recipients/{recipient_id} [operationId: DeleteRecipientFromContactDbList] */
@@ -36,9 +36,9 @@ final class Recipients extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to delete a single recipient from a list.**
      */
-    public static function deleteByRecipientId(\SendGridSDK\PathParams\V3\Contactdb\Lists\ByListId\Recipients\ByRecipientId $identifier, ?\SendGridSDK\DeleteParams\V3\Contactdb\Lists\ByListId\Recipients\ByRecipientId $params = null): void
+    public static function deleteByRecipientId(\SendGridSDK\PathParams\V3\Contactdb\Lists\ByListId\Recipients\ByRecipientId $identifier, ?\SendGridSDK\Headers\V3\Contactdb\Lists\ByListId\Recipients\ByRecipientId\Delete $headers = null): void
     {
-        self::client()->resource(\SendGridSDK\Resources\V3\Contactdb\Lists\ByListId\Recipients::class)->deleteByRecipientId($identifier, $params);
+        self::client()->resource(\SendGridSDK\Resources\V3\Contactdb\Lists\ByListId\Recipients::class)->deleteByRecipientId($identifier, $headers);
     }
 
     /** POST /v3/contactdb/lists/{list_id}/recipients/{recipient_id} [operationId: AddRecipientToContactDbList] */
@@ -47,8 +47,8 @@ final class Recipients extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to add a single recipient to a list.**
      */
-    public static function postByRecipientId(\SendGridSDK\PathParams\V3\Contactdb\Lists\ByListId\Recipients\ByRecipientId $identifier, ?\SendGridSDK\PostParams\V3\Contactdb\Lists\ByListId\Recipients\ByRecipientId $params = null): mixed
+    public static function postByRecipientId(\SendGridSDK\PathParams\V3\Contactdb\Lists\ByListId\Recipients\ByRecipientId $identifier, ?\SendGridSDK\Headers\V3\Contactdb\Lists\ByListId\Recipients\ByRecipientId\Post $headers = null): mixed
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Contactdb\Lists\ByListId\Recipients::class)->postByRecipientId($identifier, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Contactdb\Lists\ByListId\Recipients::class)->postByRecipientId($identifier, $headers);
     }
 }

@@ -39,12 +39,9 @@ final class Exports extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You can also specify a maximum file size (in MB). If the export file is larger than this, it will be split into multiple files.
      */
-    public static function post(?\SendGridSDK\Requests\V3\Marketing\Contacts\Exports\Post $payload = null): \SendGridSDK\Responses\V3\Marketing\Contacts\Exports\Post
+    public static function post(\SendGridSDK\DTOs\V3\Marketing\Contacts\Exports\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\Responses\V3\Marketing\Contacts\Exports\Post
     {
-        if (func_num_args() <= 0) {
-            return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Contacts\Exports::class)->post();
-        }
-        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Contacts\Exports::class)->post($payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Contacts\Exports::class)->post($body);
     }
 
     /** GET /v3/marketing/contacts/exports/{id} [operationId: GetExportContact] */

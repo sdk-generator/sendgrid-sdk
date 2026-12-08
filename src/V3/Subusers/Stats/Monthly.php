@@ -15,8 +15,8 @@ final class Monthly extends \SendGridSDK\TwilioSendGridV3APISDK
      * When using the `sort_by_metric` to sort your stats by a specific metric, you can not sort by the following metrics:
      * `bounce_drops`, `deferred`, `invalid_emails`, `processed`, `spam_report_drops`, `spam_reports`, or `unsubscribe_drops`.
      */
-    public static function get(\SendGridSDK\GetParams\V3\Subusers\Stats\Monthly $params): \SendGridSDK\DTOs\Subuser\Stats
+    public static function get(?\SendGridSDK\Params\Query\V3\Subusers\Stats\Monthly\Get $query = null): \SendGridSDK\DTOs\Subuser\Stats
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Subusers\Stats\Monthly::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Subusers\Stats\Monthly::class)->get($query);
     }
 }

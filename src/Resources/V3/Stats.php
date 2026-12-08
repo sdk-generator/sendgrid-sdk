@@ -24,10 +24,13 @@ final class Stats extends \SendGridSDK\Client
      *
      * Parent accounts can see either aggregated stats for the parent account or aggregated stats for a subuser specified in the `on-behalf-of` header. Subuser accounts will see only their own stats.
      */
-    public function get(\SendGridSDK\GetParams\V3\Stats $params): \SendGridSDK\Collections\V3\Stats\Get\StatsCollection
+    public function get(?\SendGridSDK\Params\Query\V3\Stats\Get $query = null, ?\SendGridSDK\Headers\V3\Stats\Get $headers = null): \SendGridSDK\Collections\V3\Stats\Get\StatsCollection
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \SendGridSDK\Collections\V3\Stats\Get\StatsCollection $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 }

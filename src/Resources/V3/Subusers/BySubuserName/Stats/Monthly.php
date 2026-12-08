@@ -26,10 +26,13 @@ final class Monthly extends \SendGridSDK\Client
      * `bounce_drops`, `deferred`, `invalid_emails`, `processed`, `spam_report_drops`, `spam_reports`, or `unsubscribe_drops`.
      *
      */
-    public function get(string $subuser_name, \SendGridSDK\GetParams\V3\Subusers\BySubuserName\Stats\Monthly $params): \SendGridSDK\DTOs\Subuser\Stats
+    public function get(string $subuser_name, ?\SendGridSDK\Params\Query\V3\Subusers\BySubuserName\Stats\Monthly\Get $query = null): \SendGridSDK\DTOs\Subuser\Stats
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \SendGridSDK\DTOs\Subuser\Stats $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['subuser_name' => $subuser_name], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['subuser_name' => $subuser_name], query: $query);
         return $result;
     }
 }

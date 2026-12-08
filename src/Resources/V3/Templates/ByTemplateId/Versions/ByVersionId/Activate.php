@@ -22,10 +22,10 @@ final class Activate extends \SendGridSDK\Client
      *
      * **This endpoint allows you to activate a version of one of your templates.**
      */
-    public function post(\SendGridSDK\PathParams\V3\Templates\ByTemplateId\Versions\ByVersionId\Activate $identifier, ?\SendGridSDK\PostParams\V3\Templates\ByTemplateId\Versions\ByVersionId\Activate $params = null): \SendGridSDK\DTOs\TransactionalTemplate\VersionOutput
+    public function post(\SendGridSDK\PathParams\V3\Templates\ByTemplateId\Versions\ByVersionId\Activate $identifier, ?\SendGridSDK\Headers\V3\Templates\ByTemplateId\Versions\ByVersionId\Activate\Post $headers = null): \SendGridSDK\DTOs\TransactionalTemplate\VersionOutput
     {
         /** @var \SendGridSDK\DTOs\TransactionalTemplate\VersionOutput $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: $identifier, headers: $headers);
         return $result;
     }
 }

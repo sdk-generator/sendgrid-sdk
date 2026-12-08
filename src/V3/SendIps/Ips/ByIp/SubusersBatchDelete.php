@@ -12,12 +12,8 @@ final class SubusersBatchDelete extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * This operation removes a batch of Subusers from a specified IP address.
      */
-    public static function post(string $ip, ?\SendGridSDK\Requests\V3\SendIps\Ips\ByIp\SubusersBatchDelete\Post $payload = null): void
+    public static function post(string $ip, \SendGridSDK\DTOs\V3\SendIps\Ips\ByIp\SubusersBatchDelete\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): void
     {
-        if (func_num_args() <= 1) {
-            self::client()->resource(\SendGridSDK\Resources\V3\SendIps\Ips\ByIp\SubusersBatchDelete::class)->post($ip);
-            return;
-        }
-        self::client()->resource(\SendGridSDK\Resources\V3\SendIps\Ips\ByIp\SubusersBatchDelete::class)->post($ip, $payload);
+        self::client()->resource(\SendGridSDK\Resources\V3\SendIps\Ips\ByIp\SubusersBatchDelete::class)->post($ip, $body);
     }
 }

@@ -52,7 +52,7 @@ final class Verify extends \SendGridSDK\Client
      */
     public function getByToken(string $token): void
     {
-        $this->executeArguments(self::operation(self::GET_BY_TOKEN), path: ['token' => $token]);
+        $this->executeInputs(self::operation(self::GET_BY_TOKEN), path: ['token' => $token]);
         return;
     }
 }

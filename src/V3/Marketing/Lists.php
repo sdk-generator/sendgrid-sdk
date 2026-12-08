@@ -12,9 +12,9 @@ final class Lists extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint returns an array of all of your contact lists.**
      */
-    public static function get(?\SendGridSDK\GetParams\V3\Marketing\Lists $params = null): \SendGridSDK\Responses\V3\Marketing\Lists\Get
+    public static function get(?\SendGridSDK\Params\Query\V3\Marketing\Lists\Get $query = null): \SendGridSDK\Responses\V3\Marketing\Lists\Get
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Lists::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Lists::class)->get($query);
     }
 
     /** POST /v3/marketing/lists [operationId: CreateMarketingList] */
@@ -27,12 +27,9 @@ final class Lists extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * A link to the newly created object is in `_metadata`.
      */
-    public static function post(?\SendGridSDK\Requests\V3\Marketing\Lists\Post $payload = null): \SendGridSDK\DTOs\ListDTO
+    public static function post(\SendGridSDK\DTOs\V3\Marketing\Lists\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\ListDTO
     {
-        if (func_num_args() <= 0) {
-            return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Lists::class)->post();
-        }
-        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Lists::class)->post($payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Lists::class)->post($body);
     }
 
     /** DELETE /v3/marketing/lists/{id} [operationId: DeleteMarketingList] */
@@ -43,9 +40,9 @@ final class Lists extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Optionally, you can also delete contacts associated to the list. The query parameter, `delete_contacts=true`, will delete the list and start an asynchronous job to delete associated contacts.
      */
-    public static function deleteById(string $id, ?\SendGridSDK\DeleteParams\V3\Marketing\Lists\ById $params = null): ?\SendGridSDK\Responses\V3\Marketing\Lists\ById\Delete
+    public static function deleteById(string $id, ?\SendGridSDK\Params\Query\V3\Marketing\Lists\ById\Delete $query = null): ?\SendGridSDK\Responses\V3\Marketing\Lists\ById\Delete
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Lists::class)->deleteById($id, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Lists::class)->deleteById($id, $query);
     }
 
     /** GET /v3/marketing/lists/{id} [operationId: GetMarketingList] */
@@ -56,9 +53,9 @@ final class Lists extends \SendGridSDK\TwilioSendGridV3APISDK
      * Setting the optional parameter `contact_sample=true` returns the `contact_sample` in the response body. Up to 50 of the most recent contacts uploaded or attached to a list will be returned.
      * The full contact count is also returned.
      */
-    public static function getById(string $id, ?\SendGridSDK\GetParams\V3\Marketing\Lists\ById $params = null): \SendGridSDK\Responses\V3\Marketing\Lists\ById\Get
+    public static function getById(string $id, ?\SendGridSDK\Params\Query\V3\Marketing\Lists\ById\Get $query = null): \SendGridSDK\Responses\V3\Marketing\Lists\ById\Get
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Lists::class)->getById($id, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Lists::class)->getById($id, $query);
     }
 
     /** PATCH /v3/marketing/lists/{id} [operationId: UpdateMarketingList] */
@@ -67,11 +64,8 @@ final class Lists extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint updates the name of a list.**
      */
-    public static function patchById(string $id, ?\SendGridSDK\Requests\V3\Marketing\Lists\ById\Patch $payload = null): \SendGridSDK\DTOs\ListDTO
+    public static function patchById(string $id, \SendGridSDK\DTOs\V3\Marketing\Lists\ById\Patch|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\ListDTO
     {
-        if (func_num_args() <= 1) {
-            return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Lists::class)->patchById($id);
-        }
-        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Lists::class)->patchById($id, $payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Lists::class)->patchById($id, $body);
     }
 }

@@ -27,10 +27,10 @@ final class GoogleAnalytics extends \SendGridSDK\Client
      *
      * We default the settings to Google’s recommendations. For more information, see [Google Analytics Demystified](https://sendgrid.com/docs/ui/analytics-and-reporting/google-analytics/).
      */
-    public function get(?\SendGridSDK\GetParams\V3\TrackingSettings\GoogleAnalytics $params = null): \SendGridSDK\DTOs\GoogleAnalyticsSettings
+    public function get(?\SendGridSDK\Headers\V3\TrackingSettings\GoogleAnalytics\Get $headers = null): \SendGridSDK\DTOs\GoogleAnalyticsSettings
     {
         /** @var \SendGridSDK\DTOs\GoogleAnalyticsSettings $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), headers: $headers);
         return $result;
     }
 
@@ -60,10 +60,10 @@ final class GoogleAnalytics extends \SendGridSDK\Client
      *
      * We default the settings to Google’s recommendations. For more information, see [Google Analytics Demystified](https://sendgrid.com/docs/ui/analytics-and-reporting/google-analytics/).
      */
-    public function patch(?\SendGridSDK\PatchParams\V3\TrackingSettings\GoogleAnalytics $params = null): \SendGridSDK\DTOs\GoogleAnalyticsSettings
+    public function patch(\SendGridSDK\DTOs\GoogleAnalyticsSettings|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\TrackingSettings\GoogleAnalytics\Patch $headers = null): \SendGridSDK\DTOs\GoogleAnalyticsSettings
     {
         /** @var \SendGridSDK\DTOs\GoogleAnalyticsSettings $result */
-        $result = $this->executeArguments(self::operation(self::PATCH), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::PATCH), body: $body, headers: $headers);
         return $result;
     }
 }

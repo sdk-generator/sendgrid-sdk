@@ -22,9 +22,9 @@ final class Resource20 extends \SendGridSDK\TwilioSendGridV3APISDK
      * empty | true | empty | segments with no parent list_ids
      * anything | anything | ids | segments with matching segment ids |
      */
-    public static function get(?\SendGridSDK\GetParams\V3\Marketing\Segments\Resource20 $params = null): \SendGridSDK\DTOs\AllSegments200
+    public static function get(?\SendGridSDK\Params\Query\V3\Marketing\Segments\Resource20\Get $query = null): \SendGridSDK\DTOs\AllSegments200
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Segments\Resource20::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Segments\Resource20::class)->get($query);
     }
 
     /** POST /v3/marketing/segments/2.0 [operationId: CreateSegmentMcSegments20] */
@@ -33,12 +33,9 @@ final class Resource20 extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Segment `name` has to be unique. A user can not create a new segment with an existing segment name.
      */
-    public static function post(?\SendGridSDK\DTOs\Segment\WriteV2 $payload = null): \SendGridSDK\DTOs\Segment2xx
+    public static function post(\SendGridSDK\DTOs\Segment\WriteV2|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\Segment2xx
     {
-        if (func_num_args() <= 0) {
-            return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Segments\Resource20::class)->post();
-        }
-        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Segments\Resource20::class)->post($payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Segments\Resource20::class)->post($body);
     }
 
     /** DELETE /v3/marketing/segments/2.0/{segment_id} [operationId: DeleteSegmentMcSegments20] */
@@ -58,9 +55,9 @@ final class Resource20 extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Get Marketing Campaigns Segment by ID
      */
-    public static function getBySegmentId(string $segment_id, ?\SendGridSDK\GetParams\V3\Marketing\Segments\Resource20\BySegmentId $params = null): \SendGridSDK\DTOs\Segment2xx
+    public static function getBySegmentId(string $segment_id, ?\SendGridSDK\Params\Query\V3\Marketing\Segments\Resource20\BySegmentId\Get $query = null): \SendGridSDK\DTOs\Segment2xx
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Segments\Resource20::class)->getBySegmentId($segment_id, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Segments\Resource20::class)->getBySegmentId($segment_id, $query);
     }
 
     /** PATCH /v3/marketing/segments/2.0/{segment_id} [operationId: UpdateSegmentMcSegments20] */
@@ -69,11 +66,8 @@ final class Resource20 extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Segment `name` has to be unique. A user can not create a new segment with an existing segment name.
      */
-    public static function patchBySegmentId(string $segment_id, ?\SendGridSDK\DTOs\Segment\Update $payload = null): \SendGridSDK\DTOs\Segment2xx
+    public static function patchBySegmentId(string $segment_id, \SendGridSDK\DTOs\Segment\Update|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\Segment2xx
     {
-        if (func_num_args() <= 1) {
-            return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Segments\Resource20::class)->patchBySegmentId($segment_id);
-        }
-        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Segments\Resource20::class)->patchBySegmentId($segment_id, $payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Segments\Resource20::class)->patchBySegmentId($segment_id, $body);
     }
 }

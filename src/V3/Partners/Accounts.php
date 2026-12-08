@@ -12,9 +12,9 @@ final class Accounts extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Retrieves all accounts under the organization.
      */
-    public static function get(?\SendGridSDK\GetParams\V3\Partners\Accounts $params = null): \SendGridSDK\Responses\V3\Partners\Accounts\Get
+    public static function get(?\SendGridSDK\Params\Query\V3\Partners\Accounts\Get $query = null): \SendGridSDK\Responses\V3\Partners\Accounts\Get
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Partners\Accounts::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Partners\Accounts::class)->get($query);
     }
 
     /** POST /v3/partners/accounts [operationId: CreateAccount] */
@@ -23,9 +23,9 @@ final class Accounts extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Creates a new account, with specified offering, under the organization.
      */
-    public static function post(\SendGridSDK\PostParams\V3\Partners\Accounts $params): \SendGridSDK\DTOs\AccountProvisioning\AccountId
+    public static function post(\SendGridSDK\DTOs\V3\Partners\Accounts\Post $body, ?\SendGridSDK\Headers\V3\Partners\Accounts\Post $headers = null): \SendGridSDK\DTOs\AccountProvisioning\AccountId
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Partners\Accounts::class)->post($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Partners\Accounts::class)->post($body, $headers);
     }
 
     /** DELETE /v3/partners/accounts/{accountID} [operationId: DeleteAccount] */

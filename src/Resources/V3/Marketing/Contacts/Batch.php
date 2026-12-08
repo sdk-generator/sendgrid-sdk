@@ -40,7 +40,7 @@ final class Batch extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\Responses\\V3\\Marketing\\Contacts\\Batch\\Post',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Marketing\\Contacts\\Batch\\Post',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Marketing\\Contacts\\Batch\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -58,10 +58,10 @@ final class Batch extends \SendGridSDK\Client
      *
      * Twilio SendGrid recommends exporting your contacts regularly as a backup to avoid issues or lost data.
      */
-    public function post(?\SendGridSDK\Requests\V3\Marketing\Contacts\Batch\Post $payload = null): \SendGridSDK\Responses\V3\Marketing\Contacts\Batch\Post
+    public function post(\SendGridSDK\DTOs\V3\Marketing\Contacts\Batch\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\Responses\V3\Marketing\Contacts\Batch\Post
     {
         /** @var \SendGridSDK\Responses\V3\Marketing\Contacts\Batch\Post $result */
-        $result = func_num_args() > 0 ? $this->executeBody(self::operation(self::POST), $payload) : $this->executeArguments(self::operation(self::POST));
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

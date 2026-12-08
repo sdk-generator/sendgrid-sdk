@@ -55,10 +55,10 @@ final class Footer extends \SendGridSDK\Client
      *
      * You can insert your HTML or plain text directly using the "Update footer mail settings" endpoint, or you can create the footer using the [Mail Settings menu in the Twilio SendGrid App](https://app.sendgrid.com/settings/mail_settings).
      */
-    public function get(?\SendGridSDK\GetParams\V3\MailSettings\Footer $params = null): \SendGridSDK\DTOs\Mail\SettingsFooter
+    public function get(?\SendGridSDK\Headers\V3\MailSettings\Footer\Get $headers = null): \SendGridSDK\DTOs\Mail\SettingsFooter
     {
         /** @var \SendGridSDK\DTOs\Mail\SettingsFooter $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), headers: $headers);
         return $result;
     }
 
@@ -117,10 +117,10 @@ final class Footer extends \SendGridSDK\Client
      *
      * You can insert your HTML or plain text directly using this endpoint, or you can create the footer using the [Mail Settings menu in the Twilio SendGrid App](https://app.sendgrid.com/settings/mail_settings).
      */
-    public function patch(?\SendGridSDK\PatchParams\V3\MailSettings\Footer $params = null): \SendGridSDK\DTOs\Mail\SettingsFooter
+    public function patch(\SendGridSDK\DTOs\Mail\SettingsFooter|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\MailSettings\Footer\Patch $headers = null): \SendGridSDK\DTOs\Mail\SettingsFooter
     {
         /** @var \SendGridSDK\DTOs\Mail\SettingsFooter $result */
-        $result = $this->executeArguments(self::operation(self::PATCH), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::PATCH), body: $body, headers: $headers);
         return $result;
     }
 }

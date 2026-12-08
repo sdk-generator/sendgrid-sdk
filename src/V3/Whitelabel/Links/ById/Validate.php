@@ -14,8 +14,8 @@ final class Validate extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You can submit this request as one of your subusers if you include their ID in the `on-behalf-of` header in the request.
      */
-    public static function post(int $id, ?\SendGridSDK\PostParams\V3\Whitelabel\Links\ById\Validate $params = null): \SendGridSDK\Responses\V3\Whitelabel\Links\ById\Validate\Post
+    public static function post(int $id, ?\SendGridSDK\Headers\V3\Whitelabel\Links\ById\Validate\Post $headers = null): \SendGridSDK\Responses\V3\Whitelabel\Links\ById\Validate\Post
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Links\ById\Validate::class)->post($id, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Links\ById\Validate::class)->post($id, $headers);
     }
 }

@@ -33,10 +33,10 @@ final class BillableCount extends \SendGridSDK\Client
      *
      * You are billed for marketing campaigns based on the highest number of recipients you have had in your account at one time. This endpoint will allow you to know the current billable count value.
      */
-    public function get(?\SendGridSDK\GetParams\V3\Contactdb\Recipients\BillableCount $params = null): \SendGridSDK\DTOs\Contactdb\RecipientCount200
+    public function get(?\SendGridSDK\Headers\V3\Contactdb\Recipients\BillableCount\Get $headers = null): \SendGridSDK\DTOs\Contactdb\RecipientCount200
     {
         /** @var \SendGridSDK\DTOs\Contactdb\RecipientCount200 $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), headers: $headers);
         return $result;
     }
 }

@@ -59,10 +59,10 @@ final class BouncePurge extends \SendGridSDK\Client
      *
      * You can also manage this setting in the [Mail Settings section of the Twilio SendGrid App](https://app.sendgrid.com/settings/mail_settings). You can manage your bounces manually using the [Bounces API](https://docs.sendgrid.com/api-reference/bounces-api) or the [Bounces menu in the Twilio SendGrid App](https://app.sendgrid.com/suppressions/bounces).
      */
-    public function get(?\SendGridSDK\GetParams\V3\MailSettings\BouncePurge $params = null): \SendGridSDK\DTOs\Mail\SettingsBouncePurge
+    public function get(?\SendGridSDK\Headers\V3\MailSettings\BouncePurge\Get $headers = null): \SendGridSDK\DTOs\Mail\SettingsBouncePurge
     {
         /** @var \SendGridSDK\DTOs\Mail\SettingsBouncePurge $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), headers: $headers);
         return $result;
     }
 
@@ -125,10 +125,10 @@ final class BouncePurge extends \SendGridSDK\Client
      *
      * You can also manage this setting in the [Mail Settings section of the Twilio SendGrid App](https://app.sendgrid.com/settings/mail_settings). You can manage your bounces manually using the [Bounces API](https://docs.sendgrid.com/api-reference/bounces-api) or the [Bounces menu in the Twilio SendGrid App](https://app.sendgrid.com/suppressions/bounces).
      */
-    public function patch(?\SendGridSDK\PatchParams\V3\MailSettings\BouncePurge $params = null): \SendGridSDK\DTOs\Mail\SettingsBouncePurge
+    public function patch(\SendGridSDK\DTOs\Mail\SettingsBouncePurge|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\MailSettings\BouncePurge\Patch $headers = null): \SendGridSDK\DTOs\Mail\SettingsBouncePurge
     {
         /** @var \SendGridSDK\DTOs\Mail\SettingsBouncePurge $result */
-        $result = $this->executeArguments(self::operation(self::PATCH), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::PATCH), body: $body, headers: $headers);
         return $result;
     }
 }

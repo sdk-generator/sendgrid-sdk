@@ -28,8 +28,8 @@ final class Search extends \SendGridSDK\TwilioSendGridV3APISDK
      * }
      * ```
      */
-    public static function post(?\SendGridSDK\PostParams\V3\Marketing\Singlesends\Search $params = null): \SendGridSDK\Responses\V3\Marketing\Singlesends\Search\Post
+    public static function post(\SendGridSDK\DTOs\Singlesend\Search|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Params\Query\V3\Marketing\Singlesends\Search\Post $query = null): \SendGridSDK\Responses\V3\Marketing\Singlesends\Search\Post
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Singlesends\Search::class)->post($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Singlesends\Search::class)->post($body, $query);
     }
 }

@@ -31,10 +31,13 @@ final class Templates extends \SendGridSDK\Client
      *
      * **This endpoint allows you to retrieve all transactional templates.**
      */
-    public function get(\SendGridSDK\GetParams\V3\Templates $params): \SendGridSDK\Responses\V3\Templates\Get
+    public function get(?\SendGridSDK\Params\Query\V3\Templates\Get $query = null, ?\SendGridSDK\Headers\V3\Templates\Get $headers = null): \SendGridSDK\Responses\V3\Templates\Get
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \SendGridSDK\Responses\V3\Templates\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 
@@ -51,7 +54,7 @@ final class Templates extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\DTOs\\TransactionalTemplate',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Templates\\Post',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Templates\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -63,10 +66,10 @@ final class Templates extends \SendGridSDK\Client
      *
      * **This endpoint allows you to create a transactional template.**
      */
-    public function post(?\SendGridSDK\PostParams\V3\Templates $params = null): \SendGridSDK\DTOs\TransactionalTemplate
+    public function post(\SendGridSDK\DTOs\V3\Templates\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Templates\Post $headers = null): \SendGridSDK\DTOs\TransactionalTemplate
     {
         /** @var \SendGridSDK\DTOs\TransactionalTemplate $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 
@@ -88,9 +91,9 @@ final class Templates extends \SendGridSDK\Client
      *
      * **This endpoint allows you to delete a transactional template.**
      */
-    public function deleteByTemplateId(string $template_id, ?\SendGridSDK\DeleteParams\V3\Templates\ByTemplateId $params = null): void
+    public function deleteByTemplateId(string $template_id, ?\SendGridSDK\Headers\V3\Templates\ByTemplateId\Delete $headers = null): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_TEMPLATE_ID), path: ['template_id' => $template_id], parameters: $params);
+        $this->executeInputs(self::operation(self::DELETE_BY_TEMPLATE_ID), path: ['template_id' => $template_id], headers: $headers);
         return;
     }
 
@@ -110,10 +113,10 @@ final class Templates extends \SendGridSDK\Client
      *
      * **This endpoint allows you to retrieve a single transactional template.**
      */
-    public function getByTemplateId(string $template_id, ?\SendGridSDK\GetParams\V3\Templates\ByTemplateId $params = null): \SendGridSDK\DTOs\TransactionalTemplate
+    public function getByTemplateId(string $template_id, ?\SendGridSDK\Headers\V3\Templates\ByTemplateId\Get $headers = null): \SendGridSDK\DTOs\TransactionalTemplate
     {
         /** @var \SendGridSDK\DTOs\TransactionalTemplate $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_TEMPLATE_ID), path: ['template_id' => $template_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_TEMPLATE_ID), path: ['template_id' => $template_id], headers: $headers);
         return $result;
     }
 
@@ -127,7 +130,7 @@ final class Templates extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\DTOs\\TransactionalTemplate',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Templates\\ByTemplateId\\Patch',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Templates\\ByTemplateId\\Patch',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -141,10 +144,10 @@ final class Templates extends \SendGridSDK\Client
      *
      * To edit the template itself, [create a new transactional template version](https://docs.sendgrid.com/api-reference/transactional-templates-versions/create-a-new-transactional-template-version).
      */
-    public function patchByTemplateId(string $template_id, ?\SendGridSDK\PatchParams\V3\Templates\ByTemplateId $params = null): \SendGridSDK\DTOs\TransactionalTemplate
+    public function patchByTemplateId(string $template_id, \SendGridSDK\DTOs\V3\Templates\ByTemplateId\Patch|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Templates\ByTemplateId\Patch $headers = null): \SendGridSDK\DTOs\TransactionalTemplate
     {
         /** @var \SendGridSDK\DTOs\TransactionalTemplate $result */
-        $result = $this->executeArguments(self::operation(self::PATCH_BY_TEMPLATE_ID), path: ['template_id' => $template_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::PATCH_BY_TEMPLATE_ID), path: ['template_id' => $template_id], body: $body, headers: $headers);
         return $result;
     }
 
@@ -161,7 +164,7 @@ final class Templates extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\DTOs\\TransactionalTemplate',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Templates\\ByTemplateId\\Post',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Templates\\ByTemplateId\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -173,10 +176,10 @@ final class Templates extends \SendGridSDK\Client
      *
      * **This endpoint allows you to duplicate a transactional template.**
      */
-    public function postByTemplateId(string $template_id, ?\SendGridSDK\PostParams\V3\Templates\ByTemplateId $params = null): \SendGridSDK\DTOs\TransactionalTemplate
+    public function postByTemplateId(string $template_id, \SendGridSDK\DTOs\V3\Templates\ByTemplateId\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Templates\ByTemplateId\Post $headers = null): \SendGridSDK\DTOs\TransactionalTemplate
     {
         /** @var \SendGridSDK\DTOs\TransactionalTemplate $result */
-        $result = $this->executeArguments(self::operation(self::POST_BY_TEMPLATE_ID), path: ['template_id' => $template_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST_BY_TEMPLATE_ID), path: ['template_id' => $template_id], body: $body, headers: $headers);
         return $result;
     }
 }

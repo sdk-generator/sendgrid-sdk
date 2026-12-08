@@ -22,10 +22,10 @@ final class Lists extends \SendGridSDK\Client
      *
      * **This endpoint returns an array of all of your contact lists.**
      */
-    public function get(?\SendGridSDK\GetParams\V3\Marketing\Lists $params = null): \SendGridSDK\Responses\V3\Marketing\Lists\Get
+    public function get(?\SendGridSDK\Params\Query\V3\Marketing\Lists\Get $query = null): \SendGridSDK\Responses\V3\Marketing\Lists\Get
     {
         /** @var \SendGridSDK\Responses\V3\Marketing\Lists\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -51,7 +51,7 @@ final class Lists extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\DTOs\\ListDTO',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Marketing\\Lists\\Post',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Marketing\\Lists\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -67,10 +67,10 @@ final class Lists extends \SendGridSDK\Client
      *
      * A link to the newly created object is in `_metadata`.
      */
-    public function post(?\SendGridSDK\Requests\V3\Marketing\Lists\Post $payload = null): \SendGridSDK\DTOs\ListDTO
+    public function post(\SendGridSDK\DTOs\V3\Marketing\Lists\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\ListDTO
     {
         /** @var \SendGridSDK\DTOs\ListDTO $result */
-        $result = func_num_args() > 0 ? $this->executeBody(self::operation(self::POST), $payload) : $this->executeArguments(self::operation(self::POST));
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -119,10 +119,10 @@ final class Lists extends \SendGridSDK\Client
      *
      * Optionally, you can also delete contacts associated to the list. The query parameter, `delete_contacts=true`, will delete the list and start an asynchronous job to delete associated contacts.
      */
-    public function deleteById(string $id, ?\SendGridSDK\DeleteParams\V3\Marketing\Lists\ById $params = null): ?\SendGridSDK\Responses\V3\Marketing\Lists\ById\Delete
+    public function deleteById(string $id, ?\SendGridSDK\Params\Query\V3\Marketing\Lists\ById\Delete $query = null): ?\SendGridSDK\Responses\V3\Marketing\Lists\ById\Delete
     {
         /** @var ?\SendGridSDK\Responses\V3\Marketing\Lists\ById\Delete $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_ID), path: ['id' => $id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_ID), path: ['id' => $id], query: $query);
         return $result;
     }
 
@@ -153,10 +153,10 @@ final class Lists extends \SendGridSDK\Client
      * Setting the optional parameter `contact_sample=true` returns the `contact_sample` in the response body. Up to 50 of the most recent contacts uploaded or attached to a list will be returned.
      * The full contact count is also returned.
      */
-    public function getById(string $id, ?\SendGridSDK\GetParams\V3\Marketing\Lists\ById $params = null): \SendGridSDK\Responses\V3\Marketing\Lists\ById\Get
+    public function getById(string $id, ?\SendGridSDK\Params\Query\V3\Marketing\Lists\ById\Get $query = null): \SendGridSDK\Responses\V3\Marketing\Lists\ById\Get
     {
         /** @var \SendGridSDK\Responses\V3\Marketing\Lists\ById\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: ['id' => $id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id], query: $query);
         return $result;
     }
 
@@ -184,7 +184,7 @@ final class Lists extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\DTOs\\ListDTO',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Marketing\\Lists\\ById\\Patch',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Marketing\\Lists\\ById\\Patch',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -196,10 +196,10 @@ final class Lists extends \SendGridSDK\Client
      *
      * **This endpoint updates the name of a list.**
      */
-    public function patchById(string $id, ?\SendGridSDK\Requests\V3\Marketing\Lists\ById\Patch $payload = null): \SendGridSDK\DTOs\ListDTO
+    public function patchById(string $id, \SendGridSDK\DTOs\V3\Marketing\Lists\ById\Patch|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\ListDTO
     {
         /** @var \SendGridSDK\DTOs\ListDTO $result */
-        $result = func_num_args() > 1 ? $this->executeBody(self::operation(self::PATCH_BY_ID), $payload, path: ['id' => $id]) : $this->executeArguments(self::operation(self::PATCH_BY_ID), path: ['id' => $id]);
+        $result = $this->executeInputs(self::operation(self::PATCH_BY_ID), path: ['id' => $id], body: $body);
         return $result;
     }
 }

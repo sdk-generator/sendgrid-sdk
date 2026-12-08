@@ -46,10 +46,10 @@ final class Activity extends \SendGridSDK\Client
      *
      * **This endpoint allows you to retrieve a list of all of the IP addresses that recently attempted to access your account either through the User Interface or the API.**
      */
-    public function get(?\SendGridSDK\GetParams\V3\AccessSettings\Activity $params = null): \SendGridSDK\Responses\V3\AccessSettings\Activity\Get
+    public function get(?\SendGridSDK\Params\Query\V3\AccessSettings\Activity\Get $query = null, ?\SendGridSDK\Headers\V3\AccessSettings\Activity\Get $headers = null): \SendGridSDK\Responses\V3\AccessSettings\Activity\Get
     {
         /** @var \SendGridSDK\Responses\V3\AccessSettings\Activity\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 }

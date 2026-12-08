@@ -39,9 +39,6 @@ final class Segments extends \SendGridSDK\Client
             ],
         ],
         'responseType' => '\\SendGridSDK\\Responses\\V3\\Marketing\\Segments\\Get',
-        'querySerialization' => [
-            'ids' => 'multi',
-        ],
     ];
 
     /**
@@ -59,10 +56,10 @@ final class Segments extends \SendGridSDK\Client
      * empty | true | empty | segments with no parent list_ids
      * anything | anything | ids | segments with matching segment ids |
      */
-    public function get(?\SendGridSDK\GetParams\V3\Marketing\Segments $params = null): \SendGridSDK\Responses\V3\Marketing\Segments\Get
+    public function get(?\SendGridSDK\Params\Query\V3\Marketing\Segments\Get $query = null): \SendGridSDK\Responses\V3\Marketing\Segments\Get
     {
         /** @var \SendGridSDK\Responses\V3\Marketing\Segments\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -125,7 +122,7 @@ final class Segments extends \SendGridSDK\Client
     public function deleteBySegmentId(string $segment_id): \SendGridSDK\Responses\V3\Marketing\Segments\BySegmentId\Delete
     {
         /** @var \SendGridSDK\Responses\V3\Marketing\Segments\BySegmentId\Delete $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_SEGMENT_ID), path: ['segment_id' => $segment_id]);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_SEGMENT_ID), path: ['segment_id' => $segment_id]);
         return $result;
     }
 
@@ -175,10 +172,10 @@ final class Segments extends \SendGridSDK\Client
      *
      * **This endpoint allows you to retrieve a single segment by ID.**
      */
-    public function getBySegmentId(string $segment_id, ?\SendGridSDK\GetParams\V3\Marketing\Segments\BySegmentId $params = null): \SendGridSDK\DTOs\FullSegment
+    public function getBySegmentId(string $segment_id, ?\SendGridSDK\Params\Query\V3\Marketing\Segments\BySegmentId\Get $query = null): \SendGridSDK\DTOs\FullSegment
     {
         /** @var \SendGridSDK\DTOs\FullSegment $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_SEGMENT_ID), path: ['segment_id' => $segment_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_SEGMENT_ID), path: ['segment_id' => $segment_id], query: $query);
         return $result;
     }
 }

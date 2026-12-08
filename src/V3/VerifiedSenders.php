@@ -20,9 +20,9 @@ final class VerifiedSenders extends \SendGridSDK\TwilioSendGridV3APISDK
      * * `lastSeenID` will return senders with an ID number occuring after the passed in ID. In other words, the `lastSeenID` provides a starting point from which SendGrid will iterate to find Sender Identities associated with your account.
      * * `id` will return information about only the Sender Identity passed in the request.
      */
-    public static function get(?\SendGridSDK\GetParams\V3\VerifiedSenders $params = null): \SendGridSDK\Responses\V3\VerifiedSenders\Get
+    public static function get(?\SendGridSDK\Params\Query\V3\VerifiedSenders\Get $query = null): \SendGridSDK\Responses\V3\VerifiedSenders\Get
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\VerifiedSenders::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\VerifiedSenders::class)->get($query);
     }
 
     /** POST /v3/verified_senders [operationId: CreateVerifiedSender] */
@@ -37,12 +37,9 @@ final class VerifiedSenders extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * If you need to authenticate a domain rather than a Single Sender, see the [Domain Authentication API](https://docs.sendgrid.com/api-reference/domain-authentication/authenticate-a-domain).
      */
-    public static function post(?\SendGridSDK\DTOs\Verified\Sender\Request $payload = null): \SendGridSDK\DTOs\Verified\Sender\Response
+    public static function post(\SendGridSDK\DTOs\Verified\Sender\Request|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\Verified\Sender\Response
     {
-        if (func_num_args() <= 0) {
-            return self::client()->resource(\SendGridSDK\Resources\V3\VerifiedSenders::class)->post();
-        }
-        return self::client()->resource(\SendGridSDK\Resources\V3\VerifiedSenders::class)->post($payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\VerifiedSenders::class)->post($body);
     }
 
     /** DELETE /v3/verified_senders/{id} [operationId: DeleteVerifiedSender] */
@@ -72,11 +69,8 @@ final class VerifiedSenders extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **Note:** Unlike a `PUT` request, `PATCH` allows you to update only the fields you wish to edit. Fields that are not passed as part of a request will remain unaltered.
      */
-    public static function patchById(string $id, ?\SendGridSDK\DTOs\Verified\Sender\Request $payload = null): \SendGridSDK\DTOs\Verified\Sender\Response
+    public static function patchById(string $id, \SendGridSDK\DTOs\Verified\Sender\Request|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\Verified\Sender\Response
     {
-        if (func_num_args() <= 1) {
-            return self::client()->resource(\SendGridSDK\Resources\V3\VerifiedSenders::class)->patchById($id);
-        }
-        return self::client()->resource(\SendGridSDK\Resources\V3\VerifiedSenders::class)->patchById($id, $payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\VerifiedSenders::class)->patchById($id, $body);
     }
 }

@@ -69,7 +69,7 @@ final class State extends \SendGridSDK\Client
     public function get(string $accountID): \SendGridSDK\DTOs\AccountProvisioning\StateRead
     {
         /** @var \SendGridSDK\DTOs\AccountProvisioning\StateRead $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['accountID' => $accountID]);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['accountID' => $accountID]);
         return $result;
     }
 
@@ -136,9 +136,9 @@ final class State extends \SendGridSDK\Client
      *
      * Update the state of the specified account.
      */
-    public function put(string $accountID, \SendGridSDK\DTOs\AccountProvisioning\StateWrite $payload): void
+    public function put(string $accountID, \SendGridSDK\DTOs\AccountProvisioning\StateWrite $body): void
     {
-        $this->executeBody(self::operation(self::PUT), $payload, path: ['accountID' => $accountID]);
+        $this->executeInputs(self::operation(self::PUT), path: ['accountID' => $accountID], body: $body);
         return;
     }
 }

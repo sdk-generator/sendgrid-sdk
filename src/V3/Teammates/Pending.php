@@ -14,9 +14,9 @@ final class Pending extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Each teammate invitation is valid for 7 days. Users may resend the invitation to refresh the expiration date.
      */
-    public static function get(?\SendGridSDK\GetParams\V3\Teammates\Pending $params = null): \SendGridSDK\Responses\V3\Teammates\Pending\Get
+    public static function get(?\SendGridSDK\Headers\V3\Teammates\Pending\Get $headers = null): \SendGridSDK\Responses\V3\Teammates\Pending\Get
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Teammates\Pending::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Teammates\Pending::class)->get($headers);
     }
 
     /** DELETE /v3/teammates/pending/{token} [operationId: DeletePendingTeammate] */
@@ -25,8 +25,8 @@ final class Pending extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to delete a pending teammate invite.**
      */
-    public static function deleteByToken(string $token, ?\SendGridSDK\DeleteParams\V3\Teammates\Pending\ByToken $params = null): void
+    public static function deleteByToken(string $token, ?\SendGridSDK\Headers\V3\Teammates\Pending\ByToken\Delete $headers = null): void
     {
-        self::client()->resource(\SendGridSDK\Resources\V3\Teammates\Pending::class)->deleteByToken($token, $params);
+        self::client()->resource(\SendGridSDK\Resources\V3\Teammates\Pending::class)->deleteByToken($token, $headers);
     }
 }

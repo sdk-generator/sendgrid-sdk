@@ -29,10 +29,6 @@ final class Links extends \SendGridSDK\Client
             ],
         ],
         'responseType' => '\\SendGridSDK\\DTOs\\AutmoationsLinkStatsResponse',
-        'querySerialization' => [
-            'group_by' => 'csv',
-            'step_ids' => 'csv',
-        ],
     ];
 
     /**
@@ -42,10 +38,10 @@ final class Links extends \SendGridSDK\Client
      *
      * The stats returned list the URLs embedded in your Automation and the number of clicks each one received.
      */
-    public function get(string $id, ?\SendGridSDK\GetParams\V3\Marketing\Stats\Automations\ById\Links $params = null): \SendGridSDK\DTOs\AutmoationsLinkStatsResponse
+    public function get(string $id, ?\SendGridSDK\Params\Query\V3\Marketing\Stats\Automations\ById\Links\Get $query = null): \SendGridSDK\DTOs\AutmoationsLinkStatsResponse
     {
         /** @var \SendGridSDK\DTOs\AutmoationsLinkStatsResponse $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['id' => $id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['id' => $id], query: $query);
         return $result;
     }
 }

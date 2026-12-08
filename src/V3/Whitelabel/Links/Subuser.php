@@ -16,9 +16,9 @@ final class Subuser extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Your request will receive a response with a 204 status code if the disassociation was successful.
      */
-    public static function delete(\SendGridSDK\DeleteParams\V3\Whitelabel\Links\Subuser $params): void
+    public static function delete(?\SendGridSDK\Params\Query\V3\Whitelabel\Links\Subuser\Delete $query = null): void
     {
-        self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Links\Subuser::class)->delete($params);
+        self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Links\Subuser::class)->delete($query);
     }
 
     /** GET /v3/whitelabel/links/subuser [operationId: ListSubuserBrandedLink] */
@@ -29,8 +29,8 @@ final class Subuser extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Link branding can be associated with subusers from the parent account. This functionality allows subusers to send mail using their parent's link branding. To associate link branding, the parent account must first create a branded link and then validate it. The parent may then associate that branded link with a subuser via the API or the [Subuser Management page of the Twilio SendGrid App](https://app.sendgrid.com/settings/subusers).
      */
-    public static function get(\SendGridSDK\GetParams\V3\Whitelabel\Links\Subuser $params): \SendGridSDK\DTOs\Link\Branding200
+    public static function get(?\SendGridSDK\Params\Query\V3\Whitelabel\Links\Subuser\Get $query = null): \SendGridSDK\DTOs\Link\Branding200
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Links\Subuser::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Links\Subuser::class)->get($query);
     }
 }

@@ -14,9 +14,9 @@ final class ScheduledSends extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * This endpoint will return only the scheduled sends that are associated with a `batch_id`. If you have scheduled a send using the `/mail/send` endpoint and the `send_at` field but no `batch_id`, the send will be scheduled for delivery; however, it will not be returned by this endpoint. For this reason, you should assign a `batch_id` to any scheduled send you may need to pause or cancel in the future.
      */
-    public static function get(?\SendGridSDK\GetParams\V3\User\ScheduledSends $params = null): \SendGridSDK\Collections\V3\User\ScheduledSends\Get\UserScheduledSendsCollection
+    public static function get(?\SendGridSDK\Headers\V3\User\ScheduledSends\Get $headers = null): \SendGridSDK\Collections\V3\User\ScheduledSends\Get\UserScheduledSendsCollection
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\User\ScheduledSends::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\User\ScheduledSends::class)->get($headers);
     }
 
     /** POST /v3/user/scheduled_sends [operationId: CreateScheduledSend] */
@@ -31,9 +31,9 @@ final class ScheduledSends extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * If the maximum number of cancellations/pauses are added to a send, a `400` level status code will be returned.
      */
-    public static function post(?\SendGridSDK\PostParams\V3\User\ScheduledSends $params = null): \SendGridSDK\DTOs\ScheduledSendStatus
+    public static function post(\SendGridSDK\DTOs\V3\User\ScheduledSends\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\User\ScheduledSends\Post $headers = null): \SendGridSDK\DTOs\ScheduledSendStatus
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\User\ScheduledSends::class)->post($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\User\ScheduledSends::class)->post($body, $headers);
     }
 
     /** DELETE /v3/user/scheduled_sends/{batch_id} [operationId: DeleteScheduledSend] */
@@ -44,9 +44,9 @@ final class ScheduledSends extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Scheduled sends cancelled less than 10 minutes before the scheduled time are not guaranteed to be cancelled.
      */
-    public static function deleteByBatchId(string $batch_id, ?\SendGridSDK\DeleteParams\V3\User\ScheduledSends\ByBatchId $params = null): void
+    public static function deleteByBatchId(string $batch_id, ?\SendGridSDK\Headers\V3\User\ScheduledSends\ByBatchId\Delete $headers = null): void
     {
-        self::client()->resource(\SendGridSDK\Resources\V3\User\ScheduledSends::class)->deleteByBatchId($batch_id, $params);
+        self::client()->resource(\SendGridSDK\Resources\V3\User\ScheduledSends::class)->deleteByBatchId($batch_id, $headers);
     }
 
     /** GET /v3/user/scheduled_sends/{batch_id} [operationId: GetScheduledSend] */
@@ -55,9 +55,9 @@ final class ScheduledSends extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to retrieve the cancel/paused scheduled send information for a specific `batch_id`.**
      */
-    public static function getByBatchId(string $batch_id, ?\SendGridSDK\GetParams\V3\User\ScheduledSends\ByBatchId $params = null): \SendGridSDK\Collections\V3\User\ScheduledSends\Get\UserScheduledSendsCollection
+    public static function getByBatchId(string $batch_id, ?\SendGridSDK\Headers\V3\User\ScheduledSends\ByBatchId\Get $headers = null): \SendGridSDK\Collections\V3\User\ScheduledSends\Get\UserScheduledSendsCollection
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\User\ScheduledSends::class)->getByBatchId($batch_id, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\User\ScheduledSends::class)->getByBatchId($batch_id, $headers);
     }
 
     /** PATCH /v3/user/scheduled_sends/{batch_id} [operationId: UpdateScheduledSend] */
@@ -68,8 +68,8 @@ final class ScheduledSends extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * If you have already set a `cancel` or `pause` status on a scheduled send using the "Cancel or pause a scheduled send" endpoint, you can update it's status using this endpoint. Attempting to update a status once it has been set with the "Cancel or pause a scheduled send" endpoint will result in a `400` error.
      */
-    public static function patchByBatchId(string $batch_id, ?\SendGridSDK\PatchParams\V3\User\ScheduledSends\ByBatchId $params = null): void
+    public static function patchByBatchId(string $batch_id, \SendGridSDK\DTOs\V3\User\ScheduledSends\ByBatchId\Patch|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\User\ScheduledSends\ByBatchId\Patch $headers = null): void
     {
-        self::client()->resource(\SendGridSDK\Resources\V3\User\ScheduledSends::class)->patchByBatchId($batch_id, $params);
+        self::client()->resource(\SendGridSDK\Resources\V3\User\ScheduledSends::class)->patchByBatchId($batch_id, $body, $headers);
     }
 }

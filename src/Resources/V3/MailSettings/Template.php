@@ -55,10 +55,10 @@ final class Template extends \SendGridSDK\Client
      *
      * The legacy email template setting wraps an HTML template around your email content. This can be useful for sending out marketing email and/or other HTML formatted messages. For instructions on using legacy templates, see how to ["Create and Edit Legacy Transactional Templates](https://sendgrid.com/docs/ui/sending-email/create-and-edit-legacy-transactional-templates/). For help migrating to our current template system, see ["Migrating from Legacy Templates"](https://sendgrid.com/docs/ui/sending-email/migrating-from-legacy-templates/).
      */
-    public function get(?\SendGridSDK\GetParams\V3\MailSettings\Template $params = null): \SendGridSDK\DTOs\Mail\SettingsTemplate200
+    public function get(?\SendGridSDK\Headers\V3\MailSettings\Template\Get $headers = null): \SendGridSDK\DTOs\Mail\SettingsTemplate200
     {
         /** @var \SendGridSDK\DTOs\Mail\SettingsTemplate200 $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), headers: $headers);
         return $result;
     }
 
@@ -101,7 +101,7 @@ final class Template extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\Responses\\V3\\MailSettings\\Template\\Patch',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\MailSettings\\Template\\Patch',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\MailSettings\\Template\\Patch',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -117,10 +117,10 @@ final class Template extends \SendGridSDK\Client
      *
      * The legacy email template setting wraps an HTML template around your email content. This can be useful for sending out marketing email and/or other HTML formatted messages. For instructions on using legacy templates, see how to ["Create and Edit Legacy Transactional Templates](https://sendgrid.com/docs/ui/sending-email/create-and-edit-legacy-transactional-templates/). For help migrating to our current template system, see ["Migrating from Legacy Templates"](https://sendgrid.com/docs/ui/sending-email/migrating-from-legacy-templates/).
      */
-    public function patch(?\SendGridSDK\PatchParams\V3\MailSettings\Template $params = null): \SendGridSDK\Responses\V3\MailSettings\Template\Patch
+    public function patch(\SendGridSDK\DTOs\V3\MailSettings\Template\Patch|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\MailSettings\Template\Patch $headers = null): \SendGridSDK\Responses\V3\MailSettings\Template\Patch
     {
         /** @var \SendGridSDK\Responses\V3\MailSettings\Template\Patch $result */
-        $result = $this->executeArguments(self::operation(self::PATCH), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::PATCH), body: $body, headers: $headers);
         return $result;
     }
 }

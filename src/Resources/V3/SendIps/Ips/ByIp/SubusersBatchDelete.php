@@ -37,7 +37,7 @@ final class SubusersBatchDelete extends \SendGridSDK\Client
             ],
         ],
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\SendIps\\Ips\\ByIp\\SubusersBatchDelete\\Post',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\SendIps\\Ips\\ByIp\\SubusersBatchDelete\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -49,9 +49,9 @@ final class SubusersBatchDelete extends \SendGridSDK\Client
      *
      * This operation removes a batch of Subusers from a specified IP address.
      */
-    public function post(string $ip, ?\SendGridSDK\Requests\V3\SendIps\Ips\ByIp\SubusersBatchDelete\Post $payload = null): void
+    public function post(string $ip, \SendGridSDK\DTOs\V3\SendIps\Ips\ByIp\SubusersBatchDelete\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): void
     {
-        func_num_args() > 1 ? $this->executeBody(self::operation(self::POST), $payload, path: ['ip' => $ip]) : $this->executeArguments(self::operation(self::POST), path: ['ip' => $ip]);
+        $this->executeInputs(self::operation(self::POST), path: ['ip' => $ip], body: $body);
         return;
     }
 }

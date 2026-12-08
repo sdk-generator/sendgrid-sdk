@@ -70,7 +70,7 @@ final class Sso extends \SendGridSDK\Client
      */
     public function post(string $accountID): void
     {
-        $this->executeArguments(self::operation(self::POST), path: ['accountID' => $accountID]);
+        $this->executeInputs(self::operation(self::POST), path: ['accountID' => $accountID]);
         return;
     }
 }

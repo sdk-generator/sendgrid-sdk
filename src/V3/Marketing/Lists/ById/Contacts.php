@@ -14,8 +14,8 @@ final class Contacts extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * The contacts will not be deleted. Only their list membership will be changed.
      */
-    public static function delete(string $id, \SendGridSDK\DeleteParams\V3\Marketing\Lists\ById\Contacts $params): \SendGridSDK\Responses\V3\Marketing\Lists\ById\Contacts\Delete
+    public static function delete(string $id, ?\SendGridSDK\Params\Query\V3\Marketing\Lists\ById\Contacts\Delete $query = null): \SendGridSDK\Responses\V3\Marketing\Lists\ById\Contacts\Delete
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Lists\ById\Contacts::class)->delete($id, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Lists\ById\Contacts::class)->delete($id, $query);
     }
 }

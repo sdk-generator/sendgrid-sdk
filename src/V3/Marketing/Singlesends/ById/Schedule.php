@@ -27,11 +27,8 @@ final class Schedule extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * To send your message immediately, set the `send_at` property value to the string `now`. To schedule the Single Send for future delivery, set the `send_at` value to your desired send time in [ISO 8601 date time format](https://www.iso.org/iso-8601-date-and-time-format.html) (`yyyy-MM-ddTHH:mm:ssZ`).
      */
-    public static function put(string $id, ?\SendGridSDK\Requests\V3\Marketing\Singlesends\ById\Schedule\Put $payload = null): \SendGridSDK\Responses\V3\Marketing\Singlesends\ById\Schedule\Put
+    public static function put(string $id, \SendGridSDK\DTOs\V3\Marketing\Singlesends\ById\Schedule\Put|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\Responses\V3\Marketing\Singlesends\ById\Schedule\Put
     {
-        if (func_num_args() <= 1) {
-            return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Singlesends\ById\Schedule::class)->put($id);
-        }
-        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Singlesends\ById\Schedule::class)->put($id, $payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Singlesends\ById\Schedule::class)->put($id, $body);
     }
 }

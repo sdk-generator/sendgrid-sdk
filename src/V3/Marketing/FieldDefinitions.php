@@ -29,12 +29,9 @@ final class FieldDefinitions extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **Note: Creating a custom field that begins with a number will cause issues with sending in Marketing Campaigns.**
      */
-    public static function post(?\SendGridSDK\Requests\V3\Marketing\FieldDefinitions\Post $payload = null): \SendGridSDK\Responses\V3\Marketing\FieldDefinitions\Post
+    public static function post(\SendGridSDK\DTOs\V3\Marketing\FieldDefinitions\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\Responses\V3\Marketing\FieldDefinitions\Post
     {
-        if (func_num_args() <= 0) {
-            return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\FieldDefinitions::class)->post();
-        }
-        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\FieldDefinitions::class)->post($payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\FieldDefinitions::class)->post($body);
     }
 
     /** DELETE /v3/marketing/field_definitions/{custom_field_id} [operationId: DeleteFieldDefinition] */
@@ -58,11 +55,8 @@ final class FieldDefinitions extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Only your Custom fields can be modified; Reserved Fields cannot be updated.
      */
-    public static function patchByCustomFieldId(string $custom_field_id, ?\SendGridSDK\Requests\V3\Marketing\FieldDefinitions\ByCustomFieldId\Patch $payload = null): \SendGridSDK\Responses\V3\Marketing\FieldDefinitions\ByCustomFieldId\Patch
+    public static function patchByCustomFieldId(string $custom_field_id, \SendGridSDK\DTOs\V3\Marketing\FieldDefinitions\ByCustomFieldId\Patch|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\Responses\V3\Marketing\FieldDefinitions\ByCustomFieldId\Patch
     {
-        if (func_num_args() <= 1) {
-            return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\FieldDefinitions::class)->patchByCustomFieldId($custom_field_id);
-        }
-        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\FieldDefinitions::class)->patchByCustomFieldId($custom_field_id, $payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\FieldDefinitions::class)->patchByCustomFieldId($custom_field_id, $body);
     }
 }

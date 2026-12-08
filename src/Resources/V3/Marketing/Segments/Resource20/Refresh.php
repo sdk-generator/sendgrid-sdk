@@ -61,10 +61,10 @@ final class Refresh extends \SendGridSDK\Client
      *
      * Manually refresh a segment by segment ID.
      */
-    public function postBySegmentId(string $segment_id, \SendGridSDK\DTOs\Segment\Refresh\Request $payload): \SendGridSDK\DTOs\Segment\Refresh202
+    public function postBySegmentId(string $segment_id, \SendGridSDK\DTOs\Segment\Refresh\Request $body): \SendGridSDK\DTOs\Segment\Refresh202
     {
         /** @var \SendGridSDK\DTOs\Segment\Refresh202 $result */
-        $result = $this->executeBody(self::operation(self::POST_BY_SEGMENT_ID), $payload, path: ['segment_id' => $segment_id]);
+        $result = $this->executeInputs(self::operation(self::POST_BY_SEGMENT_ID), path: ['segment_id' => $segment_id], body: $body);
         return $result;
     }
 }

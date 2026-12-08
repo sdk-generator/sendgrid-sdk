@@ -18,9 +18,9 @@ final class PreBuilts extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * This endpoint is useful for retrieving the IDs of Twilio SendGrid designs that you want to duplicate and modify.
      */
-    public static function get(?\SendGridSDK\GetParams\V3\Designs\PreBuilts $params = null): \SendGridSDK\Responses\V3\Designs\PreBuilts\Get
+    public static function get(?\SendGridSDK\Params\Query\V3\Designs\PreBuilts\Get $query = null): \SendGridSDK\Responses\V3\Designs\PreBuilts\Get
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Designs\PreBuilts::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Designs\PreBuilts::class)->get($query);
     }
 
     /** GET /v3/designs/pre-builts/{id} [operationId: GetPreBuiltDesign] */
@@ -49,11 +49,8 @@ final class PreBuilts extends \SendGridSDK\TwilioSendGridV3APISDK
      * You can modify your duplicate’s name at the time of creation by passing an updated value to the `name` field when making the initial request.
      * More on retrieving design IDs can be found above.
      */
-    public static function postById(string $id, ?\SendGridSDK\DTOs\Design\DuplicateInput $payload = null): \SendGridSDK\DTOs\Design\Output
+    public static function postById(string $id, \SendGridSDK\DTOs\Design\DuplicateInput|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\Design\Output
     {
-        if (func_num_args() <= 1) {
-            return self::client()->resource(\SendGridSDK\Resources\V3\Designs\PreBuilts::class)->postById($id);
-        }
-        return self::client()->resource(\SendGridSDK\Resources\V3\Designs\PreBuilts::class)->postById($id, $payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Designs\PreBuilts::class)->postById($id, $body);
     }
 }

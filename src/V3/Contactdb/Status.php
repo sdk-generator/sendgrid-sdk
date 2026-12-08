@@ -12,8 +12,8 @@ final class Status extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to check the upload status of a Marketing Campaigns recipient.**
      */
-    public static function get(?\SendGridSDK\GetParams\V3\Contactdb\Status $params = null): \SendGridSDK\Responses\V3\Contactdb\Status\Get
+    public static function get(?\SendGridSDK\Headers\V3\Contactdb\Status\Get $headers = null): \SendGridSDK\Responses\V3\Contactdb\Status\Get
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Contactdb\Status::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Contactdb\Status::class)->get($headers);
     }
 }

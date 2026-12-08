@@ -19,11 +19,8 @@ final class Identifiers extends \SendGridSDK\TwilioSendGridV3APISDK
      * The request body field `identifier_type` must have a valid value of "EMAIL", "PHONENUMBERID", "EXTERNALID", or "ANONYMOUSID".
      *
      */
-    public static function delete(string $contact_id, ?\SendGridSDK\Requests\V3\Marketing\Contacts\ByContactId\Identifiers\Delete $payload = null): \SendGridSDK\Responses\V3\Marketing\Contacts\ByContactId\Identifiers\Delete
+    public static function delete(string $contact_id, \SendGridSDK\DTOs\V3\Marketing\Contacts\ByContactId\Identifiers\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\Responses\V3\Marketing\Contacts\ByContactId\Identifiers\Delete
     {
-        if (func_num_args() <= 1) {
-            return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Contacts\ByContactId\Identifiers::class)->delete($contact_id);
-        }
-        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Contacts\ByContactId\Identifiers::class)->delete($contact_id, $payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Contacts\ByContactId\Identifiers::class)->delete($contact_id, $body);
     }
 }

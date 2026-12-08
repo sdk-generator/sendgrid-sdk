@@ -54,10 +54,10 @@ final class Scopes extends \SendGridSDK\Client
      *
      * For a more detailed explanation of how you can use API Key permissions, please visit our [API Keys documentation](https://sendgrid.com/docs/ui/account-and-settings/api-keys/).
      */
-    public function get(?\SendGridSDK\GetParams\V3\Scopes $params = null): \SendGridSDK\Responses\V3\Scopes\Get
+    public function get(?\SendGridSDK\Headers\V3\Scopes\Get $headers = null): \SendGridSDK\Responses\V3\Scopes\Get
     {
         /** @var \SendGridSDK\Responses\V3\Scopes\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), headers: $headers);
         return $result;
     }
 }

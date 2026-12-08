@@ -17,9 +17,9 @@ final class Blocks extends \SendGridSDK\TwilioSendGridV3APISDK
      * 1. You can delete all blocked emails by setting `delete_all` to `true` in the request body.
      * 2. You can delete a selection of blocked emails by specifying the email addresses in the `emails` array of the request body.
      */
-    public static function delete(?\SendGridSDK\DeleteParams\V3\Suppression\Blocks $params = null): void
+    public static function delete(\SendGridSDK\DTOs\V3\Suppression\Blocks\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Suppression\Blocks\Delete $headers = null): void
     {
-        self::client()->resource(\SendGridSDK\Resources\V3\Suppression\Blocks::class)->delete($params);
+        self::client()->resource(\SendGridSDK\Resources\V3\Suppression\Blocks::class)->delete($body, $headers);
     }
 
     /** GET /v3/suppression/blocks [operationId: ListSuppressionBlock] */
@@ -30,9 +30,9 @@ final class Blocks extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You can use the `limit` query parameter to set the page size. If your list contains more items than the page size permits, you can make multiple requests. Use the `offset` query parameter to control the position in the list from which to start retrieving additional items.
      */
-    public static function get(?\SendGridSDK\GetParams\V3\Suppression\Blocks $params = null): \SendGridSDK\Collections\V3\Suppression\Blocks\Get\SuppressionBlocksCollection
+    public static function get(?\SendGridSDK\Params\Query\V3\Suppression\Blocks\Get $query = null, ?\SendGridSDK\Headers\V3\Suppression\Blocks\Get $headers = null): \SendGridSDK\Collections\V3\Suppression\Blocks\Get\SuppressionBlocksCollection
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Suppression\Blocks::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Suppression\Blocks::class)->get($query, $headers);
     }
 
     /** DELETE /v3/suppression/blocks/{email} [operationId: DeleteSuppressionBlock] */
@@ -41,9 +41,9 @@ final class Blocks extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to delete a specific email address from your blocks list.**
      */
-    public static function deleteByEmail(string $email, ?\SendGridSDK\DeleteParams\V3\Suppression\Blocks\ByEmail $params = null): void
+    public static function deleteByEmail(string $email, ?\SendGridSDK\Headers\V3\Suppression\Blocks\ByEmail\Delete $headers = null): void
     {
-        self::client()->resource(\SendGridSDK\Resources\V3\Suppression\Blocks::class)->deleteByEmail($email, $params);
+        self::client()->resource(\SendGridSDK\Resources\V3\Suppression\Blocks::class)->deleteByEmail($email, $headers);
     }
 
     /** GET /v3/suppression/blocks/{email} [operationId: GetSuppressionBlock] */
@@ -52,8 +52,8 @@ final class Blocks extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to retrieve a specific email address from your blocks list.**
      */
-    public static function getByEmail(string $email, ?\SendGridSDK\GetParams\V3\Suppression\Blocks\ByEmail $params = null): \SendGridSDK\Collections\V3\Suppression\Blocks\ByEmail\Get\BlocksByEmailCollection
+    public static function getByEmail(string $email, ?\SendGridSDK\Headers\V3\Suppression\Blocks\ByEmail\Get $headers = null): \SendGridSDK\Collections\V3\Suppression\Blocks\ByEmail\Get\BlocksByEmailCollection
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Suppression\Blocks::class)->getByEmail($email, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Suppression\Blocks::class)->getByEmail($email, $headers);
     }
 }

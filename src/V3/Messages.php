@@ -24,9 +24,9 @@ final class Messages extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Visit our [Query Reference section](https://docs.sendgrid.com/for-developers/sending-email/getting-started-email-activity-api#query-reference) to see a full list of basic query types and examples.
      */
-    public static function get(\SendGridSDK\GetParams\V3\Messages $params): \SendGridSDK\Responses\V3\Messages\Get
+    public static function get(?\SendGridSDK\Params\Query\V3\Messages\Get $query = null): \SendGridSDK\Responses\V3\Messages\Get
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Messages::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Messages::class)->get($query);
     }
 
     /** GET /v3/messages/{msg_id} [operationId: GetMessage] */

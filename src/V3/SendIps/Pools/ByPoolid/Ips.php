@@ -12,8 +12,8 @@ final class Ips extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * This operation returns the IP addresses that are assigned to the specified IP pool.
      */
-    public static function get(string $poolid, ?\SendGridSDK\GetParams\V3\SendIps\Pools\ByPoolid\Ips $params = null): \SendGridSDK\Responses\V3\SendIps\Pools\ByPoolid\Ips\Get
+    public static function get(string $poolid, ?\SendGridSDK\Params\Query\V3\SendIps\Pools\ByPoolid\Ips\Get $query = null): \SendGridSDK\Responses\V3\SendIps\Pools\ByPoolid\Ips\Get
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\SendIps\Pools\ByPoolid\Ips::class)->get($poolid, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\SendIps\Pools\ByPoolid\Ips::class)->get($poolid, $query);
     }
 }

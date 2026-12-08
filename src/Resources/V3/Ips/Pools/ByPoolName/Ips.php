@@ -28,7 +28,7 @@ final class Ips extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\Responses\\V3\\Ips\\Pools\\ByPoolName\\Ips\\Post',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Ips\\Pools\\ByPoolName\\Ips\\Post',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Ips\\Pools\\ByPoolName\\Ips\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -52,10 +52,10 @@ final class Ips extends \SendGridSDK\Client
      *
      * You can retrieve all of your available IP addresses from the "Retrieve all IP addresses" endpoint.
      */
-    public function post(string $pool_name, ?\SendGridSDK\Requests\V3\Ips\Pools\ByPoolName\Ips\Post $payload = null): \SendGridSDK\Responses\V3\Ips\Pools\ByPoolName\Ips\Post
+    public function post(string $pool_name, \SendGridSDK\DTOs\V3\Ips\Pools\ByPoolName\Ips\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\Responses\V3\Ips\Pools\ByPoolName\Ips\Post
     {
         /** @var \SendGridSDK\Responses\V3\Ips\Pools\ByPoolName\Ips\Post $result */
-        $result = func_num_args() > 1 ? $this->executeBody(self::operation(self::POST), $payload, path: ['pool_name' => $pool_name]) : $this->executeArguments(self::operation(self::POST), path: ['pool_name' => $pool_name]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['pool_name' => $pool_name], body: $body);
         return $result;
     }
 
@@ -88,7 +88,7 @@ final class Ips extends \SendGridSDK\Client
      */
     public function deleteByIp(\SendGridSDK\PathParams\V3\Ips\Pools\ByPoolName\Ips\ByIp $identifier): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_IP), path: $identifier);
+        $this->executeInputs(self::operation(self::DELETE_BY_IP), path: $identifier);
         return;
     }
 }

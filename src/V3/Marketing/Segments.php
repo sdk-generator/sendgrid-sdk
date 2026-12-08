@@ -22,9 +22,9 @@ final class Segments extends \SendGridSDK\TwilioSendGridV3APISDK
      * empty | true | empty | segments with no parent list_ids
      * anything | anything | ids | segments with matching segment ids |
      */
-    public static function get(?\SendGridSDK\GetParams\V3\Marketing\Segments $params = null): \SendGridSDK\Responses\V3\Marketing\Segments\Get
+    public static function get(?\SendGridSDK\Params\Query\V3\Marketing\Segments\Get $query = null): \SendGridSDK\Responses\V3\Marketing\Segments\Get
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Segments::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Segments::class)->get($query);
     }
 
     /** DELETE /v3/marketing/segments/{segment_id} [operationId: DeleteSegmentMcSegments] */
@@ -46,8 +46,8 @@ final class Segments extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to retrieve a single segment by ID.**
      */
-    public static function getBySegmentId(string $segment_id, ?\SendGridSDK\GetParams\V3\Marketing\Segments\BySegmentId $params = null): \SendGridSDK\DTOs\FullSegment
+    public static function getBySegmentId(string $segment_id, ?\SendGridSDK\Params\Query\V3\Marketing\Segments\BySegmentId\Get $query = null): \SendGridSDK\DTOs\FullSegment
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Segments::class)->getBySegmentId($segment_id, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Segments::class)->getBySegmentId($segment_id, $query);
     }
 }

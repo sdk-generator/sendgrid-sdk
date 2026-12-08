@@ -12,8 +12,8 @@ final class Count extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to retrieve the total number of Marketing Campaigns recipients.**
      */
-    public static function get(?\SendGridSDK\GetParams\V3\Contactdb\Recipients\Count $params = null): \SendGridSDK\DTOs\Contactdb\RecipientCount200
+    public static function get(?\SendGridSDK\Headers\V3\Contactdb\Recipients\Count\Get $headers = null): \SendGridSDK\DTOs\Contactdb\RecipientCount200
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Contactdb\Recipients\Count::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Contactdb\Recipients\Count::class)->get($headers);
     }
 }

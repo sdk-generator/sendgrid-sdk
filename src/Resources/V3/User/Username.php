@@ -22,10 +22,10 @@ final class Username extends \SendGridSDK\Client
      *
      * **This endpoint allows you to retrieve your current account username.**
      */
-    public function get(?\SendGridSDK\GetParams\V3\User\Username $params = null): \SendGridSDK\Responses\V3\User\Username\Get
+    public function get(?\SendGridSDK\Headers\V3\User\Username\Get $headers = null): \SendGridSDK\Responses\V3\User\Username\Get
     {
         /** @var \SendGridSDK\Responses\V3\User\Username\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), headers: $headers);
         return $result;
     }
 
@@ -39,7 +39,7 @@ final class Username extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\Responses\\V3\\User\\Username\\Put',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\User\\Username\\Put',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\User\\Username\\Put',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -51,10 +51,10 @@ final class Username extends \SendGridSDK\Client
      *
      * **This endpoint allows you to update the username for your account.**
      */
-    public function put(?\SendGridSDK\PutParams\V3\User\Username $params = null): \SendGridSDK\Responses\V3\User\Username\Put
+    public function put(\SendGridSDK\DTOs\V3\User\Username\Put|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\User\Username\Put $headers = null): \SendGridSDK\Responses\V3\User\Username\Put
     {
         /** @var \SendGridSDK\Responses\V3\User\Username\Put $result */
-        $result = $this->executeArguments(self::operation(self::PUT), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::PUT), body: $body, headers: $headers);
         return $result;
     }
 }

@@ -25,7 +25,7 @@ final class Pools extends \SendGridSDK\Client
     public function get(): \SendGridSDK\Collections\V3\Ips\Pools\Get\IpsPoolsCollection
     {
         /** @var \SendGridSDK\Collections\V3\Ips\Pools\Get\IpsPoolsCollection $result */
-        $result = $this->executeOperation(self::operation(self::GET));
+        $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }
 
@@ -39,7 +39,7 @@ final class Pools extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\DTOs\\Ip\\Pools200',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Ips\\Pools\\Post',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Ips\\Pools\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -59,10 +59,10 @@ final class Pools extends \SendGridSDK\Client
      * 1. Check **Allow my account to send mail using this IP address**.
      * 1. Click **Save**.
      */
-    public function post(?\SendGridSDK\Requests\V3\Ips\Pools\Post $payload = null): \SendGridSDK\DTOs\Ip\Pools200
+    public function post(\SendGridSDK\DTOs\V3\Ips\Pools\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\Ip\Pools200
     {
         /** @var \SendGridSDK\DTOs\Ip\Pools200 $result */
-        $result = func_num_args() > 0 ? $this->executeBody(self::operation(self::POST), $payload) : $this->executeArguments(self::operation(self::POST));
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -95,7 +95,7 @@ final class Pools extends \SendGridSDK\Client
      */
     public function deleteByPoolName(string $pool_name): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_POOL_NAME), path: ['pool_name' => $pool_name]);
+        $this->executeInputs(self::operation(self::DELETE_BY_POOL_NAME), path: ['pool_name' => $pool_name]);
         return;
     }
 
@@ -127,7 +127,7 @@ final class Pools extends \SendGridSDK\Client
     public function getByPoolName(string $pool_name): \SendGridSDK\Responses\V3\Ips\Pools\ByPoolName\Get
     {
         /** @var \SendGridSDK\Responses\V3\Ips\Pools\ByPoolName\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_POOL_NAME), path: ['pool_name' => $pool_name]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_POOL_NAME), path: ['pool_name' => $pool_name]);
         return $result;
     }
 
@@ -150,7 +150,7 @@ final class Pools extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\DTOs\\Ip\\Pools200',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Ips\\Pools\\ByPoolName\\Put',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Ips\\Pools\\ByPoolName\\Put',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -162,10 +162,10 @@ final class Pools extends \SendGridSDK\Client
      *
      * **This endpoint allows you to update the name of an IP pool.**
      */
-    public function putByPoolName(string $pool_name, ?\SendGridSDK\Requests\V3\Ips\Pools\ByPoolName\Put $payload = null): \SendGridSDK\DTOs\Ip\Pools200
+    public function putByPoolName(string $pool_name, \SendGridSDK\DTOs\V3\Ips\Pools\ByPoolName\Put|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\Ip\Pools200
     {
         /** @var \SendGridSDK\DTOs\Ip\Pools200 $result */
-        $result = func_num_args() > 1 ? $this->executeBody(self::operation(self::PUT_BY_POOL_NAME), $payload, path: ['pool_name' => $pool_name]) : $this->executeArguments(self::operation(self::PUT_BY_POOL_NAME), path: ['pool_name' => $pool_name]);
+        $result = $this->executeInputs(self::operation(self::PUT_BY_POOL_NAME), path: ['pool_name' => $pool_name], body: $body);
         return $result;
     }
 }

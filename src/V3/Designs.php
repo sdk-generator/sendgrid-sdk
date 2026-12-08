@@ -16,9 +16,9 @@ final class Designs extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * By default, you will receive 100 results per request; however, you can modify the number of results returned by passing an integer to the `page_size` query parameter.
      */
-    public static function get(?\SendGridSDK\GetParams\V3\Designs $params = null): \SendGridSDK\Responses\V3\Designs\Get
+    public static function get(?\SendGridSDK\Params\Query\V3\Designs\Get $query = null): \SendGridSDK\Responses\V3\Designs\Get
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Designs::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Designs::class)->get($query);
     }
 
     /** POST /v3/designs [operationId: CreateDesign] */
@@ -33,12 +33,9 @@ final class Designs extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Because the `/designs` endpoint makes it easy to add designs, you can create a design with your preferred tooling or migrate designs you already own without relying on the Design Library UI.
      */
-    public static function post(?\SendGridSDK\DTOs\Design\Input $payload = null): \SendGridSDK\DTOs\Design\Output
+    public static function post(\SendGridSDK\DTOs\Design\Input|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\Design\Output
     {
-        if (func_num_args() <= 0) {
-            return self::client()->resource(\SendGridSDK\Resources\V3\Designs::class)->post();
-        }
-        return self::client()->resource(\SendGridSDK\Resources\V3\Designs::class)->post($payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Designs::class)->post($body);
     }
 
     /** DELETE /v3/designs/{id} [operationId: DeleteDesign] */
@@ -85,12 +82,9 @@ final class Designs extends \SendGridSDK\TwilioSendGridV3APISDK
      * }
      * ```
      */
-    public static function patchById(string $id, ?\SendGridSDK\Requests\V3\Designs\ById\Patch $payload = null): \SendGridSDK\DTOs\Design\Output
+    public static function patchById(string $id, \SendGridSDK\DTOs\V3\Designs\ById\Patch|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\Design\Output
     {
-        if (func_num_args() <= 1) {
-            return self::client()->resource(\SendGridSDK\Resources\V3\Designs::class)->patchById($id);
-        }
-        return self::client()->resource(\SendGridSDK\Resources\V3\Designs::class)->patchById($id, $payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Designs::class)->patchById($id, $body);
     }
 
     /** POST /v3/designs/{id} [operationId: DuplicateDesign] */
@@ -106,11 +100,8 @@ final class Designs extends \SendGridSDK\TwilioSendGridV3APISDK
      * You can modify your duplicate’s name at the time of creation by passing an updated value to the `name` field when making the initial request.
      * More on retrieving design IDs can be found below.
      */
-    public static function postById(string $id, ?\SendGridSDK\DTOs\Design\DuplicateInput $payload = null): \SendGridSDK\DTOs\Design\Output
+    public static function postById(string $id, \SendGridSDK\DTOs\Design\DuplicateInput|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\Design\Output
     {
-        if (func_num_args() <= 1) {
-            return self::client()->resource(\SendGridSDK\Resources\V3\Designs::class)->postById($id);
-        }
-        return self::client()->resource(\SendGridSDK\Resources\V3\Designs::class)->postById($id, $payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Designs::class)->postById($id, $body);
     }
 }

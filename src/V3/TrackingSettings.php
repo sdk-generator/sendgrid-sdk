@@ -12,8 +12,8 @@ final class TrackingSettings extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to retrieve a list of all tracking settings on your account.**
      */
-    public static function get(?\SendGridSDK\GetParams\V3\TrackingSettings $params = null): \SendGridSDK\Responses\V3\TrackingSettings\Get
+    public static function get(?\SendGridSDK\Headers\V3\TrackingSettings\Get $headers = null): \SendGridSDK\Responses\V3\TrackingSettings\Get
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\TrackingSettings::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\TrackingSettings::class)->get($headers);
     }
 }

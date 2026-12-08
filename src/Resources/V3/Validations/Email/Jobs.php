@@ -39,7 +39,7 @@ final class Jobs extends \SendGridSDK\Client
     public function get(): \SendGridSDK\DTOs\GetValidationsEmailJobs200Response
     {
         /** @var \SendGridSDK\DTOs\GetValidationsEmailJobs200Response $result */
-        $result = $this->executeOperation(self::operation(self::GET));
+        $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }
 
@@ -67,7 +67,7 @@ final class Jobs extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\DTOs\\PutValidationsEmailJobs200Response',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Validations\\Email\\Jobs\\Put',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Validations\\Email\\Jobs\\Put',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -84,10 +84,10 @@ final class Jobs extends \SendGridSDK\Client
      * Once you have an `upload_uri` and the `upload_headers`, you're ready to upload your email address list for verification. For the expected format of the email address list and a sample upload request, see the [Bulk Email Address Validation Overview page](https://www.twilio.com/docs/sendgrid/ui/managing-contacts/email-address-validation/bulk-email-address-validation-overview).
      *
      */
-    public function put(?\SendGridSDK\Requests\V3\Validations\Email\Jobs\Put $payload = null): \SendGridSDK\DTOs\PutValidationsEmailJobs200Response
+    public function put(\SendGridSDK\DTOs\V3\Validations\Email\Jobs\Put|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\PutValidationsEmailJobs200Response
     {
         /** @var \SendGridSDK\DTOs\PutValidationsEmailJobs200Response $result */
-        $result = func_num_args() > 0 ? $this->executeBody(self::operation(self::PUT), $payload) : $this->executeArguments(self::operation(self::PUT));
+        $result = $this->executeInputs(self::operation(self::PUT), body: $body);
         return $result;
     }
 
@@ -125,7 +125,7 @@ final class Jobs extends \SendGridSDK\Client
     public function getByJobId(string $job_id): \SendGridSDK\DTOs\GetValidationsEmailJobsJobId200Response
     {
         /** @var \SendGridSDK\DTOs\GetValidationsEmailJobsJobId200Response $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_JOB_ID), path: ['job_id' => $job_id]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_JOB_ID), path: ['job_id' => $job_id]);
         return $result;
     }
 }

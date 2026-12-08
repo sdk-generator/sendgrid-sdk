@@ -31,10 +31,10 @@ final class GlobalResource extends \SendGridSDK\Client
      *
      * **This endpoint allows you to add one or more email addresses to the global suppressions group.**
      */
-    public function post(?\SendGridSDK\PostParams\V3\Asm\Suppressions\GlobalResource $params = null): \SendGridSDK\Responses\V3\Asm\Suppressions\GlobalResource\Post
+    public function post(\SendGridSDK\DTOs\SuppressionsRequest|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Asm\Suppressions\GlobalResource\Post $headers = null): \SendGridSDK\Responses\V3\Asm\Suppressions\GlobalResource\Post
     {
         /** @var \SendGridSDK\Responses\V3\Asm\Suppressions\GlobalResource\Post $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 
@@ -58,9 +58,9 @@ final class GlobalResource extends \SendGridSDK\Client
      *
      * Deleting a suppression group will remove the suppression, meaning email will once again be sent to the previously suppressed addresses. This should be avoided unless a recipient indicates they wish to receive email from you again. You can use our [bypass filters](https://sendgrid.com/docs/ui/sending-email/index-suppressions/#bypass-suppressions) to deliver messages to otherwise suppressed addresses when exceptions are required.
      */
-    public function deleteByEmail(string $email, ?\SendGridSDK\DeleteParams\V3\Asm\Suppressions\GlobalResource\ByEmail $params = null): void
+    public function deleteByEmail(string $email, ?\SendGridSDK\Headers\V3\Asm\Suppressions\GlobalResource\ByEmail\Delete $headers = null): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_EMAIL), path: ['email' => $email], parameters: $params);
+        $this->executeInputs(self::operation(self::DELETE_BY_EMAIL), path: ['email' => $email], headers: $headers);
         return;
     }
 
@@ -82,10 +82,10 @@ final class GlobalResource extends \SendGridSDK\Client
      *
      * If the email address you include in the URL path parameter `{email}` is already globally suppressed, the response will include that email address. If the address you enter for `{email}` is not globally suppressed, an empty JSON object `{}` will be returned.
      */
-    public function getByEmail(string $email, ?\SendGridSDK\GetParams\V3\Asm\Suppressions\GlobalResource\ByEmail $params = null): \SendGridSDK\Responses\V3\Asm\Suppressions\GlobalResource\ByEmail\Get
+    public function getByEmail(string $email, ?\SendGridSDK\Headers\V3\Asm\Suppressions\GlobalResource\ByEmail\Get $headers = null): \SendGridSDK\Responses\V3\Asm\Suppressions\GlobalResource\ByEmail\Get
     {
         /** @var \SendGridSDK\Responses\V3\Asm\Suppressions\GlobalResource\ByEmail\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_EMAIL), path: ['email' => $email], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_EMAIL), path: ['email' => $email], headers: $headers);
         return $result;
     }
 }

@@ -14,9 +14,9 @@ final class ForwardSpam extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Enabling the Forward Spam setting allows you to specify `email` addresses to which spam reports will be forwarded. This endpoint returns any email address(es) you have set to receive forwarded spam and an `enabled` status indicating if the setting is active.
      */
-    public static function get(?\SendGridSDK\GetParams\V3\MailSettings\ForwardSpam $params = null): \SendGridSDK\DTOs\Mail\SettingsForwardSpam
+    public static function get(?\SendGridSDK\Headers\V3\MailSettings\ForwardSpam\Get $headers = null): \SendGridSDK\DTOs\Mail\SettingsForwardSpam
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\MailSettings\ForwardSpam::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\MailSettings\ForwardSpam::class)->get($headers);
     }
 
     /** PATCH /v3/mail_settings/forward_spam [operationId: UpdateForwardSpam] */
@@ -40,8 +40,8 @@ final class ForwardSpam extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You can authenticate your domain using the "Authenticate a domain" endpoint or in the [Sender Authentication section of the Twilio SendGrid App](https://app.sendgrid.com/settings/sender_auth). You can also configure the Forward Spam mail settings in the [Mail Settings section of the Twilio SendGrid App](https://app.sendgrid.com/settings/mail_settings).
      */
-    public static function patch(?\SendGridSDK\PatchParams\V3\MailSettings\ForwardSpam $params = null): \SendGridSDK\DTOs\Mail\SettingsForwardSpam
+    public static function patch(\SendGridSDK\DTOs\Mail\SettingsForwardSpam|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\MailSettings\ForwardSpam\Patch $headers = null): \SendGridSDK\DTOs\Mail\SettingsForwardSpam
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\MailSettings\ForwardSpam::class)->patch($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\MailSettings\ForwardSpam::class)->patch($body, $headers);
     }
 }

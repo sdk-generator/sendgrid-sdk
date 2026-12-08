@@ -28,10 +28,10 @@ final class Open extends \SendGridSDK\Client
      *
      * These events are logged in the Statistics portal, Email Activity interface, and are reported by the Event Webhook.
      */
-    public function get(?\SendGridSDK\GetParams\V3\TrackingSettings\Open $params = null): \SendGridSDK\Responses\V3\TrackingSettings\Open\Get
+    public function get(?\SendGridSDK\Headers\V3\TrackingSettings\Open\Get $headers = null): \SendGridSDK\Responses\V3\TrackingSettings\Open\Get
     {
         /** @var \SendGridSDK\Responses\V3\TrackingSettings\Open\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), headers: $headers);
         return $result;
     }
 
@@ -45,7 +45,7 @@ final class Open extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\Responses\\V3\\TrackingSettings\\Open\\Patch',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\TrackingSettings\\Open\\Patch',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\TrackingSettings\\Open\\Patch',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -63,10 +63,10 @@ final class Open extends \SendGridSDK\Client
      *
      * These events are logged in the Statistics portal, Email Activity interface, and are reported by the Event Webhook.
      */
-    public function patch(?\SendGridSDK\PatchParams\V3\TrackingSettings\Open $params = null): \SendGridSDK\Responses\V3\TrackingSettings\Open\Patch
+    public function patch(\SendGridSDK\DTOs\V3\TrackingSettings\Open\Patch|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\TrackingSettings\Open\Patch $headers = null): \SendGridSDK\Responses\V3\TrackingSettings\Open\Patch
     {
         /** @var \SendGridSDK\Responses\V3\TrackingSettings\Open\Patch $result */
-        $result = $this->executeArguments(self::operation(self::PATCH), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::PATCH), body: $body, headers: $headers);
         return $result;
     }
 }

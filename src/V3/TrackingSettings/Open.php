@@ -18,9 +18,9 @@ final class Open extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * These events are logged in the Statistics portal, Email Activity interface, and are reported by the Event Webhook.
      */
-    public static function get(?\SendGridSDK\GetParams\V3\TrackingSettings\Open $params = null): \SendGridSDK\Responses\V3\TrackingSettings\Open\Get
+    public static function get(?\SendGridSDK\Headers\V3\TrackingSettings\Open\Get $headers = null): \SendGridSDK\Responses\V3\TrackingSettings\Open\Get
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\TrackingSettings\Open::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\TrackingSettings\Open::class)->get($headers);
     }
 
     /** PATCH /v3/tracking_settings/open [operationId: UpdateOpenTrackingSetting] */
@@ -35,8 +35,8 @@ final class Open extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * These events are logged in the Statistics portal, Email Activity interface, and are reported by the Event Webhook.
      */
-    public static function patch(?\SendGridSDK\PatchParams\V3\TrackingSettings\Open $params = null): \SendGridSDK\Responses\V3\TrackingSettings\Open\Patch
+    public static function patch(\SendGridSDK\DTOs\V3\TrackingSettings\Open\Patch|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\TrackingSettings\Open\Patch $headers = null): \SendGridSDK\Responses\V3\TrackingSettings\Open\Patch
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\TrackingSettings\Open::class)->patch($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\TrackingSettings\Open::class)->patch($body, $headers);
     }
 }

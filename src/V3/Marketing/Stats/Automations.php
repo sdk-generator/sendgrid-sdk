@@ -18,9 +18,9 @@ final class Automations extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You can retrieve a specific page of responses with the `page_token` query string parameter.
      */
-    public static function get(?\SendGridSDK\GetParams\V3\Marketing\Stats\Automations $params = null): \SendGridSDK\DTOs\AutomationsResponse
+    public static function get(?\SendGridSDK\Params\Query\V3\Marketing\Stats\Automations\Get $query = null): \SendGridSDK\DTOs\AutomationsResponse
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Stats\Automations::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Stats\Automations::class)->get($query);
     }
 
     /** GET /v3/marketing/stats/automations/{id} [operationId: GetAutomationStat] */
@@ -33,8 +33,8 @@ final class Automations extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You may constrain the stats returned using the `start_date` and `end_date` query string parameters. You can also use the `group_by` and `aggregated_by` query string parameters to further refine the stats returned.
      */
-    public static function getById(string $id, ?\SendGridSDK\GetParams\V3\Marketing\Stats\Automations\ById $params = null): \SendGridSDK\DTOs\AutomationsResponse
+    public static function getById(string $id, ?\SendGridSDK\Params\Query\V3\Marketing\Stats\Automations\ById\Get $query = null): \SendGridSDK\DTOs\AutomationsResponse
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Stats\Automations::class)->getById($id, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Stats\Automations::class)->getById($id, $query);
     }
 }

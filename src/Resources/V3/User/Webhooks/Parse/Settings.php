@@ -46,10 +46,10 @@ final class Settings extends \SendGridSDK\Client
      *
      * **This endpoint allows you to retrieve all of your current inbound parse settings.**
      */
-    public function get(?\SendGridSDK\GetParams\V3\User\Webhooks\Parse\Settings $params = null): \SendGridSDK\Responses\V3\User\Webhooks\Parse\Settings\Get
+    public function get(?\SendGridSDK\Headers\V3\User\Webhooks\Parse\Settings\Get $headers = null): \SendGridSDK\Responses\V3\User\Webhooks\Parse\Settings\Get
     {
         /** @var \SendGridSDK\Responses\V3\User\Webhooks\Parse\Settings\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), headers: $headers);
         return $result;
     }
 
@@ -110,10 +110,10 @@ final class Settings extends \SendGridSDK\Client
      *
      * The `url` represents a location where the parsed message data will be delivered. Twilio SendGrid will make an HTTP POST request to this `url` with the message data. The `url` must be publicly reachable, and your application must return a `200` status code to signal that the message data has been received.
      */
-    public function post(?\SendGridSDK\PostParams\V3\User\Webhooks\Parse\Settings $params = null): \SendGridSDK\DTOs\ParseSetting
+    public function post(\SendGridSDK\DTOs\ParseSetting|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\User\Webhooks\Parse\Settings\Post $headers = null): \SendGridSDK\DTOs\ParseSetting
     {
         /** @var \SendGridSDK\DTOs\ParseSetting $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 
@@ -161,9 +161,9 @@ final class Settings extends \SendGridSDK\Client
      *
      * You can retrieve all your Inbound Parse settings and their associated host names with the "Retrieve all parse settings" endpoint.
      */
-    public function deleteByHostname(string $hostname, ?\SendGridSDK\DeleteParams\V3\User\Webhooks\Parse\Settings\ByHostname $params = null): void
+    public function deleteByHostname(string $hostname, ?\SendGridSDK\Headers\V3\User\Webhooks\Parse\Settings\ByHostname\Delete $headers = null): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_HOSTNAME), path: ['hostname' => $hostname], parameters: $params);
+        $this->executeInputs(self::operation(self::DELETE_BY_HOSTNAME), path: ['hostname' => $hostname], headers: $headers);
         return;
     }
 
@@ -209,10 +209,10 @@ final class Settings extends \SendGridSDK\Client
      *
      * You can retrieve all your Inbound Parse settings and their associated host names with the "Retrieve all parse settings" endpoint.
      */
-    public function getByHostname(string $hostname, ?\SendGridSDK\GetParams\V3\User\Webhooks\Parse\Settings\ByHostname $params = null): \SendGridSDK\DTOs\ParseSetting
+    public function getByHostname(string $hostname, ?\SendGridSDK\Headers\V3\User\Webhooks\Parse\Settings\ByHostname\Get $headers = null): \SendGridSDK\DTOs\ParseSetting
     {
         /** @var \SendGridSDK\DTOs\ParseSetting $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_HOSTNAME), path: ['hostname' => $hostname], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_HOSTNAME), path: ['hostname' => $hostname], headers: $headers);
         return $result;
     }
 
@@ -264,10 +264,10 @@ final class Settings extends \SendGridSDK\Client
      *
      * You can retrieve all your Inbound Parse settings and their associated host names with the "Retrieve all parse settings" endpoint.
      */
-    public function patchByHostname(string $hostname, ?\SendGridSDK\PatchParams\V3\User\Webhooks\Parse\Settings\ByHostname $params = null): \SendGridSDK\DTOs\ParseSetting
+    public function patchByHostname(string $hostname, \SendGridSDK\DTOs\ParseSetting|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\User\Webhooks\Parse\Settings\ByHostname\Patch $headers = null): \SendGridSDK\DTOs\ParseSetting
     {
         /** @var \SendGridSDK\DTOs\ParseSetting $result */
-        $result = $this->executeArguments(self::operation(self::PATCH_BY_HOSTNAME), path: ['hostname' => $hostname], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::PATCH_BY_HOSTNAME), path: ['hostname' => $hostname], body: $body, headers: $headers);
         return $result;
     }
 }

@@ -20,8 +20,8 @@ final class Scopes extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * For a more detailed explanation of how you can use API Key permissions, please visit our [API Keys documentation](https://sendgrid.com/docs/ui/account-and-settings/api-keys/).
      */
-    public static function get(?\SendGridSDK\GetParams\V3\Scopes $params = null): \SendGridSDK\Responses\V3\Scopes\Get
+    public static function get(?\SendGridSDK\Headers\V3\Scopes\Get $headers = null): \SendGridSDK\Responses\V3\Scopes\Get
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Scopes::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Scopes::class)->get($headers);
     }
 }

@@ -25,10 +25,13 @@ final class Stats extends \SendGridSDK\Client
      * For Regional (EU) subusers, this service is not available due to PII restrictions.
      * Advanced Stats provide a more in-depth view of your email statistics and the actions taken by your recipients. You can segment these statistics by geographic location, device type, client type, browser, and mailbox provider. For more information about statistics, please see our [User Guide](https://wwww.twilio.com/docs/sendgrid/ui/analytics-and-reporting/stats-overview).
      */
-    public function get(\SendGridSDK\GetParams\V3\Geo\Stats $params): \SendGridSDK\Collections\V3\Geo\Stats\Get\GeoStatsCollection
+    public function get(?\SendGridSDK\Params\Query\V3\Geo\Stats\Get $query = null, ?\SendGridSDK\Headers\V3\Geo\Stats\Get $headers = null): \SendGridSDK\Collections\V3\Geo\Stats\Get\GeoStatsCollection
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \SendGridSDK\Collections\V3\Geo\Stats\Get\GeoStatsCollection $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 }

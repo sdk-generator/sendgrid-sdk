@@ -30,9 +30,9 @@ final class Settings extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Enabling signature verification for your webhook is a separate process and cannot be done at the time of creation with this endpoint. You can use the webhook ID to [enable or disable signature verification with the endpoint dedicated for that operation](https://docs.sendgrid.com/api-reference/webhooks/toggle-signature-verification-for-an-event-webhook).
      */
-    public static function post(?\SendGridSDK\PostParams\V3\User\Webhooks\Event\Settings $params = null): \SendGridSDK\DTOs\EventWebhook\Unsigned\Response
+    public static function post(\SendGridSDK\DTOs\EventWebhook\Request|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\User\Webhooks\Event\Settings\Post $headers = null): \SendGridSDK\DTOs\EventWebhook\Unsigned\Response
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\User\Webhooks\Event\Settings::class)->post($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\User\Webhooks\Event\Settings::class)->post($body, $headers);
     }
 
     /** DELETE /v3/user/webhooks/event/settings/{id} [operationId: DeleteEventWebhook] */
@@ -47,9 +47,9 @@ final class Settings extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * This endpoint will permanently delete the webhook specified. If you instead want to disable a webhook, you can set the `enabled` property to `false` with the [**Update an Event Webhook**](https://docs.sendgrid.com/api-reference/webhooks/update-an-event-webhook) endpoint.
      */
-    public static function deleteById(string $id, ?\SendGridSDK\DeleteParams\V3\User\Webhooks\Event\Settings\ById $params = null): void
+    public static function deleteById(string $id, ?\SendGridSDK\Headers\V3\User\Webhooks\Event\Settings\ById\Delete $headers = null): void
     {
-        self::client()->resource(\SendGridSDK\Resources\V3\User\Webhooks\Event\Settings::class)->deleteById($id, $params);
+        self::client()->resource(\SendGridSDK\Resources\V3\User\Webhooks\Event\Settings::class)->deleteById($id, $headers);
     }
 
     /** GET /v3/user/webhooks/event/settings/{id} [operationId: GetEventWebhook] */
@@ -72,9 +72,9 @@ final class Settings extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You may share one OAuth configuration across all your webhooks or create unique credentials for each. The OAuth properties will be returned only for webhooks with OAuth configured.
      */
-    public static function getById(string $id, ?\SendGridSDK\GetParams\V3\User\Webhooks\Event\Settings\ById $params = null): \SendGridSDK\DTOs\EventWebhook\NoDates\Response
+    public static function getById(string $id, ?\SendGridSDK\Params\Query\V3\User\Webhooks\Event\Settings\ById\Get $query = null, ?\SendGridSDK\Headers\V3\User\Webhooks\Event\Settings\ById\Get $headers = null): \SendGridSDK\DTOs\EventWebhook\NoDates\Response
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\User\Webhooks\Event\Settings::class)->getById($id, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\User\Webhooks\Event\Settings::class)->getById($id, $query, $headers);
     }
 
     /** PATCH /v3/user/webhooks/event/settings/{id} [operationId: UpdateEventWebhook] */
@@ -109,8 +109,8 @@ final class Settings extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Enabling signature verification for your webhook is a separate process and cannot be done with this endpoint. You can use the webhook ID to [enable or disable signature verification with the endpoint dedicated for that operation](https://docs.sendgrid.com/api-reference/webhooks/toggle-signature-verification-for-an-event-webhook).
      */
-    public static function patchById(string $id, ?\SendGridSDK\PatchParams\V3\User\Webhooks\Event\Settings\ById $params = null): \SendGridSDK\DTOs\EventWebhook\Unsigned\Response
+    public static function patchById(string $id, \SendGridSDK\DTOs\EventWebhook\Request|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Params\Query\V3\User\Webhooks\Event\Settings\ById\Patch $query = null, ?\SendGridSDK\Headers\V3\User\Webhooks\Event\Settings\ById\Patch $headers = null): \SendGridSDK\DTOs\EventWebhook\Unsigned\Response
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\User\Webhooks\Event\Settings::class)->patchById($id, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\User\Webhooks\Event\Settings::class)->patchById($id, $body, $query, $headers);
     }
 }

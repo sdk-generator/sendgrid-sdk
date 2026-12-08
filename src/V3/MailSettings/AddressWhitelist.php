@@ -18,9 +18,9 @@ final class AddressWhitelist extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * For example, if you own the domain `example.com`, and one or more of your recipients use `email&#64;example.com` addresses, placing `example.com` in the address whitelist setting instructs Twilio SendGrid to ignore all bounces, blocks, and unsubscribes logged for that domain. In other words, all bounces, blocks, and unsubscribes will still be sent to `example.com` as if they were sent under normal sending conditions.
      */
-    public static function get(?\SendGridSDK\GetParams\V3\MailSettings\AddressWhitelist $params = null): \SendGridSDK\DTOs\Mail\SettingsAddressWhitelabel200
+    public static function get(?\SendGridSDK\Headers\V3\MailSettings\AddressWhitelist\Get $headers = null): \SendGridSDK\DTOs\Mail\SettingsAddressWhitelabel200
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\MailSettings\AddressWhitelist::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\MailSettings\AddressWhitelist::class)->get($headers);
     }
 
     /** PATCH /v3/mail_settings/address_whitelist [operationId: UpdateAddressWhitelist] */
@@ -41,8 +41,8 @@ final class AddressWhitelist extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * For example, if you own the domain `example.com`, and one or more of your recipients use `email&#64;example.com` addresses, placing `example.com` in the address whitelist setting instructs Twilio SendGrid to ignore all bounces, blocks, and unsubscribes logged for that domain. In other words, all bounces, blocks, and unsubscribes will still be sent to `example.com` as if they were sent under normal sending conditions.
      */
-    public static function patch(?\SendGridSDK\PatchParams\V3\MailSettings\AddressWhitelist $params = null): \SendGridSDK\DTOs\Mail\SettingsAddressWhitelabel200
+    public static function patch(\SendGridSDK\DTOs\V3\MailSettings\AddressWhitelist\Patch|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\MailSettings\AddressWhitelist\Patch $headers = null): \SendGridSDK\DTOs\Mail\SettingsAddressWhitelabel200
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\MailSettings\AddressWhitelist::class)->patch($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\MailSettings\AddressWhitelist::class)->patch($body, $headers);
     }
 }

@@ -60,7 +60,7 @@ final class Exports extends \SendGridSDK\Client
     public function get(): \SendGridSDK\Responses\V3\Marketing\Contacts\Exports\Get
     {
         /** @var \SendGridSDK\Responses\V3\Marketing\Contacts\Exports\Get $result */
-        $result = $this->executeOperation(self::operation(self::GET));
+        $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }
 
@@ -106,7 +106,7 @@ final class Exports extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\Responses\\V3\\Marketing\\Contacts\\Exports\\Post',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Marketing\\Contacts\\Exports\\Post',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Marketing\\Contacts\\Exports\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -128,10 +128,10 @@ final class Exports extends \SendGridSDK\Client
      *
      * You can also specify a maximum file size (in MB). If the export file is larger than this, it will be split into multiple files.
      */
-    public function post(?\SendGridSDK\Requests\V3\Marketing\Contacts\Exports\Post $payload = null): \SendGridSDK\Responses\V3\Marketing\Contacts\Exports\Post
+    public function post(\SendGridSDK\DTOs\V3\Marketing\Contacts\Exports\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\Responses\V3\Marketing\Contacts\Exports\Post
     {
         /** @var \SendGridSDK\Responses\V3\Marketing\Contacts\Exports\Post $result */
-        $result = func_num_args() > 0 ? $this->executeBody(self::operation(self::POST), $payload) : $this->executeArguments(self::operation(self::POST));
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -189,7 +189,7 @@ final class Exports extends \SendGridSDK\Client
     public function getById(string $id): \SendGridSDK\DTOs\Contact\Export
     {
         /** @var \SendGridSDK\DTOs\Contact\Export $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: ['id' => $id]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id]);
         return $result;
     }
 }

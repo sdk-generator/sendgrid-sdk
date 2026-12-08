@@ -14,8 +14,8 @@ final class BillableCount extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You are billed for marketing campaigns based on the highest number of recipients you have had in your account at one time. This endpoint will allow you to know the current billable count value.
      */
-    public static function get(?\SendGridSDK\GetParams\V3\Contactdb\Recipients\BillableCount $params = null): \SendGridSDK\DTOs\Contactdb\RecipientCount200
+    public static function get(?\SendGridSDK\Headers\V3\Contactdb\Recipients\BillableCount\Get $headers = null): \SendGridSDK\DTOs\Contactdb\RecipientCount200
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Contactdb\Recipients\BillableCount::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Contactdb\Recipients\BillableCount::class)->get($headers);
     }
 }

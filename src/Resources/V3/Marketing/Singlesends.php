@@ -31,9 +31,6 @@ final class Singlesends extends \SendGridSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'ids' => 'csv',
-        ],
     ];
 
     /**
@@ -45,9 +42,9 @@ final class Singlesends extends \SendGridSDK\Client
      *
      * Please note that a DELETE request is permanent, and your Single Sends will not be recoverable after deletion.
      */
-    public function delete(?\SendGridSDK\DeleteParams\V3\Marketing\Singlesends $params = null): void
+    public function delete(?\SendGridSDK\Params\Query\V3\Marketing\Singlesends\Delete $query = null): void
     {
-        $this->executeArguments(self::operation(self::DELETE), parameters: $params);
+        $this->executeInputs(self::operation(self::DELETE), query: $query);
         return;
     }
 
@@ -78,10 +75,10 @@ final class Singlesends extends \SendGridSDK\Client
      *
      * Returns all of your Single Sends with condensed details about each, including the Single Sends' IDs. For more details about an individual Single Send, pass the Single Send's ID to the `/marketing/singlesends/{id}` endpoint.
      */
-    public function get(?\SendGridSDK\GetParams\V3\Marketing\Singlesends $params = null): \SendGridSDK\Responses\V3\Marketing\Singlesends\Get
+    public function get(?\SendGridSDK\Params\Query\V3\Marketing\Singlesends\Get $query = null): \SendGridSDK\Responses\V3\Marketing\Singlesends\Get
     {
         /** @var \SendGridSDK\Responses\V3\Marketing\Singlesends\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -128,10 +125,10 @@ final class Singlesends extends \SendGridSDK\Client
      *
      * This endpoint will create a draft of the Single Send but will not send it or schedule it to be sent. Any `send_at` property value set with this endpoint will prepopulate the Single Send's send date. However, the Single Send will remain an unscheduled draft until it's updated with the [**Schedule Single Send**](https://docs.sendgrid.com/api-reference/single-sends/schedule-single-send) endpoint or SendGrid application UI.
      */
-    public function post(?\SendGridSDK\DTOs\Singlesend\Request $payload = null): \SendGridSDK\DTOs\Singlesend\Response
+    public function post(\SendGridSDK\DTOs\Singlesend\Request|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\Singlesend\Response
     {
         /** @var \SendGridSDK\DTOs\Singlesend\Response $result */
-        $result = func_num_args() > 0 ? $this->executeBody(self::operation(self::POST), $payload) : $this->executeArguments(self::operation(self::POST));
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -173,7 +170,7 @@ final class Singlesends extends \SendGridSDK\Client
      */
     public function deleteById(string $id): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_ID), path: ['id' => $id]);
+        $this->executeInputs(self::operation(self::DELETE_BY_ID), path: ['id' => $id]);
         return;
     }
 
@@ -212,7 +209,7 @@ final class Singlesends extends \SendGridSDK\Client
     public function getById(string $id): \SendGridSDK\DTOs\Singlesend\Response
     {
         /** @var \SendGridSDK\DTOs\Singlesend\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: ['id' => $id]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id]);
         return $result;
     }
 
@@ -264,10 +261,10 @@ final class Singlesends extends \SendGridSDK\Client
      *
      * This endpoint will update a draft of the Single Send but will not send it or schedule it to be sent. Any `send_at` property value set with this endpoint will prepopulate the Single Send's send date. However, the Single Send will remain an unscheduled draft until it's updated with the [**Schedule Single Send**](https://docs.sendgrid.com/api-reference/single-sends/schedule-single-send) endpoint or SendGrid application UI.
      */
-    public function patchById(string $id, ?\SendGridSDK\DTOs\Singlesend\Request $payload = null): \SendGridSDK\DTOs\Singlesend\Response
+    public function patchById(string $id, \SendGridSDK\DTOs\Singlesend\Request|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\Singlesend\Response
     {
         /** @var \SendGridSDK\DTOs\Singlesend\Response $result */
-        $result = func_num_args() > 1 ? $this->executeBody(self::operation(self::PATCH_BY_ID), $payload, path: ['id' => $id]) : $this->executeArguments(self::operation(self::PATCH_BY_ID), path: ['id' => $id]);
+        $result = $this->executeInputs(self::operation(self::PATCH_BY_ID), path: ['id' => $id], body: $body);
         return $result;
     }
 
@@ -298,7 +295,7 @@ final class Singlesends extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\DTOs\\Singlesend\\Response',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Marketing\\Singlesends\\ById\\Post',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Marketing\\Singlesends\\ById\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -314,10 +311,10 @@ final class Singlesends extends \SendGridSDK\Client
      *
      * If you leave the `name` field blank, your duplicate will be assigned the name of the Single Send it was copied from with the text “Copy of ” prepended to it. The `name` field length is limited to 100 characters, so the end of the new Single Send name, including “Copy of ”, will be trimmed if the name exceeds this limit.
      */
-    public function postById(string $id, ?\SendGridSDK\Requests\V3\Marketing\Singlesends\ById\Post $payload = null): \SendGridSDK\DTOs\Singlesend\Response
+    public function postById(string $id, \SendGridSDK\DTOs\V3\Marketing\Singlesends\ById\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\Singlesend\Response
     {
         /** @var \SendGridSDK\DTOs\Singlesend\Response $result */
-        $result = func_num_args() > 1 ? $this->executeBody(self::operation(self::POST_BY_ID), $payload, path: ['id' => $id]) : $this->executeArguments(self::operation(self::POST_BY_ID), path: ['id' => $id]);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: ['id' => $id], body: $body);
         return $result;
     }
 }

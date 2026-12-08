@@ -27,7 +27,7 @@ final class Email extends \SendGridSDK\Client
             ],
         ],
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Whitelabel\\Dns\\Email\\Post',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Whitelabel\\Dns\\Email\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -47,9 +47,9 @@ final class Email extends \SendGridSDK\Client
      *
      * You can retrieve all your domain IDs from the returned `id` fields for each domain using the "List all authenticated domains" endpoint. You can retrieve all of your link IDs using the "Retrieve all branded links" endpoint.
      */
-    public function post(?\SendGridSDK\Requests\V3\Whitelabel\Dns\Email\Post $payload = null): void
+    public function post(\SendGridSDK\DTOs\V3\Whitelabel\Dns\Email\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): void
     {
-        func_num_args() > 0 ? $this->executeBody(self::operation(self::POST), $payload) : $this->executeArguments(self::operation(self::POST));
+        $this->executeInputs(self::operation(self::POST), body: $body);
         return;
     }
 }

@@ -14,8 +14,8 @@ final class Lists extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Each recipient can be on many lists. This endpoint gives you all of the lists that any one recipient has been added to.
      */
-    public static function get(string $recipient_id, ?\SendGridSDK\GetParams\V3\Contactdb\Recipients\ByRecipientId\Lists $params = null): \SendGridSDK\Responses\V3\Contactdb\Recipients\ByRecipientId\Lists\Get
+    public static function get(string $recipient_id, ?\SendGridSDK\Headers\V3\Contactdb\Recipients\ByRecipientId\Lists\Get $headers = null): \SendGridSDK\Responses\V3\Contactdb\Recipients\ByRecipientId\Lists\Get
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Contactdb\Recipients\ByRecipientId\Lists::class)->get($recipient_id, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Contactdb\Recipients\ByRecipientId\Lists::class)->get($recipient_id, $headers);
     }
 }

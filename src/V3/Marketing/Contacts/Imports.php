@@ -31,12 +31,9 @@ final class Imports extends \SendGridSDK\TwilioSendGridV3APISDK
      * Twilio SendGrid recommends exporting your contacts regularly as a backup to avoid issues or lost data.
      *
      */
-    public static function put(?\SendGridSDK\Requests\V3\Marketing\Contacts\Imports\Put $payload = null): \SendGridSDK\Responses\V3\Marketing\Contacts\Imports\Put
+    public static function put(\SendGridSDK\DTOs\V3\Marketing\Contacts\Imports\Put|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\Responses\V3\Marketing\Contacts\Imports\Put
     {
-        if (func_num_args() <= 0) {
-            return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Contacts\Imports::class)->put();
-        }
-        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Contacts\Imports::class)->put($payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Contacts\Imports::class)->put($body);
     }
 
     /** GET /v3/marketing/contacts/imports/{id} [operationId: GetImportContact] */

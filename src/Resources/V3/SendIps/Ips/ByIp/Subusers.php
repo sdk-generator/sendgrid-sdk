@@ -43,10 +43,10 @@ final class Subusers extends \SendGridSDK\Client
      *
      * You can use the `after_key` and `limit` query parameters to iterate through paginated results. The maximum limit is 100, meaning you may retrieve up to 100 Subusers per request. If the `after_key` in the API response is not null, there are more Subusers assigned to the IP address than those returned in the request. You can repeat the request with the non-null `after_key` value and the same limit to retrieve the next group of Subusers.
      */
-    public function get(string $ip, ?\SendGridSDK\GetParams\V3\SendIps\Ips\ByIp\Subusers $params = null): \SendGridSDK\Responses\V3\SendIps\Ips\ByIp\Subusers\Get
+    public function get(string $ip, ?\SendGridSDK\Params\Query\V3\SendIps\Ips\ByIp\Subusers\Get $query = null): \SendGridSDK\Responses\V3\SendIps\Ips\ByIp\Subusers\Get
     {
         /** @var \SendGridSDK\Responses\V3\SendIps\Ips\ByIp\Subusers\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['ip' => $ip], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['ip' => $ip], query: $query);
         return $result;
     }
 }

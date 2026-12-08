@@ -41,10 +41,10 @@ final class Ips extends \SendGridSDK\Client
      *
      * This operation returns the IP addresses that are assigned to the specified IP pool.
      */
-    public function get(string $poolid, ?\SendGridSDK\GetParams\V3\SendIps\Pools\ByPoolid\Ips $params = null): \SendGridSDK\Responses\V3\SendIps\Pools\ByPoolid\Ips\Get
+    public function get(string $poolid, ?\SendGridSDK\Params\Query\V3\SendIps\Pools\ByPoolid\Ips\Get $query = null): \SendGridSDK\Responses\V3\SendIps\Pools\ByPoolid\Ips\Get
     {
         /** @var \SendGridSDK\Responses\V3\SendIps\Pools\ByPoolid\Ips\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['poolid' => $poolid], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['poolid' => $poolid], query: $query);
         return $result;
     }
 }

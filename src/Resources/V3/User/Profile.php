@@ -22,10 +22,10 @@ final class Profile extends \SendGridSDK\Client
      *
      * **This endpoint allows you to retrieve your current profile details.**
      */
-    public function get(?\SendGridSDK\GetParams\V3\User\Profile $params = null): \SendGridSDK\Responses\V3\User\Profile\Get
+    public function get(?\SendGridSDK\Headers\V3\User\Profile\Get $headers = null): \SendGridSDK\Responses\V3\User\Profile\Get
     {
         /** @var \SendGridSDK\Responses\V3\User\Profile\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), headers: $headers);
         return $result;
     }
 
@@ -62,10 +62,10 @@ final class Profile extends \SendGridSDK\Client
      *
      * Any one or more of the parameters can be updated via the PATCH `/user/profile` endpoint. You must include at least one when you PATCH.
      */
-    public function patch(?\SendGridSDK\PatchParams\V3\User\Profile $params = null): \SendGridSDK\DTOs\User\Profile
+    public function patch(\SendGridSDK\DTOs\User\Profile|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\User\Profile\Patch $headers = null): \SendGridSDK\DTOs\User\Profile
     {
         /** @var \SendGridSDK\DTOs\User\Profile $result */
-        $result = $this->executeArguments(self::operation(self::PATCH), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::PATCH), body: $body, headers: $headers);
         return $result;
     }
 }

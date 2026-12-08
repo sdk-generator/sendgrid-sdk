@@ -12,8 +12,8 @@ final class Validate extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to validate an authenticated domain. If it fails, it will return an error message describing why the domain could not be validated.**
      */
-    public static function post(int $id, ?\SendGridSDK\PostParams\V3\Whitelabel\Domains\ById\Validate $params = null): \SendGridSDK\Responses\V3\Whitelabel\Domains\ById\Validate\Post
+    public static function post(int $id, ?\SendGridSDK\Headers\V3\Whitelabel\Domains\ById\Validate\Post $headers = null): \SendGridSDK\Responses\V3\Whitelabel\Domains\ById\Validate\Post
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Domains\ById\Validate::class)->post($id, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Domains\ById\Validate::class)->post($id, $headers);
     }
 }

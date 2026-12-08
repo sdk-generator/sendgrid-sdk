@@ -16,8 +16,8 @@ final class MailSettings extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You can use the `limit` query parameter to set the page size. If your list contains more items than the page size permits, you can make multiple requests. Use the `offset` query parameter to control the position in the list from which to start retrieving additional items.
      */
-    public static function get(?\SendGridSDK\GetParams\V3\MailSettings $params = null): \SendGridSDK\Responses\V3\MailSettings\Get
+    public static function get(?\SendGridSDK\Params\Query\V3\MailSettings\Get $query = null, ?\SendGridSDK\Headers\V3\MailSettings\Get $headers = null): \SendGridSDK\Responses\V3\MailSettings\Get
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\MailSettings::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\MailSettings::class)->get($query, $headers);
     }
 }

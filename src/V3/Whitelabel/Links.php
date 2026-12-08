@@ -14,9 +14,9 @@ final class Links extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You can submit this request as one of your subusers if you include their ID in the `on-behalf-of` header in the request.
      */
-    public static function get(?\SendGridSDK\GetParams\V3\Whitelabel\Links $params = null): \SendGridSDK\Collections\V3\Whitelabel\Links\Get\WhitelabelLinksCollection
+    public static function get(?\SendGridSDK\Params\Query\V3\Whitelabel\Links\Get $query = null, ?\SendGridSDK\Headers\V3\Whitelabel\Links\Get $headers = null): \SendGridSDK\Collections\V3\Whitelabel\Links\Get\WhitelabelLinksCollection
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Links::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Links::class)->get($query, $headers);
     }
 
     /** POST /v3/whitelabel/links [operationId: CreateBrandedLink] */
@@ -29,9 +29,9 @@ final class Links extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You can submit this request as one of your subusers if you include their ID in the `on-behalf-of` header in the request.
      */
-    public static function post(?\SendGridSDK\PostParams\V3\Whitelabel\Links $params = null): \SendGridSDK\DTOs\Link\Branding200
+    public static function post(\SendGridSDK\DTOs\V3\Whitelabel\Links\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Whitelabel\Links\Post $headers = null): \SendGridSDK\DTOs\Link\Branding200
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Links::class)->post($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Links::class)->post($body, $headers);
     }
 
     /** DELETE /v3/whitelabel/links/{id} [operationId: DeleteBrandedLink] */
@@ -44,9 +44,9 @@ final class Links extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You can submit this request as one of your subusers if you include their ID in the `on-behalf-of` header in the request.
      */
-    public static function deleteById(int $id, ?\SendGridSDK\DeleteParams\V3\Whitelabel\Links\ById $params = null): void
+    public static function deleteById(int $id, ?\SendGridSDK\Headers\V3\Whitelabel\Links\ById\Delete $headers = null): void
     {
-        self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Links::class)->deleteById($id, $params);
+        self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Links::class)->deleteById($id, $headers);
     }
 
     /** GET /v3/whitelabel/links/{id} [operationId: GetBrandedLink] */
@@ -57,9 +57,9 @@ final class Links extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You can submit this request as one of your subusers if you include their ID in the `on-behalf-of` header in the request.
      */
-    public static function getById(int $id, ?\SendGridSDK\GetParams\V3\Whitelabel\Links\ById $params = null): \SendGridSDK\DTOs\Link\Branding200
+    public static function getById(int $id, ?\SendGridSDK\Headers\V3\Whitelabel\Links\ById\Get $headers = null): \SendGridSDK\DTOs\Link\Branding200
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Links::class)->getById($id, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Links::class)->getById($id, $headers);
     }
 
     /** PATCH /v3/whitelabel/links/{id} [operationId: UpdateBrandedLink] */
@@ -70,8 +70,8 @@ final class Links extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You can submit this request as one of your subusers if you include their ID in the `on-behalf-of` header in the request.
      */
-    public static function patchById(int $id, ?\SendGridSDK\PatchParams\V3\Whitelabel\Links\ById $params = null): \SendGridSDK\DTOs\Link\Branding200
+    public static function patchById(int $id, \SendGridSDK\DTOs\V3\Whitelabel\Links\ById\Patch|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Whitelabel\Links\ById\Patch $headers = null): \SendGridSDK\DTOs\Link\Branding200
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Links::class)->patchById($id, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Links::class)->patchById($id, $body, $headers);
     }
 }

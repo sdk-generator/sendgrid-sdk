@@ -22,9 +22,9 @@ final class Contacts extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Twilio SendGrid recommends exporting your contacts regularly as a backup to avoid issues or lost data.
      */
-    public static function delete(?\SendGridSDK\DeleteParams\V3\Marketing\Contacts $params = null): \SendGridSDK\Responses\V3\Marketing\Contacts\Delete
+    public static function delete(?\SendGridSDK\Params\Query\V3\Marketing\Contacts\Delete $query = null): \SendGridSDK\Responses\V3\Marketing\Contacts\Delete
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Contacts::class)->delete($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Contacts::class)->delete($query);
     }
 
     /** GET /v3/marketing/contacts [operationId: ListContact] */
@@ -57,12 +57,9 @@ final class Contacts extends \SendGridSDK\TwilioSendGridV3APISDK
      * If the contact already exists in the system, any entries submitted via this endpoint will update the existing contact. In order to update a contact, all of its existing identifiers must be present. Any fields omitted from the request will remain as they were. A contact's ID cannot be used to update the contact.
      * The email field will be changed to all lower-case. If a contact is added with an email that exists but contains capital letters, the existing contact with the all lower-case email will be updated.
      */
-    public static function put(?\SendGridSDK\Requests\V3\Marketing\Contacts\Put $payload = null): \SendGridSDK\Responses\V3\Marketing\Contacts\Put
+    public static function put(\SendGridSDK\DTOs\V3\Marketing\Contacts\Put|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\Responses\V3\Marketing\Contacts\Put
     {
-        if (func_num_args() <= 0) {
-            return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Contacts::class)->put();
-        }
-        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Contacts::class)->put($payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Contacts::class)->put($body);
     }
 
     /** GET /v3/marketing/contacts/{id} [operationId: GetContact] */

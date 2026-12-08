@@ -16,9 +16,9 @@ final class Subusers extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You can use the `limit` query parameter to set the page size. If your list contains more items than the page size permits, you can make multiple requests. Use the `offset` query parameter to control the position in the list from which to start retrieving additional items.
      */
-    public static function get(?\SendGridSDK\GetParams\V3\Subusers $params = null): \SendGridSDK\Collections\V3\Subusers\Get\SubusersCollection
+    public static function get(?\SendGridSDK\Params\Query\V3\Subusers\Get $query = null): \SendGridSDK\Collections\V3\Subusers\Get\SubusersCollection
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Subusers::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Subusers::class)->get($query);
     }
 
     /** POST /v3/subusers [operationId: CreateSubuser] */
@@ -27,12 +27,9 @@ final class Subusers extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to create a new subuser.**
      */
-    public static function post(?\SendGridSDK\Requests\V3\Subusers\Post $payload = null): \SendGridSDK\DTOs\Subuser\Post
+    public static function post(\SendGridSDK\DTOs\V3\Subusers\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\Subuser\Post
     {
-        if (func_num_args() <= 0) {
-            return self::client()->resource(\SendGridSDK\Resources\V3\Subusers::class)->post();
-        }
-        return self::client()->resource(\SendGridSDK\Resources\V3\Subusers::class)->post($payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Subusers::class)->post($body);
     }
 
     /** DELETE /v3/subusers/{subuser_name} [operationId: DeleteSubuser] */
@@ -54,12 +51,8 @@ final class Subusers extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to enable or disable a subuser.**
      */
-    public static function patchBySubuserName(string $subuser_name, ?\SendGridSDK\Requests\V3\Subusers\BySubuserName\Patch $payload = null): void
+    public static function patchBySubuserName(string $subuser_name, \SendGridSDK\DTOs\V3\Subusers\BySubuserName\Patch|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): void
     {
-        if (func_num_args() <= 1) {
-            self::client()->resource(\SendGridSDK\Resources\V3\Subusers::class)->patchBySubuserName($subuser_name);
-            return;
-        }
-        self::client()->resource(\SendGridSDK\Resources\V3\Subusers::class)->patchBySubuserName($subuser_name, $payload);
+        self::client()->resource(\SendGridSDK\Resources\V3\Subusers::class)->patchBySubuserName($subuser_name, $body);
     }
 }

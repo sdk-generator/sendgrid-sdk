@@ -25,8 +25,8 @@ final class All extends \SendGridSDK\TwilioSendGridV3APISDK
      * 4. Parent user's default domain.
      * 5. sendgrid.net
      */
-    public static function get(\SendGridSDK\GetParams\V3\Whitelabel\Domains\Subuser\All $params): \SendGridSDK\Collections\V3\Whitelabel\Domains\Subuser\All\Get\DomainsSubuserCollection
+    public static function get(?\SendGridSDK\Params\Query\V3\Whitelabel\Domains\Subuser\All\Get $query = null): \SendGridSDK\Collections\V3\Whitelabel\Domains\Subuser\All\Get\DomainsSubuserCollection
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Domains\Subuser\All::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Domains\Subuser\All::class)->get($query);
     }
 }

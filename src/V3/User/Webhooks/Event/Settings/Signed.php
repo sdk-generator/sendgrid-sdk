@@ -18,9 +18,9 @@ final class Signed extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * For more information about cryptographically signing the Event Webhook, see [**Getting Started with the Event Webhook Security Features**](https://sendgrid.com/docs/for-developers/tracking-events/getting-started-event-webhook-security-features).
      */
-    public static function getById(string $id, ?\SendGridSDK\GetParams\V3\User\Webhooks\Event\Settings\Signed\ById $params = null): \SendGridSDK\Responses\V3\User\Webhooks\Event\Settings\Signed\ById\Get
+    public static function getById(string $id, ?\SendGridSDK\Headers\V3\User\Webhooks\Event\Settings\Signed\ById\Get $headers = null): \SendGridSDK\Responses\V3\User\Webhooks\Event\Settings\Signed\ById\Get
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\User\Webhooks\Event\Settings\Signed::class)->getById($id, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\User\Webhooks\Event\Settings\Signed::class)->getById($id, $headers);
     }
 
     /** PATCH /v3/user/webhooks/event/settings/signed/{id} [operationId: UpdateSignedEventWebhook] */
@@ -35,8 +35,8 @@ final class Signed extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * For more information about cryptographically signing the Event Webhook, see [**Getting Started with the Event Webhook Security Features**](https://sendgrid.com/docs/for-developers/tracking-events/getting-started-event-webhook-security-features).
      */
-    public static function patchById(string $id, ?\SendGridSDK\PatchParams\V3\User\Webhooks\Event\Settings\Signed\ById $params = null): \SendGridSDK\Responses\V3\User\Webhooks\Event\Settings\Signed\ById\Patch
+    public static function patchById(string $id, \SendGridSDK\DTOs\V3\User\Webhooks\Event\Settings\Signed\ById\Patch|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\User\Webhooks\Event\Settings\Signed\ById\Patch $headers = null): \SendGridSDK\Responses\V3\User\Webhooks\Event\Settings\Signed\ById\Patch
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\User\Webhooks\Event\Settings\Signed::class)->patchById($id, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\User\Webhooks\Event\Settings\Signed::class)->patchById($id, $body, $headers);
     }
 }

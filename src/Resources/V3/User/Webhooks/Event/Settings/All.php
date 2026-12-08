@@ -36,10 +36,10 @@ final class All extends \SendGridSDK\Client
      *
      * You may share one OAuth configuration across all your webhooks or create unique credentials for each. The OAuth properties will be returned only for webhooks with OAuth configured.
      */
-    public function get(?\SendGridSDK\GetParams\V3\User\Webhooks\Event\Settings\All $params = null): \SendGridSDK\DTOs\EventWebhook\All\Response
+    public function get(?\SendGridSDK\Params\Query\V3\User\Webhooks\Event\Settings\All\Get $query = null, ?\SendGridSDK\Headers\V3\User\Webhooks\Event\Settings\All\Get $headers = null): \SendGridSDK\DTOs\EventWebhook\All\Response
     {
         /** @var \SendGridSDK\DTOs\EventWebhook\All\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 }

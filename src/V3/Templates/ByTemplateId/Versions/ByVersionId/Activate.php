@@ -12,8 +12,8 @@ final class Activate extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to activate a version of one of your templates.**
      */
-    public static function post(\SendGridSDK\PathParams\V3\Templates\ByTemplateId\Versions\ByVersionId\Activate $identifier, ?\SendGridSDK\PostParams\V3\Templates\ByTemplateId\Versions\ByVersionId\Activate $params = null): \SendGridSDK\DTOs\TransactionalTemplate\VersionOutput
+    public static function post(\SendGridSDK\PathParams\V3\Templates\ByTemplateId\Versions\ByVersionId\Activate $identifier, ?\SendGridSDK\Headers\V3\Templates\ByTemplateId\Versions\ByVersionId\Activate\Post $headers = null): \SendGridSDK\DTOs\TransactionalTemplate\VersionOutput
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Templates\ByTemplateId\Versions\ByVersionId\Activate::class)->post($identifier, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Templates\ByTemplateId\Versions\ByVersionId\Activate::class)->post($identifier, $headers);
     }
 }

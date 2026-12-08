@@ -24,10 +24,10 @@ final class Subscription extends \SendGridSDK\Client
      *
      * Subscription tracking adds links to the bottom of your emails that allows your recipients to subscribe to, or unsubscribe from, your emails.
      */
-    public function get(?\SendGridSDK\GetParams\V3\TrackingSettings\Subscription $params = null): \SendGridSDK\DTOs\SubscriptionTrackingSettings
+    public function get(?\SendGridSDK\Headers\V3\TrackingSettings\Subscription\Get $headers = null): \SendGridSDK\DTOs\SubscriptionTrackingSettings
     {
         /** @var \SendGridSDK\DTOs\SubscriptionTrackingSettings $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), headers: $headers);
         return $result;
     }
 
@@ -55,10 +55,10 @@ final class Subscription extends \SendGridSDK\Client
      *
      * Subscription tracking adds links to the bottom of your emails that allows your recipients to subscribe to, or unsubscribe from, your emails.
      */
-    public function patch(?\SendGridSDK\PatchParams\V3\TrackingSettings\Subscription $params = null): \SendGridSDK\DTOs\SubscriptionTrackingSettings
+    public function patch(\SendGridSDK\DTOs\SubscriptionTrackingSettings|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\TrackingSettings\Subscription\Patch $headers = null): \SendGridSDK\DTOs\SubscriptionTrackingSettings
     {
         /** @var \SendGridSDK\DTOs\SubscriptionTrackingSettings $result */
-        $result = $this->executeArguments(self::operation(self::PATCH), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::PATCH), body: $body, headers: $headers);
         return $result;
     }
 }

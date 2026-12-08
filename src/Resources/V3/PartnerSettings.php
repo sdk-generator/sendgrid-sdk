@@ -27,10 +27,10 @@ final class PartnerSettings extends \SendGridSDK\Client
      * Use the `offset` query parameter to control the position in the list from which to start retrieving additional items.'
      *
      */
-    public function get(?\SendGridSDK\GetParams\V3\PartnerSettings $params = null): \SendGridSDK\Responses\V3\PartnerSettings\Get
+    public function get(?\SendGridSDK\Params\Query\V3\PartnerSettings\Get $query = null, ?\SendGridSDK\Headers\V3\PartnerSettings\Get $headers = null): \SendGridSDK\Responses\V3\PartnerSettings\Get
     {
         /** @var \SendGridSDK\Responses\V3\PartnerSettings\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 }

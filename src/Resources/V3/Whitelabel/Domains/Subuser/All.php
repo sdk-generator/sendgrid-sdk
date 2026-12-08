@@ -35,10 +35,13 @@ final class All extends \SendGridSDK\Client
      * 4. Parent user's default domain.
      * 5. sendgrid.net
      */
-    public function get(\SendGridSDK\GetParams\V3\Whitelabel\Domains\Subuser\All $params): \SendGridSDK\Collections\V3\Whitelabel\Domains\Subuser\All\Get\DomainsSubuserCollection
+    public function get(?\SendGridSDK\Params\Query\V3\Whitelabel\Domains\Subuser\All\Get $query = null): \SendGridSDK\Collections\V3\Whitelabel\Domains\Subuser\All\Get\DomainsSubuserCollection
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \SendGridSDK\Collections\V3\Whitelabel\Domains\Subuser\All\Get\DomainsSubuserCollection $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

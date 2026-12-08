@@ -26,8 +26,8 @@ final class All extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You may share one OAuth configuration across all your webhooks or create unique credentials for each. The OAuth properties will be returned only for webhooks with OAuth configured.
      */
-    public static function get(?\SendGridSDK\GetParams\V3\User\Webhooks\Event\Settings\All $params = null): \SendGridSDK\DTOs\EventWebhook\All\Response
+    public static function get(?\SendGridSDK\Params\Query\V3\User\Webhooks\Event\Settings\All\Get $query = null, ?\SendGridSDK\Headers\V3\User\Webhooks\Event\Settings\All\Get $headers = null): \SendGridSDK\DTOs\EventWebhook\All\Response
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\User\Webhooks\Event\Settings\All::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\User\Webhooks\Event\Settings\All::class)->get($query, $headers);
     }
 }

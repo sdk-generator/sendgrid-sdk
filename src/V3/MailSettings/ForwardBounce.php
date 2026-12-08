@@ -14,9 +14,9 @@ final class ForwardBounce extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Enabling the Forward Bounce setting allows you to specify `email` addresses to which bounce reports will be forwarded. This endpoint returns the email address you have set to receive forwarded bounces and an `enabled` status indicating if the setting is active.
      */
-    public static function get(?\SendGridSDK\GetParams\V3\MailSettings\ForwardBounce $params = null): \SendGridSDK\DTOs\Mail\SettingsForwardBounce
+    public static function get(?\SendGridSDK\Headers\V3\MailSettings\ForwardBounce\Get $headers = null): \SendGridSDK\DTOs\Mail\SettingsForwardBounce
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\MailSettings\ForwardBounce::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\MailSettings\ForwardBounce::class)->get($headers);
     }
 
     /** PATCH /v3/mail_settings/forward_bounce [operationId: UpdateForwardBounce] */
@@ -29,8 +29,8 @@ final class ForwardBounce extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You can also configure the Forward Spam mail settings in the [Mail Settings section of the Twilio SendGrid App](https://app.sendgrid.com/settings/mail_settings).
      */
-    public static function patch(?\SendGridSDK\PatchParams\V3\MailSettings\ForwardBounce $params = null): \SendGridSDK\DTOs\Mail\SettingsForwardBounce
+    public static function patch(\SendGridSDK\DTOs\Mail\SettingsForwardBounce|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\MailSettings\ForwardBounce\Patch $headers = null): \SendGridSDK\DTOs\Mail\SettingsForwardBounce
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\MailSettings\ForwardBounce::class)->patch($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\MailSettings\ForwardBounce::class)->patch($body, $headers);
     }
 }

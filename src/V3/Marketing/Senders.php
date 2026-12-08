@@ -12,9 +12,9 @@ final class Senders extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to get a list of all your Senders.**
      */
-    public static function get(?\SendGridSDK\GetParams\V3\Marketing\Senders $params = null): \SendGridSDK\Responses\V3\Marketing\Senders\Get
+    public static function get(?\SendGridSDK\Headers\V3\Marketing\Senders\Get $headers = null): \SendGridSDK\Responses\V3\Marketing\Senders\Get
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Senders::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Senders::class)->get($headers);
     }
 
     /** POST /v3/marketing/senders [operationId: CreateSenderMcSenders] */
@@ -27,9 +27,9 @@ final class Senders extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Senders are required to be verified before use. If your domain has been authenticated, a new Sender will auto verify on creation. Otherwise an email will be sent to the `from.email`.
      */
-    public static function post(?\SendGridSDK\PostParams\V3\Marketing\Senders $params = null): \SendGridSDK\DTOs\Sender
+    public static function post(\SendGridSDK\DTOs\V3\Marketing\Senders\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Marketing\Senders\Post $headers = null): \SendGridSDK\DTOs\Sender
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Senders::class)->post($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Senders::class)->post($body, $headers);
     }
 
     /** DELETE /v3/marketing/senders/{id} [operationId: DeleteSenderMcSenders] */
@@ -38,9 +38,9 @@ final class Senders extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to delete an existing Sender.**
      */
-    public static function deleteById(int $id, ?\SendGridSDK\DeleteParams\V3\Marketing\Senders\ById $params = null): void
+    public static function deleteById(int $id, ?\SendGridSDK\Headers\V3\Marketing\Senders\ById\Delete $headers = null): void
     {
-        self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Senders::class)->deleteById($id, $params);
+        self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Senders::class)->deleteById($id, $headers);
     }
 
     /** GET /v3/marketing/senders/{id} [operationId: GetSenderMcSenders] */
@@ -49,9 +49,9 @@ final class Senders extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to get the details for a specific Sender by `id`.**
      */
-    public static function getById(int $id, ?\SendGridSDK\GetParams\V3\Marketing\Senders\ById $params = null): \SendGridSDK\DTOs\Sender
+    public static function getById(int $id, ?\SendGridSDK\Headers\V3\Marketing\Senders\ById\Get $headers = null): \SendGridSDK\DTOs\Sender
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Senders::class)->getById($id, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Senders::class)->getById($id, $headers);
     }
 
     /** PATCH /v3/marketing/senders/{id} [operationId: UpdateSenderMcSenders] */
@@ -64,8 +64,8 @@ final class Senders extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Partial updates are allowed, but fields that are marked as "required" in the `POST` (create) endpoint must not be nil if that field is included in the `PATCH` request.
      */
-    public static function patchById(int $id, ?\SendGridSDK\PatchParams\V3\Marketing\Senders\ById $params = null): \SendGridSDK\DTOs\Sender
+    public static function patchById(int $id, \SendGridSDK\DTOs\Sender\Request|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Marketing\Senders\ById\Patch $headers = null): \SendGridSDK\DTOs\Sender
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Senders::class)->patchById($id, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Senders::class)->patchById($id, $body, $headers);
     }
 }

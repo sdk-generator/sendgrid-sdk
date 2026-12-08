@@ -28,10 +28,10 @@ final class PreBuilts extends \SendGridSDK\Client
      *
      * This endpoint is useful for retrieving the IDs of Twilio SendGrid designs that you want to duplicate and modify.
      */
-    public function get(?\SendGridSDK\GetParams\V3\Designs\PreBuilts $params = null): \SendGridSDK\Responses\V3\Designs\PreBuilts\Get
+    public function get(?\SendGridSDK\Params\Query\V3\Designs\PreBuilts\Get $query = null): \SendGridSDK\Responses\V3\Designs\PreBuilts\Get
     {
         /** @var \SendGridSDK\Responses\V3\Designs\PreBuilts\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -72,7 +72,7 @@ final class PreBuilts extends \SendGridSDK\Client
     public function getById(string $id): \SendGridSDK\DTOs\Design\Output
     {
         /** @var \SendGridSDK\DTOs\Design\Output $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: ['id' => $id]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id]);
         return $result;
     }
 
@@ -117,10 +117,10 @@ final class PreBuilts extends \SendGridSDK\Client
      * You can modify your duplicate’s name at the time of creation by passing an updated value to the `name` field when making the initial request.
      * More on retrieving design IDs can be found above.
      */
-    public function postById(string $id, ?\SendGridSDK\DTOs\Design\DuplicateInput $payload = null): \SendGridSDK\DTOs\Design\Output
+    public function postById(string $id, \SendGridSDK\DTOs\Design\DuplicateInput|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\Design\Output
     {
         /** @var \SendGridSDK\DTOs\Design\Output $result */
-        $result = func_num_args() > 1 ? $this->executeBody(self::operation(self::POST_BY_ID), $payload, path: ['id' => $id]) : $this->executeArguments(self::operation(self::POST_BY_ID), path: ['id' => $id]);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: ['id' => $id], body: $body);
         return $result;
     }
 }

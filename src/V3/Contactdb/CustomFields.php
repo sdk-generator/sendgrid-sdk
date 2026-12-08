@@ -12,9 +12,9 @@ final class CustomFields extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to retrieve all custom fields.**
      */
-    public static function get(?\SendGridSDK\GetParams\V3\Contactdb\CustomFields $params = null): \SendGridSDK\Responses\V3\Contactdb\CustomFields\Get
+    public static function get(?\SendGridSDK\Headers\V3\Contactdb\CustomFields\Get $headers = null): \SendGridSDK\Responses\V3\Contactdb\CustomFields\Get
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Contactdb\CustomFields::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Contactdb\CustomFields::class)->get($headers);
     }
 
     /** POST /v3/contactdb/custom_fields [operationId: CreateCustomField] */
@@ -25,9 +25,9 @@ final class CustomFields extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **You can create up to 120 custom fields.**
      */
-    public static function post(?\SendGridSDK\PostParams\V3\Contactdb\CustomFields $params = null): \SendGridSDK\DTOs\Contactdb\CustomFieldId2Xx
+    public static function post(\SendGridSDK\DTOs\V3\Contactdb\CustomFields\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Contactdb\CustomFields\Post $headers = null): \SendGridSDK\DTOs\Contactdb\CustomFieldId2Xx
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Contactdb\CustomFields::class)->post($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Contactdb\CustomFields::class)->post($body, $headers);
     }
 
     /** DELETE /v3/contactdb/custom_fields/{custom_field_id} [operationId: DeleteCustomField] */
@@ -36,9 +36,9 @@ final class CustomFields extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to delete a custom field by ID.**
      */
-    public static function deleteByCustomFieldId(int $custom_field_id, ?\SendGridSDK\DeleteParams\V3\Contactdb\CustomFields\ByCustomFieldId $params = null): \SendGridSDK\DTOs\LmcContactdb\Error\Response
+    public static function deleteByCustomFieldId(int $custom_field_id, ?\SendGridSDK\Headers\V3\Contactdb\CustomFields\ByCustomFieldId\Delete $headers = null): \SendGridSDK\DTOs\LmcContactdb\Error\Response
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Contactdb\CustomFields::class)->deleteByCustomFieldId($custom_field_id, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Contactdb\CustomFields::class)->deleteByCustomFieldId($custom_field_id, $headers);
     }
 
     /** GET /v3/contactdb/custom_fields/{custom_field_id} [operationId: GetCustomField] */
@@ -47,8 +47,8 @@ final class CustomFields extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to retrieve a custom field by ID.**
      */
-    public static function getByCustomFieldId(int $custom_field_id, ?\SendGridSDK\GetParams\V3\Contactdb\CustomFields\ByCustomFieldId $params = null): \SendGridSDK\DTOs\Contactdb\CustomFieldId2Xx
+    public static function getByCustomFieldId(int $custom_field_id, ?\SendGridSDK\Headers\V3\Contactdb\CustomFields\ByCustomFieldId\Get $headers = null): \SendGridSDK\DTOs\Contactdb\CustomFieldId2Xx
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Contactdb\CustomFields::class)->getByCustomFieldId($custom_field_id, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Contactdb\CustomFields::class)->getByCustomFieldId($custom_field_id, $headers);
     }
 }

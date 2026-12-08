@@ -14,9 +14,9 @@ final class Groups extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * This endpoint can also return information for multiple group IDs that you include in your request. To add a group ID to your request, simply append `?id=123456&id=123456`, with the appropriate group IDs.
      */
-    public static function get(?\SendGridSDK\GetParams\V3\Asm\Groups $params = null): \SendGridSDK\Collections\V3\Asm\Groups\Get\AsmGroupsCollection
+    public static function get(?\SendGridSDK\Params\Query\V3\Asm\Groups\Get $query = null, ?\SendGridSDK\Headers\V3\Asm\Groups\Get $headers = null): \SendGridSDK\Collections\V3\Asm\Groups\Get\AsmGroupsCollection
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Asm\Groups::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Asm\Groups::class)->get($query, $headers);
     }
 
     /** POST /v3/asm/groups [operationId: CreatAsmGroup] */
@@ -27,9 +27,9 @@ final class Groups extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * To add an email address to the suppression group, [create a Suppression](https://docs.sendgrid.com/api-reference/suppressions-suppressions/add-suppressions-to-a-suppression-group).
      */
-    public static function post(?\SendGridSDK\PostParams\V3\Asm\Groups $params = null): \SendGridSDK\Responses\V3\Asm\Groups\Post
+    public static function post(\SendGridSDK\DTOs\SuppressionGroupRequestBaseProps|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Asm\Groups\Post $headers = null): \SendGridSDK\Responses\V3\Asm\Groups\Post
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Asm\Groups::class)->post($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Asm\Groups::class)->post($body, $headers);
     }
 
     /** DELETE /v3/asm/groups/{group_id} [operationId: DeleteAsmGroup] */
@@ -42,9 +42,9 @@ final class Groups extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Deleting a suppression group will remove the suppression, meaning email will once again be sent to the previously suppressed addresses. This should be avoided unless a recipient indicates they wish to receive email from you again. You can use our [bypass filters](https://sendgrid.com/docs/ui/sending-email/index-suppressions/#bypass-suppressions) to deliver messages to otherwise suppressed addresses when exceptions are required.
      */
-    public static function deleteByGroupId(string $group_id, ?\SendGridSDK\DeleteParams\V3\Asm\Groups\ByGroupId $params = null): void
+    public static function deleteByGroupId(string $group_id, ?\SendGridSDK\Headers\V3\Asm\Groups\ByGroupId\Delete $headers = null): void
     {
-        self::client()->resource(\SendGridSDK\Resources\V3\Asm\Groups::class)->deleteByGroupId($group_id, $params);
+        self::client()->resource(\SendGridSDK\Resources\V3\Asm\Groups::class)->deleteByGroupId($group_id, $headers);
     }
 
     /** GET /v3/asm/groups/{group_id} [operationId: GetAsmGroup] */
@@ -53,9 +53,9 @@ final class Groups extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to retrieve a single suppression group.**
      */
-    public static function getByGroupId(string $group_id, ?\SendGridSDK\GetParams\V3\Asm\Groups\ByGroupId $params = null): \SendGridSDK\Responses\V3\Asm\Groups\ByGroupId\Get
+    public static function getByGroupId(string $group_id, ?\SendGridSDK\Headers\V3\Asm\Groups\ByGroupId\Get $headers = null): \SendGridSDK\Responses\V3\Asm\Groups\ByGroupId\Get
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Asm\Groups::class)->getByGroupId($group_id, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Asm\Groups::class)->getByGroupId($group_id, $headers);
     }
 
     /** PATCH /v3/asm/groups/{group_id} [operationId: UpdateAsmGroup] */
@@ -64,8 +64,8 @@ final class Groups extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to update or change a suppression group.**
      */
-    public static function patchByGroupId(string $group_id, ?\SendGridSDK\PatchParams\V3\Asm\Groups\ByGroupId $params = null): \SendGridSDK\DTOs\SuppressionGroup
+    public static function patchByGroupId(string $group_id, \SendGridSDK\DTOs\V3\Asm\Groups\ByGroupId\Patch|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Asm\Groups\ByGroupId\Patch $headers = null): \SendGridSDK\DTOs\SuppressionGroup
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Asm\Groups::class)->patchByGroupId($group_id, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Asm\Groups::class)->patchByGroupId($group_id, $body, $headers);
     }
 }

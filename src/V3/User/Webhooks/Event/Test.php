@@ -24,8 +24,8 @@ final class Test extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You can retrieve a previously saved `oauth_client_id` and `oauth_token_url` from the [**Get an Event Webhook**](https://docs.sendgrid.com/api-reference/webhooks/get-an-event-webhook) endpoint; however, for security reasons, SendGrid will not provide your `oauth_client_secret`.
      */
-    public static function post(?\SendGridSDK\PostParams\V3\User\Webhooks\Event\Test $params = null): void
+    public static function post(\SendGridSDK\DTOs\EventWebhook\Test\Request|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\User\Webhooks\Event\Test\Post $headers = null): void
     {
-        self::client()->resource(\SendGridSDK\Resources\V3\User\Webhooks\Event\Test::class)->post($params);
+        self::client()->resource(\SendGridSDK\Resources\V3\User\Webhooks\Event\Test::class)->post($body, $headers);
     }
 }

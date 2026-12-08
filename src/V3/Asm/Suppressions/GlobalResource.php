@@ -12,9 +12,9 @@ final class GlobalResource extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to add one or more email addresses to the global suppressions group.**
      */
-    public static function post(?\SendGridSDK\PostParams\V3\Asm\Suppressions\GlobalResource $params = null): \SendGridSDK\Responses\V3\Asm\Suppressions\GlobalResource\Post
+    public static function post(\SendGridSDK\DTOs\SuppressionsRequest|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Asm\Suppressions\GlobalResource\Post $headers = null): \SendGridSDK\Responses\V3\Asm\Suppressions\GlobalResource\Post
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Asm\Suppressions\GlobalResource::class)->post($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Asm\Suppressions\GlobalResource::class)->post($body, $headers);
     }
 
     /** DELETE /v3/asm/suppressions/global/{email} [operationId: DeleteGlobalSuppression] */
@@ -25,9 +25,9 @@ final class GlobalResource extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Deleting a suppression group will remove the suppression, meaning email will once again be sent to the previously suppressed addresses. This should be avoided unless a recipient indicates they wish to receive email from you again. You can use our [bypass filters](https://sendgrid.com/docs/ui/sending-email/index-suppressions/#bypass-suppressions) to deliver messages to otherwise suppressed addresses when exceptions are required.
      */
-    public static function deleteByEmail(string $email, ?\SendGridSDK\DeleteParams\V3\Asm\Suppressions\GlobalResource\ByEmail $params = null): void
+    public static function deleteByEmail(string $email, ?\SendGridSDK\Headers\V3\Asm\Suppressions\GlobalResource\ByEmail\Delete $headers = null): void
     {
-        self::client()->resource(\SendGridSDK\Resources\V3\Asm\Suppressions\GlobalResource::class)->deleteByEmail($email, $params);
+        self::client()->resource(\SendGridSDK\Resources\V3\Asm\Suppressions\GlobalResource::class)->deleteByEmail($email, $headers);
     }
 
     /** GET /v3/asm/suppressions/global/{email} [operationId: GetGlobalSuppression] */
@@ -38,8 +38,8 @@ final class GlobalResource extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * If the email address you include in the URL path parameter `{email}` is already globally suppressed, the response will include that email address. If the address you enter for `{email}` is not globally suppressed, an empty JSON object `{}` will be returned.
      */
-    public static function getByEmail(string $email, ?\SendGridSDK\GetParams\V3\Asm\Suppressions\GlobalResource\ByEmail $params = null): \SendGridSDK\Responses\V3\Asm\Suppressions\GlobalResource\ByEmail\Get
+    public static function getByEmail(string $email, ?\SendGridSDK\Headers\V3\Asm\Suppressions\GlobalResource\ByEmail\Get $headers = null): \SendGridSDK\Responses\V3\Asm\Suppressions\GlobalResource\ByEmail\Get
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Asm\Suppressions\GlobalResource::class)->getByEmail($email, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Asm\Suppressions\GlobalResource::class)->getByEmail($email, $headers);
     }
 }

@@ -16,9 +16,9 @@ final class Download extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * This endpoint is similar to the GET Single Message endpoint - the only difference is that /download is added to indicate that this is a CSV download requests but the same query is used to determine what the CSV should contain.
      */
-    public static function post(?\SendGridSDK\PostParams\V3\Messages\Download $params = null): \SendGridSDK\Responses\V3\Messages\Download\Post
+    public static function post(?\SendGridSDK\Params\Query\V3\Messages\Download\Post $query = null): \SendGridSDK\Responses\V3\Messages\Download\Post
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Messages\Download::class)->post($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Messages\Download::class)->post($query);
     }
 
     /** GET /v3/messages/download/{download_uuid} [operationId: DownloadCsv] */

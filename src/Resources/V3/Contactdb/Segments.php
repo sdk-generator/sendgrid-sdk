@@ -31,10 +31,10 @@ final class Segments extends \SendGridSDK\Client
      *
      * **This endpoint allows you to retrieve all of your segments.**
      */
-    public function get(?\SendGridSDK\GetParams\V3\Contactdb\Segments $params = null): \SendGridSDK\Responses\V3\Contactdb\Segments\Get
+    public function get(?\SendGridSDK\Headers\V3\Contactdb\Segments\Get $headers = null): \SendGridSDK\Responses\V3\Contactdb\Segments\Get
     {
         /** @var \SendGridSDK\Responses\V3\Contactdb\Segments\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), headers: $headers);
         return $result;
     }
 
@@ -113,10 +113,10 @@ final class Segments extends \SendGridSDK\Client
      *
      * The first condition in the conditions list must have an empty "and_or", and subsequent conditions must all specify an "and_or".
      */
-    public function post(?\SendGridSDK\PostParams\V3\Contactdb\Segments $params = null): \SendGridSDK\DTOs\Contactdb\SegmentsId200
+    public function post(\SendGridSDK\DTOs\Contactdb\Segments|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Contactdb\Segments\Post $headers = null): \SendGridSDK\DTOs\Contactdb\SegmentsId200
     {
         /** @var \SendGridSDK\DTOs\Contactdb\SegmentsId200 $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 
@@ -159,9 +159,9 @@ final class Segments extends \SendGridSDK\Client
      *
      * You also have the option to delete all the contacts from your Marketing Campaigns recipient database who were in this segment.
      */
-    public function deleteBySegmentId(int $segment_id, ?\SendGridSDK\DeleteParams\V3\Contactdb\Segments\BySegmentId $params = null): void
+    public function deleteBySegmentId(int $segment_id, ?\SendGridSDK\Params\Query\V3\Contactdb\Segments\BySegmentId\Delete $query = null, ?\SendGridSDK\Headers\V3\Contactdb\Segments\BySegmentId\Delete $headers = null): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_SEGMENT_ID), path: ['segment_id' => $segment_id], parameters: $params);
+        $this->executeInputs(self::operation(self::DELETE_BY_SEGMENT_ID), path: ['segment_id' => $segment_id], query: $query, headers: $headers);
         return;
     }
 
@@ -200,10 +200,10 @@ final class Segments extends \SendGridSDK\Client
      *
      * **This endpoint allows you to retrieve a single segment with the given ID.**
      */
-    public function getBySegmentId(int $segment_id, ?\SendGridSDK\GetParams\V3\Contactdb\Segments\BySegmentId $params = null): \SendGridSDK\DTOs\Contactdb\Segments
+    public function getBySegmentId(int $segment_id, ?\SendGridSDK\Headers\V3\Contactdb\Segments\BySegmentId\Get $headers = null): \SendGridSDK\DTOs\Contactdb\Segments
     {
         /** @var \SendGridSDK\DTOs\Contactdb\Segments $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_SEGMENT_ID), path: ['segment_id' => $segment_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_SEGMENT_ID), path: ['segment_id' => $segment_id], headers: $headers);
         return $result;
     }
 
@@ -231,7 +231,7 @@ final class Segments extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\DTOs\\Contactdb\\Segments',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Contactdb\\Segments\\BySegmentId\\Patch',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Contactdb\\Segments\\BySegmentId\\Patch',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -243,10 +243,10 @@ final class Segments extends \SendGridSDK\Client
      *
      * **This endpoint allows you to update a segment.**
      */
-    public function patchBySegmentId(int $segment_id, ?\SendGridSDK\PatchParams\V3\Contactdb\Segments\BySegmentId $params = null): \SendGridSDK\DTOs\Contactdb\Segments
+    public function patchBySegmentId(int $segment_id, \SendGridSDK\DTOs\V3\Contactdb\Segments\BySegmentId\Patch|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Contactdb\Segments\BySegmentId\Patch $headers = null): \SendGridSDK\DTOs\Contactdb\Segments
     {
         /** @var \SendGridSDK\DTOs\Contactdb\Segments $result */
-        $result = $this->executeArguments(self::operation(self::PATCH_BY_SEGMENT_ID), path: ['segment_id' => $segment_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::PATCH_BY_SEGMENT_ID), path: ['segment_id' => $segment_id], body: $body, headers: $headers);
         return $result;
     }
 }

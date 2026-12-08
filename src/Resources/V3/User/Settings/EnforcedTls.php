@@ -50,10 +50,10 @@ final class EnforcedTls extends \SendGridSDK\Client
      *
      * If either `require_tls` or `require_valid_cert` is set to `true`, the recipient must support TLS 1.1 or higher or have a valid certificate. If these conditions are not met, Twilio SendGrid will drop the message and send a block event with “TLS required but not supported” as the description.
      */
-    public function get(?\SendGridSDK\GetParams\V3\User\Settings\EnforcedTls $params = null): \SendGridSDK\DTOs\EnforcedTlsRequestResponse
+    public function get(?\SendGridSDK\Headers\V3\User\Settings\EnforcedTls\Get $headers = null): \SendGridSDK\DTOs\EnforcedTlsRequestResponse
     {
         /** @var \SendGridSDK\DTOs\EnforcedTlsRequestResponse $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), headers: $headers);
         return $result;
     }
 
@@ -105,10 +105,10 @@ final class EnforcedTls extends \SendGridSDK\Client
      *
      * To require TLS from recipients, set `require_tls` to `true`. If either `require_tls` or `require_valid_cert` is set to `true`, the recipient must support TLS 1.1 or higher or have a valid certificate. If these conditions are not met, Twilio SendGrid will drop the message and send a block event with “TLS required but not supported” as the description.
      */
-    public function patch(?\SendGridSDK\PatchParams\V3\User\Settings\EnforcedTls $params = null): \SendGridSDK\DTOs\EnforcedTlsRequestResponse
+    public function patch(\SendGridSDK\DTOs\EnforcedTlsRequestResponse|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\User\Settings\EnforcedTls\Patch $headers = null): \SendGridSDK\DTOs\EnforcedTlsRequestResponse
     {
         /** @var \SendGridSDK\DTOs\EnforcedTlsRequestResponse $result */
-        $result = $this->executeArguments(self::operation(self::PATCH), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::PATCH), body: $body, headers: $headers);
         return $result;
     }
 }

@@ -22,10 +22,10 @@ final class Senders extends \SendGridSDK\Client
      *
      * **This endpoint allows you to retrieve a list of all sender identities that have been created for your account.**
      */
-    public function get(?\SendGridSDK\GetParams\V3\Senders $params = null): \SendGridSDK\Responses\V3\Senders\Get
+    public function get(?\SendGridSDK\Headers\V3\Senders\Get $headers = null): \SendGridSDK\Responses\V3\Senders\Get
     {
         /** @var \SendGridSDK\Responses\V3\Senders\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), headers: $headers);
         return $result;
     }
 
@@ -51,7 +51,7 @@ final class Senders extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\DTOs\\Sender\\Id',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Senders\\Post',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Senders\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -65,10 +65,10 @@ final class Senders extends \SendGridSDK\Client
      *
      * You may create up to 100 unique sender identities.
      */
-    public function post(?\SendGridSDK\PostParams\V3\Senders $params = null): \SendGridSDK\DTOs\Sender\Id
+    public function post(\SendGridSDK\DTOs\V3\Senders\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Senders\Post $headers = null): \SendGridSDK\DTOs\Sender\Id
     {
         /** @var \SendGridSDK\DTOs\Sender\Id $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 
@@ -104,9 +104,9 @@ final class Senders extends \SendGridSDK\Client
      *
      * **This endpoint allows you to delete one of your sender identities.**
      */
-    public function deleteBySenderId(int $sender_id, ?\SendGridSDK\DeleteParams\V3\Senders\BySenderId $params = null): void
+    public function deleteBySenderId(int $sender_id, ?\SendGridSDK\Headers\V3\Senders\BySenderId\Delete $headers = null): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_SENDER_ID), path: ['sender_id' => $sender_id], parameters: $params);
+        $this->executeInputs(self::operation(self::DELETE_BY_SENDER_ID), path: ['sender_id' => $sender_id], headers: $headers);
         return;
     }
 
@@ -135,10 +135,10 @@ final class Senders extends \SendGridSDK\Client
      *
      * **This endpoint allows you to retrieve a specific sender identity.**
      */
-    public function getBySenderId(int $sender_id, ?\SendGridSDK\GetParams\V3\Senders\BySenderId $params = null): \SendGridSDK\DTOs\Sender\Id
+    public function getBySenderId(int $sender_id, ?\SendGridSDK\Headers\V3\Senders\BySenderId\Get $headers = null): \SendGridSDK\DTOs\Sender\Id
     {
         /** @var \SendGridSDK\DTOs\Sender\Id $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_SENDER_ID), path: ['sender_id' => $sender_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_SENDER_ID), path: ['sender_id' => $sender_id], headers: $headers);
         return $result;
     }
 
@@ -187,10 +187,10 @@ final class Senders extends \SendGridSDK\Client
      *
      * Partial updates are allowed, but fields that are marked as "required" in the POST (create) endpoint must not be nil if that field is included in the PATCH request.
      */
-    public function patchBySenderId(int $sender_id, ?\SendGridSDK\PatchParams\V3\Senders\BySenderId $params = null): \SendGridSDK\DTOs\Sender\Id
+    public function patchBySenderId(int $sender_id, \SendGridSDK\DTOs\Sender\Id\Request|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Senders\BySenderId\Patch $headers = null): \SendGridSDK\DTOs\Sender\Id
     {
         /** @var \SendGridSDK\DTOs\Sender\Id $result */
-        $result = $this->executeArguments(self::operation(self::PATCH_BY_SENDER_ID), path: ['sender_id' => $sender_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::PATCH_BY_SENDER_ID), path: ['sender_id' => $sender_id], body: $body, headers: $headers);
         return $result;
     }
 }

@@ -20,8 +20,8 @@ final class Erasejob extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Please note that recipient data is deleted for the account making the request only—deletions do not cascade from a parent account to its Subusers' recipients. To delete a Subuser's recipients' data, you can use the `on-behalf-of` header.
      */
-    public static function post(\SendGridSDK\PostParams\V3\Recipients\Erasejob $params): \SendGridSDK\DTOs\RecipientsDataErasure\JobId
+    public static function post(\SendGridSDK\DTOs\RecipientsDataErasure\EraseRecipients\Request $body, ?\SendGridSDK\Headers\V3\Recipients\Erasejob\Post $headers = null): \SendGridSDK\DTOs\RecipientsDataErasure\JobId
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Recipients\Erasejob::class)->post($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Recipients\Erasejob::class)->post($body, $headers);
     }
 }

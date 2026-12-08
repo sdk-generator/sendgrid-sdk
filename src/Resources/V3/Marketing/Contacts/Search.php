@@ -50,7 +50,7 @@ final class Search extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\Responses\\V3\\Marketing\\Contacts\\Search\\Post',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Marketing\\Contacts\\Search\\Post',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Marketing\\Contacts\\Search\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -72,10 +72,10 @@ final class Search extends \SendGridSDK\Client
      *
      * Formatting the `created_at` and `updated_at` values as Unix timestamps is deprecated. Instead, they are returned as ISO format as string.
      */
-    public function post(?\SendGridSDK\Requests\V3\Marketing\Contacts\Search\Post $payload = null): \SendGridSDK\Responses\V3\Marketing\Contacts\Search\Post
+    public function post(\SendGridSDK\DTOs\V3\Marketing\Contacts\Search\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\Responses\V3\Marketing\Contacts\Search\Post
     {
         /** @var \SendGridSDK\Responses\V3\Marketing\Contacts\Search\Post $result */
-        $result = func_num_args() > 0 ? $this->executeBody(self::operation(self::POST), $payload) : $this->executeArguments(self::operation(self::POST));
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

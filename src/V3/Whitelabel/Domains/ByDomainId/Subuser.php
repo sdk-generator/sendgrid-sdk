@@ -17,9 +17,9 @@ final class Subuser extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You can dissociate an authenticated domain from any subuser that has one or more authenticated domains using this endpoint.
      */
-    public static function delete(int $domain_id, ?\SendGridSDK\DeleteParams\V3\Whitelabel\Domains\ByDomainId\Subuser $params = null): void
+    public static function delete(int $domain_id, ?\SendGridSDK\Params\Query\V3\Whitelabel\Domains\ByDomainId\Subuser\Delete $query = null): void
     {
-        self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Domains\ByDomainId\Subuser::class)->delete($domain_id, $params);
+        self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Domains\ByDomainId\Subuser::class)->delete($domain_id, $query);
     }
 
     /** POST /v3/whitelabel/domains/{domain_id}/subuser [operationId: AssociateSubuserWithDomain] */
@@ -32,11 +32,8 @@ final class Subuser extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * [You can associate more than one domain with a subuser using the `v3/whitelabel/domains/{domain_id}/subuser:add` endpoint](https://www.twilio.com/docs/sendgrid/api-reference/domain-authentication/associate-an-authenticated-domain-with-a-subuser-multiple).
      */
-    public static function post(int $domain_id, ?\SendGridSDK\Requests\V3\Whitelabel\Domains\ByDomainId\Subuser\Post $payload = null): \SendGridSDK\DTOs\AuthenticatedDomainSpf
+    public static function post(int $domain_id, \SendGridSDK\DTOs\V3\Whitelabel\Domains\ByDomainId\Subuser\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\AuthenticatedDomainSpf
     {
-        if (func_num_args() <= 1) {
-            return self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Domains\ByDomainId\Subuser::class)->post($domain_id);
-        }
-        return self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Domains\ByDomainId\Subuser::class)->post($domain_id, $payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Domains\ByDomainId\Subuser::class)->post($domain_id, $body);
     }
 }

@@ -48,7 +48,7 @@ final class Identifiers extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\Responses\\V3\\Marketing\\Contacts\\ByContactId\\Identifiers\\Delete',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Marketing\\Contacts\\ByContactId\\Identifiers\\Delete',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Marketing\\Contacts\\ByContactId\\Identifiers\\Delete',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -67,10 +67,10 @@ final class Identifiers extends \SendGridSDK\Client
      * The request body field `identifier_type` must have a valid value of "EMAIL", "PHONENUMBERID", "EXTERNALID", or "ANONYMOUSID".
      *
      */
-    public function delete(string $contact_id, ?\SendGridSDK\Requests\V3\Marketing\Contacts\ByContactId\Identifiers\Delete $payload = null): \SendGridSDK\Responses\V3\Marketing\Contacts\ByContactId\Identifiers\Delete
+    public function delete(string $contact_id, \SendGridSDK\DTOs\V3\Marketing\Contacts\ByContactId\Identifiers\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\Responses\V3\Marketing\Contacts\ByContactId\Identifiers\Delete
     {
         /** @var \SendGridSDK\Responses\V3\Marketing\Contacts\ByContactId\Identifiers\Delete $result */
-        $result = func_num_args() > 1 ? $this->executeBody(self::operation(self::DELETE), $payload, path: ['contact_id' => $contact_id]) : $this->executeArguments(self::operation(self::DELETE), path: ['contact_id' => $contact_id]);
+        $result = $this->executeInputs(self::operation(self::DELETE), path: ['contact_id' => $contact_id], body: $body);
         return $result;
     }
 }

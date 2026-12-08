@@ -66,10 +66,10 @@ final class Logs extends \SendGridSDK\Client
      * List recent messages within Email Logs, or search for messages using a filter.
      *
      */
-    public function post(\SendGridSDK\DTOs\Email\LogsGetMessagesByFilter\Request $payload): \SendGridSDK\DTOs\Email\LogsGetMessagesByFilter\Response|\SendGridSDK\DTOs\Logs\Error\Response|null
+    public function post(\SendGridSDK\DTOs\Email\LogsGetMessagesByFilter\Request $body): \SendGridSDK\DTOs\Email\LogsGetMessagesByFilter\Response|\SendGridSDK\DTOs\Logs\Error\Response|null
     {
         /** @var \SendGridSDK\DTOs\Email\LogsGetMessagesByFilter\Response|\SendGridSDK\DTOs\Logs\Error\Response|null $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -131,10 +131,10 @@ final class Logs extends \SendGridSDK\Client
      *
      * Get all of the details about the specified message.
      */
-    public function getBySgMessageId(string $sg_message_id, ?\SendGridSDK\GetParams\V3\Logs\BySgMessageId $params = null): \SendGridSDK\DTOs\Email\LogsGetMessageById\Response|\SendGridSDK\DTOs\Logs\Error\Response|null
+    public function getBySgMessageId(string $sg_message_id, ?\SendGridSDK\Params\Query\V3\Logs\BySgMessageId\Get $query = null): \SendGridSDK\DTOs\Email\LogsGetMessageById\Response|\SendGridSDK\DTOs\Logs\Error\Response|null
     {
         /** @var \SendGridSDK\DTOs\Email\LogsGetMessageById\Response|\SendGridSDK\DTOs\Logs\Error\Response|null $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_SG_MESSAGE_ID), path: ['sg_message_id' => $sg_message_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_SG_MESSAGE_ID), path: ['sg_message_id' => $sg_message_id], query: $query);
         return $result;
     }
 }

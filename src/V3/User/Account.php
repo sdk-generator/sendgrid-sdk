@@ -14,8 +14,8 @@ final class Account extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Your user's account information includes the user's account type and reputation.
      */
-    public static function get(?\SendGridSDK\GetParams\V3\User\Account $params = null): \SendGridSDK\Responses\V3\User\Account\Get
+    public static function get(?\SendGridSDK\Headers\V3\User\Account\Get $headers = null): \SendGridSDK\Responses\V3\User\Account\Get
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\User\Account::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\User\Account::class)->get($headers);
     }
 }

@@ -22,10 +22,10 @@ final class Policies extends \SendGridSDK\Client
      *
      * Returns a list of all webhook security policies configured for your account, including their IDs, names, and security configurations.
      */
-    public function get(?\SendGridSDK\GetParams\V3\User\Webhooks\Security\Policies $params = null): \SendGridSDK\Responses\V3\User\Webhooks\Security\Policies\Get
+    public function get(?\SendGridSDK\Headers\V3\User\Webhooks\Security\Policies\Get $headers = null): \SendGridSDK\Responses\V3\User\Webhooks\Security\Policies\Get
     {
         /** @var \SendGridSDK\Responses\V3\User\Webhooks\Security\Policies\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), headers: $headers);
         return $result;
     }
 
@@ -42,7 +42,7 @@ final class Policies extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\Responses\\V3\\User\\Webhooks\\Security\\Policies\\Post',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\User\\Webhooks\\Security\\Policies\\Post',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\User\\Webhooks\\Security\\Policies\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -55,10 +55,10 @@ final class Policies extends \SendGridSDK\Client
      * Create a new webhook security policy. Note: One of signature or oauth must be given to have a valid security policy.
      *
      */
-    public function post(?\SendGridSDK\PostParams\V3\User\Webhooks\Security\Policies $params = null): \SendGridSDK\Responses\V3\User\Webhooks\Security\Policies\Post
+    public function post(\SendGridSDK\DTOs\V3\User\Webhooks\Security\Policies\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\User\Webhooks\Security\Policies\Post $headers = null): \SendGridSDK\Responses\V3\User\Webhooks\Security\Policies\Post
     {
         /** @var \SendGridSDK\Responses\V3\User\Webhooks\Security\Policies\Post $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 
@@ -78,10 +78,10 @@ final class Policies extends \SendGridSDK\Client
      *
      * Permanently delete a webhook security policy by its ID.
      */
-    public function deleteById(string $id, ?\SendGridSDK\DeleteParams\V3\User\Webhooks\Security\Policies\ById $params = null): \SendGridSDK\Responses\V3\User\Webhooks\Security\Policies\ById\Delete
+    public function deleteById(string $id, ?\SendGridSDK\Params\Query\V3\User\Webhooks\Security\Policies\ById\Delete $query = null, ?\SendGridSDK\Headers\V3\User\Webhooks\Security\Policies\ById\Delete $headers = null): \SendGridSDK\Responses\V3\User\Webhooks\Security\Policies\ById\Delete
     {
         /** @var \SendGridSDK\Responses\V3\User\Webhooks\Security\Policies\ById\Delete $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_ID), path: ['id' => $id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_ID), path: ['id' => $id], query: $query, headers: $headers);
         return $result;
     }
 
@@ -101,10 +101,10 @@ final class Policies extends \SendGridSDK\Client
      *
      * Retrieve the details of a specific webhook security policy by its ID.
      */
-    public function getById(string $id, ?\SendGridSDK\GetParams\V3\User\Webhooks\Security\Policies\ById $params = null): \SendGridSDK\Responses\V3\User\Webhooks\Security\Policies\ById\Get
+    public function getById(string $id, ?\SendGridSDK\Headers\V3\User\Webhooks\Security\Policies\ById\Get $headers = null): \SendGridSDK\Responses\V3\User\Webhooks\Security\Policies\ById\Get
     {
         /** @var \SendGridSDK\Responses\V3\User\Webhooks\Security\Policies\ById\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: ['id' => $id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id], headers: $headers);
         return $result;
     }
 
@@ -118,7 +118,7 @@ final class Policies extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\Responses\\V3\\User\\Webhooks\\Security\\Policies\\ById\\Patch',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\User\\Webhooks\\Security\\Policies\\ById\\Patch',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\User\\Webhooks\\Security\\Policies\\ById\\Patch',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -130,10 +130,10 @@ final class Policies extends \SendGridSDK\Client
      *
      * Update an existing webhook security policy with new configuration values.
      */
-    public function patchById(string $id, ?\SendGridSDK\PatchParams\V3\User\Webhooks\Security\Policies\ById $params = null): \SendGridSDK\Responses\V3\User\Webhooks\Security\Policies\ById\Patch
+    public function patchById(string $id, \SendGridSDK\DTOs\V3\User\Webhooks\Security\Policies\ById\Patch|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\User\Webhooks\Security\Policies\ById\Patch $headers = null): \SendGridSDK\Responses\V3\User\Webhooks\Security\Policies\ById\Patch
     {
         /** @var \SendGridSDK\Responses\V3\User\Webhooks\Security\Policies\ById\Patch $result */
-        $result = $this->executeArguments(self::operation(self::PATCH_BY_ID), path: ['id' => $id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::PATCH_BY_ID), path: ['id' => $id], body: $body, headers: $headers);
         return $result;
     }
 }

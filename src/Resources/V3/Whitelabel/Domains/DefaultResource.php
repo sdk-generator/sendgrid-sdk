@@ -26,10 +26,10 @@ final class DefaultResource extends \SendGridSDK\Client
      *
      * This endpoint will return a default domain and its details only if a default is set. You are not required to set a default. If you do not set a default domain, this endpoint will return general information about your domain authentication status.
      */
-    public function get(?\SendGridSDK\GetParams\V3\Whitelabel\Domains\DefaultResource $params = null): \SendGridSDK\Collections\V3\Whitelabel\Domains\DefaultResource\Get\DomainsDefaultResourceCollection
+    public function get(?\SendGridSDK\Params\Query\V3\Whitelabel\Domains\DefaultResource\Get $query = null, ?\SendGridSDK\Headers\V3\Whitelabel\Domains\DefaultResource\Get $headers = null): \SendGridSDK\Collections\V3\Whitelabel\Domains\DefaultResource\Get\DomainsDefaultResourceCollection
     {
         /** @var \SendGridSDK\Collections\V3\Whitelabel\Domains\DefaultResource\Get\DomainsDefaultResourceCollection $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 }

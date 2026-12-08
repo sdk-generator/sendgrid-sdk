@@ -16,8 +16,8 @@ final class Monthly extends \SendGridSDK\TwilioSendGridV3APISDK
      * `bounce_drops`, `deferred`, `invalid_emails`, `processed`, `spam_report_drops`, `spam_reports`, or `unsubscribe_drops`.
      *
      */
-    public static function get(string $subuser_name, \SendGridSDK\GetParams\V3\Subusers\BySubuserName\Stats\Monthly $params): \SendGridSDK\DTOs\Subuser\Stats
+    public static function get(string $subuser_name, ?\SendGridSDK\Params\Query\V3\Subusers\BySubuserName\Stats\Monthly\Get $query = null): \SendGridSDK\DTOs\Subuser\Stats
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Subusers\BySubuserName\Stats\Monthly::class)->get($subuser_name, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Subusers\BySubuserName\Stats\Monthly::class)->get($subuser_name, $query);
     }
 }

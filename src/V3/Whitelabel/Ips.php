@@ -16,9 +16,9 @@ final class Ips extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You can use the `limit` query parameter to set the page size. If your list contains more items than the page size permits, you can make multiple requests. Use the `offset` query parameter to control the position in the list from which to start retrieving additional items.
      */
-    public static function get(?\SendGridSDK\GetParams\V3\Whitelabel\Ips $params = null): \SendGridSDK\Collections\V3\Whitelabel\Ips\Get\WhitelabelIpsCollection
+    public static function get(?\SendGridSDK\Params\Query\V3\Whitelabel\Ips\Get $query = null, ?\SendGridSDK\Headers\V3\Whitelabel\Ips\Get $headers = null): \SendGridSDK\Collections\V3\Whitelabel\Ips\Get\WhitelabelIpsCollection
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Ips::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Ips::class)->get($query, $headers);
     }
 
     /** POST /v3/whitelabel/ips [operationId: SetUpReverseDns] */
@@ -27,9 +27,9 @@ final class Ips extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to set up reverse DNS.**
      */
-    public static function post(?\SendGridSDK\PostParams\V3\Whitelabel\Ips $params = null): \SendGridSDK\DTOs\ReverseDns
+    public static function post(\SendGridSDK\DTOs\V3\Whitelabel\Ips\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Whitelabel\Ips\Post $headers = null): \SendGridSDK\DTOs\ReverseDns
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Ips::class)->post($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Ips::class)->post($body, $headers);
     }
 
     /** DELETE /v3/whitelabel/ips/{id} [operationId: DeleteReverseDns] */
@@ -42,9 +42,9 @@ final class Ips extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You can retrieve the IDs associated with all your reverse DNS records using the "Retrieve all reverse DNS records" endpoint.
      */
-    public static function deleteById(string $id, ?\SendGridSDK\DeleteParams\V3\Whitelabel\Ips\ById $params = null): void
+    public static function deleteById(string $id, ?\SendGridSDK\Headers\V3\Whitelabel\Ips\ById\Delete $headers = null): void
     {
-        self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Ips::class)->deleteById($id, $params);
+        self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Ips::class)->deleteById($id, $headers);
     }
 
     /** GET /v3/whitelabel/ips/{id} [operationId: GetReverseDns] */
@@ -55,8 +55,8 @@ final class Ips extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You can retrieve the IDs associated with all your reverse DNS records using the "Retrieve all reverse DNS records" endpoint.
      */
-    public static function getById(string $id, ?\SendGridSDK\GetParams\V3\Whitelabel\Ips\ById $params = null): \SendGridSDK\DTOs\ReverseDns
+    public static function getById(string $id, ?\SendGridSDK\Headers\V3\Whitelabel\Ips\ById\Get $headers = null): \SendGridSDK\DTOs\ReverseDns
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Ips::class)->getById($id, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Ips::class)->getById($id, $headers);
     }
 }

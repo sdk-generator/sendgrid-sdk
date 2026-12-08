@@ -26,10 +26,10 @@ final class Ips extends \SendGridSDK\Client
      *
      * You can use the `limit` query parameter to set the page size. If your list contains more items than the page size permits, you can make multiple requests. Use the `offset` query parameter to control the position in the list from which to start retrieving additional items.
      */
-    public function get(?\SendGridSDK\GetParams\V3\Whitelabel\Ips $params = null): \SendGridSDK\Collections\V3\Whitelabel\Ips\Get\WhitelabelIpsCollection
+    public function get(?\SendGridSDK\Params\Query\V3\Whitelabel\Ips\Get $query = null, ?\SendGridSDK\Headers\V3\Whitelabel\Ips\Get $headers = null): \SendGridSDK\Collections\V3\Whitelabel\Ips\Get\WhitelabelIpsCollection
     {
         /** @var \SendGridSDK\Collections\V3\Whitelabel\Ips\Get\WhitelabelIpsCollection $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 
@@ -46,7 +46,7 @@ final class Ips extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\DTOs\\ReverseDns',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Whitelabel\\Ips\\Post',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Whitelabel\\Ips\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -58,10 +58,10 @@ final class Ips extends \SendGridSDK\Client
      *
      * **This endpoint allows you to set up reverse DNS.**
      */
-    public function post(?\SendGridSDK\PostParams\V3\Whitelabel\Ips $params = null): \SendGridSDK\DTOs\ReverseDns
+    public function post(\SendGridSDK\DTOs\V3\Whitelabel\Ips\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Whitelabel\Ips\Post $headers = null): \SendGridSDK\DTOs\ReverseDns
     {
         /** @var \SendGridSDK\DTOs\ReverseDns $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 
@@ -87,9 +87,9 @@ final class Ips extends \SendGridSDK\Client
      *
      * You can retrieve the IDs associated with all your reverse DNS records using the "Retrieve all reverse DNS records" endpoint.
      */
-    public function deleteById(string $id, ?\SendGridSDK\DeleteParams\V3\Whitelabel\Ips\ById $params = null): void
+    public function deleteById(string $id, ?\SendGridSDK\Headers\V3\Whitelabel\Ips\ById\Delete $headers = null): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_ID), path: ['id' => $id], parameters: $params);
+        $this->executeInputs(self::operation(self::DELETE_BY_ID), path: ['id' => $id], headers: $headers);
         return;
     }
 
@@ -111,10 +111,10 @@ final class Ips extends \SendGridSDK\Client
      *
      * You can retrieve the IDs associated with all your reverse DNS records using the "Retrieve all reverse DNS records" endpoint.
      */
-    public function getById(string $id, ?\SendGridSDK\GetParams\V3\Whitelabel\Ips\ById $params = null): \SendGridSDK\DTOs\ReverseDns
+    public function getById(string $id, ?\SendGridSDK\Headers\V3\Whitelabel\Ips\ById\Get $headers = null): \SendGridSDK\DTOs\ReverseDns
     {
         /** @var \SendGridSDK\DTOs\ReverseDns $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: ['id' => $id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id], headers: $headers);
         return $result;
     }
 }

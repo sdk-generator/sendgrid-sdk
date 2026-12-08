@@ -37,7 +37,7 @@ final class IpsBatchDelete extends \SendGridSDK\Client
             ],
         ],
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\SendIps\\Pools\\ByPoolid\\IpsBatchDelete\\Post',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\SendIps\\Pools\\ByPoolid\\IpsBatchDelete\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -49,9 +49,9 @@ final class IpsBatchDelete extends \SendGridSDK\Client
      *
      * This operation removes a batch of IPs from an IP Pool. All IPs associated with the Pool will be unassigned from the deleted Pool. However, this operation does not remove the IPs from your account.
      */
-    public function post(string $poolid, ?\SendGridSDK\Requests\V3\SendIps\Pools\ByPoolid\IpsBatchDelete\Post $payload = null): void
+    public function post(string $poolid, \SendGridSDK\DTOs\V3\SendIps\Pools\ByPoolid\IpsBatchDelete\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): void
     {
-        func_num_args() > 1 ? $this->executeBody(self::operation(self::POST), $payload, path: ['poolid' => $poolid]) : $this->executeArguments(self::operation(self::POST), path: ['poolid' => $poolid]);
+        $this->executeInputs(self::operation(self::POST), path: ['poolid' => $poolid], body: $body);
         return;
     }
 }

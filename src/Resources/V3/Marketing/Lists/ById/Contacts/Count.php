@@ -34,7 +34,7 @@ final class Count extends \SendGridSDK\Client
     public function get(string $id): \SendGridSDK\Responses\V3\Marketing\Lists\ById\Contacts\Count\Get
     {
         /** @var \SendGridSDK\Responses\V3\Marketing\Lists\ById\Contacts\Count\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['id' => $id]);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['id' => $id]);
         return $result;
     }
 }

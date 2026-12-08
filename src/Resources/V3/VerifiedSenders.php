@@ -54,10 +54,10 @@ final class VerifiedSenders extends \SendGridSDK\Client
      * * `lastSeenID` will return senders with an ID number occuring after the passed in ID. In other words, the `lastSeenID` provides a starting point from which SendGrid will iterate to find Sender Identities associated with your account.
      * * `id` will return information about only the Sender Identity passed in the request.
      */
-    public function get(?\SendGridSDK\GetParams\V3\VerifiedSenders $params = null): \SendGridSDK\Responses\V3\VerifiedSenders\Get
+    public function get(?\SendGridSDK\Params\Query\V3\VerifiedSenders\Get $query = null): \SendGridSDK\Responses\V3\VerifiedSenders\Get
     {
         /** @var \SendGridSDK\Responses\V3\VerifiedSenders\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -121,10 +121,10 @@ final class VerifiedSenders extends \SendGridSDK\Client
      *
      * If you need to authenticate a domain rather than a Single Sender, see the [Domain Authentication API](https://docs.sendgrid.com/api-reference/domain-authentication/authenticate-a-domain).
      */
-    public function post(?\SendGridSDK\DTOs\Verified\Sender\Request $payload = null): \SendGridSDK\DTOs\Verified\Sender\Response
+    public function post(\SendGridSDK\DTOs\Verified\Sender\Request|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\Verified\Sender\Response
     {
         /** @var \SendGridSDK\DTOs\Verified\Sender\Response $result */
-        $result = func_num_args() > 0 ? $this->executeBody(self::operation(self::POST), $payload) : $this->executeArguments(self::operation(self::POST));
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -176,7 +176,7 @@ final class VerifiedSenders extends \SendGridSDK\Client
      */
     public function deleteById(string $id): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_ID), path: ['id' => $id]);
+        $this->executeInputs(self::operation(self::DELETE_BY_ID), path: ['id' => $id]);
         return;
     }
 
@@ -237,10 +237,10 @@ final class VerifiedSenders extends \SendGridSDK\Client
      *
      * **Note:** Unlike a `PUT` request, `PATCH` allows you to update only the fields you wish to edit. Fields that are not passed as part of a request will remain unaltered.
      */
-    public function patchById(string $id, ?\SendGridSDK\DTOs\Verified\Sender\Request $payload = null): \SendGridSDK\DTOs\Verified\Sender\Response
+    public function patchById(string $id, \SendGridSDK\DTOs\Verified\Sender\Request|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\Verified\Sender\Response
     {
         /** @var \SendGridSDK\DTOs\Verified\Sender\Response $result */
-        $result = func_num_args() > 1 ? $this->executeBody(self::operation(self::PATCH_BY_ID), $payload, path: ['id' => $id]) : $this->executeArguments(self::operation(self::PATCH_BY_ID), path: ['id' => $id]);
+        $result = $this->executeInputs(self::operation(self::PATCH_BY_ID), path: ['id' => $id], body: $body);
         return $result;
     }
 }

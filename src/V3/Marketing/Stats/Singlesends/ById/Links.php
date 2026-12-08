@@ -14,8 +14,8 @@ final class Links extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * The stats returned list the URLs embedded in the specified Single Send and the number of clicks each one received.
      */
-    public static function get(string $id, ?\SendGridSDK\GetParams\V3\Marketing\Stats\Singlesends\ById\Links $params = null): \SendGridSDK\DTOs\SinglesendsLinkStatsResponse
+    public static function get(string $id, ?\SendGridSDK\Params\Query\V3\Marketing\Stats\Singlesends\ById\Links\Get $query = null): \SendGridSDK\DTOs\SinglesendsLinkStatsResponse
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Stats\Singlesends\ById\Links::class)->get($id, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Stats\Singlesends\ById\Links::class)->get($id, $query);
     }
 }

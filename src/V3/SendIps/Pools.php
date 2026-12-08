@@ -14,9 +14,9 @@ final class Pools extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * A maximum of 10 IPs will be returned per IP Pool by default. To retrieve additional IP addresses associated with a Pool, use the "Get IPs Assigned to an IP Pool" operation. Each user may have a maximum of 100 IP Pools.
      */
-    public static function get(?\SendGridSDK\GetParams\V3\SendIps\Pools $params = null): \SendGridSDK\Responses\V3\SendIps\Pools\Get
+    public static function get(?\SendGridSDK\Params\Query\V3\SendIps\Pools\Get $query = null): \SendGridSDK\Responses\V3\SendIps\Pools\Get
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\SendIps\Pools::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\SendIps\Pools::class)->get($query);
     }
 
     /** POST /v3/send_ips/pools [operationId: CreateIpPool] */
@@ -27,12 +27,9 @@ final class Pools extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Each IP Pool may have a maximum of 100 assigned IP addresses.
      */
-    public static function post(?\SendGridSDK\Requests\V3\SendIps\Pools\Post $payload = null): \SendGridSDK\Responses\V3\SendIps\Pools\Post
+    public static function post(\SendGridSDK\DTOs\V3\SendIps\Pools\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\Responses\V3\SendIps\Pools\Post
     {
-        if (func_num_args() <= 0) {
-            return self::client()->resource(\SendGridSDK\Resources\V3\SendIps\Pools::class)->post();
-        }
-        return self::client()->resource(\SendGridSDK\Resources\V3\SendIps\Pools::class)->post($payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\SendIps\Pools::class)->post($body);
     }
 
     /** DELETE /v3/send_ips/pools/{poolid} [operationId: DeleteIpPool] */
@@ -54,9 +51,9 @@ final class Pools extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * A maximum of 10 IPs will be returned per IP Pool by default. To retrieve additional IP addresses associated with a Pool, use the "Get IPs Assigned to an IP Pool" operation.
      */
-    public static function getByPoolid(string $poolid, ?\SendGridSDK\GetParams\V3\SendIps\Pools\ByPoolid $params = null): \SendGridSDK\Responses\V3\SendIps\Pools\ByPoolid\Get
+    public static function getByPoolid(string $poolid, ?\SendGridSDK\Params\Query\V3\SendIps\Pools\ByPoolid\Get $query = null): \SendGridSDK\Responses\V3\SendIps\Pools\ByPoolid\Get
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\SendIps\Pools::class)->getByPoolid($poolid, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\SendIps\Pools::class)->getByPoolid($poolid, $query);
     }
 
     /** PUT /v3/send_ips/pools/{poolid} [operationId: UpdateIpPool] */
@@ -65,11 +62,8 @@ final class Pools extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * This operation will rename an IP Pool. An IP Pool name cannot start with a dot/period (.) or space.
      */
-    public static function putByPoolid(string $poolid, ?\SendGridSDK\Requests\V3\SendIps\Pools\ByPoolid\Put $payload = null): \SendGridSDK\Responses\V3\SendIps\Pools\ByPoolid\Put
+    public static function putByPoolid(string $poolid, \SendGridSDK\DTOs\V3\SendIps\Pools\ByPoolid\Put|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\Responses\V3\SendIps\Pools\ByPoolid\Put
     {
-        if (func_num_args() <= 1) {
-            return self::client()->resource(\SendGridSDK\Resources\V3\SendIps\Pools::class)->putByPoolid($poolid);
-        }
-        return self::client()->resource(\SendGridSDK\Resources\V3\SendIps\Pools::class)->putByPoolid($poolid, $payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\SendIps\Pools::class)->putByPoolid($poolid, $body);
     }
 }

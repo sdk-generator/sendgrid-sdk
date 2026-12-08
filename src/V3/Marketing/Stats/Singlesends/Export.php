@@ -16,8 +16,8 @@ final class Export extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * The data is returned as plain text response but in .CSV format, so your application making the call can present the information in whatever way is most appropriate, or just save the data as a .csv file.
      */
-    public static function get(?\SendGridSDK\GetParams\V3\Marketing\Stats\Singlesends\Export $params = null): string
+    public static function get(?\SendGridSDK\Params\Query\V3\Marketing\Stats\Singlesends\Export\Get $query = null): string
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Stats\Singlesends\Export::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Stats\Singlesends\Export::class)->get($query);
     }
 }

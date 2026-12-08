@@ -22,10 +22,13 @@ final class Sums extends \SendGridSDK\Client
      *
      * **This endpoint allows you to retrieve the total sums of each email statistic metric for all subusers over the given date range.**
      */
-    public function get(\SendGridSDK\GetParams\V3\Subusers\Stats\Sums $params): \SendGridSDK\DTOs\CategoryStats
+    public function get(?\SendGridSDK\Params\Query\V3\Subusers\Stats\Sums\Get $query = null): \SendGridSDK\DTOs\CategoryStats
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \SendGridSDK\DTOs\CategoryStats $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

@@ -12,9 +12,9 @@ final class Profile extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to retrieve your current profile details.**
      */
-    public static function get(?\SendGridSDK\GetParams\V3\User\Profile $params = null): \SendGridSDK\Responses\V3\User\Profile\Get
+    public static function get(?\SendGridSDK\Headers\V3\User\Profile\Get $headers = null): \SendGridSDK\Responses\V3\User\Profile\Get
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\User\Profile::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\User\Profile::class)->get($headers);
     }
 
     /** PATCH /v3/user/profile [operationId: UpdateProfile] */
@@ -25,8 +25,8 @@ final class Profile extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Any one or more of the parameters can be updated via the PATCH `/user/profile` endpoint. You must include at least one when you PATCH.
      */
-    public static function patch(?\SendGridSDK\PatchParams\V3\User\Profile $params = null): \SendGridSDK\DTOs\User\Profile
+    public static function patch(\SendGridSDK\DTOs\User\Profile|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\User\Profile\Patch $headers = null): \SendGridSDK\DTOs\User\Profile
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\User\Profile::class)->patch($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\User\Profile::class)->patch($body, $headers);
     }
 }

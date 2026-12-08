@@ -34,7 +34,7 @@ final class Credits extends \SendGridSDK\Client
     public function get(string $subuser_name): \SendGridSDK\DTOs\Subuser\Credits
     {
         /** @var \SendGridSDK\DTOs\Subuser\Credits $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['subuser_name' => $subuser_name]);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['subuser_name' => $subuser_name]);
         return $result;
     }
 
@@ -69,10 +69,10 @@ final class Credits extends \SendGridSDK\Client
      *
      * **This endpoint allows you to update the Credits for a Subuser.**
      */
-    public function put(string $subuser_name, \SendGridSDK\DTOs\Subuser\Credits\Request $payload): \SendGridSDK\DTOs\Subuser\Credits
+    public function put(string $subuser_name, \SendGridSDK\DTOs\Subuser\Credits\Request $body): \SendGridSDK\DTOs\Subuser\Credits
     {
         /** @var \SendGridSDK\DTOs\Subuser\Credits $result */
-        $result = $this->executeBody(self::operation(self::PUT), $payload, path: ['subuser_name' => $subuser_name]);
+        $result = $this->executeInputs(self::operation(self::PUT), path: ['subuser_name' => $subuser_name], body: $body);
         return $result;
     }
 }

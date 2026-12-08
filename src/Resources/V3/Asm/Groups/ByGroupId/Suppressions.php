@@ -22,10 +22,10 @@ final class Suppressions extends \SendGridSDK\Client
      *
      * **This endpoint allows you to retrieve all suppressed email addresses belonging to the given group.**
      */
-    public function get(string $group_id, ?\SendGridSDK\GetParams\V3\Asm\Groups\ByGroupId\Suppressions $params = null): \SendGridSDK\Collections\StringCollection
+    public function get(string $group_id, ?\SendGridSDK\Headers\V3\Asm\Groups\ByGroupId\Suppressions\Get $headers = null): \SendGridSDK\Collections\StringCollection
     {
         /** @var \SendGridSDK\Collections\StringCollection $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['group_id' => $group_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['group_id' => $group_id], headers: $headers);
         return $result;
     }
 
@@ -56,10 +56,10 @@ final class Suppressions extends \SendGridSDK\Client
      *
      * If you attempt to add suppressions to a group that has been deleted or does not exist, the suppressions will be added to the global suppressions list.
      */
-    public function post(string $group_id, ?\SendGridSDK\PostParams\V3\Asm\Groups\ByGroupId\Suppressions $params = null): \SendGridSDK\Responses\V3\Asm\Groups\ByGroupId\Suppressions\Post
+    public function post(string $group_id, \SendGridSDK\DTOs\SuppressionsRequest|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Asm\Groups\ByGroupId\Suppressions\Post $headers = null): \SendGridSDK\Responses\V3\Asm\Groups\ByGroupId\Suppressions\Post
     {
         /** @var \SendGridSDK\Responses\V3\Asm\Groups\ByGroupId\Suppressions\Post $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['group_id' => $group_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['group_id' => $group_id], body: $body, headers: $headers);
         return $result;
     }
 
@@ -83,9 +83,9 @@ final class Suppressions extends \SendGridSDK\Client
      *
      * Removing an address will remove the suppression, meaning email will once again be sent to the previously suppressed addresses. This should be avoided unless a recipient indicates they wish to receive email from you again. You can use our [bypass filters](https://sendgrid.com/docs/ui/sending-email/index-suppressions/#bypass-suppressions) to deliver messages to otherwise suppressed addresses when exceptions are required.
      */
-    public function deleteByEmail(\SendGridSDK\PathParams\V3\Asm\Groups\ByGroupId\Suppressions\ByEmail $identifier, ?\SendGridSDK\DeleteParams\V3\Asm\Groups\ByGroupId\Suppressions\ByEmail $params = null): void
+    public function deleteByEmail(\SendGridSDK\PathParams\V3\Asm\Groups\ByGroupId\Suppressions\ByEmail $identifier, ?\SendGridSDK\Headers\V3\Asm\Groups\ByGroupId\Suppressions\ByEmail\Delete $headers = null): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_EMAIL), path: $identifier, parameters: $params);
+        $this->executeInputs(self::operation(self::DELETE_BY_EMAIL), path: $identifier, headers: $headers);
         return;
     }
 }

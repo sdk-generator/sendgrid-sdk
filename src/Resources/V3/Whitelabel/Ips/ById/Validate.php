@@ -42,10 +42,10 @@ final class Validate extends \SendGridSDK\Client
      *
      * You can retrieve the IDs associated with all your reverse DNS records using the "Retrieve all reverse DNS records" endpoint.
      */
-    public function post(string $id, ?\SendGridSDK\PostParams\V3\Whitelabel\Ips\ById\Validate $params = null): \SendGridSDK\Responses\V3\Whitelabel\Ips\ById\Validate\Post
+    public function post(string $id, ?\SendGridSDK\Headers\V3\Whitelabel\Ips\ById\Validate\Post $headers = null): \SendGridSDK\Responses\V3\Whitelabel\Ips\ById\Validate\Post
     {
         /** @var \SendGridSDK\Responses\V3\Whitelabel\Ips\ById\Validate\Post $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['id' => $id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['id' => $id], headers: $headers);
         return $result;
     }
 }

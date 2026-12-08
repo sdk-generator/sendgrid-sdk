@@ -26,11 +26,8 @@ final class SubuserAdd extends \SendGridSDK\TwilioSendGridV3APISDK
      * 4. Parent user's default domain.
      * 5. sendgrid.net
      */
-    public static function post(int $domain_id, ?\SendGridSDK\Requests\V3\Whitelabel\Domains\ByDomainId\SubuserAdd\Post $payload = null): \SendGridSDK\DTOs\AuthenticatedDomainSpf
+    public static function post(int $domain_id, \SendGridSDK\DTOs\V3\Whitelabel\Domains\ByDomainId\SubuserAdd\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\AuthenticatedDomainSpf
     {
-        if (func_num_args() <= 1) {
-            return self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Domains\ByDomainId\SubuserAdd::class)->post($domain_id);
-        }
-        return self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Domains\ByDomainId\SubuserAdd::class)->post($domain_id, $payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Domains\ByDomainId\SubuserAdd::class)->post($domain_id, $body);
     }
 }

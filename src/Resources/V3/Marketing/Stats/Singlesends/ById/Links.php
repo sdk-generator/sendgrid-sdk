@@ -29,9 +29,6 @@ final class Links extends \SendGridSDK\Client
             ],
         ],
         'responseType' => '\\SendGridSDK\\DTOs\\SinglesendsLinkStatsResponse',
-        'querySerialization' => [
-            'group_by' => 'csv',
-        ],
     ];
 
     /**
@@ -41,10 +38,10 @@ final class Links extends \SendGridSDK\Client
      *
      * The stats returned list the URLs embedded in the specified Single Send and the number of clicks each one received.
      */
-    public function get(string $id, ?\SendGridSDK\GetParams\V3\Marketing\Stats\Singlesends\ById\Links $params = null): \SendGridSDK\DTOs\SinglesendsLinkStatsResponse
+    public function get(string $id, ?\SendGridSDK\Params\Query\V3\Marketing\Stats\Singlesends\ById\Links\Get $query = null): \SendGridSDK\DTOs\SinglesendsLinkStatsResponse
     {
         /** @var \SendGridSDK\DTOs\SinglesendsLinkStatsResponse $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['id' => $id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['id' => $id], query: $query);
         return $result;
     }
 }

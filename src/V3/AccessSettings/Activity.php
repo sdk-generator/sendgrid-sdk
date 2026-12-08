@@ -12,8 +12,8 @@ final class Activity extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to retrieve a list of all of the IP addresses that recently attempted to access your account either through the User Interface or the API.**
      */
-    public static function get(?\SendGridSDK\GetParams\V3\AccessSettings\Activity $params = null): \SendGridSDK\Responses\V3\AccessSettings\Activity\Get
+    public static function get(?\SendGridSDK\Params\Query\V3\AccessSettings\Activity\Get $query = null, ?\SendGridSDK\Headers\V3\AccessSettings\Activity\Get $headers = null): \SendGridSDK\Responses\V3\AccessSettings\Activity\Get
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\AccessSettings\Activity::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\AccessSettings\Activity::class)->get($query, $headers);
     }
 }

@@ -45,7 +45,7 @@ final class Emails extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\Responses\\V3\\Marketing\\Contacts\\Search\\Emails\\Post',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Marketing\\Contacts\\Search\\Emails\\Post',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Marketing\\Contacts\\Search\\Emails\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -73,10 +73,10 @@ final class Emails extends \SendGridSDK\Client
      *
      * Twilio SendGrid recommends exporting your contacts regularly as a backup to avoid issues or lost data.
      */
-    public function post(?\SendGridSDK\Requests\V3\Marketing\Contacts\Search\Emails\Post $payload = null): \SendGridSDK\Responses\V3\Marketing\Contacts\Search\Emails\Post
+    public function post(\SendGridSDK\DTOs\V3\Marketing\Contacts\Search\Emails\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\Responses\V3\Marketing\Contacts\Search\Emails\Post
     {
         /** @var \SendGridSDK\Responses\V3\Marketing\Contacts\Search\Emails\Post $result */
-        $result = func_num_args() > 0 ? $this->executeBody(self::operation(self::POST), $payload) : $this->executeArguments(self::operation(self::POST));
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

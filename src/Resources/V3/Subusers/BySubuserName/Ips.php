@@ -44,10 +44,10 @@ final class Ips extends \SendGridSDK\Client
      * * [How to request more IPs](https://sendgrid.com/docs/ui/account-and-settings/dedicated-ip-addresses/)
      * * [Setup Reverse DNS](https://sendgrid.com/docs/ui/account-and-settings/how-to-set-up-reverse-dns/)
      */
-    public function put(string $subuser_name, ?\SendGridSDK\Collections\StringCollection $payload = null): \SendGridSDK\Responses\V3\Subusers\BySubuserName\Ips\Put
+    public function put(string $subuser_name, \SendGridSDK\Collections\StringCollection|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\Responses\V3\Subusers\BySubuserName\Ips\Put
     {
         /** @var \SendGridSDK\Responses\V3\Subusers\BySubuserName\Ips\Put $result */
-        $result = func_num_args() > 1 ? $this->executeBody(self::operation(self::PUT), $payload, path: ['subuser_name' => $subuser_name]) : $this->executeArguments(self::operation(self::PUT), path: ['subuser_name' => $subuser_name]);
+        $result = $this->executeInputs(self::operation(self::PUT), path: ['subuser_name' => $subuser_name], body: $body);
         return $result;
     }
 }

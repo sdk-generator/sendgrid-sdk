@@ -22,10 +22,10 @@ final class Email extends \SendGridSDK\Client
      *
      * **This endpoint allows you to retrieve the email address currently on file for your account.**
      */
-    public function get(?\SendGridSDK\GetParams\V3\User\Email $params = null): \SendGridSDK\Responses\V3\User\Email\Get
+    public function get(?\SendGridSDK\Headers\V3\User\Email\Get $headers = null): \SendGridSDK\Responses\V3\User\Email\Get
     {
         /** @var \SendGridSDK\Responses\V3\User\Email\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), headers: $headers);
         return $result;
     }
 
@@ -39,7 +39,7 @@ final class Email extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\Responses\\V3\\User\\Email\\Put',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\User\\Email\\Put',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\User\\Email\\Put',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -51,10 +51,10 @@ final class Email extends \SendGridSDK\Client
      *
      * **This endpoint allows you to update the email address currently on file for your account.**
      */
-    public function put(?\SendGridSDK\PutParams\V3\User\Email $params = null): \SendGridSDK\Responses\V3\User\Email\Put
+    public function put(\SendGridSDK\DTOs\V3\User\Email\Put|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\User\Email\Put $headers = null): \SendGridSDK\Responses\V3\User\Email\Put
     {
         /** @var \SendGridSDK\Responses\V3\User\Email\Put $result */
-        $result = $this->executeArguments(self::operation(self::PUT), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::PUT), body: $body, headers: $headers);
         return $result;
     }
 }

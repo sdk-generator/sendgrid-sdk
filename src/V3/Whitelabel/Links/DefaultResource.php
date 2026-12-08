@@ -20,8 +20,8 @@ final class DefaultResource extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You can submit this request as one of your subusers if you include their ID in the `on-behalf-of` header in the request.
      */
-    public static function get(?\SendGridSDK\GetParams\V3\Whitelabel\Links\DefaultResource $params = null): \SendGridSDK\DTOs\Link\Branding200
+    public static function get(?\SendGridSDK\Params\Query\V3\Whitelabel\Links\DefaultResource\Get $query = null, ?\SendGridSDK\Headers\V3\Whitelabel\Links\DefaultResource\Get $headers = null): \SendGridSDK\DTOs\Link\Branding200
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Links\DefaultResource::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Links\DefaultResource::class)->get($query, $headers);
     }
 }

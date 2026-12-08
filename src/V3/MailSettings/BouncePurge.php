@@ -20,9 +20,9 @@ final class BouncePurge extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You can also manage this setting in the [Mail Settings section of the Twilio SendGrid App](https://app.sendgrid.com/settings/mail_settings). You can manage your bounces manually using the [Bounces API](https://docs.sendgrid.com/api-reference/bounces-api) or the [Bounces menu in the Twilio SendGrid App](https://app.sendgrid.com/suppressions/bounces).
      */
-    public static function get(?\SendGridSDK\GetParams\V3\MailSettings\BouncePurge $params = null): \SendGridSDK\DTOs\Mail\SettingsBouncePurge
+    public static function get(?\SendGridSDK\Headers\V3\MailSettings\BouncePurge\Get $headers = null): \SendGridSDK\DTOs\Mail\SettingsBouncePurge
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\MailSettings\BouncePurge::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\MailSettings\BouncePurge::class)->get($headers);
     }
 
     /** PATCH /v3/mail_settings/bounce_purge [operationId: UpdateBouncePurge] */
@@ -39,8 +39,8 @@ final class BouncePurge extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You can also manage this setting in the [Mail Settings section of the Twilio SendGrid App](https://app.sendgrid.com/settings/mail_settings). You can manage your bounces manually using the [Bounces API](https://docs.sendgrid.com/api-reference/bounces-api) or the [Bounces menu in the Twilio SendGrid App](https://app.sendgrid.com/suppressions/bounces).
      */
-    public static function patch(?\SendGridSDK\PatchParams\V3\MailSettings\BouncePurge $params = null): \SendGridSDK\DTOs\Mail\SettingsBouncePurge
+    public static function patch(\SendGridSDK\DTOs\Mail\SettingsBouncePurge|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\MailSettings\BouncePurge\Patch $headers = null): \SendGridSDK\DTOs\Mail\SettingsBouncePurge
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\MailSettings\BouncePurge::class)->patch($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\MailSettings\BouncePurge::class)->patch($body, $headers);
     }
 }

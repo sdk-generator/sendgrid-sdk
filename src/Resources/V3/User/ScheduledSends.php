@@ -53,10 +53,10 @@ final class ScheduledSends extends \SendGridSDK\Client
      *
      * This endpoint will return only the scheduled sends that are associated with a `batch_id`. If you have scheduled a send using the `/mail/send` endpoint and the `send_at` field but no `batch_id`, the send will be scheduled for delivery; however, it will not be returned by this endpoint. For this reason, you should assign a `batch_id` to any scheduled send you may need to pause or cancel in the future.
      */
-    public function get(?\SendGridSDK\GetParams\V3\User\ScheduledSends $params = null): \SendGridSDK\Collections\V3\User\ScheduledSends\Get\UserScheduledSendsCollection
+    public function get(?\SendGridSDK\Headers\V3\User\ScheduledSends\Get $headers = null): \SendGridSDK\Collections\V3\User\ScheduledSends\Get\UserScheduledSendsCollection
     {
         /** @var \SendGridSDK\Collections\V3\User\ScheduledSends\Get\UserScheduledSendsCollection $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), headers: $headers);
         return $result;
     }
 
@@ -102,7 +102,7 @@ final class ScheduledSends extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\DTOs\\ScheduledSendStatus',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\User\\ScheduledSends\\Post',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\User\\ScheduledSends\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -120,10 +120,10 @@ final class ScheduledSends extends \SendGridSDK\Client
      *
      * If the maximum number of cancellations/pauses are added to a send, a `400` level status code will be returned.
      */
-    public function post(?\SendGridSDK\PostParams\V3\User\ScheduledSends $params = null): \SendGridSDK\DTOs\ScheduledSendStatus
+    public function post(\SendGridSDK\DTOs\V3\User\ScheduledSends\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\User\ScheduledSends\Post $headers = null): \SendGridSDK\DTOs\ScheduledSendStatus
     {
         /** @var \SendGridSDK\DTOs\ScheduledSendStatus $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 
@@ -176,9 +176,9 @@ final class ScheduledSends extends \SendGridSDK\Client
      *
      * Scheduled sends cancelled less than 10 minutes before the scheduled time are not guaranteed to be cancelled.
      */
-    public function deleteByBatchId(string $batch_id, ?\SendGridSDK\DeleteParams\V3\User\ScheduledSends\ByBatchId $params = null): void
+    public function deleteByBatchId(string $batch_id, ?\SendGridSDK\Headers\V3\User\ScheduledSends\ByBatchId\Delete $headers = null): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_BATCH_ID), path: ['batch_id' => $batch_id], parameters: $params);
+        $this->executeInputs(self::operation(self::DELETE_BY_BATCH_ID), path: ['batch_id' => $batch_id], headers: $headers);
         return;
     }
 
@@ -227,10 +227,10 @@ final class ScheduledSends extends \SendGridSDK\Client
      *
      * **This endpoint allows you to retrieve the cancel/paused scheduled send information for a specific `batch_id`.**
      */
-    public function getByBatchId(string $batch_id, ?\SendGridSDK\GetParams\V3\User\ScheduledSends\ByBatchId $params = null): \SendGridSDK\Collections\V3\User\ScheduledSends\Get\UserScheduledSendsCollection
+    public function getByBatchId(string $batch_id, ?\SendGridSDK\Headers\V3\User\ScheduledSends\ByBatchId\Get $headers = null): \SendGridSDK\Collections\V3\User\ScheduledSends\Get\UserScheduledSendsCollection
     {
         /** @var \SendGridSDK\Collections\V3\User\ScheduledSends\Get\UserScheduledSendsCollection $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_BATCH_ID), path: ['batch_id' => $batch_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_BATCH_ID), path: ['batch_id' => $batch_id], headers: $headers);
         return $result;
     }
 
@@ -275,7 +275,7 @@ final class ScheduledSends extends \SendGridSDK\Client
             ],
         ],
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\User\\ScheduledSends\\ByBatchId\\Patch',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\User\\ScheduledSends\\ByBatchId\\Patch',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -289,9 +289,9 @@ final class ScheduledSends extends \SendGridSDK\Client
      *
      * If you have already set a `cancel` or `pause` status on a scheduled send using the "Cancel or pause a scheduled send" endpoint, you can update it's status using this endpoint. Attempting to update a status once it has been set with the "Cancel or pause a scheduled send" endpoint will result in a `400` error.
      */
-    public function patchByBatchId(string $batch_id, ?\SendGridSDK\PatchParams\V3\User\ScheduledSends\ByBatchId $params = null): void
+    public function patchByBatchId(string $batch_id, \SendGridSDK\DTOs\V3\User\ScheduledSends\ByBatchId\Patch|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\User\ScheduledSends\ByBatchId\Patch $headers = null): void
     {
-        $this->executeArguments(self::operation(self::PATCH_BY_BATCH_ID), path: ['batch_id' => $batch_id], parameters: $params);
+        $this->executeInputs(self::operation(self::PATCH_BY_BATCH_ID), path: ['batch_id' => $batch_id], body: $body, headers: $headers);
         return;
     }
 }
