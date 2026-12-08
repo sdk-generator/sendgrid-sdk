@@ -26,10 +26,10 @@ final class Click extends \SendGridSDK\Client
      *
      * Click tracking helps you understand how users are engaging with your communications. SendGrid can track up to 1000 links per email
      */
-    public function get(?\SendGridSDK\GetParams\V3\TrackingSettings\Click $params = null): \SendGridSDK\DTOs\ClickTracking
+    public function get(?\SendGridSDK\Headers\V3\TrackingSettings\Click\Get $headers = null): \SendGridSDK\DTOs\ClickTracking
     {
         /** @var \SendGridSDK\DTOs\ClickTracking $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), headers: $headers);
         return $result;
     }
 
@@ -43,7 +43,7 @@ final class Click extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\DTOs\\ClickTracking',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\TrackingSettings\\Click\\Patch',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\TrackingSettings\\Click\\Patch',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -59,10 +59,10 @@ final class Click extends \SendGridSDK\Client
      *
      * Click tracking helps you understand how users are engaging with your communications. SendGrid can track up to 1000 links per email
      */
-    public function patch(?\SendGridSDK\PatchParams\V3\TrackingSettings\Click $params = null): \SendGridSDK\DTOs\ClickTracking
+    public function patch(\SendGridSDK\DTOs\V3\TrackingSettings\Click\Patch|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\TrackingSettings\Click\Patch $headers = null): \SendGridSDK\DTOs\ClickTracking
     {
         /** @var \SendGridSDK\DTOs\ClickTracking $result */
-        $result = $this->executeArguments(self::operation(self::PATCH), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::PATCH), body: $body, headers: $headers);
         return $result;
     }
 }

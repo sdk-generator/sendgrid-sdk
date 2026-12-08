@@ -16,9 +16,9 @@ final class Singlesends extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Please note that a DELETE request is permanent, and your Single Sends will not be recoverable after deletion.
      */
-    public static function delete(?\SendGridSDK\DeleteParams\V3\Marketing\Singlesends $params = null): void
+    public static function delete(?\SendGridSDK\Params\Query\V3\Marketing\Singlesends\Delete $query = null): void
     {
-        self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Singlesends::class)->delete($params);
+        self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Singlesends::class)->delete($query);
     }
 
     /** GET /v3/marketing/singlesends [operationId: ListSingleSend] */
@@ -29,9 +29,9 @@ final class Singlesends extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Returns all of your Single Sends with condensed details about each, including the Single Sends' IDs. For more details about an individual Single Send, pass the Single Send's ID to the `/marketing/singlesends/{id}` endpoint.
      */
-    public static function get(?\SendGridSDK\GetParams\V3\Marketing\Singlesends $params = null): \SendGridSDK\Responses\V3\Marketing\Singlesends\Get
+    public static function get(?\SendGridSDK\Params\Query\V3\Marketing\Singlesends\Get $query = null): \SendGridSDK\Responses\V3\Marketing\Singlesends\Get
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Singlesends::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Singlesends::class)->get($query);
     }
 
     /** POST /v3/marketing/singlesends [operationId: CreateSingleSend] */
@@ -44,12 +44,9 @@ final class Singlesends extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * This endpoint will create a draft of the Single Send but will not send it or schedule it to be sent. Any `send_at` property value set with this endpoint will prepopulate the Single Send's send date. However, the Single Send will remain an unscheduled draft until it's updated with the [**Schedule Single Send**](https://docs.sendgrid.com/api-reference/single-sends/schedule-single-send) endpoint or SendGrid application UI.
      */
-    public static function post(?\SendGridSDK\DTOs\Singlesend\Request $payload = null): \SendGridSDK\DTOs\Singlesend\Response
+    public static function post(\SendGridSDK\DTOs\Singlesend\Request|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\Singlesend\Response
     {
-        if (func_num_args() <= 0) {
-            return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Singlesends::class)->post();
-        }
-        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Singlesends::class)->post($payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Singlesends::class)->post($body);
     }
 
     /** DELETE /v3/marketing/singlesends/{id} [operationId: DeleteSingleSend] */
@@ -90,12 +87,9 @@ final class Singlesends extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * This endpoint will update a draft of the Single Send but will not send it or schedule it to be sent. Any `send_at` property value set with this endpoint will prepopulate the Single Send's send date. However, the Single Send will remain an unscheduled draft until it's updated with the [**Schedule Single Send**](https://docs.sendgrid.com/api-reference/single-sends/schedule-single-send) endpoint or SendGrid application UI.
      */
-    public static function patchById(string $id, ?\SendGridSDK\DTOs\Singlesend\Request $payload = null): \SendGridSDK\DTOs\Singlesend\Response
+    public static function patchById(string $id, \SendGridSDK\DTOs\Singlesend\Request|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\Singlesend\Response
     {
-        if (func_num_args() <= 1) {
-            return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Singlesends::class)->patchById($id);
-        }
-        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Singlesends::class)->patchById($id, $payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Singlesends::class)->patchById($id, $body);
     }
 
     /** POST /v3/marketing/singlesends/{id} [operationId: DuplicateSingleSend] */
@@ -108,11 +102,8 @@ final class Singlesends extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * If you leave the `name` field blank, your duplicate will be assigned the name of the Single Send it was copied from with the text “Copy of ” prepended to it. The `name` field length is limited to 100 characters, so the end of the new Single Send name, including “Copy of ”, will be trimmed if the name exceeds this limit.
      */
-    public static function postById(string $id, ?\SendGridSDK\Requests\V3\Marketing\Singlesends\ById\Post $payload = null): \SendGridSDK\DTOs\Singlesend\Response
+    public static function postById(string $id, \SendGridSDK\DTOs\V3\Marketing\Singlesends\ById\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\Singlesend\Response
     {
-        if (func_num_args() <= 1) {
-            return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Singlesends::class)->postById($id);
-        }
-        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Singlesends::class)->postById($id, $payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Singlesends::class)->postById($id, $body);
     }
 }

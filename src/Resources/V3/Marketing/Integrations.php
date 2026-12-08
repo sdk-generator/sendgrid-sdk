@@ -41,9 +41,6 @@ final class Integrations extends \SendGridSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'querySerialization' => [
-            'ids' => 'multi',
-        ],
     ];
 
     /**
@@ -51,9 +48,12 @@ final class Integrations extends \SendGridSDK\Client
      *
      * This endpoint deletes Integrations.
      */
-    public function delete(\SendGridSDK\DeleteParams\V3\Marketing\Integrations $params): void
+    public function delete(?\SendGridSDK\Params\Query\V3\Marketing\Integrations\Delete $query = null): void
     {
-        $this->executeArguments(self::operation(self::DELETE), parameters: $params);
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
+        $this->executeInputs(self::operation(self::DELETE), query: $query);
         return;
     }
 
@@ -90,7 +90,7 @@ final class Integrations extends \SendGridSDK\Client
     public function get(): \SendGridSDK\Responses\V3\Marketing\Integrations\Get
     {
         /** @var \SendGridSDK\Responses\V3\Marketing\Integrations\Get $result */
-        $result = $this->executeOperation(self::operation(self::GET));
+        $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }
 
@@ -138,10 +138,10 @@ final class Integrations extends \SendGridSDK\Client
      *
      * This endpoint creates an Integration for email event forwarding. Each Integration has a maximum number of allowed Integration instances per user. For example, users can create up to 10 Segment Integrations.
      */
-    public function post(\SendGridSDK\DTOs\Integration\Input $payload): \SendGridSDK\DTOs\Integration
+    public function post(\SendGridSDK\DTOs\Integration\Input $body): \SendGridSDK\DTOs\Integration
     {
         /** @var \SendGridSDK\DTOs\Integration $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -183,7 +183,7 @@ final class Integrations extends \SendGridSDK\Client
     public function getById(string $id): \SendGridSDK\DTOs\Integration
     {
         /** @var \SendGridSDK\DTOs\Integration $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: ['id' => $id]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id]);
         return $result;
     }
 
@@ -233,10 +233,10 @@ final class Integrations extends \SendGridSDK\Client
      *
      * This endpoint updates an existing Integration.
      */
-    public function patchById(string $id, \SendGridSDK\DTOs\Integration\Patch $payload): \SendGridSDK\DTOs\Integration
+    public function patchById(string $id, \SendGridSDK\DTOs\Integration\Patch $body): \SendGridSDK\DTOs\Integration
     {
         /** @var \SendGridSDK\DTOs\Integration $result */
-        $result = $this->executeBody(self::operation(self::PATCH_BY_ID), $payload, path: ['id' => $id]);
+        $result = $this->executeInputs(self::operation(self::PATCH_BY_ID), path: ['id' => $id], body: $body);
         return $result;
     }
 }

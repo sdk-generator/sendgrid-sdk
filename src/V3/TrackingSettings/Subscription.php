@@ -14,9 +14,9 @@ final class Subscription extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Subscription tracking adds links to the bottom of your emails that allows your recipients to subscribe to, or unsubscribe from, your emails.
      */
-    public static function get(?\SendGridSDK\GetParams\V3\TrackingSettings\Subscription $params = null): \SendGridSDK\DTOs\SubscriptionTrackingSettings
+    public static function get(?\SendGridSDK\Headers\V3\TrackingSettings\Subscription\Get $headers = null): \SendGridSDK\DTOs\SubscriptionTrackingSettings
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\TrackingSettings\Subscription::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\TrackingSettings\Subscription::class)->get($headers);
     }
 
     /** PATCH /v3/tracking_settings/subscription [operationId: UpdateSubscriptionTrackingSetting] */
@@ -27,8 +27,8 @@ final class Subscription extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Subscription tracking adds links to the bottom of your emails that allows your recipients to subscribe to, or unsubscribe from, your emails.
      */
-    public static function patch(?\SendGridSDK\PatchParams\V3\TrackingSettings\Subscription $params = null): \SendGridSDK\DTOs\SubscriptionTrackingSettings
+    public static function patch(\SendGridSDK\DTOs\SubscriptionTrackingSettings|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\TrackingSettings\Subscription\Patch $headers = null): \SendGridSDK\DTOs\SubscriptionTrackingSettings
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\TrackingSettings\Subscription::class)->patch($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\TrackingSettings\Subscription::class)->patch($body, $headers);
     }
 }

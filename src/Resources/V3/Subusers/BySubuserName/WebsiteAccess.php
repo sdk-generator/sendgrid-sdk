@@ -18,7 +18,7 @@ final class WebsiteAccess extends \SendGridSDK\Client
             204,
         ],
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Subusers\\BySubuserName\\WebsiteAccess\\Patch',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Subusers\\BySubuserName\\WebsiteAccess\\Patch',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -30,9 +30,9 @@ final class WebsiteAccess extends \SendGridSDK\Client
      *
      * Enable/Disable website access for a Subuser, while still preserving email send functionality.
      */
-    public function patch(string $subuser_name, ?\SendGridSDK\Requests\V3\Subusers\BySubuserName\WebsiteAccess\Patch $payload = null): void
+    public function patch(string $subuser_name, \SendGridSDK\DTOs\V3\Subusers\BySubuserName\WebsiteAccess\Patch|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): void
     {
-        func_num_args() > 1 ? $this->executeBody(self::operation(self::PATCH), $payload, path: ['subuser_name' => $subuser_name]) : $this->executeArguments(self::operation(self::PATCH), path: ['subuser_name' => $subuser_name]);
+        $this->executeInputs(self::operation(self::PATCH), path: ['subuser_name' => $subuser_name], body: $body);
         return;
     }
 }

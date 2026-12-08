@@ -16,7 +16,7 @@ final class Email extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\Responses\\V3\\Validations\\Email\\Post',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Validations\\Email\\Post',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Validations\\Email\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -28,10 +28,10 @@ final class Email extends \SendGridSDK\Client
      *
      * **This endpoint allows you to validate an email address.**
      */
-    public function post(?\SendGridSDK\Requests\V3\Validations\Email\Post $payload = null): \SendGridSDK\Responses\V3\Validations\Email\Post
+    public function post(\SendGridSDK\DTOs\V3\Validations\Email\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\Responses\V3\Validations\Email\Post
     {
         /** @var \SendGridSDK\Responses\V3\Validations\Email\Post $result */
-        $result = func_num_args() > 0 ? $this->executeBody(self::operation(self::POST), $payload) : $this->executeArguments(self::operation(self::POST));
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

@@ -14,8 +14,8 @@ final class Stats extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You may retrieve statistics for up to 10 different subusers by including an additional _subusers_ parameter for each additional subuser.
      */
-    public static function get(\SendGridSDK\GetParams\V3\Subusers\Stats $params): \SendGridSDK\Collections\V3\Categories\Stats\Get\CategoriesStatsCollection
+    public static function get(?\SendGridSDK\Params\Query\V3\Subusers\Stats\Get $query = null): \SendGridSDK\Collections\V3\Categories\Stats\Get\CategoriesStatsCollection
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Subusers\Stats::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Subusers\Stats::class)->get($query);
     }
 }

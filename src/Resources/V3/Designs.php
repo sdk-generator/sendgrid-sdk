@@ -26,10 +26,10 @@ final class Designs extends \SendGridSDK\Client
      *
      * By default, you will receive 100 results per request; however, you can modify the number of results returned by passing an integer to the `page_size` query parameter.
      */
-    public function get(?\SendGridSDK\GetParams\V3\Designs $params = null): \SendGridSDK\Responses\V3\Designs\Get
+    public function get(?\SendGridSDK\Params\Query\V3\Designs\Get $query = null): \SendGridSDK\Responses\V3\Designs\Get
     {
         /** @var \SendGridSDK\Responses\V3\Designs\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -73,10 +73,10 @@ final class Designs extends \SendGridSDK\Client
      *
      * Because the `/designs` endpoint makes it easy to add designs, you can create a design with your preferred tooling or migrate designs you already own without relying on the Design Library UI.
      */
-    public function post(?\SendGridSDK\DTOs\Design\Input $payload = null): \SendGridSDK\DTOs\Design\Output
+    public function post(\SendGridSDK\DTOs\Design\Input|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\Design\Output
     {
         /** @var \SendGridSDK\DTOs\Design\Output $result */
-        $result = func_num_args() > 0 ? $this->executeBody(self::operation(self::POST), $payload) : $this->executeArguments(self::operation(self::POST));
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -116,7 +116,7 @@ final class Designs extends \SendGridSDK\Client
      */
     public function deleteById(string $id): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_ID), path: ['id' => $id]);
+        $this->executeInputs(self::operation(self::DELETE_BY_ID), path: ['id' => $id]);
         return;
     }
 
@@ -157,7 +157,7 @@ final class Designs extends \SendGridSDK\Client
     public function getById(string $id): \SendGridSDK\DTOs\Design\Output
     {
         /** @var \SendGridSDK\DTOs\Design\Output $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: ['id' => $id]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id]);
         return $result;
     }
 
@@ -185,7 +185,7 @@ final class Designs extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\DTOs\\Design\\Output',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Designs\\ById\\Patch',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Designs\\ById\\Patch',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -207,10 +207,10 @@ final class Designs extends \SendGridSDK\Client
      * }
      * ```
      */
-    public function patchById(string $id, ?\SendGridSDK\Requests\V3\Designs\ById\Patch $payload = null): \SendGridSDK\DTOs\Design\Output
+    public function patchById(string $id, \SendGridSDK\DTOs\V3\Designs\ById\Patch|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\Design\Output
     {
         /** @var \SendGridSDK\DTOs\Design\Output $result */
-        $result = func_num_args() > 1 ? $this->executeBody(self::operation(self::PATCH_BY_ID), $payload, path: ['id' => $id]) : $this->executeArguments(self::operation(self::PATCH_BY_ID), path: ['id' => $id]);
+        $result = $this->executeInputs(self::operation(self::PATCH_BY_ID), path: ['id' => $id], body: $body);
         return $result;
     }
 
@@ -260,10 +260,10 @@ final class Designs extends \SendGridSDK\Client
      * You can modify your duplicate’s name at the time of creation by passing an updated value to the `name` field when making the initial request.
      * More on retrieving design IDs can be found below.
      */
-    public function postById(string $id, ?\SendGridSDK\DTOs\Design\DuplicateInput $payload = null): \SendGridSDK\DTOs\Design\Output
+    public function postById(string $id, \SendGridSDK\DTOs\Design\DuplicateInput|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\Design\Output
     {
         /** @var \SendGridSDK\DTOs\Design\Output $result */
-        $result = func_num_args() > 1 ? $this->executeBody(self::operation(self::POST_BY_ID), $payload, path: ['id' => $id]) : $this->executeArguments(self::operation(self::POST_BY_ID), path: ['id' => $id]);
+        $result = $this->executeInputs(self::operation(self::POST_BY_ID), path: ['id' => $id], body: $body);
         return $result;
     }
 }

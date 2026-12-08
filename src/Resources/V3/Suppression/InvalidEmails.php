@@ -18,7 +18,7 @@ final class InvalidEmails extends \SendGridSDK\Client
             204,
         ],
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Suppression\\InvalidEmails\\Delete',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Suppression\\InvalidEmails\\Delete',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -35,9 +35,9 @@ final class InvalidEmails extends \SendGridSDK\Client
      * 1) You can delete all invalid email addresses by setting `delete_all` to true in the request body.
      * 2) You can delete some invalid email addresses by specifying certain addresses in an array in the request body.
      */
-    public function delete(?\SendGridSDK\DeleteParams\V3\Suppression\InvalidEmails $params = null): void
+    public function delete(\SendGridSDK\DTOs\V3\Suppression\InvalidEmails\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Suppression\InvalidEmails\Delete $headers = null): void
     {
-        $this->executeArguments(self::operation(self::DELETE), parameters: $params);
+        $this->executeInputs(self::operation(self::DELETE), body: $body, headers: $headers);
         return;
     }
 
@@ -59,10 +59,10 @@ final class InvalidEmails extends \SendGridSDK\Client
      *
      * You can use the `limit` query parameter to set the page size. If your list contains more items than the page size permits, you can make multiple requests. Use the `offset` query parameter to control the position in the list from which to start retrieving additional items.
      */
-    public function get(?\SendGridSDK\GetParams\V3\Suppression\InvalidEmails $params = null): \SendGridSDK\Collections\V3\Suppression\InvalidEmails\Get\SuppressionInvalidEmailsCollection
+    public function get(?\SendGridSDK\Params\Query\V3\Suppression\InvalidEmails\Get $query = null, ?\SendGridSDK\Headers\V3\Suppression\InvalidEmails\Get $headers = null): \SendGridSDK\Collections\V3\Suppression\InvalidEmails\Get\SuppressionInvalidEmailsCollection
     {
         /** @var \SendGridSDK\Collections\V3\Suppression\InvalidEmails\Get\SuppressionInvalidEmailsCollection $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 
@@ -84,9 +84,9 @@ final class InvalidEmails extends \SendGridSDK\Client
      *
      * **This endpoint allows you to remove a specific email address from the invalid email address list.**
      */
-    public function deleteByEmail(string $email, ?\SendGridSDK\DeleteParams\V3\Suppression\InvalidEmails\ByEmail $params = null): void
+    public function deleteByEmail(string $email, ?\SendGridSDK\Headers\V3\Suppression\InvalidEmails\ByEmail\Delete $headers = null): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_EMAIL), path: ['email' => $email], parameters: $params);
+        $this->executeInputs(self::operation(self::DELETE_BY_EMAIL), path: ['email' => $email], headers: $headers);
         return;
     }
 
@@ -110,10 +110,10 @@ final class InvalidEmails extends \SendGridSDK\Client
      *
      * **This endpoint allows you to retrieve a specific invalid email addresses.**
      */
-    public function getByEmail(string $email, ?\SendGridSDK\GetParams\V3\Suppression\InvalidEmails\ByEmail $params = null): \SendGridSDK\Collections\V3\Suppression\InvalidEmails\Get\SuppressionInvalidEmailsCollection
+    public function getByEmail(string $email, ?\SendGridSDK\Headers\V3\Suppression\InvalidEmails\ByEmail\Get $headers = null): \SendGridSDK\Collections\V3\Suppression\InvalidEmails\Get\SuppressionInvalidEmailsCollection
     {
         /** @var \SendGridSDK\Collections\V3\Suppression\InvalidEmails\Get\SuppressionInvalidEmailsCollection $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_EMAIL), path: ['email' => $email], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_EMAIL), path: ['email' => $email], headers: $headers);
         return $result;
     }
 }

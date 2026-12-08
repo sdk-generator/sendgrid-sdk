@@ -25,10 +25,13 @@ final class Monthly extends \SendGridSDK\Client
      * When using the `sort_by_metric` to sort your stats by a specific metric, you can not sort by the following metrics:
      * `bounce_drops`, `deferred`, `invalid_emails`, `processed`, `spam_report_drops`, `spam_reports`, or `unsubscribe_drops`.
      */
-    public function get(\SendGridSDK\GetParams\V3\Subusers\Stats\Monthly $params): \SendGridSDK\DTOs\Subuser\Stats
+    public function get(?\SendGridSDK\Params\Query\V3\Subusers\Stats\Monthly\Get $query = null): \SendGridSDK\DTOs\Subuser\Stats
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \SendGridSDK\DTOs\Subuser\Stats $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

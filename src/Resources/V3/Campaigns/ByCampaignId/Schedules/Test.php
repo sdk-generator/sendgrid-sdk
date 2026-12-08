@@ -33,7 +33,7 @@ final class Test extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\Responses\\V3\\Campaigns\\ByCampaignId\\Schedules\\Test\\Post',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Campaigns\\ByCampaignId\\Schedules\\Test\\Post',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Campaigns\\ByCampaignId\\Schedules\\Test\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -47,10 +47,10 @@ final class Test extends \SendGridSDK\Client
      *
      * To send to multiple addresses, use an array for the JSON "to" value ["one&#64;address","two&#64;address"]
      */
-    public function post(int $campaign_id, ?\SendGridSDK\PostParams\V3\Campaigns\ByCampaignId\Schedules\Test $params = null): \SendGridSDK\Responses\V3\Campaigns\ByCampaignId\Schedules\Test\Post
+    public function post(int $campaign_id, \SendGridSDK\DTOs\V3\Campaigns\ByCampaignId\Schedules\Test\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Campaigns\ByCampaignId\Schedules\Test\Post $headers = null): \SendGridSDK\Responses\V3\Campaigns\ByCampaignId\Schedules\Test\Post
     {
         /** @var \SendGridSDK\Responses\V3\Campaigns\ByCampaignId\Schedules\Test\Post $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['campaign_id' => $campaign_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['campaign_id' => $campaign_id], body: $body, headers: $headers);
         return $result;
     }
 }

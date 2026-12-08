@@ -56,7 +56,7 @@ final class Certificates extends \SendGridSDK\Client
     public function get(string $integration_id): \SendGridSDK\Collections\V3\Sso\Integrations\ByIntegrationId\Certificates\Get\ByIntegrationIdCertificatesCollection
     {
         /** @var \SendGridSDK\Collections\V3\Sso\Integrations\ByIntegrationId\Certificates\Get\ByIntegrationIdCertificatesCollection $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['integration_id' => $integration_id]);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['integration_id' => $integration_id]);
         return $result;
     }
 }

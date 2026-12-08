@@ -14,8 +14,8 @@ final class Stats extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * If you do not define any query parameters, this endpoint will return a sum for each category in groups of 10.
      */
-    public static function get(\SendGridSDK\GetParams\V3\Categories\Stats $params): \SendGridSDK\Collections\V3\Categories\Stats\Get\CategoriesStatsCollection
+    public static function get(?\SendGridSDK\Params\Query\V3\Categories\Stats\Get $query = null, ?\SendGridSDK\Headers\V3\Categories\Stats\Get $headers = null): \SendGridSDK\Collections\V3\Categories\Stats\Get\CategoriesStatsCollection
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Categories\Stats::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Categories\Stats::class)->get($query, $headers);
     }
 }

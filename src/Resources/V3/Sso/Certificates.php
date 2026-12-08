@@ -45,7 +45,7 @@ final class Certificates extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\DTOs\\Sso\\CertificateBody',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Sso\\Certificates\\Post',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Sso\\Certificates\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -57,10 +57,10 @@ final class Certificates extends \SendGridSDK\Client
      *
      * **This endpoint allows you to create an SSO certificate.**
      */
-    public function post(?\SendGridSDK\Requests\V3\Sso\Certificates\Post $payload = null): \SendGridSDK\DTOs\Sso\CertificateBody
+    public function post(\SendGridSDK\DTOs\V3\Sso\Certificates\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\Sso\CertificateBody
     {
         /** @var \SendGridSDK\DTOs\Sso\CertificateBody $result */
-        $result = func_num_args() > 0 ? $this->executeBody(self::operation(self::POST), $payload) : $this->executeArguments(self::operation(self::POST));
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -114,7 +114,7 @@ final class Certificates extends \SendGridSDK\Client
     public function deleteByCertId(string $cert_id): \SendGridSDK\DTOs\Sso\CertificateBody
     {
         /** @var \SendGridSDK\DTOs\Sso\CertificateBody $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_CERT_ID), path: ['cert_id' => $cert_id]);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_CERT_ID), path: ['cert_id' => $cert_id]);
         return $result;
     }
 
@@ -166,7 +166,7 @@ final class Certificates extends \SendGridSDK\Client
     public function getByCertId(string $cert_id): \SendGridSDK\DTOs\Sso\CertificateBody
     {
         /** @var \SendGridSDK\DTOs\Sso\CertificateBody $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_CERT_ID), path: ['cert_id' => $cert_id]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_CERT_ID), path: ['cert_id' => $cert_id]);
         return $result;
     }
 
@@ -209,7 +209,7 @@ final class Certificates extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\DTOs\\Sso\\CertificateBody',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Sso\\Certificates\\ByCertId\\Patch',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Sso\\Certificates\\ByCertId\\Patch',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -223,10 +223,10 @@ final class Certificates extends \SendGridSDK\Client
      *
      * You can retrieve a certificate's ID from the response provided by the "Get All SSO Integrations" endpoint.
      */
-    public function patchByCertId(string $cert_id, ?\SendGridSDK\Requests\V3\Sso\Certificates\ByCertId\Patch $payload = null): \SendGridSDK\DTOs\Sso\CertificateBody
+    public function patchByCertId(string $cert_id, \SendGridSDK\DTOs\V3\Sso\Certificates\ByCertId\Patch|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\Sso\CertificateBody
     {
         /** @var \SendGridSDK\DTOs\Sso\CertificateBody $result */
-        $result = func_num_args() > 1 ? $this->executeBody(self::operation(self::PATCH_BY_CERT_ID), $payload, path: ['cert_id' => $cert_id]) : $this->executeArguments(self::operation(self::PATCH_BY_CERT_ID), path: ['cert_id' => $cert_id]);
+        $result = $this->executeInputs(self::operation(self::PATCH_BY_CERT_ID), path: ['cert_id' => $cert_id], body: $body);
         return $result;
     }
 }

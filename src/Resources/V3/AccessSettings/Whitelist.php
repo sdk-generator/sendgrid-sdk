@@ -42,7 +42,7 @@ final class Whitelist extends \SendGridSDK\Client
             ],
         ],
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\AccessSettings\\Whitelist\\Delete',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\AccessSettings\\Whitelist\\Delete',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -58,9 +58,9 @@ final class Whitelist extends \SendGridSDK\Client
      *
      * It is possible to remove your own IP address, which will block access to your account. You will need to submit a [support ticket](https://sendgrid.com/docs/ui/account-and-settings/support/) if this happens. For this reason, it is important to double check that you are removing only the IPs you intend to remove when using this endpoint.
      */
-    public function delete(?\SendGridSDK\DeleteParams\V3\AccessSettings\Whitelist $params = null): void
+    public function delete(\SendGridSDK\DTOs\V3\AccessSettings\Whitelist\Delete|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\AccessSettings\Whitelist\Delete $headers = null): void
     {
-        $this->executeArguments(self::operation(self::DELETE), parameters: $params);
+        $this->executeInputs(self::operation(self::DELETE), body: $body, headers: $headers);
         return;
     }
 
@@ -106,10 +106,10 @@ final class Whitelist extends \SendGridSDK\Client
      *
      * Each IP address returned to you will have `created_at` and `updated_at` dates. Each IP will also be associated with an `id` that can be used to remove the address from your allow list.
      */
-    public function get(?\SendGridSDK\GetParams\V3\AccessSettings\Whitelist $params = null): \SendGridSDK\DTOs\Ip\AccessManagement2Xx
+    public function get(?\SendGridSDK\Headers\V3\AccessSettings\Whitelist\Get $headers = null): \SendGridSDK\DTOs\Ip\AccessManagement2Xx
     {
         /** @var \SendGridSDK\DTOs\Ip\AccessManagement2Xx $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), headers: $headers);
         return $result;
     }
 
@@ -150,7 +150,7 @@ final class Whitelist extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\DTOs\\Ip\\AccessManagement2Xx',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\AccessSettings\\Whitelist\\Post',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\AccessSettings\\Whitelist\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -164,10 +164,10 @@ final class Whitelist extends \SendGridSDK\Client
      *
      * To allow one or more IP addresses, pass them to this endpoint in an array. Once an IP address is added to your allow list, it will be assigned an `id` that can be used to remove the address. You can retrieve the ID associated with an IP using the "Retrieve a list of currently allowed IPs" endpoint.
      */
-    public function post(?\SendGridSDK\PostParams\V3\AccessSettings\Whitelist $params = null): \SendGridSDK\DTOs\Ip\AccessManagement2Xx
+    public function post(\SendGridSDK\DTOs\V3\AccessSettings\Whitelist\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\AccessSettings\Whitelist\Post $headers = null): \SendGridSDK\DTOs\Ip\AccessManagement2Xx
     {
         /** @var \SendGridSDK\DTOs\Ip\AccessManagement2Xx $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 
@@ -191,9 +191,9 @@ final class Whitelist extends \SendGridSDK\Client
      *
      * When removing a specific IP address from your list, you must include the ID in your call.  You can retrieve the IDs associated with your allowed IP addresses using the "Retrieve a list of currently allowed IPs" endpoint.
      */
-    public function deleteByRuleId(string $rule_id, ?\SendGridSDK\DeleteParams\V3\AccessSettings\Whitelist\ByRuleId $params = null): void
+    public function deleteByRuleId(string $rule_id, ?\SendGridSDK\Headers\V3\AccessSettings\Whitelist\ByRuleId\Delete $headers = null): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_RULE_ID), path: ['rule_id' => $rule_id], parameters: $params);
+        $this->executeInputs(self::operation(self::DELETE_BY_RULE_ID), path: ['rule_id' => $rule_id], headers: $headers);
         return;
     }
 
@@ -215,10 +215,10 @@ final class Whitelist extends \SendGridSDK\Client
      *
      * You must include the ID for the specific IP address you want to retrieve in your call. You can retrieve the IDs associated with your allowed IP addresses using the "Retrieve a  list of currently allowed IPs" endpoint.
      */
-    public function getByRuleId(string $rule_id, ?\SendGridSDK\GetParams\V3\AccessSettings\Whitelist\ByRuleId $params = null): \SendGridSDK\DTOs\Ip\AccessManagement2Xx
+    public function getByRuleId(string $rule_id, ?\SendGridSDK\Headers\V3\AccessSettings\Whitelist\ByRuleId\Get $headers = null): \SendGridSDK\DTOs\Ip\AccessManagement2Xx
     {
         /** @var \SendGridSDK\DTOs\Ip\AccessManagement2Xx $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_RULE_ID), path: ['rule_id' => $rule_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_RULE_ID), path: ['rule_id' => $rule_id], headers: $headers);
         return $result;
     }
 }

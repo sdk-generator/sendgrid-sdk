@@ -268,6 +268,25 @@ final class OneOfLogsEvent extends \SDKGenerator\Runtime\OneOf
             ],
         ],
     ];
+    protected const array MAP = [
+        'object' => [
+            'event' => [
+                'bounce' => 'SendGridSDK\\DTOs\\Bounce\\Event',
+                'click' => 'SendGridSDK\\DTOs\\ClickEvent',
+                'deferred' => 'SendGridSDK\\DTOs\\DeferredEvent',
+                'delivered' => 'SendGridSDK\\DTOs\\DeliveredEvent',
+                'cancel_drop' => 'SendGridSDK\\DTOs\\DroppedEvent',
+                'dropped' => 'SendGridSDK\\DTOs\\DroppedEvent',
+                'open' => 'SendGridSDK\\DTOs\\OpenEvent',
+                'processed' => 'SendGridSDK\\DTOs\\ProcessedEvent',
+                'received' => 'SendGridSDK\\DTOs\\ReceivedEvent',
+                'spamreport' => 'SendGridSDK\\DTOs\\SpamReportEvent',
+                'group_unsubscribe' => 'SendGridSDK\\DTOs\\GroupUnsubscribeEvent',
+                'group_resubscribe' => 'SendGridSDK\\DTOs\\GroupResubscribeEvent',
+                'unsubscribe' => 'SendGridSDK\\DTOs\\UnsubscribeEvent',
+            ],
+        ],
+    ];
     protected const string DISCRIMINATOR_PROPERTY = 'event';
     protected const array DISCRIMINATOR_MAPPING = [
         'BounceEvent' => 'SendGridSDK\\DTOs\\Bounce\\Event',

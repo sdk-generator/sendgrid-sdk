@@ -19,11 +19,8 @@ final class Ips extends \SendGridSDK\TwilioSendGridV3APISDK
      * * [How to request more IPs](https://sendgrid.com/docs/ui/account-and-settings/dedicated-ip-addresses/)
      * * [Setup Reverse DNS](https://sendgrid.com/docs/ui/account-and-settings/how-to-set-up-reverse-dns/)
      */
-    public static function put(string $subuser_name, ?\SendGridSDK\Collections\StringCollection $payload = null): \SendGridSDK\Responses\V3\Subusers\BySubuserName\Ips\Put
+    public static function put(string $subuser_name, \SendGridSDK\Collections\StringCollection|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\Responses\V3\Subusers\BySubuserName\Ips\Put
     {
-        if (func_num_args() <= 1) {
-            return self::client()->resource(\SendGridSDK\Resources\V3\Subusers\BySubuserName\Ips::class)->put($subuser_name);
-        }
-        return self::client()->resource(\SendGridSDK\Resources\V3\Subusers\BySubuserName\Ips::class)->put($subuser_name, $payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Subusers\BySubuserName\Ips::class)->put($subuser_name, $body);
     }
 }

@@ -62,7 +62,7 @@ final class Ips extends \SendGridSDK\Client
             ],
         ],
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Partners\\Accounts\\ByAccountID\\Ips\\Delete',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Partners\\Accounts\\ByAccountID\\Ips\\Delete',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -74,9 +74,9 @@ final class Ips extends \SendGridSDK\Client
      *
      * Removes IP(s) from the specified account.
      */
-    public function delete(string $accountID, \SendGridSDK\Requests\V3\Partners\Accounts\ByAccountID\Ips\Delete $payload): void
+    public function delete(string $accountID, \SendGridSDK\DTOs\V3\Partners\Accounts\ByAccountID\Ips\Delete $body): void
     {
-        $this->executeBody(self::operation(self::DELETE), $payload, path: ['accountID' => $accountID]);
+        $this->executeInputs(self::operation(self::DELETE), path: ['accountID' => $accountID], body: $body);
         return;
     }
 
@@ -140,10 +140,10 @@ final class Ips extends \SendGridSDK\Client
      *
      * Retrieves a paginated list of IPs associated with the specified account, ordered by most recently added IP.
      */
-    public function get(string $accountID, ?\SendGridSDK\GetParams\V3\Partners\Accounts\ByAccountID\Ips $params = null): \SendGridSDK\Responses\V3\Partners\Accounts\ByAccountID\Ips\Get
+    public function get(string $accountID, ?\SendGridSDK\Params\Query\V3\Partners\Accounts\ByAccountID\Ips\Get $query = null): \SendGridSDK\Responses\V3\Partners\Accounts\ByAccountID\Ips\Get
     {
         /** @var \SendGridSDK\Responses\V3\Partners\Accounts\ByAccountID\Ips\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['accountID' => $accountID], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['accountID' => $accountID], query: $query);
         return $result;
     }
 
@@ -204,7 +204,7 @@ final class Ips extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\Responses\\V3\\Partners\\Accounts\\ByAccountID\\Ips\\Post',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Partners\\Accounts\\ByAccountID\\Ips\\Post',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Partners\\Accounts\\ByAccountID\\Ips\\Post',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -216,10 +216,10 @@ final class Ips extends \SendGridSDK\Client
      *
      * Adds IP(s) to the specified account.
      */
-    public function post(string $accountID, \SendGridSDK\Requests\V3\Partners\Accounts\ByAccountID\Ips\Post $payload): \SendGridSDK\Responses\V3\Partners\Accounts\ByAccountID\Ips\Post
+    public function post(string $accountID, \SendGridSDK\DTOs\V3\Partners\Accounts\ByAccountID\Ips\Post $body): \SendGridSDK\Responses\V3\Partners\Accounts\ByAccountID\Ips\Post
     {
         /** @var \SendGridSDK\Responses\V3\Partners\Accounts\ByAccountID\Ips\Post $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: ['accountID' => $accountID]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['accountID' => $accountID], body: $body);
         return $result;
     }
 }

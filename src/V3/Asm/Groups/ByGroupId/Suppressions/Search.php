@@ -14,8 +14,8 @@ final class Search extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * When given a list of email addresses and a group ID, this endpoint will only return the email addresses that have been unsubscribed from the given group.
      */
-    public static function post(string $group_id, ?\SendGridSDK\PostParams\V3\Asm\Groups\ByGroupId\Suppressions\Search $params = null): \SendGridSDK\Collections\StringCollection
+    public static function post(string $group_id, \SendGridSDK\DTOs\SuppressionsRequest|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Asm\Groups\ByGroupId\Suppressions\Search\Post $headers = null): \SendGridSDK\Collections\StringCollection
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Asm\Groups\ByGroupId\Suppressions\Search::class)->post($group_id, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Asm\Groups\ByGroupId\Suppressions\Search::class)->post($group_id, $body, $headers);
     }
 }

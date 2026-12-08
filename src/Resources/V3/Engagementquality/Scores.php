@@ -61,10 +61,13 @@ final class Scores extends \SendGridSDK\Client
      * The `score` property represents a user's overall engagement quality. The `metrics` property provides additional scores for the input categories that contribute to that overall score. All scores range from `1` to `5` with a higher number representing better engagement quality.
      * See [**SendGrid Engagement Quality Overview**](https://docs.sendgrid.com/api-reference/sendgrid-engagement-quality-api/overview) for more information
      */
-    public function get(\SendGridSDK\GetParams\V3\Engagementquality\Scores $params): mixed
+    public function get(?\SendGridSDK\Params\Query\V3\Engagementquality\Scores\Get $query = null, ?\SendGridSDK\Headers\V3\Engagementquality\Scores\Get $headers = null): mixed
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var mixed $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 }

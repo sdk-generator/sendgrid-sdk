@@ -24,10 +24,13 @@ final class Sums extends \SendGridSDK\Client
      *
      * If you do not define any query parameters, this endpoint will return a sum for each category in groups of 10.
      */
-    public function get(\SendGridSDK\GetParams\V3\Categories\Stats\Sums $params): \SendGridSDK\DTOs\CategoryStats
+    public function get(?\SendGridSDK\Params\Query\V3\Categories\Stats\Sums\Get $query = null, ?\SendGridSDK\Headers\V3\Categories\Stats\Sums\Get $headers = null): \SendGridSDK\DTOs\CategoryStats
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \SendGridSDK\DTOs\CategoryStats $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 }

@@ -36,7 +36,7 @@ final class Categories extends \SendGridSDK\Client
     public function get(): \SendGridSDK\Responses\V3\Marketing\Singlesends\Categories\Get
     {
         /** @var \SendGridSDK\Responses\V3\Marketing\Singlesends\Categories\Get $result */
-        $result = $this->executeOperation(self::operation(self::GET));
+        $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }
 }

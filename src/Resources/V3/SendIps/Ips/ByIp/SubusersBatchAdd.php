@@ -35,7 +35,7 @@ final class SubusersBatchAdd extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\Responses\\V3\\SendIps\\Ips\\ByIp\\SubusersBatchAdd\\Post',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\SendIps\\Ips\\ByIp\\SubusersBatchAdd\\Post',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\SendIps\\Ips\\ByIp\\SubusersBatchAdd\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -47,10 +47,10 @@ final class SubusersBatchAdd extends \SendGridSDK\Client
      *
      * This operation appends a batch of Subusers to a specified IP address. This endpoint requires all Subuser assignments to succeed. If a Subuser assignment fails, this endpoint will return an error.
      */
-    public function post(string $ip, ?\SendGridSDK\Requests\V3\SendIps\Ips\ByIp\SubusersBatchAdd\Post $payload = null): \SendGridSDK\Responses\V3\SendIps\Ips\ByIp\SubusersBatchAdd\Post
+    public function post(string $ip, \SendGridSDK\DTOs\V3\SendIps\Ips\ByIp\SubusersBatchAdd\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\Responses\V3\SendIps\Ips\ByIp\SubusersBatchAdd\Post
     {
         /** @var \SendGridSDK\Responses\V3\SendIps\Ips\ByIp\SubusersBatchAdd\Post $result */
-        $result = func_num_args() > 1 ? $this->executeBody(self::operation(self::POST), $payload, path: ['ip' => $ip]) : $this->executeArguments(self::operation(self::POST), path: ['ip' => $ip]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['ip' => $ip], body: $body);
         return $result;
     }
 }

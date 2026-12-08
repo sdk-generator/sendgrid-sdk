@@ -16,9 +16,9 @@ final class EnforcedTls extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * If either `require_tls` or `require_valid_cert` is set to `true`, the recipient must support TLS 1.1 or higher or have a valid certificate. If these conditions are not met, Twilio SendGrid will drop the message and send a block event with “TLS required but not supported” as the description.
      */
-    public static function get(?\SendGridSDK\GetParams\V3\User\Settings\EnforcedTls $params = null): \SendGridSDK\DTOs\EnforcedTlsRequestResponse
+    public static function get(?\SendGridSDK\Headers\V3\User\Settings\EnforcedTls\Get $headers = null): \SendGridSDK\DTOs\EnforcedTlsRequestResponse
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\User\Settings\EnforcedTls::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\User\Settings\EnforcedTls::class)->get($headers);
     }
 
     /** PATCH /v3/user/settings/enforced_tls [operationId: UpdateEnforcedTlsSetting] */
@@ -29,8 +29,8 @@ final class EnforcedTls extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * To require TLS from recipients, set `require_tls` to `true`. If either `require_tls` or `require_valid_cert` is set to `true`, the recipient must support TLS 1.1 or higher or have a valid certificate. If these conditions are not met, Twilio SendGrid will drop the message and send a block event with “TLS required but not supported” as the description.
      */
-    public static function patch(?\SendGridSDK\PatchParams\V3\User\Settings\EnforcedTls $params = null): \SendGridSDK\DTOs\EnforcedTlsRequestResponse
+    public static function patch(\SendGridSDK\DTOs\EnforcedTlsRequestResponse|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\User\Settings\EnforcedTls\Patch $headers = null): \SendGridSDK\DTOs\EnforcedTlsRequestResponse
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\User\Settings\EnforcedTls::class)->patch($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\User\Settings\EnforcedTls::class)->patch($body, $headers);
     }
 }

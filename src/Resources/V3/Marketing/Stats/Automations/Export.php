@@ -24,9 +24,6 @@ final class Export extends \SendGridSDK\Client
             ],
         ],
         'responseType' => 'string',
-        'querySerialization' => [
-            'ids' => 'csv',
-        ],
     ];
 
     /**
@@ -38,10 +35,10 @@ final class Export extends \SendGridSDK\Client
      *
      * The data is returned as plain text response but in .CSV format, so your application making the call can present the information in whatever way is most appropriate, or just save the data as a .csv file.
      */
-    public function get(?\SendGridSDK\GetParams\V3\Marketing\Stats\Automations\Export $params = null): string
+    public function get(?\SendGridSDK\Params\Query\V3\Marketing\Stats\Automations\Export\Get $query = null): string
     {
         /** @var string $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

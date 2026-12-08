@@ -27,7 +27,7 @@ final class Assigned extends \SendGridSDK\Client
     public function get(): \SendGridSDK\Collections\V3\Ips\Assigned\Get\IpsAssignedCollection
     {
         /** @var \SendGridSDK\Collections\V3\Ips\Assigned\Get\IpsAssignedCollection $result */
-        $result = $this->executeOperation(self::operation(self::GET));
+        $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }
 }

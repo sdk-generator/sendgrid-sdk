@@ -41,10 +41,10 @@ final class Recipients extends \SendGridSDK\Client
      *
      * **This endpoint allows you to retrieve all of the recipients in a segment with the given ID.**
      */
-    public function get(int $segment_id, ?\SendGridSDK\GetParams\V3\Contactdb\Segments\BySegmentId\Recipients $params = null): \SendGridSDK\Responses\V3\Contactdb\Segments\BySegmentId\Recipients\Get
+    public function get(int $segment_id, ?\SendGridSDK\Params\Query\V3\Contactdb\Segments\BySegmentId\Recipients\Get $query = null, ?\SendGridSDK\Headers\V3\Contactdb\Segments\BySegmentId\Recipients\Get $headers = null): \SendGridSDK\Responses\V3\Contactdb\Segments\BySegmentId\Recipients\Get
     {
         /** @var \SendGridSDK\Responses\V3\Contactdb\Segments\BySegmentId\Recipients\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['segment_id' => $segment_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['segment_id' => $segment_id], query: $query, headers: $headers);
         return $result;
     }
 }

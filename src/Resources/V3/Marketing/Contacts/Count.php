@@ -52,7 +52,7 @@ final class Count extends \SendGridSDK\Client
     public function get(): \SendGridSDK\Responses\V3\Marketing\Contacts\Count\Get
     {
         /** @var \SendGridSDK\Responses\V3\Marketing\Contacts\Count\Get $result */
-        $result = $this->executeOperation(self::operation(self::GET));
+        $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }
 }

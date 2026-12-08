@@ -16,7 +16,7 @@ final class Ips extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\DTOs\\AuthenticatedDomainSpf',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Whitelabel\\Domains\\ById\\Ips\\Post',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Whitelabel\\Domains\\ById\\Ips\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -28,10 +28,10 @@ final class Ips extends \SendGridSDK\Client
      *
      * **This endpoint allows you to add an IP address to an authenticated domain.**
      */
-    public function post(int $id, ?\SendGridSDK\PostParams\V3\Whitelabel\Domains\ById\Ips $params = null): \SendGridSDK\DTOs\AuthenticatedDomainSpf
+    public function post(int $id, \SendGridSDK\DTOs\V3\Whitelabel\Domains\ById\Ips\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Whitelabel\Domains\ById\Ips\Post $headers = null): \SendGridSDK\DTOs\AuthenticatedDomainSpf
     {
         /** @var \SendGridSDK\DTOs\AuthenticatedDomainSpf $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['id' => $id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['id' => $id], body: $body, headers: $headers);
         return $result;
     }
 
@@ -51,10 +51,10 @@ final class Ips extends \SendGridSDK\Client
      *
      * **This endpoint allows you to remove an IP address from that domain's authentication.**
      */
-    public function deleteByIp(\SendGridSDK\PathParams\V3\Whitelabel\Domains\ById\Ips\ByIp $identifier, ?\SendGridSDK\DeleteParams\V3\Whitelabel\Domains\ById\Ips\ByIp $params = null): \SendGridSDK\DTOs\AuthenticatedDomainSpf
+    public function deleteByIp(\SendGridSDK\PathParams\V3\Whitelabel\Domains\ById\Ips\ByIp $identifier, ?\SendGridSDK\Headers\V3\Whitelabel\Domains\ById\Ips\ByIp\Delete $headers = null): \SendGridSDK\DTOs\AuthenticatedDomainSpf
     {
         /** @var \SendGridSDK\DTOs\AuthenticatedDomainSpf $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_IP), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_IP), path: $identifier, headers: $headers);
         return $result;
     }
 }

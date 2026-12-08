@@ -43,10 +43,10 @@ final class Lists extends \SendGridSDK\Client
      *
      * Each recipient can be on many lists. This endpoint gives you all of the lists that any one recipient has been added to.
      */
-    public function get(string $recipient_id, ?\SendGridSDK\GetParams\V3\Contactdb\Recipients\ByRecipientId\Lists $params = null): \SendGridSDK\Responses\V3\Contactdb\Recipients\ByRecipientId\Lists\Get
+    public function get(string $recipient_id, ?\SendGridSDK\Headers\V3\Contactdb\Recipients\ByRecipientId\Lists\Get $headers = null): \SendGridSDK\Responses\V3\Contactdb\Recipients\ByRecipientId\Lists\Get
     {
         /** @var \SendGridSDK\Responses\V3\Contactdb\Recipients\ByRecipientId\Lists\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['recipient_id' => $recipient_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['recipient_id' => $recipient_id], headers: $headers);
         return $result;
     }
 }

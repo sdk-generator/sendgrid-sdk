@@ -12,8 +12,8 @@ final class Remaining extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to update the remaining credits for a Subuser.**
      */
-    public static function patch(string $subuser_name, \SendGridSDK\Requests\V3\Subusers\BySubuserName\Credits\Remaining\Patch $payload): \SendGridSDK\DTOs\Subuser\Credits
+    public static function patch(string $subuser_name, \SendGridSDK\DTOs\V3\Subusers\BySubuserName\Credits\Remaining\Patch $body): \SendGridSDK\DTOs\Subuser\Credits
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Subusers\BySubuserName\Credits\Remaining::class)->patch($subuser_name, $payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Subusers\BySubuserName\Credits\Remaining::class)->patch($subuser_name, $body);
     }
 }

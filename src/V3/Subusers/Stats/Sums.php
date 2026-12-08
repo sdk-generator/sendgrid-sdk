@@ -12,8 +12,8 @@ final class Sums extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to retrieve the total sums of each email statistic metric for all subusers over the given date range.**
      */
-    public static function get(\SendGridSDK\GetParams\V3\Subusers\Stats\Sums $params): \SendGridSDK\DTOs\CategoryStats
+    public static function get(?\SendGridSDK\Params\Query\V3\Subusers\Stats\Sums\Get $query = null): \SendGridSDK\DTOs\CategoryStats
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Subusers\Stats\Sums::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Subusers\Stats\Sums::class)->get($query);
     }
 }

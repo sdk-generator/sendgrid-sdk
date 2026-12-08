@@ -24,10 +24,10 @@ final class Links extends \SendGridSDK\Client
      *
      * You can submit this request as one of your subusers if you include their ID in the `on-behalf-of` header in the request.
      */
-    public function get(?\SendGridSDK\GetParams\V3\Whitelabel\Links $params = null): \SendGridSDK\Collections\V3\Whitelabel\Links\Get\WhitelabelLinksCollection
+    public function get(?\SendGridSDK\Params\Query\V3\Whitelabel\Links\Get $query = null, ?\SendGridSDK\Headers\V3\Whitelabel\Links\Get $headers = null): \SendGridSDK\Collections\V3\Whitelabel\Links\Get\WhitelabelLinksCollection
     {
         /** @var \SendGridSDK\Collections\V3\Whitelabel\Links\Get\WhitelabelLinksCollection $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 
@@ -44,7 +44,7 @@ final class Links extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\DTOs\\Link\\Branding200',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Whitelabel\\Links\\Post',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Whitelabel\\Links\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -60,10 +60,10 @@ final class Links extends \SendGridSDK\Client
      *
      * You can submit this request as one of your subusers if you include their ID in the `on-behalf-of` header in the request.
      */
-    public function post(?\SendGridSDK\PostParams\V3\Whitelabel\Links $params = null): \SendGridSDK\DTOs\Link\Branding200
+    public function post(\SendGridSDK\DTOs\V3\Whitelabel\Links\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Whitelabel\Links\Post $headers = null): \SendGridSDK\DTOs\Link\Branding200
     {
         /** @var \SendGridSDK\DTOs\Link\Branding200 $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 
@@ -89,9 +89,9 @@ final class Links extends \SendGridSDK\Client
      *
      * You can submit this request as one of your subusers if you include their ID in the `on-behalf-of` header in the request.
      */
-    public function deleteById(int $id, ?\SendGridSDK\DeleteParams\V3\Whitelabel\Links\ById $params = null): void
+    public function deleteById(int $id, ?\SendGridSDK\Headers\V3\Whitelabel\Links\ById\Delete $headers = null): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_ID), path: ['id' => $id], parameters: $params);
+        $this->executeInputs(self::operation(self::DELETE_BY_ID), path: ['id' => $id], headers: $headers);
         return;
     }
 
@@ -113,10 +113,10 @@ final class Links extends \SendGridSDK\Client
      *
      * You can submit this request as one of your subusers if you include their ID in the `on-behalf-of` header in the request.
      */
-    public function getById(int $id, ?\SendGridSDK\GetParams\V3\Whitelabel\Links\ById $params = null): \SendGridSDK\DTOs\Link\Branding200
+    public function getById(int $id, ?\SendGridSDK\Headers\V3\Whitelabel\Links\ById\Get $headers = null): \SendGridSDK\DTOs\Link\Branding200
     {
         /** @var \SendGridSDK\DTOs\Link\Branding200 $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: ['id' => $id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id], headers: $headers);
         return $result;
     }
 
@@ -130,7 +130,7 @@ final class Links extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\DTOs\\Link\\Branding200',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Whitelabel\\Links\\ById\\Patch',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Whitelabel\\Links\\ById\\Patch',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -144,10 +144,10 @@ final class Links extends \SendGridSDK\Client
      *
      * You can submit this request as one of your subusers if you include their ID in the `on-behalf-of` header in the request.
      */
-    public function patchById(int $id, ?\SendGridSDK\PatchParams\V3\Whitelabel\Links\ById $params = null): \SendGridSDK\DTOs\Link\Branding200
+    public function patchById(int $id, \SendGridSDK\DTOs\V3\Whitelabel\Links\ById\Patch|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Whitelabel\Links\ById\Patch $headers = null): \SendGridSDK\DTOs\Link\Branding200
     {
         /** @var \SendGridSDK\DTOs\Link\Branding200 $result */
-        $result = $this->executeArguments(self::operation(self::PATCH_BY_ID), path: ['id' => $id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::PATCH_BY_ID), path: ['id' => $id], body: $body, headers: $headers);
         return $result;
     }
 }

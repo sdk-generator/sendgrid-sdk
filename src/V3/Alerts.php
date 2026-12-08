@@ -12,9 +12,9 @@ final class Alerts extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to retrieve all of your alerts.**
      */
-    public static function get(?\SendGridSDK\GetParams\V3\Alerts $params = null): \SendGridSDK\Collections\V3\Alerts\Get\AlertsCollection
+    public static function get(?\SendGridSDK\Headers\V3\Alerts\Get $headers = null): \SendGridSDK\Collections\V3\Alerts\Get\AlertsCollection
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Alerts::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Alerts::class)->get($headers);
     }
 
     /** POST /v3/alerts [operationId: CreateAlert] */
@@ -23,9 +23,9 @@ final class Alerts extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to create a new alert.**
      */
-    public static function post(?\SendGridSDK\PostParams\V3\Alerts $params = null): \SendGridSDK\Responses\V3\Alerts\Post
+    public static function post(\SendGridSDK\DTOs\V3\Alerts\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Alerts\Post $headers = null): \SendGridSDK\Responses\V3\Alerts\Post
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Alerts::class)->post($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Alerts::class)->post($body, $headers);
     }
 
     /** DELETE /v3/alerts/{alert_id} [operationId: DeleteAlert] */
@@ -34,9 +34,9 @@ final class Alerts extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to delete an alert.**
      */
-    public static function deleteByAlertId(int $alert_id, ?\SendGridSDK\DeleteParams\V3\Alerts\ByAlertId $params = null): void
+    public static function deleteByAlertId(int $alert_id, ?\SendGridSDK\Headers\V3\Alerts\ByAlertId\Delete $headers = null): void
     {
-        self::client()->resource(\SendGridSDK\Resources\V3\Alerts::class)->deleteByAlertId($alert_id, $params);
+        self::client()->resource(\SendGridSDK\Resources\V3\Alerts::class)->deleteByAlertId($alert_id, $headers);
     }
 
     /** GET /v3/alerts/{alert_id} [operationId: GetAlert] */
@@ -45,9 +45,9 @@ final class Alerts extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to retrieve a specific alert.**
      */
-    public static function getByAlertId(int $alert_id, ?\SendGridSDK\GetParams\V3\Alerts\ByAlertId $params = null): \SendGridSDK\Responses\V3\Alerts\ByAlertId\Get
+    public static function getByAlertId(int $alert_id, ?\SendGridSDK\Headers\V3\Alerts\ByAlertId\Get $headers = null): \SendGridSDK\Responses\V3\Alerts\ByAlertId\Get
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Alerts::class)->getByAlertId($alert_id, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Alerts::class)->getByAlertId($alert_id, $headers);
     }
 
     /** PATCH /v3/alerts/{alert_id} [operationId: UpdateAlert] */
@@ -56,8 +56,8 @@ final class Alerts extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to update an alert.**
      */
-    public static function patchByAlertId(int $alert_id, ?\SendGridSDK\PatchParams\V3\Alerts\ByAlertId $params = null): \SendGridSDK\Responses\V3\Alerts\ByAlertId\Patch
+    public static function patchByAlertId(int $alert_id, \SendGridSDK\DTOs\V3\Alerts\ByAlertId\Patch|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Alerts\ByAlertId\Patch $headers = null): \SendGridSDK\Responses\V3\Alerts\ByAlertId\Patch
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Alerts::class)->patchByAlertId($alert_id, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Alerts::class)->patchByAlertId($alert_id, $body, $headers);
     }
 }

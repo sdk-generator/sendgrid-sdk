@@ -57,10 +57,10 @@ final class AddressWhitelist extends \SendGridSDK\Client
      *
      * For example, if you own the domain `example.com`, and one or more of your recipients use `email&#64;example.com` addresses, placing `example.com` in the address whitelist setting instructs Twilio SendGrid to ignore all bounces, blocks, and unsubscribes logged for that domain. In other words, all bounces, blocks, and unsubscribes will still be sent to `example.com` as if they were sent under normal sending conditions.
      */
-    public function get(?\SendGridSDK\GetParams\V3\MailSettings\AddressWhitelist $params = null): \SendGridSDK\DTOs\Mail\SettingsAddressWhitelabel200
+    public function get(?\SendGridSDK\Headers\V3\MailSettings\AddressWhitelist\Get $headers = null): \SendGridSDK\DTOs\Mail\SettingsAddressWhitelabel200
     {
         /** @var \SendGridSDK\DTOs\Mail\SettingsAddressWhitelabel200 $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), headers: $headers);
         return $result;
     }
 
@@ -103,7 +103,7 @@ final class AddressWhitelist extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\DTOs\\Mail\\SettingsAddressWhitelabel200',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\MailSettings\\AddressWhitelist\\Patch',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\MailSettings\\AddressWhitelist\\Patch',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -127,10 +127,10 @@ final class AddressWhitelist extends \SendGridSDK\Client
      *
      * For example, if you own the domain `example.com`, and one or more of your recipients use `email&#64;example.com` addresses, placing `example.com` in the address whitelist setting instructs Twilio SendGrid to ignore all bounces, blocks, and unsubscribes logged for that domain. In other words, all bounces, blocks, and unsubscribes will still be sent to `example.com` as if they were sent under normal sending conditions.
      */
-    public function patch(?\SendGridSDK\PatchParams\V3\MailSettings\AddressWhitelist $params = null): \SendGridSDK\DTOs\Mail\SettingsAddressWhitelabel200
+    public function patch(\SendGridSDK\DTOs\V3\MailSettings\AddressWhitelist\Patch|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\MailSettings\AddressWhitelist\Patch $headers = null): \SendGridSDK\DTOs\Mail\SettingsAddressWhitelabel200
     {
         /** @var \SendGridSDK\DTOs\Mail\SettingsAddressWhitelabel200 $result */
-        $result = $this->executeArguments(self::operation(self::PATCH), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::PATCH), body: $body, headers: $headers);
         return $result;
     }
 }

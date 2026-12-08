@@ -41,10 +41,13 @@ final class Contacts extends \SendGridSDK\Client
      *
      * The contacts will not be deleted. Only their list membership will be changed.
      */
-    public function delete(string $id, \SendGridSDK\DeleteParams\V3\Marketing\Lists\ById\Contacts $params): \SendGridSDK\Responses\V3\Marketing\Lists\ById\Contacts\Delete
+    public function delete(string $id, ?\SendGridSDK\Params\Query\V3\Marketing\Lists\ById\Contacts\Delete $query = null): \SendGridSDK\Responses\V3\Marketing\Lists\ById\Contacts\Delete
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \SendGridSDK\Responses\V3\Marketing\Lists\ById\Contacts\Delete $result */
-        $result = $this->executeArguments(self::operation(self::DELETE), path: ['id' => $id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE), path: ['id' => $id], query: $query);
         return $result;
     }
 }

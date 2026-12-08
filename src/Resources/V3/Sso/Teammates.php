@@ -74,10 +74,10 @@ final class Teammates extends \SendGridSDK\Client
      *
      * When assigning Subuser access to a Teammate, you may set the `has_restricted_subuser_access` property to `true` to constrain the Teammate so that they can operate only on behalf of the Subusers to which they are assigned. You may further set the level of access the Teammate has to each Subuser with the `subuser_access` property.
      */
-    public function post(?\SendGridSDK\DTOs\Post\SsoTeammates\Request $payload = null): \SendGridSDK\DTOs\Post\SsoTeammates201
+    public function post(\SendGridSDK\DTOs\Post\SsoTeammates\Request|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\Post\SsoTeammates201
     {
         /** @var \SendGridSDK\DTOs\Post\SsoTeammates201 $result */
-        $result = func_num_args() > 0 ? $this->executeBody(self::operation(self::POST), $payload) : $this->executeArguments(self::operation(self::POST));
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -146,10 +146,10 @@ final class Teammates extends \SendGridSDK\Client
      *
      * When assigning Subuser access to a Teammate, you may set the `has_restricted_subuser_access` property to `true` to constrain the Teammate so that they can operate only on behalf of the Subusers to which they are assigned. You may further set the level of access the Teammate has to each Subuser with the `subuser_access` property.
      */
-    public function patchByUsername(string $username, ?\SendGridSDK\DTOs\Sso\TeammatesBaseRequestProps $payload = null): \SendGridSDK\DTOs\PatchSsoTeammates200
+    public function patchByUsername(string $username, \SendGridSDK\DTOs\Sso\TeammatesBaseRequestProps|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\PatchSsoTeammates200
     {
         /** @var \SendGridSDK\DTOs\PatchSsoTeammates200 $result */
-        $result = func_num_args() > 1 ? $this->executeBody(self::operation(self::PATCH_BY_USERNAME), $payload, path: ['username' => $username]) : $this->executeArguments(self::operation(self::PATCH_BY_USERNAME), path: ['username' => $username]);
+        $result = $this->executeInputs(self::operation(self::PATCH_BY_USERNAME), path: ['username' => $username], body: $body);
         return $result;
     }
 }

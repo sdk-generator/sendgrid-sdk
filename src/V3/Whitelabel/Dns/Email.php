@@ -20,12 +20,8 @@ final class Email extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You can retrieve all your domain IDs from the returned `id` fields for each domain using the "List all authenticated domains" endpoint. You can retrieve all of your link IDs using the "Retrieve all branded links" endpoint.
      */
-    public static function post(?\SendGridSDK\Requests\V3\Whitelabel\Dns\Email\Post $payload = null): void
+    public static function post(\SendGridSDK\DTOs\V3\Whitelabel\Dns\Email\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): void
     {
-        if (func_num_args() <= 0) {
-            self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Dns\Email::class)->post();
-            return;
-        }
-        self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Dns\Email::class)->post($payload);
+        self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Dns\Email::class)->post($body);
     }
 }

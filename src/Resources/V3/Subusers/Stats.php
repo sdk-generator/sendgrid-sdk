@@ -24,10 +24,13 @@ final class Stats extends \SendGridSDK\Client
      *
      * You may retrieve statistics for up to 10 different subusers by including an additional _subusers_ parameter for each additional subuser.
      */
-    public function get(\SendGridSDK\GetParams\V3\Subusers\Stats $params): \SendGridSDK\Collections\V3\Categories\Stats\Get\CategoriesStatsCollection
+    public function get(?\SendGridSDK\Params\Query\V3\Subusers\Stats\Get $query = null): \SendGridSDK\Collections\V3\Categories\Stats\Get\CategoriesStatsCollection
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \SendGridSDK\Collections\V3\Categories\Stats\Get\CategoriesStatsCollection $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

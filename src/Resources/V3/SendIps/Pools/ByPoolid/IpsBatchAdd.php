@@ -35,7 +35,7 @@ final class IpsBatchAdd extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\Responses\\V3\\SendIps\\Pools\\ByPoolid\\IpsBatchAdd\\Post',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\SendIps\\Pools\\ByPoolid\\IpsBatchAdd\\Post',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\SendIps\\Pools\\ByPoolid\\IpsBatchAdd\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -47,10 +47,10 @@ final class IpsBatchAdd extends \SendGridSDK\Client
      *
      * This operation appends a batch of IPs to an IP Pool. This operation requires all IP assignments to succeed. If any IP assignments fail, this endpoint will return an error.
      */
-    public function post(string $poolid, ?\SendGridSDK\Requests\V3\SendIps\Pools\ByPoolid\IpsBatchAdd\Post $payload = null): \SendGridSDK\Responses\V3\SendIps\Pools\ByPoolid\IpsBatchAdd\Post
+    public function post(string $poolid, \SendGridSDK\DTOs\V3\SendIps\Pools\ByPoolid\IpsBatchAdd\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\Responses\V3\SendIps\Pools\ByPoolid\IpsBatchAdd\Post
     {
         /** @var \SendGridSDK\Responses\V3\SendIps\Pools\ByPoolid\IpsBatchAdd\Post $result */
-        $result = func_num_args() > 1 ? $this->executeBody(self::operation(self::POST), $payload, path: ['poolid' => $poolid]) : $this->executeArguments(self::operation(self::POST), path: ['poolid' => $poolid]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['poolid' => $poolid], body: $body);
         return $result;
     }
 }

@@ -26,10 +26,13 @@ final class Stats extends \SendGridSDK\Client
      *
      * Advanced Stats provide a more in-depth view of your email statistics and the actions taken by your recipients. You can segment these statistics by geographic location, device type, client type, browser, and mailbox provider. For more information about statistics, please see our [Statistics Overview](https://sendgrid.com/docs/ui/analytics-and-reporting/stats-overview/).
      */
-    public function get(\SendGridSDK\GetParams\V3\MailboxProviders\Stats $params): \SendGridSDK\Collections\V3\MailboxProviders\Stats\Get\MailboxProvidersStatsCollection
+    public function get(?\SendGridSDK\Params\Query\V3\MailboxProviders\Stats\Get $query = null, ?\SendGridSDK\Headers\V3\MailboxProviders\Stats\Get $headers = null): \SendGridSDK\Collections\V3\MailboxProviders\Stats\Get\MailboxProvidersStatsCollection
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \SendGridSDK\Collections\V3\MailboxProviders\Stats\Get\MailboxProvidersStatsCollection $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 }

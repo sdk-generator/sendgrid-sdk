@@ -16,9 +16,9 @@ final class Click extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Click tracking helps you understand how users are engaging with your communications. SendGrid can track up to 1000 links per email
      */
-    public static function get(?\SendGridSDK\GetParams\V3\TrackingSettings\Click $params = null): \SendGridSDK\DTOs\ClickTracking
+    public static function get(?\SendGridSDK\Headers\V3\TrackingSettings\Click\Get $headers = null): \SendGridSDK\DTOs\ClickTracking
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\TrackingSettings\Click::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\TrackingSettings\Click::class)->get($headers);
     }
 
     /** PATCH /v3/tracking_settings/click [operationId: UpdateClickTrackingSetting] */
@@ -31,8 +31,8 @@ final class Click extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Click tracking helps you understand how users are engaging with your communications. SendGrid can track up to 1000 links per email
      */
-    public static function patch(?\SendGridSDK\PatchParams\V3\TrackingSettings\Click $params = null): \SendGridSDK\DTOs\ClickTracking
+    public static function patch(\SendGridSDK\DTOs\V3\TrackingSettings\Click\Patch|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\TrackingSettings\Click\Patch $headers = null): \SendGridSDK\DTOs\ClickTracking
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\TrackingSettings\Click::class)->patch($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\TrackingSettings\Click::class)->patch($body, $headers);
     }
 }

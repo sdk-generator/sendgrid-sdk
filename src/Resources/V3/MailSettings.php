@@ -55,10 +55,10 @@ final class MailSettings extends \SendGridSDK\Client
      *
      * You can use the `limit` query parameter to set the page size. If your list contains more items than the page size permits, you can make multiple requests. Use the `offset` query parameter to control the position in the list from which to start retrieving additional items.
      */
-    public function get(?\SendGridSDK\GetParams\V3\MailSettings $params = null): \SendGridSDK\Responses\V3\MailSettings\Get
+    public function get(?\SendGridSDK\Params\Query\V3\MailSettings\Get $query = null, ?\SendGridSDK\Headers\V3\MailSettings\Get $headers = null): \SendGridSDK\Responses\V3\MailSettings\Get
     {
         /** @var \SendGridSDK\Responses\V3\MailSettings\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 }

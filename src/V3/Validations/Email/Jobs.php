@@ -28,12 +28,9 @@ final class Jobs extends \SendGridSDK\TwilioSendGridV3APISDK
      * Once you have an `upload_uri` and the `upload_headers`, you're ready to upload your email address list for verification. For the expected format of the email address list and a sample upload request, see the [Bulk Email Address Validation Overview page](https://www.twilio.com/docs/sendgrid/ui/managing-contacts/email-address-validation/bulk-email-address-validation-overview).
      *
      */
-    public static function put(?\SendGridSDK\Requests\V3\Validations\Email\Jobs\Put $payload = null): \SendGridSDK\DTOs\PutValidationsEmailJobs200Response
+    public static function put(\SendGridSDK\DTOs\V3\Validations\Email\Jobs\Put|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\PutValidationsEmailJobs200Response
     {
-        if (func_num_args() <= 0) {
-            return self::client()->resource(\SendGridSDK\Resources\V3\Validations\Email\Jobs::class)->put();
-        }
-        return self::client()->resource(\SendGridSDK\Resources\V3\Validations\Email\Jobs::class)->put($payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Validations\Email\Jobs::class)->put($body);
     }
 
     /** GET /v3/validations/email/jobs/{job_id} [operationId: GetEmailJobForVerification] */

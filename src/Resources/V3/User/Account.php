@@ -24,10 +24,10 @@ final class Account extends \SendGridSDK\Client
      *
      * Your user's account information includes the user's account type and reputation.
      */
-    public function get(?\SendGridSDK\GetParams\V3\User\Account $params = null): \SendGridSDK\Responses\V3\User\Account\Get
+    public function get(?\SendGridSDK\Headers\V3\User\Account\Get $headers = null): \SendGridSDK\Responses\V3\User\Account\Get
     {
         /** @var \SendGridSDK\Responses\V3\User\Account\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), headers: $headers);
         return $result;
     }
 }

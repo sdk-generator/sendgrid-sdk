@@ -30,10 +30,10 @@ final class Search extends \SendGridSDK\Client
      *
      * When given a list of email addresses and a group ID, this endpoint will only return the email addresses that have been unsubscribed from the given group.
      */
-    public function post(string $group_id, ?\SendGridSDK\PostParams\V3\Asm\Groups\ByGroupId\Suppressions\Search $params = null): \SendGridSDK\Collections\StringCollection
+    public function post(string $group_id, \SendGridSDK\DTOs\SuppressionsRequest|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Asm\Groups\ByGroupId\Suppressions\Search\Post $headers = null): \SendGridSDK\Collections\StringCollection
     {
         /** @var \SendGridSDK\Collections\StringCollection $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['group_id' => $group_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['group_id' => $group_id], body: $body, headers: $headers);
         return $result;
     }
 }

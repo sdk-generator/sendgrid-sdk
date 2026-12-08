@@ -23,12 +23,9 @@ final class Warmup extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to put an IP address into warmup mode.**
      */
-    public static function post(?\SendGridSDK\Requests\V3\Ips\Warmup\Post $payload = null): \SendGridSDK\Collections\V3\Ips\Warmup\Post\IpsWarmupCollection
+    public static function post(\SendGridSDK\DTOs\V3\Ips\Warmup\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\Collections\V3\Ips\Warmup\Post\IpsWarmupCollection
     {
-        if (func_num_args() <= 0) {
-            return self::client()->resource(\SendGridSDK\Resources\V3\Ips\Warmup::class)->post();
-        }
-        return self::client()->resource(\SendGridSDK\Resources\V3\Ips\Warmup::class)->post($payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Ips\Warmup::class)->post($body);
     }
 
     /** DELETE /v3/ips/warmup/{ip_address} [operationId: StopIpWarmUp] */

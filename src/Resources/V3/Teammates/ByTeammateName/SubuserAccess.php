@@ -48,10 +48,10 @@ final class SubuserAccess extends \SendGridSDK\Client
      *
      * This operation will return the Subusers available to a Teammate, including the scopes available. If the Teammate is an administrator, all Subusers will be returned.
      */
-    public function get(string $teammate_name, ?\SendGridSDK\GetParams\V3\Teammates\ByTeammateName\SubuserAccess $params = null): \SendGridSDK\Responses\V3\Teammates\ByTeammateName\SubuserAccess\Get
+    public function get(string $teammate_name, ?\SendGridSDK\Params\Query\V3\Teammates\ByTeammateName\SubuserAccess\Get $query = null): \SendGridSDK\Responses\V3\Teammates\ByTeammateName\SubuserAccess\Get
     {
         /** @var \SendGridSDK\Responses\V3\Teammates\ByTeammateName\SubuserAccess\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['teammate_name' => $teammate_name], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['teammate_name' => $teammate_name], query: $query);
         return $result;
     }
 }

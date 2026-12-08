@@ -31,10 +31,10 @@ final class Versions extends \SendGridSDK\Client
      *
      * **This endpoint allows you to create a new version of a template.**
      */
-    public function post(string $template_id, ?\SendGridSDK\PostParams\V3\Templates\ByTemplateId\Versions $params = null): \SendGridSDK\DTOs\TransactionalTemplate\VersionOutput
+    public function post(string $template_id, \SendGridSDK\DTOs\TransactionalTemplate\VersionCreate|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Templates\ByTemplateId\Versions\Post $headers = null): \SendGridSDK\DTOs\TransactionalTemplate\VersionOutput
     {
         /** @var \SendGridSDK\DTOs\TransactionalTemplate\VersionOutput $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['template_id' => $template_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['template_id' => $template_id], body: $body, headers: $headers);
         return $result;
     }
 
@@ -56,9 +56,9 @@ final class Versions extends \SendGridSDK\Client
      *
      * **This endpoint allows you to delete a transactional template version.**
      */
-    public function deleteByVersionId(\SendGridSDK\PathParams\V3\Templates\ByTemplateId\Versions\ByVersionId $identifier, ?\SendGridSDK\DeleteParams\V3\Templates\ByTemplateId\Versions\ByVersionId $params = null): void
+    public function deleteByVersionId(\SendGridSDK\PathParams\V3\Templates\ByTemplateId\Versions\ByVersionId $identifier, ?\SendGridSDK\Headers\V3\Templates\ByTemplateId\Versions\ByVersionId\Delete $headers = null): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_VERSION_ID), path: $identifier, parameters: $params);
+        $this->executeInputs(self::operation(self::DELETE_BY_VERSION_ID), path: $identifier, headers: $headers);
         return;
     }
 
@@ -78,10 +78,10 @@ final class Versions extends \SendGridSDK\Client
      *
      * **This endpoint allows you to retrieve a specific version of a template.**
      */
-    public function getByVersionId(\SendGridSDK\PathParams\V3\Templates\ByTemplateId\Versions\ByVersionId $identifier, ?\SendGridSDK\GetParams\V3\Templates\ByTemplateId\Versions\ByVersionId $params = null): \SendGridSDK\DTOs\TransactionalTemplate\VersionOutput
+    public function getByVersionId(\SendGridSDK\PathParams\V3\Templates\ByTemplateId\Versions\ByVersionId $identifier, ?\SendGridSDK\Headers\V3\Templates\ByTemplateId\Versions\ByVersionId\Get $headers = null): \SendGridSDK\DTOs\TransactionalTemplate\VersionOutput
     {
         /** @var \SendGridSDK\DTOs\TransactionalTemplate\VersionOutput $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_VERSION_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_VERSION_ID), path: $identifier, headers: $headers);
         return $result;
     }
 
@@ -107,10 +107,10 @@ final class Versions extends \SendGridSDK\Client
      *
      * **This endpoint allows you to edit the content of your template version.**
      */
-    public function patchByVersionId(\SendGridSDK\PathParams\V3\Templates\ByTemplateId\Versions\ByVersionId $identifier, ?\SendGridSDK\PatchParams\V3\Templates\ByTemplateId\Versions\ByVersionId $params = null): \SendGridSDK\DTOs\TransactionalTemplate\VersionOutput
+    public function patchByVersionId(\SendGridSDK\PathParams\V3\Templates\ByTemplateId\Versions\ByVersionId $identifier, \SendGridSDK\DTOs\TransactionalTemplate\VersionCreate|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Templates\ByTemplateId\Versions\ByVersionId\Patch $headers = null): \SendGridSDK\DTOs\TransactionalTemplate\VersionOutput
     {
         /** @var \SendGridSDK\DTOs\TransactionalTemplate\VersionOutput $result */
-        $result = $this->executeArguments(self::operation(self::PATCH_BY_VERSION_ID), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::PATCH_BY_VERSION_ID), path: $identifier, body: $body, headers: $headers);
         return $result;
     }
 }

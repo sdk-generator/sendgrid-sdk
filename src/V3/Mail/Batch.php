@@ -22,9 +22,9 @@ final class Batch extends \SendGridSDK\TwilioSendGridV3APISDK
      * A batch ID that's associated with a mail send can be used to access and modify the associated send. For example, you can pause or cancel a send using its batch ID. See the [Scheduled Sends API](https://www.twilio.com/docs/sendgrid/api-reference/cancel-scheduled-sends) for more information about pausing and cancelling a mail send.
      *
      */
-    public static function post(?\SendGridSDK\PostParams\V3\Mail\Batch $params = null): \SendGridSDK\DTOs\Mail\Batch\Response
+    public static function post(?\SendGridSDK\Headers\V3\Mail\Batch\Post $headers = null): \SendGridSDK\DTOs\Mail\Batch\Response
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Mail\Batch::class)->post($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Mail\Batch::class)->post($headers);
     }
 
     /** GET /v3/mail/batch/{batch_id} [operationId: GetMailBatch] */
@@ -37,8 +37,8 @@ final class Batch extends \SendGridSDK\TwilioSendGridV3APISDK
      * If you provide an invalid batch ID, you will receive a `400` level status code and an error message.
      * A batch ID does not need to be assigned to a send to be considered valid. A successful response means only that the batch ID has been created, but it does not indicate that the ID has been assigned to a send.
      */
-    public static function getByBatchId(string $batch_id, ?\SendGridSDK\GetParams\V3\Mail\Batch\ByBatchId $params = null): \SendGridSDK\DTOs\Mail\Batch\Response
+    public static function getByBatchId(string $batch_id, ?\SendGridSDK\Headers\V3\Mail\Batch\ByBatchId\Get $headers = null): \SendGridSDK\DTOs\Mail\Batch\Response
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Mail\Batch::class)->getByBatchId($batch_id, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Mail\Batch::class)->getByBatchId($batch_id, $headers);
     }
 }

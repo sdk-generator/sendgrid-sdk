@@ -31,10 +31,10 @@ final class Count extends \SendGridSDK\Client
      *
      * **This endpoint allows you to retrieve the total number of Marketing Campaigns recipients.**
      */
-    public function get(?\SendGridSDK\GetParams\V3\Contactdb\Recipients\Count $params = null): \SendGridSDK\DTOs\Contactdb\RecipientCount200
+    public function get(?\SendGridSDK\Headers\V3\Contactdb\Recipients\Count\Get $headers = null): \SendGridSDK\DTOs\Contactdb\RecipientCount200
     {
         /** @var \SendGridSDK\DTOs\Contactdb\RecipientCount200 $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), headers: $headers);
         return $result;
     }
 }

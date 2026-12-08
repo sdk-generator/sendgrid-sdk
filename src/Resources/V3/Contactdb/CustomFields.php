@@ -31,10 +31,10 @@ final class CustomFields extends \SendGridSDK\Client
      *
      * **This endpoint allows you to retrieve all custom fields.**
      */
-    public function get(?\SendGridSDK\GetParams\V3\Contactdb\CustomFields $params = null): \SendGridSDK\Responses\V3\Contactdb\CustomFields\Get
+    public function get(?\SendGridSDK\Headers\V3\Contactdb\CustomFields\Get $headers = null): \SendGridSDK\Responses\V3\Contactdb\CustomFields\Get
     {
         /** @var \SendGridSDK\Responses\V3\Contactdb\CustomFields\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), headers: $headers);
         return $result;
     }
 
@@ -60,7 +60,7 @@ final class CustomFields extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\DTOs\\Contactdb\\CustomFieldId2Xx',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Contactdb\\CustomFields\\Post',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Contactdb\\CustomFields\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -74,10 +74,10 @@ final class CustomFields extends \SendGridSDK\Client
      *
      * **You can create up to 120 custom fields.**
      */
-    public function post(?\SendGridSDK\PostParams\V3\Contactdb\CustomFields $params = null): \SendGridSDK\DTOs\Contactdb\CustomFieldId2Xx
+    public function post(\SendGridSDK\DTOs\V3\Contactdb\CustomFields\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Contactdb\CustomFields\Post $headers = null): \SendGridSDK\DTOs\Contactdb\CustomFieldId2Xx
     {
         /** @var \SendGridSDK\DTOs\Contactdb\CustomFieldId2Xx $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 
@@ -119,10 +119,10 @@ final class CustomFields extends \SendGridSDK\Client
      *
      * **This endpoint allows you to delete a custom field by ID.**
      */
-    public function deleteByCustomFieldId(int $custom_field_id, ?\SendGridSDK\DeleteParams\V3\Contactdb\CustomFields\ByCustomFieldId $params = null): \SendGridSDK\DTOs\LmcContactdb\Error\Response
+    public function deleteByCustomFieldId(int $custom_field_id, ?\SendGridSDK\Headers\V3\Contactdb\CustomFields\ByCustomFieldId\Delete $headers = null): \SendGridSDK\DTOs\LmcContactdb\Error\Response
     {
         /** @var \SendGridSDK\DTOs\LmcContactdb\Error\Response $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_CUSTOM_FIELD_ID), path: ['custom_field_id' => $custom_field_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_CUSTOM_FIELD_ID), path: ['custom_field_id' => $custom_field_id], headers: $headers);
         return $result;
     }
 
@@ -161,10 +161,10 @@ final class CustomFields extends \SendGridSDK\Client
      *
      * **This endpoint allows you to retrieve a custom field by ID.**
      */
-    public function getByCustomFieldId(int $custom_field_id, ?\SendGridSDK\GetParams\V3\Contactdb\CustomFields\ByCustomFieldId $params = null): \SendGridSDK\DTOs\Contactdb\CustomFieldId2Xx
+    public function getByCustomFieldId(int $custom_field_id, ?\SendGridSDK\Headers\V3\Contactdb\CustomFields\ByCustomFieldId\Get $headers = null): \SendGridSDK\DTOs\Contactdb\CustomFieldId2Xx
     {
         /** @var \SendGridSDK\DTOs\Contactdb\CustomFieldId2Xx $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_CUSTOM_FIELD_ID), path: ['custom_field_id' => $custom_field_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_CUSTOM_FIELD_ID), path: ['custom_field_id' => $custom_field_id], headers: $headers);
         return $result;
     }
 }

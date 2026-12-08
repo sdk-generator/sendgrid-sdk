@@ -21,9 +21,9 @@ final class Search extends \SendGridSDK\TwilioSendGridV3APISDK
      * Mon, 02 Feb 2015 00:06:40 GMT, but internally the system will search from Mon, 02 Feb 2015 00:00:00 GMT through
      * Mon, 02 Feb 2015 23:59:59 GMT.
      */
-    public static function get(?\SendGridSDK\GetParams\V3\Contactdb\Recipients\Search $params = null): \SendGridSDK\Responses\V3\Contactdb\Recipients\Search\Get
+    public static function get(?\SendGridSDK\Params\Query\V3\Contactdb\Recipients\Search\Get $query = null, ?\SendGridSDK\Headers\V3\Contactdb\Recipients\Search\Get $headers = null): \SendGridSDK\Responses\V3\Contactdb\Recipients\Search\Get
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Contactdb\Recipients\Search::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Contactdb\Recipients\Search::class)->get($query, $headers);
     }
 
     /** POST /v3/contactdb/recipients/search [operationId: SearchRecipient] */
@@ -55,11 +55,8 @@ final class Search extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * The first condition in the conditions list must have an empty `"and_or"`, and subsequent conditions must all specify an `"and_or"`.
      */
-    public static function post(?\SendGridSDK\Requests\V3\Contactdb\Recipients\Search\Post $payload = null): \SendGridSDK\Responses\V3\Contactdb\Recipients\Search\Post
+    public static function post(\SendGridSDK\DTOs\V3\Contactdb\Recipients\Search\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\Responses\V3\Contactdb\Recipients\Search\Post
     {
-        if (func_num_args() <= 0) {
-            return self::client()->resource(\SendGridSDK\Resources\V3\Contactdb\Recipients\Search::class)->post();
-        }
-        return self::client()->resource(\SendGridSDK\Resources\V3\Contactdb\Recipients\Search::class)->post($payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Contactdb\Recipients\Search::class)->post($body);
     }
 }

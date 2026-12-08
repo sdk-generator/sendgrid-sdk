@@ -34,9 +34,6 @@ final class Resource20 extends \SendGridSDK\Client
             ],
         ],
         'responseType' => '\\SendGridSDK\\DTOs\\AllSegments200',
-        'querySerialization' => [
-            'ids' => 'multi',
-        ],
     ];
 
     /**
@@ -54,10 +51,10 @@ final class Resource20 extends \SendGridSDK\Client
      * empty | true | empty | segments with no parent list_ids
      * anything | anything | ids | segments with matching segment ids |
      */
-    public function get(?\SendGridSDK\GetParams\V3\Marketing\Segments\Resource20 $params = null): \SendGridSDK\DTOs\AllSegments200
+    public function get(?\SendGridSDK\Params\Query\V3\Marketing\Segments\Resource20\Get $query = null): \SendGridSDK\DTOs\AllSegments200
     {
         /** @var \SendGridSDK\DTOs\AllSegments200 $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -110,10 +107,10 @@ final class Resource20 extends \SendGridSDK\Client
      *
      * Segment `name` has to be unique. A user can not create a new segment with an existing segment name.
      */
-    public function post(?\SendGridSDK\DTOs\Segment\WriteV2 $payload = null): \SendGridSDK\DTOs\Segment2xx
+    public function post(\SendGridSDK\DTOs\Segment\WriteV2|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\Segment2xx
     {
         /** @var \SendGridSDK\DTOs\Segment2xx $result */
-        $result = func_num_args() > 0 ? $this->executeBody(self::operation(self::POST), $payload) : $this->executeArguments(self::operation(self::POST));
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -156,7 +153,7 @@ final class Resource20 extends \SendGridSDK\Client
      */
     public function deleteBySegmentId(string $segment_id): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_SEGMENT_ID), path: ['segment_id' => $segment_id]);
+        $this->executeInputs(self::operation(self::DELETE_BY_SEGMENT_ID), path: ['segment_id' => $segment_id]);
         return;
     }
 
@@ -190,10 +187,10 @@ final class Resource20 extends \SendGridSDK\Client
      *
      * Get Marketing Campaigns Segment by ID
      */
-    public function getBySegmentId(string $segment_id, ?\SendGridSDK\GetParams\V3\Marketing\Segments\Resource20\BySegmentId $params = null): \SendGridSDK\DTOs\Segment2xx
+    public function getBySegmentId(string $segment_id, ?\SendGridSDK\Params\Query\V3\Marketing\Segments\Resource20\BySegmentId\Get $query = null): \SendGridSDK\DTOs\Segment2xx
     {
         /** @var \SendGridSDK\DTOs\Segment2xx $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_SEGMENT_ID), path: ['segment_id' => $segment_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_SEGMENT_ID), path: ['segment_id' => $segment_id], query: $query);
         return $result;
     }
 
@@ -238,10 +235,10 @@ final class Resource20 extends \SendGridSDK\Client
      *
      * Segment `name` has to be unique. A user can not create a new segment with an existing segment name.
      */
-    public function patchBySegmentId(string $segment_id, ?\SendGridSDK\DTOs\Segment\Update $payload = null): \SendGridSDK\DTOs\Segment2xx
+    public function patchBySegmentId(string $segment_id, \SendGridSDK\DTOs\Segment\Update|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\Segment2xx
     {
         /** @var \SendGridSDK\DTOs\Segment2xx $result */
-        $result = func_num_args() > 1 ? $this->executeBody(self::operation(self::PATCH_BY_SEGMENT_ID), $payload, path: ['segment_id' => $segment_id]) : $this->executeArguments(self::operation(self::PATCH_BY_SEGMENT_ID), path: ['segment_id' => $segment_id]);
+        $result = $this->executeInputs(self::operation(self::PATCH_BY_SEGMENT_ID), path: ['segment_id' => $segment_id], body: $body);
         return $result;
     }
 }

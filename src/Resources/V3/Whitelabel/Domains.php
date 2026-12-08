@@ -24,10 +24,10 @@ final class Domains extends \SendGridSDK\Client
      *
      * You can use the `limit` query parameter to set the page size. If your list contains more items than the page size permits, you can make multiple requests. Use the `offset` query parameter to control the position in the list from which to start retrieving additional items.
      */
-    public function get(?\SendGridSDK\GetParams\V3\Whitelabel\Domains $params = null): \SendGridSDK\Collections\V3\Whitelabel\Domains\Get\WhitelabelDomainsCollection
+    public function get(?\SendGridSDK\Params\Query\V3\Whitelabel\Domains\Get $query = null, ?\SendGridSDK\Headers\V3\Whitelabel\Domains\Get $headers = null): \SendGridSDK\Collections\V3\Whitelabel\Domains\Get\WhitelabelDomainsCollection
     {
         /** @var \SendGridSDK\Collections\V3\Whitelabel\Domains\Get\WhitelabelDomainsCollection $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 
@@ -44,7 +44,7 @@ final class Domains extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\DTOs\\AuthenticatedDomain',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Whitelabel\\Domains\\Post',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Whitelabel\\Domains\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -60,10 +60,10 @@ final class Domains extends \SendGridSDK\Client
      * 1. Use the "username" parameter. This allows you to authenticate a domain on behalf of your subuser. This means the subuser is able to see and modify the authenticated domain.
      * 2. Use the Association workflow (see Associate Domain section). This allows you to authenticate a domain created by the parent to a subuser. This means the subuser will default to the assigned domain, but will not be able to see or modify that authenticated domain. However, if the subuser authenticates their own domain it will overwrite the assigned domain.
      */
-    public function post(?\SendGridSDK\PostParams\V3\Whitelabel\Domains $params = null): \SendGridSDK\DTOs\AuthenticatedDomain
+    public function post(\SendGridSDK\DTOs\V3\Whitelabel\Domains\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Whitelabel\Domains\Post $headers = null): \SendGridSDK\DTOs\AuthenticatedDomain
     {
         /** @var \SendGridSDK\DTOs\AuthenticatedDomain $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 
@@ -85,9 +85,9 @@ final class Domains extends \SendGridSDK\Client
      *
      * **This endpoint allows you to delete an authenticated domain.**
      */
-    public function deleteByDomainId(string $domain_id, ?\SendGridSDK\DeleteParams\V3\Whitelabel\Domains\ByDomainId $params = null): void
+    public function deleteByDomainId(string $domain_id, ?\SendGridSDK\Headers\V3\Whitelabel\Domains\ByDomainId\Delete $headers = null): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_DOMAIN_ID), path: ['domain_id' => $domain_id], parameters: $params);
+        $this->executeInputs(self::operation(self::DELETE_BY_DOMAIN_ID), path: ['domain_id' => $domain_id], headers: $headers);
         return;
     }
 
@@ -107,10 +107,10 @@ final class Domains extends \SendGridSDK\Client
      *
      * **This endpoint allows you to retrieve a specific authenticated domain.**
      */
-    public function getByDomainId(string $domain_id, ?\SendGridSDK\GetParams\V3\Whitelabel\Domains\ByDomainId $params = null): \SendGridSDK\DTOs\AuthenticatedDomain
+    public function getByDomainId(string $domain_id, ?\SendGridSDK\Headers\V3\Whitelabel\Domains\ByDomainId\Get $headers = null): \SendGridSDK\DTOs\AuthenticatedDomain
     {
         /** @var \SendGridSDK\DTOs\AuthenticatedDomain $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_DOMAIN_ID), path: ['domain_id' => $domain_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_DOMAIN_ID), path: ['domain_id' => $domain_id], headers: $headers);
         return $result;
     }
 
@@ -124,7 +124,7 @@ final class Domains extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\Collections\\V3\\Whitelabel\\Domains\\ByDomainId\\Patch\\DomainsByDomainIdCollection',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Whitelabel\\Domains\\ByDomainId\\Patch',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Whitelabel\\Domains\\ByDomainId\\Patch',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -136,10 +136,10 @@ final class Domains extends \SendGridSDK\Client
      *
      * **This endpoint allows you to update the settings for an authenticated domain.**
      */
-    public function patchByDomainId(string $domain_id, ?\SendGridSDK\PatchParams\V3\Whitelabel\Domains\ByDomainId $params = null): \SendGridSDK\Collections\V3\Whitelabel\Domains\ByDomainId\Patch\DomainsByDomainIdCollection
+    public function patchByDomainId(string $domain_id, \SendGridSDK\DTOs\V3\Whitelabel\Domains\ByDomainId\Patch|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Whitelabel\Domains\ByDomainId\Patch $headers = null): \SendGridSDK\Collections\V3\Whitelabel\Domains\ByDomainId\Patch\DomainsByDomainIdCollection
     {
         /** @var \SendGridSDK\Collections\V3\Whitelabel\Domains\ByDomainId\Patch\DomainsByDomainIdCollection $result */
-        $result = $this->executeArguments(self::operation(self::PATCH_BY_DOMAIN_ID), path: ['domain_id' => $domain_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::PATCH_BY_DOMAIN_ID), path: ['domain_id' => $domain_id], body: $body, headers: $headers);
         return $result;
     }
 }

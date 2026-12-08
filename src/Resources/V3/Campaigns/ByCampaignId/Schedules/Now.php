@@ -51,10 +51,10 @@ final class Now extends \SendGridSDK\Client
      *
      * Normally a POST request would have a body, but since this endpoint is telling us to send a resource that is already created, a request body is not needed.
      */
-    public function post(int $campaign_id, ?\SendGridSDK\PostParams\V3\Campaigns\ByCampaignId\Schedules\Now $params = null): \SendGridSDK\Responses\V3\Campaigns\ByCampaignId\Schedules\Now\Post
+    public function post(int $campaign_id, ?\SendGridSDK\Headers\V3\Campaigns\ByCampaignId\Schedules\Now\Post $headers = null): \SendGridSDK\Responses\V3\Campaigns\ByCampaignId\Schedules\Now\Post
     {
         /** @var \SendGridSDK\Responses\V3\Campaigns\ByCampaignId\Schedules\Now\Post $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['campaign_id' => $campaign_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['campaign_id' => $campaign_id], headers: $headers);
         return $result;
     }
 }

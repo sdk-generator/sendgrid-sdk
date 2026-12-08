@@ -48,10 +48,10 @@ final class Download extends \SendGridSDK\Client
      *
      * This endpoint is similar to the GET Single Message endpoint - the only difference is that /download is added to indicate that this is a CSV download requests but the same query is used to determine what the CSV should contain.
      */
-    public function post(?\SendGridSDK\PostParams\V3\Messages\Download $params = null): \SendGridSDK\Responses\V3\Messages\Download\Post
+    public function post(?\SendGridSDK\Params\Query\V3\Messages\Download\Post $query = null): \SendGridSDK\Responses\V3\Messages\Download\Post
     {
         /** @var \SendGridSDK\Responses\V3\Messages\Download\Post $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), query: $query);
         return $result;
     }
 
@@ -88,7 +88,7 @@ final class Download extends \SendGridSDK\Client
     public function getByDownloadUuid(string $download_uuid): \SendGridSDK\Responses\V3\Messages\Download\ByDownloadUuid\Get
     {
         /** @var \SendGridSDK\Responses\V3\Messages\Download\ByDownloadUuid\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_DOWNLOAD_UUID), path: ['download_uuid' => $download_uuid]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_DOWNLOAD_UUID), path: ['download_uuid' => $download_uuid]);
         return $result;
     }
 }

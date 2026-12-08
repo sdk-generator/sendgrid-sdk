@@ -69,7 +69,7 @@ final class Offerings extends \SendGridSDK\Client
     public function get(string $accountID): \SendGridSDK\DTOs\AccountProvisioning\AssignedOfferingList
     {
         /** @var \SendGridSDK\DTOs\AccountProvisioning\AssignedOfferingList $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['accountID' => $accountID]);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['accountID' => $accountID]);
         return $result;
     }
 
@@ -122,7 +122,7 @@ final class Offerings extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\DTOs\\AccountProvisioning\\OfferingList',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Partners\\Accounts\\ByAccountID\\Offerings\\Put',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Partners\\Accounts\\ByAccountID\\Offerings\\Put',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -134,10 +134,10 @@ final class Offerings extends \SendGridSDK\Client
      *
      * Changes a package offering for the specified account. Please note that an account can have only one package offering. Also associates one or more add-on offerings such as Marketing Campaigns, Dedicated IP Addresses, and Expert Services to the specified account.
      */
-    public function put(string $accountID, \SendGridSDK\Requests\V3\Partners\Accounts\ByAccountID\Offerings\Put $payload): \SendGridSDK\DTOs\AccountProvisioning\OfferingList
+    public function put(string $accountID, \SendGridSDK\DTOs\V3\Partners\Accounts\ByAccountID\Offerings\Put $body): \SendGridSDK\DTOs\AccountProvisioning\OfferingList
     {
         /** @var \SendGridSDK\DTOs\AccountProvisioning\OfferingList $result */
-        $result = $this->executeBody(self::operation(self::PUT), $payload, path: ['accountID' => $accountID]);
+        $result = $this->executeInputs(self::operation(self::PUT), path: ['accountID' => $accountID], body: $body);
         return $result;
     }
 }

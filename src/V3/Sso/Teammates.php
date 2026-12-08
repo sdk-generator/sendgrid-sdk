@@ -26,12 +26,9 @@ final class Teammates extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * When assigning Subuser access to a Teammate, you may set the `has_restricted_subuser_access` property to `true` to constrain the Teammate so that they can operate only on behalf of the Subusers to which they are assigned. You may further set the level of access the Teammate has to each Subuser with the `subuser_access` property.
      */
-    public static function post(?\SendGridSDK\DTOs\Post\SsoTeammates\Request $payload = null): \SendGridSDK\DTOs\Post\SsoTeammates201
+    public static function post(\SendGridSDK\DTOs\Post\SsoTeammates\Request|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\Post\SsoTeammates201
     {
-        if (func_num_args() <= 0) {
-            return self::client()->resource(\SendGridSDK\Resources\V3\Sso\Teammates::class)->post();
-        }
-        return self::client()->resource(\SendGridSDK\Resources\V3\Sso\Teammates::class)->post($payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Sso\Teammates::class)->post($body);
     }
 
     /** PATCH /v3/sso/teammates/{username} [operationId: UpdateSsoTeammate] */
@@ -54,11 +51,8 @@ final class Teammates extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * When assigning Subuser access to a Teammate, you may set the `has_restricted_subuser_access` property to `true` to constrain the Teammate so that they can operate only on behalf of the Subusers to which they are assigned. You may further set the level of access the Teammate has to each Subuser with the `subuser_access` property.
      */
-    public static function patchByUsername(string $username, ?\SendGridSDK\DTOs\Sso\TeammatesBaseRequestProps $payload = null): \SendGridSDK\DTOs\PatchSsoTeammates200
+    public static function patchByUsername(string $username, \SendGridSDK\DTOs\Sso\TeammatesBaseRequestProps|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\PatchSsoTeammates200
     {
-        if (func_num_args() <= 1) {
-            return self::client()->resource(\SendGridSDK\Resources\V3\Sso\Teammates::class)->patchByUsername($username);
-        }
-        return self::client()->resource(\SendGridSDK\Resources\V3\Sso\Teammates::class)->patchByUsername($username, $payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Sso\Teammates::class)->patchByUsername($username, $body);
     }
 }

@@ -52,10 +52,10 @@ final class ApiKeys extends \SendGridSDK\Client
      *
      * An `api_key_id` can be used to update or delete the key, as well as retrieve the key's details, such as its scopes.
      */
-    public function get(?\SendGridSDK\GetParams\V3\ApiKeys $params = null): \SendGridSDK\Responses\V3\ApiKeys\Get
+    public function get(?\SendGridSDK\Params\Query\V3\ApiKeys\Get $query = null, ?\SendGridSDK\Headers\V3\ApiKeys\Get $headers = null): \SendGridSDK\Responses\V3\ApiKeys\Get
     {
         /** @var \SendGridSDK\Responses\V3\ApiKeys\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 
@@ -101,7 +101,7 @@ final class ApiKeys extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\Responses\\V3\\ApiKeys\\Post',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\ApiKeys\\Post',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\ApiKeys\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -119,10 +119,10 @@ final class ApiKeys extends \SendGridSDK\Client
      * It is not necessary to pass a `scopes` field to the API when creating a key, but you should be aware that omitting the `scopes` field from your request will create a key with "Full Access" permissions by default.
      * See the [API Key Permissions List](https://docs.sendgrid.com/api-reference/how-to-use-the-sendgrid-v3-api/authorization) for all available scopes. An API key's scopes can be updated after creation using the "Update API keys" endpoint.
      */
-    public function post(?\SendGridSDK\PostParams\V3\ApiKeys $params = null): \SendGridSDK\Responses\V3\ApiKeys\Post
+    public function post(\SendGridSDK\DTOs\V3\ApiKeys\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\ApiKeys\Post $headers = null): \SendGridSDK\Responses\V3\ApiKeys\Post
     {
         /** @var \SendGridSDK\Responses\V3\ApiKeys\Post $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 
@@ -175,9 +175,9 @@ final class ApiKeys extends \SendGridSDK\Client
      *
      * Authentications using a revoked API Key will fail after after some small propogation delay. If the API Key ID does not exist, a `404` status will be returned.
      */
-    public function deleteByApiKeyId(string $api_key_id, ?\SendGridSDK\DeleteParams\V3\ApiKeys\ByApiKeyId $params = null): void
+    public function deleteByApiKeyId(string $api_key_id, ?\SendGridSDK\Headers\V3\ApiKeys\ByApiKeyId\Delete $headers = null): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_API_KEY_ID), path: ['api_key_id' => $api_key_id], parameters: $params);
+        $this->executeInputs(self::operation(self::DELETE_BY_API_KEY_ID), path: ['api_key_id' => $api_key_id], headers: $headers);
         return;
     }
 
@@ -230,10 +230,10 @@ final class ApiKeys extends \SendGridSDK\Client
      *
      * See the [API Key Permissions List](https://docs.sendgrid.com/api-reference/how-to-use-the-sendgrid-v3-api/authorization) for all available scopes. An API key's scopes can be updated after creation using the "Update API keys" endpoint.
      */
-    public function getByApiKeyId(string $api_key_id, ?\SendGridSDK\GetParams\V3\ApiKeys\ByApiKeyId $params = null): \SendGridSDK\Responses\V3\ApiKeys\ByApiKeyId\Get
+    public function getByApiKeyId(string $api_key_id, ?\SendGridSDK\Headers\V3\ApiKeys\ByApiKeyId\Get $headers = null): \SendGridSDK\Responses\V3\ApiKeys\ByApiKeyId\Get
     {
         /** @var \SendGridSDK\Responses\V3\ApiKeys\ByApiKeyId\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_API_KEY_ID), path: ['api_key_id' => $api_key_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_API_KEY_ID), path: ['api_key_id' => $api_key_id], headers: $headers);
         return $result;
     }
 
@@ -276,7 +276,7 @@ final class ApiKeys extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\DTOs\\Api\\Key\\Response',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\ApiKeys\\ByApiKeyId\\Patch',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\ApiKeys\\ByApiKeyId\\Patch',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -290,10 +290,10 @@ final class ApiKeys extends \SendGridSDK\Client
      *
      * You must pass this endpoint a JSON request body with a `name` property, which will be used to rename the key associated with the `api_key_id` passed in the URL.
      */
-    public function patchByApiKeyId(string $api_key_id, ?\SendGridSDK\PatchParams\V3\ApiKeys\ByApiKeyId $params = null): \SendGridSDK\DTOs\Api\Key\Response
+    public function patchByApiKeyId(string $api_key_id, \SendGridSDK\DTOs\V3\ApiKeys\ByApiKeyId\Patch|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\ApiKeys\ByApiKeyId\Patch $headers = null): \SendGridSDK\DTOs\Api\Key\Response
     {
         /** @var \SendGridSDK\DTOs\Api\Key\Response $result */
-        $result = $this->executeArguments(self::operation(self::PATCH_BY_API_KEY_ID), path: ['api_key_id' => $api_key_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::PATCH_BY_API_KEY_ID), path: ['api_key_id' => $api_key_id], body: $body, headers: $headers);
         return $result;
     }
 
@@ -336,7 +336,7 @@ final class ApiKeys extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\DTOs\\Api\\Key\\Response',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\ApiKeys\\ByApiKeyId\\Put',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\ApiKeys\\ByApiKeyId\\Put',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -354,10 +354,10 @@ final class ApiKeys extends \SendGridSDK\Client
      *
      * See the [API Key Permissions List](https://docs.sendgrid.com/api-reference/how-to-use-the-sendgrid-v3-api/authorization) for all available scopes.
      */
-    public function putByApiKeyId(string $api_key_id, ?\SendGridSDK\PutParams\V3\ApiKeys\ByApiKeyId $params = null): \SendGridSDK\DTOs\Api\Key\Response
+    public function putByApiKeyId(string $api_key_id, \SendGridSDK\DTOs\V3\ApiKeys\ByApiKeyId\Put|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\ApiKeys\ByApiKeyId\Put $headers = null): \SendGridSDK\DTOs\Api\Key\Response
     {
         /** @var \SendGridSDK\DTOs\Api\Key\Response $result */
-        $result = $this->executeArguments(self::operation(self::PUT_BY_API_KEY_ID), path: ['api_key_id' => $api_key_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::PUT_BY_API_KEY_ID), path: ['api_key_id' => $api_key_id], body: $body, headers: $headers);
         return $result;
     }
 }

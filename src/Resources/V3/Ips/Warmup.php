@@ -25,7 +25,7 @@ final class Warmup extends \SendGridSDK\Client
     public function get(): \SendGridSDK\Collections\V3\Ips\Warmup\Get\IpsWarmupCollection
     {
         /** @var \SendGridSDK\Collections\V3\Ips\Warmup\Get\IpsWarmupCollection $result */
-        $result = $this->executeOperation(self::operation(self::GET));
+        $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }
 
@@ -48,7 +48,7 @@ final class Warmup extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\Collections\\V3\\Ips\\Warmup\\Post\\IpsWarmupCollection',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Ips\\Warmup\\Post',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Ips\\Warmup\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -60,10 +60,10 @@ final class Warmup extends \SendGridSDK\Client
      *
      * **This endpoint allows you to put an IP address into warmup mode.**
      */
-    public function post(?\SendGridSDK\Requests\V3\Ips\Warmup\Post $payload = null): \SendGridSDK\Collections\V3\Ips\Warmup\Post\IpsWarmupCollection
+    public function post(\SendGridSDK\DTOs\V3\Ips\Warmup\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\Collections\V3\Ips\Warmup\Post\IpsWarmupCollection
     {
         /** @var \SendGridSDK\Collections\V3\Ips\Warmup\Post\IpsWarmupCollection $result */
-        $result = func_num_args() > 0 ? $this->executeBody(self::operation(self::POST), $payload) : $this->executeArguments(self::operation(self::POST));
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -98,7 +98,7 @@ final class Warmup extends \SendGridSDK\Client
      */
     public function deleteByIpAddress(string $ip_address): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_IP_ADDRESS), path: ['ip_address' => $ip_address]);
+        $this->executeInputs(self::operation(self::DELETE_BY_IP_ADDRESS), path: ['ip_address' => $ip_address]);
         return;
     }
 
@@ -132,7 +132,7 @@ final class Warmup extends \SendGridSDK\Client
     public function getByIpAddress(string $ip_address): \SendGridSDK\Collections\V3\Ips\Warmup\ByIpAddress\Get\WarmupByIpAddressCollection
     {
         /** @var \SendGridSDK\Collections\V3\Ips\Warmup\ByIpAddress\Get\WarmupByIpAddressCollection $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_IP_ADDRESS), path: ['ip_address' => $ip_address]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_IP_ADDRESS), path: ['ip_address' => $ip_address]);
         return $result;
     }
 }

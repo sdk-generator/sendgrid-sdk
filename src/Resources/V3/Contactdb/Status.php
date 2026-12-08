@@ -22,10 +22,10 @@ final class Status extends \SendGridSDK\Client
      *
      * **This endpoint allows you to check the upload status of a Marketing Campaigns recipient.**
      */
-    public function get(?\SendGridSDK\GetParams\V3\Contactdb\Status $params = null): \SendGridSDK\Responses\V3\Contactdb\Status\Get
+    public function get(?\SendGridSDK\Headers\V3\Contactdb\Status\Get $headers = null): \SendGridSDK\Responses\V3\Contactdb\Status\Get
     {
         /** @var \SendGridSDK\Responses\V3\Contactdb\Status\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), headers: $headers);
         return $result;
     }
 }

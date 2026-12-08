@@ -12,8 +12,8 @@ final class Refresh extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Manually refresh a segment by segment ID.
      */
-    public static function postBySegmentId(string $segment_id, \SendGridSDK\DTOs\Segment\Refresh\Request $payload): \SendGridSDK\DTOs\Segment\Refresh202
+    public static function postBySegmentId(string $segment_id, \SendGridSDK\DTOs\Segment\Refresh\Request $body): \SendGridSDK\DTOs\Segment\Refresh202
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Segments\Resource20\Refresh::class)->postBySegmentId($segment_id, $payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Segments\Resource20\Refresh::class)->postBySegmentId($segment_id, $body);
     }
 }

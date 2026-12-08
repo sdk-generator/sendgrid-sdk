@@ -37,10 +37,10 @@ final class Signed extends \SendGridSDK\Client
      *
      * For more information about cryptographically signing the Event Webhook, see [**Getting Started with the Event Webhook Security Features**](https://sendgrid.com/docs/for-developers/tracking-events/getting-started-event-webhook-security-features).
      */
-    public function getById(string $id, ?\SendGridSDK\GetParams\V3\User\Webhooks\Event\Settings\Signed\ById $params = null): \SendGridSDK\Responses\V3\User\Webhooks\Event\Settings\Signed\ById\Get
+    public function getById(string $id, ?\SendGridSDK\Headers\V3\User\Webhooks\Event\Settings\Signed\ById\Get $headers = null): \SendGridSDK\Responses\V3\User\Webhooks\Event\Settings\Signed\ById\Get
     {
         /** @var \SendGridSDK\Responses\V3\User\Webhooks\Event\Settings\Signed\ById\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: ['id' => $id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id], headers: $headers);
         return $result;
     }
 
@@ -63,7 +63,7 @@ final class Signed extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\Responses\\V3\\User\\Webhooks\\Event\\Settings\\Signed\\ById\\Patch',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\User\\Webhooks\\Event\\Settings\\Signed\\ById\\Patch',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\User\\Webhooks\\Event\\Settings\\Signed\\ById\\Patch',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -81,10 +81,10 @@ final class Signed extends \SendGridSDK\Client
      *
      * For more information about cryptographically signing the Event Webhook, see [**Getting Started with the Event Webhook Security Features**](https://sendgrid.com/docs/for-developers/tracking-events/getting-started-event-webhook-security-features).
      */
-    public function patchById(string $id, ?\SendGridSDK\PatchParams\V3\User\Webhooks\Event\Settings\Signed\ById $params = null): \SendGridSDK\Responses\V3\User\Webhooks\Event\Settings\Signed\ById\Patch
+    public function patchById(string $id, \SendGridSDK\DTOs\V3\User\Webhooks\Event\Settings\Signed\ById\Patch|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\User\Webhooks\Event\Settings\Signed\ById\Patch $headers = null): \SendGridSDK\Responses\V3\User\Webhooks\Event\Settings\Signed\ById\Patch
     {
         /** @var \SendGridSDK\Responses\V3\User\Webhooks\Event\Settings\Signed\ById\Patch $result */
-        $result = $this->executeArguments(self::operation(self::PATCH_BY_ID), path: ['id' => $id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::PATCH_BY_ID), path: ['id' => $id], body: $body, headers: $headers);
         return $result;
     }
 }

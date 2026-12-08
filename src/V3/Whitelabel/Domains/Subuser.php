@@ -17,9 +17,9 @@ final class Subuser extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Note that if you used the [`/v3/whitelabel/domains/{domain_id}/subuser:add` endpoint](https://www.twilio.com/docs/sendgrid/api-reference/domain-authentication/associate-an-authenticated-domain-with-a-subuser-multiple) to add multiple domains to the subuser, you should use the [`/v3/whitelabel/domains/{domain_id}/subuser` endpoint](https://www.twilio.com/docs/sendgrid/api-reference/domain-authentication/disassociate-an-authenticated-domain-from-a-subuser-multiple) to disassociate those domains.
      */
-    public static function delete(?\SendGridSDK\DeleteParams\V3\Whitelabel\Domains\Subuser $params = null): void
+    public static function delete(?\SendGridSDK\Params\Query\V3\Whitelabel\Domains\Subuser\Delete $query = null): void
     {
-        self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Domains\Subuser::class)->delete($params);
+        self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Domains\Subuser::class)->delete($query);
     }
 
     /** GET /v3/whitelabel/domains/subuser [operationId: ListAuthenticatedDomainWithUser] */
@@ -33,8 +33,8 @@ final class Subuser extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Note that if you used the [`/v3/whitelabel/domains/{domain_id}/subuser:add` endpoint]( https://www.twilio.com/docs/sendgrid/api-reference/domain-authentication/associate-an-authenticated-domain-with-a-subuser-multiple) to add multiple domains to the subuser, you can use the [`/v3/whitelabel/domains/subuser/all` endpoint](https://www.twilio.com/docs/sendgrid/api-reference/domain-authentication/list-the-authenticated-domain-associated-with-a-subuser-multiple) to list those associated domains.
      */
-    public static function get(\SendGridSDK\GetParams\V3\Whitelabel\Domains\Subuser $params): \SendGridSDK\DTOs\AuthenticatedDomainSpf
+    public static function get(?\SendGridSDK\Params\Query\V3\Whitelabel\Domains\Subuser\Get $query = null): \SendGridSDK\DTOs\AuthenticatedDomainSpf
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Domains\Subuser::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Domains\Subuser::class)->get($query);
     }
 }

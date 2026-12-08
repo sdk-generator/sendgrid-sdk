@@ -57,7 +57,7 @@ final class Send extends \SendGridSDK\Client
             ],
         ],
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Mail\\Send\\Post',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Mail\\Send\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -74,9 +74,9 @@ final class Send extends \SendGridSDK\Client
      * The overview page also includes links to SendGrid's Email API quickstarts and helper libraries to get you working with this endpoint even faster.
      *
      */
-    public function post(?\SendGridSDK\PostParams\V3\Mail\Send $params = null): void
+    public function post(\SendGridSDK\DTOs\V3\Mail\Send\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Mail\Send\Post $headers = null): void
     {
-        $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return;
     }
 }

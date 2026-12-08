@@ -12,12 +12,8 @@ final class IpsBatchDelete extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * This operation removes a batch of IPs from an IP Pool. All IPs associated with the Pool will be unassigned from the deleted Pool. However, this operation does not remove the IPs from your account.
      */
-    public static function post(string $poolid, ?\SendGridSDK\Requests\V3\SendIps\Pools\ByPoolid\IpsBatchDelete\Post $payload = null): void
+    public static function post(string $poolid, \SendGridSDK\DTOs\V3\SendIps\Pools\ByPoolid\IpsBatchDelete\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): void
     {
-        if (func_num_args() <= 1) {
-            self::client()->resource(\SendGridSDK\Resources\V3\SendIps\Pools\ByPoolid\IpsBatchDelete::class)->post($poolid);
-            return;
-        }
-        self::client()->resource(\SendGridSDK\Resources\V3\SendIps\Pools\ByPoolid\IpsBatchDelete::class)->post($poolid, $payload);
+        self::client()->resource(\SendGridSDK\Resources\V3\SendIps\Pools\ByPoolid\IpsBatchDelete::class)->post($poolid, $body);
     }
 }

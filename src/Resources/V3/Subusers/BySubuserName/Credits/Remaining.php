@@ -25,7 +25,7 @@ final class Remaining extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\DTOs\\Subuser\\Credits',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Subusers\\BySubuserName\\Credits\\Remaining\\Patch',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Subusers\\BySubuserName\\Credits\\Remaining\\Patch',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -37,10 +37,10 @@ final class Remaining extends \SendGridSDK\Client
      *
      * **This endpoint allows you to update the remaining credits for a Subuser.**
      */
-    public function patch(string $subuser_name, \SendGridSDK\Requests\V3\Subusers\BySubuserName\Credits\Remaining\Patch $payload): \SendGridSDK\DTOs\Subuser\Credits
+    public function patch(string $subuser_name, \SendGridSDK\DTOs\V3\Subusers\BySubuserName\Credits\Remaining\Patch $body): \SendGridSDK\DTOs\Subuser\Credits
     {
         /** @var \SendGridSDK\DTOs\Subuser\Credits $result */
-        $result = $this->executeBody(self::operation(self::PATCH), $payload, path: ['subuser_name' => $subuser_name]);
+        $result = $this->executeInputs(self::operation(self::PATCH), path: ['subuser_name' => $subuser_name], body: $body);
         return $result;
     }
 }

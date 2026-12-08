@@ -35,10 +35,10 @@ final class Subusers extends \SendGridSDK\Client
      *
      * You can use the `limit` query parameter to set the page size. If your list contains more items than the page size permits, you can make multiple requests. Use the `offset` query parameter to control the position in the list from which to start retrieving additional items.
      */
-    public function get(?\SendGridSDK\GetParams\V3\Subusers $params = null): \SendGridSDK\Collections\V3\Subusers\Get\SubusersCollection
+    public function get(?\SendGridSDK\Params\Query\V3\Subusers\Get $query = null): \SendGridSDK\Collections\V3\Subusers\Get\SubusersCollection
     {
         /** @var \SendGridSDK\Collections\V3\Subusers\Get\SubusersCollection $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -76,7 +76,7 @@ final class Subusers extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\DTOs\\Subuser\\Post',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Subusers\\Post',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Subusers\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -88,10 +88,10 @@ final class Subusers extends \SendGridSDK\Client
      *
      * **This endpoint allows you to create a new subuser.**
      */
-    public function post(?\SendGridSDK\Requests\V3\Subusers\Post $payload = null): \SendGridSDK\DTOs\Subuser\Post
+    public function post(\SendGridSDK\DTOs\V3\Subusers\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\Subuser\Post
     {
         /** @var \SendGridSDK\DTOs\Subuser\Post $result */
-        $result = func_num_args() > 0 ? $this->executeBody(self::operation(self::POST), $payload) : $this->executeArguments(self::operation(self::POST));
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -126,7 +126,7 @@ final class Subusers extends \SendGridSDK\Client
      */
     public function deleteBySubuserName(string $subuser_name): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_SUBUSER_NAME), path: ['subuser_name' => $subuser_name]);
+        $this->executeInputs(self::operation(self::DELETE_BY_SUBUSER_NAME), path: ['subuser_name' => $subuser_name]);
         return;
     }
 
@@ -161,7 +161,7 @@ final class Subusers extends \SendGridSDK\Client
             ],
         ],
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Subusers\\BySubuserName\\Patch',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Subusers\\BySubuserName\\Patch',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -173,9 +173,9 @@ final class Subusers extends \SendGridSDK\Client
      *
      * **This endpoint allows you to enable or disable a subuser.**
      */
-    public function patchBySubuserName(string $subuser_name, ?\SendGridSDK\Requests\V3\Subusers\BySubuserName\Patch $payload = null): void
+    public function patchBySubuserName(string $subuser_name, \SendGridSDK\DTOs\V3\Subusers\BySubuserName\Patch|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): void
     {
-        func_num_args() > 1 ? $this->executeBody(self::operation(self::PATCH_BY_SUBUSER_NAME), $payload, path: ['subuser_name' => $subuser_name]) : $this->executeArguments(self::operation(self::PATCH_BY_SUBUSER_NAME), path: ['subuser_name' => $subuser_name]);
+        $this->executeInputs(self::operation(self::PATCH_BY_SUBUSER_NAME), path: ['subuser_name' => $subuser_name], body: $body);
         return;
     }
 }

@@ -45,7 +45,7 @@ final class Imports extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\Responses\\V3\\Marketing\\Contacts\\Imports\\Put',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Marketing\\Contacts\\Imports\\Put',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Marketing\\Contacts\\Imports\\Put',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -76,10 +76,10 @@ final class Imports extends \SendGridSDK\Client
      * Twilio SendGrid recommends exporting your contacts regularly as a backup to avoid issues or lost data.
      *
      */
-    public function put(?\SendGridSDK\Requests\V3\Marketing\Contacts\Imports\Put $payload = null): \SendGridSDK\Responses\V3\Marketing\Contacts\Imports\Put
+    public function put(\SendGridSDK\DTOs\V3\Marketing\Contacts\Imports\Put|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\Responses\V3\Marketing\Contacts\Imports\Put
     {
         /** @var \SendGridSDK\Responses\V3\Marketing\Contacts\Imports\Put $result */
-        $result = func_num_args() > 0 ? $this->executeBody(self::operation(self::PUT), $payload) : $this->executeArguments(self::operation(self::PUT));
+        $result = $this->executeInputs(self::operation(self::PUT), body: $body);
         return $result;
     }
 
@@ -143,7 +143,7 @@ final class Imports extends \SendGridSDK\Client
     public function getById(string $id): \SendGridSDK\DTOs\Contact\Import
     {
         /** @var \SendGridSDK\DTOs\Contact\Import $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: ['id' => $id]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id]);
         return $result;
     }
 }

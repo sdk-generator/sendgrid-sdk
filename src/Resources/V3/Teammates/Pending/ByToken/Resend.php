@@ -33,10 +33,10 @@ final class Resend extends \SendGridSDK\Client
      *
      * Teammate invitations will expire after 7 days. Resending an invitation will reset the expiration date.
      */
-    public function post(string $token, ?\SendGridSDK\PostParams\V3\Teammates\Pending\ByToken\Resend $params = null): \SendGridSDK\Responses\V3\Teammates\Pending\ByToken\Resend\Post
+    public function post(string $token, ?\SendGridSDK\Headers\V3\Teammates\Pending\ByToken\Resend\Post $headers = null): \SendGridSDK\Responses\V3\Teammates\Pending\ByToken\Resend\Post
     {
         /** @var \SendGridSDK\Responses\V3\Teammates\Pending\ByToken\Resend\Post $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['token' => $token], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['token' => $token], headers: $headers);
         return $result;
     }
 }

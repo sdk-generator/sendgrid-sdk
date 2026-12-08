@@ -12,9 +12,9 @@ final class Segments extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to retrieve all of your segments.**
      */
-    public static function get(?\SendGridSDK\GetParams\V3\Contactdb\Segments $params = null): \SendGridSDK\Responses\V3\Contactdb\Segments\Get
+    public static function get(?\SendGridSDK\Headers\V3\Contactdb\Segments\Get $headers = null): \SendGridSDK\Responses\V3\Contactdb\Segments\Get
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Contactdb\Segments::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Contactdb\Segments::class)->get($headers);
     }
 
     /** POST /v3/contactdb/segments [operationId: CreateSegment] */
@@ -62,9 +62,9 @@ final class Segments extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * The first condition in the conditions list must have an empty "and_or", and subsequent conditions must all specify an "and_or".
      */
-    public static function post(?\SendGridSDK\PostParams\V3\Contactdb\Segments $params = null): \SendGridSDK\DTOs\Contactdb\SegmentsId200
+    public static function post(\SendGridSDK\DTOs\Contactdb\Segments|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Contactdb\Segments\Post $headers = null): \SendGridSDK\DTOs\Contactdb\SegmentsId200
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Contactdb\Segments::class)->post($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Contactdb\Segments::class)->post($body, $headers);
     }
 
     /** DELETE /v3/contactdb/segments/{segment_id} [operationId: DeleteSegment] */
@@ -75,9 +75,9 @@ final class Segments extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You also have the option to delete all the contacts from your Marketing Campaigns recipient database who were in this segment.
      */
-    public static function deleteBySegmentId(int $segment_id, ?\SendGridSDK\DeleteParams\V3\Contactdb\Segments\BySegmentId $params = null): void
+    public static function deleteBySegmentId(int $segment_id, ?\SendGridSDK\Params\Query\V3\Contactdb\Segments\BySegmentId\Delete $query = null, ?\SendGridSDK\Headers\V3\Contactdb\Segments\BySegmentId\Delete $headers = null): void
     {
-        self::client()->resource(\SendGridSDK\Resources\V3\Contactdb\Segments::class)->deleteBySegmentId($segment_id, $params);
+        self::client()->resource(\SendGridSDK\Resources\V3\Contactdb\Segments::class)->deleteBySegmentId($segment_id, $query, $headers);
     }
 
     /** GET /v3/contactdb/segments/{segment_id} [operationId: GetSegment] */
@@ -86,9 +86,9 @@ final class Segments extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to retrieve a single segment with the given ID.**
      */
-    public static function getBySegmentId(int $segment_id, ?\SendGridSDK\GetParams\V3\Contactdb\Segments\BySegmentId $params = null): \SendGridSDK\DTOs\Contactdb\Segments
+    public static function getBySegmentId(int $segment_id, ?\SendGridSDK\Headers\V3\Contactdb\Segments\BySegmentId\Get $headers = null): \SendGridSDK\DTOs\Contactdb\Segments
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Contactdb\Segments::class)->getBySegmentId($segment_id, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Contactdb\Segments::class)->getBySegmentId($segment_id, $headers);
     }
 
     /** PATCH /v3/contactdb/segments/{segment_id} [operationId: UpdateSegment] */
@@ -97,8 +97,8 @@ final class Segments extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to update a segment.**
      */
-    public static function patchBySegmentId(int $segment_id, ?\SendGridSDK\PatchParams\V3\Contactdb\Segments\BySegmentId $params = null): \SendGridSDK\DTOs\Contactdb\Segments
+    public static function patchBySegmentId(int $segment_id, \SendGridSDK\DTOs\V3\Contactdb\Segments\BySegmentId\Patch|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Contactdb\Segments\BySegmentId\Patch $headers = null): \SendGridSDK\DTOs\Contactdb\Segments
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Contactdb\Segments::class)->patchBySegmentId($segment_id, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Contactdb\Segments::class)->patchBySegmentId($segment_id, $body, $headers);
     }
 }

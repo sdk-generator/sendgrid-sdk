@@ -24,9 +24,6 @@ final class Singlesends extends \SendGridSDK\Client
             ],
         ],
         'responseType' => '\\SendGridSDK\\DTOs\\SinglesendsResponse',
-        'querySerialization' => [
-            'singlesend_ids' => 'csv',
-        ],
     ];
 
     /**
@@ -40,10 +37,10 @@ final class Singlesends extends \SendGridSDK\Client
      *
      * You can retrieve a specific page of responses with the `page_token` query string parameter.
      */
-    public function get(?\SendGridSDK\GetParams\V3\Marketing\Stats\Singlesends $params = null): \SendGridSDK\DTOs\SinglesendsResponse
+    public function get(?\SendGridSDK\Params\Query\V3\Marketing\Stats\Singlesends\Get $query = null): \SendGridSDK\DTOs\SinglesendsResponse
     {
         /** @var \SendGridSDK\DTOs\SinglesendsResponse $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -70,9 +67,6 @@ final class Singlesends extends \SendGridSDK\Client
             ],
         ],
         'responseType' => '\\SendGridSDK\\DTOs\\SinglesendsResponse',
-        'querySerialization' => [
-            'group_by' => 'csv',
-        ],
     ];
 
     /**
@@ -84,10 +78,10 @@ final class Singlesends extends \SendGridSDK\Client
      *
      * You may constrain the stats returned using the `start_date` and `end_date` query string parameters. You can also use the `group_by` and `aggregated_by` query string parameters to further refine the stats returned.
      */
-    public function getById(string $id, ?\SendGridSDK\GetParams\V3\Marketing\Stats\Singlesends\ById $params = null): \SendGridSDK\DTOs\SinglesendsResponse
+    public function getById(string $id, ?\SendGridSDK\Params\Query\V3\Marketing\Stats\Singlesends\ById\Get $query = null): \SendGridSDK\DTOs\SinglesendsResponse
     {
         /** @var \SendGridSDK\DTOs\SinglesendsResponse $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: ['id' => $id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id], query: $query);
         return $result;
     }
 }

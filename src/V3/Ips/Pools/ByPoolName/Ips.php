@@ -24,12 +24,9 @@ final class Ips extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You can retrieve all of your available IP addresses from the "Retrieve all IP addresses" endpoint.
      */
-    public static function post(string $pool_name, ?\SendGridSDK\Requests\V3\Ips\Pools\ByPoolName\Ips\Post $payload = null): \SendGridSDK\Responses\V3\Ips\Pools\ByPoolName\Ips\Post
+    public static function post(string $pool_name, \SendGridSDK\DTOs\V3\Ips\Pools\ByPoolName\Ips\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\Responses\V3\Ips\Pools\ByPoolName\Ips\Post
     {
-        if (func_num_args() <= 1) {
-            return self::client()->resource(\SendGridSDK\Resources\V3\Ips\Pools\ByPoolName\Ips::class)->post($pool_name);
-        }
-        return self::client()->resource(\SendGridSDK\Resources\V3\Ips\Pools\ByPoolName\Ips::class)->post($pool_name, $payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Ips\Pools\ByPoolName\Ips::class)->post($pool_name, $body);
     }
 
     /** DELETE /v3/ips/pools/{pool_name}/ips/{ip} [operationId: DeleteIpFromIpPool] */

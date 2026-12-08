@@ -14,9 +14,9 @@ final class Integrations extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * The IDs returned by this endpoint can be used by the APIs additional endpoints to modify your SSO integrations.
      */
-    public static function get(?\SendGridSDK\GetParams\V3\Sso\Integrations $params = null): \SendGridSDK\Collections\V3\Sso\Integrations\Get\SsoIntegrationsCollection
+    public static function get(?\SendGridSDK\Params\Query\V3\Sso\Integrations\Get $query = null): \SendGridSDK\Collections\V3\Sso\Integrations\Get\SsoIntegrationsCollection
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Sso\Integrations::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Sso\Integrations::class)->get($query);
     }
 
     /** POST /v3/sso/integrations [operationId: CreateSsoIntegration] */
@@ -25,12 +25,9 @@ final class Integrations extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to create an SSO integration.**
      */
-    public static function post(?\SendGridSDK\DTOs\Post\PatchIntegration\Request $payload = null): \SendGridSDK\DTOs\Sso\Integration
+    public static function post(\SendGridSDK\DTOs\Post\PatchIntegration\Request|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\Sso\Integration
     {
-        if (func_num_args() <= 0) {
-            return self::client()->resource(\SendGridSDK\Resources\V3\Sso\Integrations::class)->post();
-        }
-        return self::client()->resource(\SendGridSDK\Resources\V3\Sso\Integrations::class)->post($payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Sso\Integrations::class)->post($body);
     }
 
     /** DELETE /v3/sso/integrations/{id} [operationId: DeleteSsoIntegration] */
@@ -54,9 +51,9 @@ final class Integrations extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You can retrieve the IDs for your configurations from the response provided by the "Get All SSO Integrations" endpoint.
      */
-    public static function getById(string $id, ?\SendGridSDK\GetParams\V3\Sso\Integrations\ById $params = null): \SendGridSDK\DTOs\Sso\Integration
+    public static function getById(string $id, ?\SendGridSDK\Params\Query\V3\Sso\Integrations\ById\Get $query = null): \SendGridSDK\DTOs\Sso\Integration
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Sso\Integrations::class)->getById($id, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Sso\Integrations::class)->getById($id, $query);
     }
 
     /** PATCH /v3/sso/integrations/{id} [operationId: UpdateSsoIntegration] */
@@ -67,8 +64,8 @@ final class Integrations extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You can retrieve the IDs for your configurations from the response provided by the "Get All SSO Integrations" endpoint.
      */
-    public static function patchById(string $id, ?\SendGridSDK\PatchParams\V3\Sso\Integrations\ById $params = null): \SendGridSDK\DTOs\Sso\Integration
+    public static function patchById(string $id, \SendGridSDK\DTOs\Post\PatchIntegration\Request|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Params\Query\V3\Sso\Integrations\ById\Patch $query = null): \SendGridSDK\DTOs\Sso\Integration
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Sso\Integrations::class)->patchById($id, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Sso\Integrations::class)->patchById($id, $body, $query);
     }
 }

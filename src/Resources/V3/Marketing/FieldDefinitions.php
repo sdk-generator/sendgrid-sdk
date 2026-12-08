@@ -29,7 +29,7 @@ final class FieldDefinitions extends \SendGridSDK\Client
     public function get(): \SendGridSDK\Responses\V3\Marketing\FieldDefinitions\Get
     {
         /** @var \SendGridSDK\Responses\V3\Marketing\FieldDefinitions\Get $result */
-        $result = $this->executeOperation(self::operation(self::GET));
+        $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }
 
@@ -52,7 +52,7 @@ final class FieldDefinitions extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\Responses\\V3\\Marketing\\FieldDefinitions\\Post',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Marketing\\FieldDefinitions\\Post',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Marketing\\FieldDefinitions\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -70,10 +70,10 @@ final class FieldDefinitions extends \SendGridSDK\Client
      *
      * **Note: Creating a custom field that begins with a number will cause issues with sending in Marketing Campaigns.**
      */
-    public function post(?\SendGridSDK\Requests\V3\Marketing\FieldDefinitions\Post $payload = null): \SendGridSDK\Responses\V3\Marketing\FieldDefinitions\Post
+    public function post(\SendGridSDK\DTOs\V3\Marketing\FieldDefinitions\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\Responses\V3\Marketing\FieldDefinitions\Post
     {
         /** @var \SendGridSDK\Responses\V3\Marketing\FieldDefinitions\Post $result */
-        $result = func_num_args() > 0 ? $this->executeBody(self::operation(self::POST), $payload) : $this->executeArguments(self::operation(self::POST));
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -108,7 +108,7 @@ final class FieldDefinitions extends \SendGridSDK\Client
      */
     public function deleteByCustomFieldId(string $custom_field_id): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_CUSTOM_FIELD_ID), path: ['custom_field_id' => $custom_field_id]);
+        $this->executeInputs(self::operation(self::DELETE_BY_CUSTOM_FIELD_ID), path: ['custom_field_id' => $custom_field_id]);
         return;
     }
 
@@ -136,7 +136,7 @@ final class FieldDefinitions extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\Responses\\V3\\Marketing\\FieldDefinitions\\ByCustomFieldId\\Patch',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Marketing\\FieldDefinitions\\ByCustomFieldId\\Patch',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Marketing\\FieldDefinitions\\ByCustomFieldId\\Patch',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -150,10 +150,10 @@ final class FieldDefinitions extends \SendGridSDK\Client
      *
      * Only your Custom fields can be modified; Reserved Fields cannot be updated.
      */
-    public function patchByCustomFieldId(string $custom_field_id, ?\SendGridSDK\Requests\V3\Marketing\FieldDefinitions\ByCustomFieldId\Patch $payload = null): \SendGridSDK\Responses\V3\Marketing\FieldDefinitions\ByCustomFieldId\Patch
+    public function patchByCustomFieldId(string $custom_field_id, \SendGridSDK\DTOs\V3\Marketing\FieldDefinitions\ByCustomFieldId\Patch|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\Responses\V3\Marketing\FieldDefinitions\ByCustomFieldId\Patch
     {
         /** @var \SendGridSDK\Responses\V3\Marketing\FieldDefinitions\ByCustomFieldId\Patch $result */
-        $result = func_num_args() > 1 ? $this->executeBody(self::operation(self::PATCH_BY_CUSTOM_FIELD_ID), $payload, path: ['custom_field_id' => $custom_field_id]) : $this->executeArguments(self::operation(self::PATCH_BY_CUSTOM_FIELD_ID), path: ['custom_field_id' => $custom_field_id]);
+        $result = $this->executeInputs(self::operation(self::PATCH_BY_CUSTOM_FIELD_ID), path: ['custom_field_id' => $custom_field_id], body: $body);
         return $result;
     }
 }

@@ -14,8 +14,8 @@ final class Credits extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Each account has a credit balance, which is a base number of emails it can send before receiving per-email charges. For more information about credits and billing, see [Billing and Plan details information](https://sendgrid.com/docs/ui/account-and-settings/billing/).
      */
-    public static function get(?\SendGridSDK\GetParams\V3\User\Credits $params = null): \SendGridSDK\Responses\V3\User\Credits\Get
+    public static function get(?\SendGridSDK\Headers\V3\User\Credits\Get $headers = null): \SendGridSDK\Responses\V3\User\Credits\Get
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\User\Credits::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\User\Credits::class)->get($headers);
     }
 }

@@ -12,12 +12,9 @@ final class Certificates extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to create an SSO certificate.**
      */
-    public static function post(?\SendGridSDK\Requests\V3\Sso\Certificates\Post $payload = null): \SendGridSDK\DTOs\Sso\CertificateBody
+    public static function post(\SendGridSDK\DTOs\V3\Sso\Certificates\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\Sso\CertificateBody
     {
-        if (func_num_args() <= 0) {
-            return self::client()->resource(\SendGridSDK\Resources\V3\Sso\Certificates::class)->post();
-        }
-        return self::client()->resource(\SendGridSDK\Resources\V3\Sso\Certificates::class)->post($payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Sso\Certificates::class)->post($body);
     }
 
     /** DELETE /v3/sso/certificates/{cert_id} [operationId: DeleteSsoCertificate] */
@@ -52,11 +49,8 @@ final class Certificates extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You can retrieve a certificate's ID from the response provided by the "Get All SSO Integrations" endpoint.
      */
-    public static function patchByCertId(string $cert_id, ?\SendGridSDK\Requests\V3\Sso\Certificates\ByCertId\Patch $payload = null): \SendGridSDK\DTOs\Sso\CertificateBody
+    public static function patchByCertId(string $cert_id, \SendGridSDK\DTOs\V3\Sso\Certificates\ByCertId\Patch|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\Sso\CertificateBody
     {
-        if (func_num_args() <= 1) {
-            return self::client()->resource(\SendGridSDK\Resources\V3\Sso\Certificates::class)->patchByCertId($cert_id);
-        }
-        return self::client()->resource(\SendGridSDK\Resources\V3\Sso\Certificates::class)->patchByCertId($cert_id, $payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Sso\Certificates::class)->patchByCertId($cert_id, $body);
     }
 }

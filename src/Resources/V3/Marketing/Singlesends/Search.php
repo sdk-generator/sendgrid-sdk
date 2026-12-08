@@ -53,10 +53,10 @@ final class Search extends \SendGridSDK\Client
      * }
      * ```
      */
-    public function post(?\SendGridSDK\PostParams\V3\Marketing\Singlesends\Search $params = null): \SendGridSDK\Responses\V3\Marketing\Singlesends\Search\Post
+    public function post(\SendGridSDK\DTOs\Singlesend\Search|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Params\Query\V3\Marketing\Singlesends\Search\Post $query = null): \SendGridSDK\Responses\V3\Marketing\Singlesends\Search\Post
     {
         /** @var \SendGridSDK\Responses\V3\Marketing\Singlesends\Search\Post $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, query: $query);
         return $result;
     }
 }

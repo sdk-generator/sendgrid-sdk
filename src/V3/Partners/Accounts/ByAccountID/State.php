@@ -23,8 +23,8 @@ final class State extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Update the state of the specified account.
      */
-    public static function put(string $accountID, \SendGridSDK\DTOs\AccountProvisioning\StateWrite $payload): void
+    public static function put(string $accountID, \SendGridSDK\DTOs\AccountProvisioning\StateWrite $body): void
     {
-        self::client()->resource(\SendGridSDK\Resources\V3\Partners\Accounts\ByAccountID\State::class)->put($accountID, $payload);
+        self::client()->resource(\SendGridSDK\Resources\V3\Partners\Accounts\ByAccountID\State::class)->put($accountID, $body);
     }
 }

@@ -66,10 +66,10 @@ final class Accounts extends \SendGridSDK\Client
      *
      * Retrieves all accounts under the organization.
      */
-    public function get(?\SendGridSDK\GetParams\V3\Partners\Accounts $params = null): \SendGridSDK\Responses\V3\Partners\Accounts\Get
+    public function get(?\SendGridSDK\Params\Query\V3\Partners\Accounts\Get $query = null): \SendGridSDK\Responses\V3\Partners\Accounts\Get
     {
         /** @var \SendGridSDK\Responses\V3\Partners\Accounts\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -125,7 +125,7 @@ final class Accounts extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\DTOs\\AccountProvisioning\\AccountId',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Partners\\Accounts\\Post',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Partners\\Accounts\\Post',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -137,10 +137,10 @@ final class Accounts extends \SendGridSDK\Client
      *
      * Creates a new account, with specified offering, under the organization.
      */
-    public function post(\SendGridSDK\PostParams\V3\Partners\Accounts $params): \SendGridSDK\DTOs\AccountProvisioning\AccountId
+    public function post(\SendGridSDK\DTOs\V3\Partners\Accounts\Post $body, ?\SendGridSDK\Headers\V3\Partners\Accounts\Post $headers = null): \SendGridSDK\DTOs\AccountProvisioning\AccountId
     {
         /** @var \SendGridSDK\DTOs\AccountProvisioning\AccountId $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 
@@ -212,7 +212,7 @@ final class Accounts extends \SendGridSDK\Client
      */
     public function deleteByAccountID(string $accountID): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_ACCOUNT_ID), path: ['accountID' => $accountID]);
+        $this->executeInputs(self::operation(self::DELETE_BY_ACCOUNT_ID), path: ['accountID' => $accountID]);
         return;
     }
 }

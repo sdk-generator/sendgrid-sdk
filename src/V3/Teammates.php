@@ -14,9 +14,9 @@ final class Teammates extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You can use the `limit` query parameter to set the page size. If your list contains more items than the page size permits, you can make multiple requests. Use the `offset` query parameter to control the position in the list from which to start retrieving additional items.
      */
-    public static function get(?\SendGridSDK\GetParams\V3\Teammates $params = null): \SendGridSDK\Responses\V3\Teammates\Get
+    public static function get(?\SendGridSDK\Params\Query\V3\Teammates\Get $query = null, ?\SendGridSDK\Headers\V3\Teammates\Get $headers = null): \SendGridSDK\Responses\V3\Teammates\Get
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Teammates::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Teammates::class)->get($query, $headers);
     }
 
     /** POST /v3/teammates [operationId: InviteTeammate] */
@@ -29,9 +29,9 @@ final class Teammates extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **Note:** A teammate invite will expire after 7 days, but you may resend the invitation at any time to reset the expiration date.
      */
-    public static function post(?\SendGridSDK\PostParams\V3\Teammates $params = null): \SendGridSDK\Responses\V3\Teammates\Post
+    public static function post(\SendGridSDK\DTOs\V3\Teammates\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Teammates\Post $headers = null): \SendGridSDK\Responses\V3\Teammates\Post
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Teammates::class)->post($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Teammates::class)->post($body, $headers);
     }
 
     /** DELETE /v3/teammates/{username} [operationId: DeleteTeammate] */
@@ -42,9 +42,9 @@ final class Teammates extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **Only the parent user or an admin teammate can delete another teammate.**
      */
-    public static function deleteByUsername(string $username, ?\SendGridSDK\DeleteParams\V3\Teammates\ByUsername $params = null): void
+    public static function deleteByUsername(string $username, ?\SendGridSDK\Headers\V3\Teammates\ByUsername\Delete $headers = null): void
     {
-        self::client()->resource(\SendGridSDK\Resources\V3\Teammates::class)->deleteByUsername($username, $params);
+        self::client()->resource(\SendGridSDK\Resources\V3\Teammates::class)->deleteByUsername($username, $headers);
     }
 
     /** GET /v3/teammates/{username} [operationId: GetTeammate] */
@@ -55,9 +55,9 @@ final class Teammates extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You can retrieve the username's for each of your Teammates using the "Retrieve all Teammates" endpoint.
      */
-    public static function getByUsername(string $username, ?\SendGridSDK\GetParams\V3\Teammates\ByUsername $params = null): \SendGridSDK\Responses\V3\Teammates\ByUsername\Get
+    public static function getByUsername(string $username, ?\SendGridSDK\Headers\V3\Teammates\ByUsername\Get $headers = null): \SendGridSDK\Responses\V3\Teammates\ByUsername\Get
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Teammates::class)->getByUsername($username, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Teammates::class)->getByUsername($username, $headers);
     }
 
     /** PATCH /v3/teammates/{username} [operationId: UpdateTeammate] */
@@ -72,8 +72,8 @@ final class Teammates extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **Admin users can only update permissions.**
      */
-    public static function patchByUsername(string $username, ?\SendGridSDK\PatchParams\V3\Teammates\ByUsername $params = null): \SendGridSDK\Responses\V3\Teammates\ByUsername\Patch
+    public static function patchByUsername(string $username, \SendGridSDK\DTOs\V3\Teammates\ByUsername\Patch|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Teammates\ByUsername\Patch $headers = null): \SendGridSDK\Responses\V3\Teammates\ByUsername\Patch
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Teammates::class)->patchByUsername($username, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Teammates::class)->patchByUsername($username, $body, $headers);
     }
 }

@@ -33,10 +33,10 @@ final class Categories extends \SendGridSDK\Client
      *
      * You can use the `limit` query parameter to set the page size. If your list contains more items than the page size permits, you can make multiple requests. Use the `offset` query parameter to control the position in the list from which to start retrieving additional items.
      */
-    public function get(?\SendGridSDK\GetParams\V3\Categories $params = null): \SendGridSDK\Collections\V3\Categories\Get\CategoriesCollection
+    public function get(?\SendGridSDK\Params\Query\V3\Categories\Get $query = null, ?\SendGridSDK\Headers\V3\Categories\Get $headers = null): \SendGridSDK\Collections\V3\Categories\Get\CategoriesCollection
     {
         /** @var \SendGridSDK\Collections\V3\Categories\Get\CategoriesCollection $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 }

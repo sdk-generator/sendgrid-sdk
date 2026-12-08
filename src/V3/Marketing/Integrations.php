@@ -12,9 +12,9 @@ final class Integrations extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * This endpoint deletes Integrations.
      */
-    public static function delete(\SendGridSDK\DeleteParams\V3\Marketing\Integrations $params): void
+    public static function delete(?\SendGridSDK\Params\Query\V3\Marketing\Integrations\Delete $query = null): void
     {
-        self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Integrations::class)->delete($params);
+        self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Integrations::class)->delete($query);
     }
 
     /** GET /v3/marketing/integrations [operationId: GetIntegrationsByUser] */
@@ -34,9 +34,9 @@ final class Integrations extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * This endpoint creates an Integration for email event forwarding. Each Integration has a maximum number of allowed Integration instances per user. For example, users can create up to 10 Segment Integrations.
      */
-    public static function post(\SendGridSDK\DTOs\Integration\Input $payload): \SendGridSDK\DTOs\Integration
+    public static function post(\SendGridSDK\DTOs\Integration\Input $body): \SendGridSDK\DTOs\Integration
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Integrations::class)->post($payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Integrations::class)->post($body);
     }
 
     /** GET /v3/marketing/integrations/{id} [operationId: FindIntegrationById] */
@@ -56,8 +56,8 @@ final class Integrations extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * This endpoint updates an existing Integration.
      */
-    public static function patchById(string $id, \SendGridSDK\DTOs\Integration\Patch $payload): \SendGridSDK\DTOs\Integration
+    public static function patchById(string $id, \SendGridSDK\DTOs\Integration\Patch $body): \SendGridSDK\DTOs\Integration
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Integrations::class)->patchById($id, $payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Integrations::class)->patchById($id, $body);
     }
 }

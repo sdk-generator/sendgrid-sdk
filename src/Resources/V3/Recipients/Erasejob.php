@@ -144,10 +144,10 @@ final class Erasejob extends \SendGridSDK\Client
      *
      * Please note that recipient data is deleted for the account making the request only—deletions do not cascade from a parent account to its Subusers' recipients. To delete a Subuser's recipients' data, you can use the `on-behalf-of` header.
      */
-    public function post(\SendGridSDK\PostParams\V3\Recipients\Erasejob $params): \SendGridSDK\DTOs\RecipientsDataErasure\JobId
+    public function post(\SendGridSDK\DTOs\RecipientsDataErasure\EraseRecipients\Request $body, ?\SendGridSDK\Headers\V3\Recipients\Erasejob\Post $headers = null): \SendGridSDK\DTOs\RecipientsDataErasure\JobId
     {
         /** @var \SendGridSDK\DTOs\RecipientsDataErasure\JobId $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 }

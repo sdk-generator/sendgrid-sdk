@@ -48,10 +48,13 @@ final class Messages extends \SendGridSDK\Client
      *
      * Visit our [Query Reference section](https://docs.sendgrid.com/for-developers/sending-email/getting-started-email-activity-api#query-reference) to see a full list of basic query types and examples.
      */
-    public function get(\SendGridSDK\GetParams\V3\Messages $params): \SendGridSDK\Responses\V3\Messages\Get
+    public function get(?\SendGridSDK\Params\Query\V3\Messages\Get $query = null): \SendGridSDK\Responses\V3\Messages\Get
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \SendGridSDK\Responses\V3\Messages\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -96,7 +99,7 @@ final class Messages extends \SendGridSDK\Client
     public function getByMsgId(string $msg_id): \SendGridSDK\Responses\V3\Messages\ByMsgId\Get
     {
         /** @var \SendGridSDK\Responses\V3\Messages\ByMsgId\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_MSG_ID), path: ['msg_id' => $msg_id]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_MSG_ID), path: ['msg_id' => $msg_id]);
         return $result;
     }
 }

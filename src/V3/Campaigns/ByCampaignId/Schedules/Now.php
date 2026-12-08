@@ -14,8 +14,8 @@ final class Now extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Normally a POST request would have a body, but since this endpoint is telling us to send a resource that is already created, a request body is not needed.
      */
-    public static function post(int $campaign_id, ?\SendGridSDK\PostParams\V3\Campaigns\ByCampaignId\Schedules\Now $params = null): \SendGridSDK\Responses\V3\Campaigns\ByCampaignId\Schedules\Now\Post
+    public static function post(int $campaign_id, ?\SendGridSDK\Headers\V3\Campaigns\ByCampaignId\Schedules\Now\Post $headers = null): \SendGridSDK\Responses\V3\Campaigns\ByCampaignId\Schedules\Now\Post
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Campaigns\ByCampaignId\Schedules\Now::class)->post($campaign_id, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Campaigns\ByCampaignId\Schedules\Now::class)->post($campaign_id, $headers);
     }
 }

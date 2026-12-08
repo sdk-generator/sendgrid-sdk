@@ -20,11 +20,8 @@ final class SendEmail extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You can also test your Single Sends in the [Twilio SendGrid Marketing Campaigns UI](https://mc.sendgrid.com/single-sends).
      */
-    public static function post(?\SendGridSDK\Requests\V3\Marketing\Test\SendEmail\Post $payload = null): \SendGridSDK\Responses\V3\Marketing\Test\SendEmail\Post
+    public static function post(\SendGridSDK\DTOs\V3\Marketing\Test\SendEmail\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\Responses\V3\Marketing\Test\SendEmail\Post
     {
-        if (func_num_args() <= 0) {
-            return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Test\SendEmail::class)->post();
-        }
-        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Test\SendEmail::class)->post($payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Test\SendEmail::class)->post($body);
     }
 }

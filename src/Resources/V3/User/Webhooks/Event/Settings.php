@@ -58,10 +58,10 @@ final class Settings extends \SendGridSDK\Client
      *
      * Enabling signature verification for your webhook is a separate process and cannot be done at the time of creation with this endpoint. You can use the webhook ID to [enable or disable signature verification with the endpoint dedicated for that operation](https://docs.sendgrid.com/api-reference/webhooks/toggle-signature-verification-for-an-event-webhook).
      */
-    public function post(?\SendGridSDK\PostParams\V3\User\Webhooks\Event\Settings $params = null): \SendGridSDK\DTOs\EventWebhook\Unsigned\Response
+    public function post(\SendGridSDK\DTOs\EventWebhook\Request|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\User\Webhooks\Event\Settings\Post $headers = null): \SendGridSDK\DTOs\EventWebhook\Unsigned\Response
     {
         /** @var \SendGridSDK\DTOs\EventWebhook\Unsigned\Response $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 
@@ -98,9 +98,9 @@ final class Settings extends \SendGridSDK\Client
      *
      * This endpoint will permanently delete the webhook specified. If you instead want to disable a webhook, you can set the `enabled` property to `false` with the [**Update an Event Webhook**](https://docs.sendgrid.com/api-reference/webhooks/update-an-event-webhook) endpoint.
      */
-    public function deleteById(string $id, ?\SendGridSDK\DeleteParams\V3\User\Webhooks\Event\Settings\ById $params = null): void
+    public function deleteById(string $id, ?\SendGridSDK\Headers\V3\User\Webhooks\Event\Settings\ById\Delete $headers = null): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_ID), path: ['id' => $id], parameters: $params);
+        $this->executeInputs(self::operation(self::DELETE_BY_ID), path: ['id' => $id], headers: $headers);
         return;
     }
 
@@ -143,10 +143,10 @@ final class Settings extends \SendGridSDK\Client
      *
      * You may share one OAuth configuration across all your webhooks or create unique credentials for each. The OAuth properties will be returned only for webhooks with OAuth configured.
      */
-    public function getById(string $id, ?\SendGridSDK\GetParams\V3\User\Webhooks\Event\Settings\ById $params = null): \SendGridSDK\DTOs\EventWebhook\NoDates\Response
+    public function getById(string $id, ?\SendGridSDK\Params\Query\V3\User\Webhooks\Event\Settings\ById\Get $query = null, ?\SendGridSDK\Headers\V3\User\Webhooks\Event\Settings\ById\Get $headers = null): \SendGridSDK\DTOs\EventWebhook\NoDates\Response
     {
         /** @var \SendGridSDK\DTOs\EventWebhook\NoDates\Response $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: ['id' => $id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id], query: $query, headers: $headers);
         return $result;
     }
 
@@ -212,10 +212,10 @@ final class Settings extends \SendGridSDK\Client
      *
      * Enabling signature verification for your webhook is a separate process and cannot be done with this endpoint. You can use the webhook ID to [enable or disable signature verification with the endpoint dedicated for that operation](https://docs.sendgrid.com/api-reference/webhooks/toggle-signature-verification-for-an-event-webhook).
      */
-    public function patchById(string $id, ?\SendGridSDK\PatchParams\V3\User\Webhooks\Event\Settings\ById $params = null): \SendGridSDK\DTOs\EventWebhook\Unsigned\Response
+    public function patchById(string $id, \SendGridSDK\DTOs\EventWebhook\Request|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Params\Query\V3\User\Webhooks\Event\Settings\ById\Patch $query = null, ?\SendGridSDK\Headers\V3\User\Webhooks\Event\Settings\ById\Patch $headers = null): \SendGridSDK\DTOs\EventWebhook\Unsigned\Response
     {
         /** @var \SendGridSDK\DTOs\EventWebhook\Unsigned\Response $result */
-        $result = $this->executeArguments(self::operation(self::PATCH_BY_ID), path: ['id' => $id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::PATCH_BY_ID), path: ['id' => $id], body: $body, query: $query, headers: $headers);
         return $result;
     }
 }

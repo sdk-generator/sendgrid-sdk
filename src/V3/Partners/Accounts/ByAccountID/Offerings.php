@@ -23,8 +23,8 @@ final class Offerings extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Changes a package offering for the specified account. Please note that an account can have only one package offering. Also associates one or more add-on offerings such as Marketing Campaigns, Dedicated IP Addresses, and Expert Services to the specified account.
      */
-    public static function put(string $accountID, \SendGridSDK\Requests\V3\Partners\Accounts\ByAccountID\Offerings\Put $payload): \SendGridSDK\DTOs\AccountProvisioning\OfferingList
+    public static function put(string $accountID, \SendGridSDK\DTOs\V3\Partners\Accounts\ByAccountID\Offerings\Put $body): \SendGridSDK\DTOs\AccountProvisioning\OfferingList
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Partners\Accounts\ByAccountID\Offerings::class)->put($accountID, $payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Partners\Accounts\ByAccountID\Offerings::class)->put($accountID, $body);
     }
 }

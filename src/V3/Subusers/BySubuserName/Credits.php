@@ -23,8 +23,8 @@ final class Credits extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to update the Credits for a Subuser.**
      */
-    public static function put(string $subuser_name, \SendGridSDK\DTOs\Subuser\Credits\Request $payload): \SendGridSDK\DTOs\Subuser\Credits
+    public static function put(string $subuser_name, \SendGridSDK\DTOs\Subuser\Credits\Request $body): \SendGridSDK\DTOs\Subuser\Credits
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Subusers\BySubuserName\Credits::class)->put($subuser_name, $payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Subusers\BySubuserName\Credits::class)->put($subuser_name, $body);
     }
 }

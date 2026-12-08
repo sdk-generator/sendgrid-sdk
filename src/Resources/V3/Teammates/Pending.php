@@ -24,10 +24,10 @@ final class Pending extends \SendGridSDK\Client
      *
      * Each teammate invitation is valid for 7 days. Users may resend the invitation to refresh the expiration date.
      */
-    public function get(?\SendGridSDK\GetParams\V3\Teammates\Pending $params = null): \SendGridSDK\Responses\V3\Teammates\Pending\Get
+    public function get(?\SendGridSDK\Headers\V3\Teammates\Pending\Get $headers = null): \SendGridSDK\Responses\V3\Teammates\Pending\Get
     {
         /** @var \SendGridSDK\Responses\V3\Teammates\Pending\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), headers: $headers);
         return $result;
     }
 
@@ -58,9 +58,9 @@ final class Pending extends \SendGridSDK\Client
      *
      * **This endpoint allows you to delete a pending teammate invite.**
      */
-    public function deleteByToken(string $token, ?\SendGridSDK\DeleteParams\V3\Teammates\Pending\ByToken $params = null): void
+    public function deleteByToken(string $token, ?\SendGridSDK\Headers\V3\Teammates\Pending\ByToken\Delete $headers = null): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_TOKEN), path: ['token' => $token], parameters: $params);
+        $this->executeInputs(self::operation(self::DELETE_BY_TOKEN), path: ['token' => $token], headers: $headers);
         return;
     }
 }

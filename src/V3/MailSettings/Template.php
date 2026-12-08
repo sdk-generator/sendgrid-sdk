@@ -16,9 +16,9 @@ final class Template extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * The legacy email template setting wraps an HTML template around your email content. This can be useful for sending out marketing email and/or other HTML formatted messages. For instructions on using legacy templates, see how to ["Create and Edit Legacy Transactional Templates](https://sendgrid.com/docs/ui/sending-email/create-and-edit-legacy-transactional-templates/). For help migrating to our current template system, see ["Migrating from Legacy Templates"](https://sendgrid.com/docs/ui/sending-email/migrating-from-legacy-templates/).
      */
-    public static function get(?\SendGridSDK\GetParams\V3\MailSettings\Template $params = null): \SendGridSDK\DTOs\Mail\SettingsTemplate200
+    public static function get(?\SendGridSDK\Headers\V3\MailSettings\Template\Get $headers = null): \SendGridSDK\DTOs\Mail\SettingsTemplate200
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\MailSettings\Template::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\MailSettings\Template::class)->get($headers);
     }
 
     /** PATCH /v3/mail_settings/template [operationId: UpdateTemplate] */
@@ -31,8 +31,8 @@ final class Template extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * The legacy email template setting wraps an HTML template around your email content. This can be useful for sending out marketing email and/or other HTML formatted messages. For instructions on using legacy templates, see how to ["Create and Edit Legacy Transactional Templates](https://sendgrid.com/docs/ui/sending-email/create-and-edit-legacy-transactional-templates/). For help migrating to our current template system, see ["Migrating from Legacy Templates"](https://sendgrid.com/docs/ui/sending-email/migrating-from-legacy-templates/).
      */
-    public static function patch(?\SendGridSDK\PatchParams\V3\MailSettings\Template $params = null): \SendGridSDK\Responses\V3\MailSettings\Template\Patch
+    public static function patch(\SendGridSDK\DTOs\V3\MailSettings\Template\Patch|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\MailSettings\Template\Patch $headers = null): \SendGridSDK\Responses\V3\MailSettings\Template\Patch
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\MailSettings\Template::class)->patch($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\MailSettings\Template::class)->patch($body, $headers);
     }
 }

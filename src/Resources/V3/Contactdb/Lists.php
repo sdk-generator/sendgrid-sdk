@@ -44,9 +44,9 @@ final class Lists extends \SendGridSDK\Client
      *
      * **This endpoint allows you to delete multiple recipient lists.**
      */
-    public function delete(?\SendGridSDK\DeleteParams\V3\Contactdb\Lists $params = null): void
+    public function delete(\SendGridSDK\Collections\IntegerCollection|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Contactdb\Lists\Delete $headers = null): void
     {
-        $this->executeArguments(self::operation(self::DELETE), parameters: $params);
+        $this->executeInputs(self::operation(self::DELETE), body: $body, headers: $headers);
         return;
     }
 
@@ -66,10 +66,10 @@ final class Lists extends \SendGridSDK\Client
      *
      * **This endpoint allows you to retrieve all of your recipient lists. If you don't have any lists, an empty array will be returned.**
      */
-    public function get(?\SendGridSDK\GetParams\V3\Contactdb\Lists $params = null): \SendGridSDK\Responses\V3\Contactdb\Lists\Get
+    public function get(?\SendGridSDK\Headers\V3\Contactdb\Lists\Get $headers = null): \SendGridSDK\Responses\V3\Contactdb\Lists\Get
     {
         /** @var \SendGridSDK\Responses\V3\Contactdb\Lists\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), headers: $headers);
         return $result;
     }
 
@@ -100,7 +100,7 @@ final class Lists extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\DTOs\\Contactdb\\List2Xx',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Contactdb\\Lists\\Post',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Contactdb\\Lists\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -112,10 +112,10 @@ final class Lists extends \SendGridSDK\Client
      *
      * **This endpoint allows you to create a list for your recipients.**
      */
-    public function post(?\SendGridSDK\PostParams\V3\Contactdb\Lists $params = null): \SendGridSDK\DTOs\Contactdb\List2Xx
+    public function post(\SendGridSDK\DTOs\V3\Contactdb\Lists\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Contactdb\Lists\Post $headers = null): \SendGridSDK\DTOs\Contactdb\List2Xx
     {
         /** @var \SendGridSDK\DTOs\Contactdb\List2Xx $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 
@@ -158,10 +158,10 @@ final class Lists extends \SendGridSDK\Client
      *
      * **This endpoint allows you to delete a specific recipient list with the given ID.**
      */
-    public function deleteByListId(int $list_id, ?\SendGridSDK\DeleteParams\V3\Contactdb\Lists\ByListId $params = null): mixed
+    public function deleteByListId(int $list_id, ?\SendGridSDK\Params\Query\V3\Contactdb\Lists\ByListId\Delete $query = null, ?\SendGridSDK\Headers\V3\Contactdb\Lists\ByListId\Delete $headers = null): mixed
     {
         /** @var mixed $result */
-        $result = $this->executeArguments(self::operation(self::DELETE_BY_LIST_ID), path: ['list_id' => $list_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE_BY_LIST_ID), path: ['list_id' => $list_id], query: $query, headers: $headers);
         return $result;
     }
 
@@ -200,10 +200,10 @@ final class Lists extends \SendGridSDK\Client
      *
      * **This endpoint allows you to retrieve a single recipient list.**
      */
-    public function getByListId(int $list_id, ?\SendGridSDK\GetParams\V3\Contactdb\Lists\ByListId $params = null): \SendGridSDK\DTOs\Contactdb\List2Xx
+    public function getByListId(int $list_id, ?\SendGridSDK\Headers\V3\Contactdb\Lists\ByListId\Get $headers = null): \SendGridSDK\DTOs\Contactdb\List2Xx
     {
         /** @var \SendGridSDK\DTOs\Contactdb\List2Xx $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_LIST_ID), path: ['list_id' => $list_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_LIST_ID), path: ['list_id' => $list_id], headers: $headers);
         return $result;
     }
 
@@ -231,7 +231,7 @@ final class Lists extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\Responses\\V3\\Contactdb\\Lists\\ByListId\\Patch',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Contactdb\\Lists\\ByListId\\Patch',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Contactdb\\Lists\\ByListId\\Patch',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -243,10 +243,10 @@ final class Lists extends \SendGridSDK\Client
      *
      * **This endpoint allows you to update the name of one of your recipient lists.**
      */
-    public function patchByListId(int $list_id, ?\SendGridSDK\PatchParams\V3\Contactdb\Lists\ByListId $params = null): \SendGridSDK\Responses\V3\Contactdb\Lists\ByListId\Patch
+    public function patchByListId(int $list_id, \SendGridSDK\DTOs\V3\Contactdb\Lists\ByListId\Patch|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Contactdb\Lists\ByListId\Patch $headers = null): \SendGridSDK\Responses\V3\Contactdb\Lists\ByListId\Patch
     {
         /** @var \SendGridSDK\Responses\V3\Contactdb\Lists\ByListId\Patch $result */
-        $result = $this->executeArguments(self::operation(self::PATCH_BY_LIST_ID), path: ['list_id' => $list_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::PATCH_BY_LIST_ID), path: ['list_id' => $list_id], body: $body, headers: $headers);
         return $result;
     }
 }

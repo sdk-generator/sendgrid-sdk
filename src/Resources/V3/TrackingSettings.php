@@ -22,10 +22,10 @@ final class TrackingSettings extends \SendGridSDK\Client
      *
      * **This endpoint allows you to retrieve a list of all tracking settings on your account.**
      */
-    public function get(?\SendGridSDK\GetParams\V3\TrackingSettings $params = null): \SendGridSDK\Responses\V3\TrackingSettings\Get
+    public function get(?\SendGridSDK\Headers\V3\TrackingSettings\Get $headers = null): \SendGridSDK\Responses\V3\TrackingSettings\Get
     {
         /** @var \SendGridSDK\Responses\V3\TrackingSettings\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), headers: $headers);
         return $result;
     }
 }

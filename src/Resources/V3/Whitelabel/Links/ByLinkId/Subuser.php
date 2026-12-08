@@ -16,7 +16,7 @@ final class Subuser extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\DTOs\\Link\\Branding200',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Whitelabel\\Links\\ByLinkId\\Subuser\\Post',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Whitelabel\\Links\\ByLinkId\\Subuser\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -30,10 +30,10 @@ final class Subuser extends \SendGridSDK\Client
      *
      * Link branding can be associated with subusers from the parent account. This functionality allows subusers to send mail using their parent's link branding. To associate link branding, the parent account must first create a branded link and validate it. The parent may then associate that branded link with a subuser via the API or the [Subuser Management page of the Twilio SendGrid App](https://app.sendgrid.com/settings/subusers).
      */
-    public function post(int $link_id, ?\SendGridSDK\Requests\V3\Whitelabel\Links\ByLinkId\Subuser\Post $payload = null): \SendGridSDK\DTOs\Link\Branding200
+    public function post(int $link_id, \SendGridSDK\DTOs\V3\Whitelabel\Links\ByLinkId\Subuser\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\Link\Branding200
     {
         /** @var \SendGridSDK\DTOs\Link\Branding200 $result */
-        $result = func_num_args() > 1 ? $this->executeBody(self::operation(self::POST), $payload, path: ['link_id' => $link_id]) : $this->executeArguments(self::operation(self::POST), path: ['link_id' => $link_id]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['link_id' => $link_id], body: $body);
         return $result;
     }
 }

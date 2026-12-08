@@ -14,8 +14,8 @@ final class SubuserAccess extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * This operation will return the Subusers available to a Teammate, including the scopes available. If the Teammate is an administrator, all Subusers will be returned.
      */
-    public static function get(string $teammate_name, ?\SendGridSDK\GetParams\V3\Teammates\ByTeammateName\SubuserAccess $params = null): \SendGridSDK\Responses\V3\Teammates\ByTeammateName\SubuserAccess\Get
+    public static function get(string $teammate_name, ?\SendGridSDK\Params\Query\V3\Teammates\ByTeammateName\SubuserAccess\Get $query = null): \SendGridSDK\Responses\V3\Teammates\ByTeammateName\SubuserAccess\Get
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Teammates\ByTeammateName\SubuserAccess::class)->get($teammate_name, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Teammates\ByTeammateName\SubuserAccess::class)->get($teammate_name, $query);
     }
 }

@@ -64,10 +64,10 @@ final class Contacts extends \SendGridSDK\Client
      *
      * Twilio SendGrid recommends exporting your contacts regularly as a backup to avoid issues or lost data.
      */
-    public function delete(?\SendGridSDK\DeleteParams\V3\Marketing\Contacts $params = null): \SendGridSDK\Responses\V3\Marketing\Contacts\Delete
+    public function delete(?\SendGridSDK\Params\Query\V3\Marketing\Contacts\Delete $query = null): \SendGridSDK\Responses\V3\Marketing\Contacts\Delete
     {
         /** @var \SendGridSDK\Responses\V3\Marketing\Contacts\Delete $result */
-        $result = $this->executeArguments(self::operation(self::DELETE), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::DELETE), query: $query);
         return $result;
     }
 
@@ -127,7 +127,7 @@ final class Contacts extends \SendGridSDK\Client
     public function get(): \SendGridSDK\Responses\V3\Marketing\Contacts\Get
     {
         /** @var \SendGridSDK\Responses\V3\Marketing\Contacts\Get $result */
-        $result = $this->executeOperation(self::operation(self::GET));
+        $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }
 
@@ -173,7 +173,7 @@ final class Contacts extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\Responses\\V3\\Marketing\\Contacts\\Put',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Marketing\\Contacts\\Put',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Marketing\\Contacts\\Put',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -190,10 +190,10 @@ final class Contacts extends \SendGridSDK\Client
      * If the contact already exists in the system, any entries submitted via this endpoint will update the existing contact. In order to update a contact, all of its existing identifiers must be present. Any fields omitted from the request will remain as they were. A contact's ID cannot be used to update the contact.
      * The email field will be changed to all lower-case. If a contact is added with an email that exists but contains capital letters, the existing contact with the all lower-case email will be updated.
      */
-    public function put(?\SendGridSDK\Requests\V3\Marketing\Contacts\Put $payload = null): \SendGridSDK\Responses\V3\Marketing\Contacts\Put
+    public function put(\SendGridSDK\DTOs\V3\Marketing\Contacts\Put|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\Responses\V3\Marketing\Contacts\Put
     {
         /** @var \SendGridSDK\Responses\V3\Marketing\Contacts\Put $result */
-        $result = func_num_args() > 0 ? $this->executeBody(self::operation(self::PUT), $payload) : $this->executeArguments(self::operation(self::PUT));
+        $result = $this->executeInputs(self::operation(self::PUT), body: $body);
         return $result;
     }
 
@@ -241,7 +241,7 @@ final class Contacts extends \SendGridSDK\Client
     public function getById(string $id): \SendGridSDK\DTOs\Contact\Details3
     {
         /** @var \SendGridSDK\DTOs\Contact\Details3 $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ID), path: ['id' => $id]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ID), path: ['id' => $id]);
         return $result;
     }
 }

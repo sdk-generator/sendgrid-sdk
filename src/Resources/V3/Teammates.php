@@ -24,10 +24,10 @@ final class Teammates extends \SendGridSDK\Client
      *
      * You can use the `limit` query parameter to set the page size. If your list contains more items than the page size permits, you can make multiple requests. Use the `offset` query parameter to control the position in the list from which to start retrieving additional items.
      */
-    public function get(?\SendGridSDK\GetParams\V3\Teammates $params = null): \SendGridSDK\Responses\V3\Teammates\Get
+    public function get(?\SendGridSDK\Params\Query\V3\Teammates\Get $query = null, ?\SendGridSDK\Headers\V3\Teammates\Get $headers = null): \SendGridSDK\Responses\V3\Teammates\Get
     {
         /** @var \SendGridSDK\Responses\V3\Teammates\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 
@@ -53,7 +53,7 @@ final class Teammates extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\Responses\\V3\\Teammates\\Post',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Teammates\\Post',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Teammates\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -69,10 +69,10 @@ final class Teammates extends \SendGridSDK\Client
      *
      * **Note:** A teammate invite will expire after 7 days, but you may resend the invitation at any time to reset the expiration date.
      */
-    public function post(?\SendGridSDK\PostParams\V3\Teammates $params = null): \SendGridSDK\Responses\V3\Teammates\Post
+    public function post(\SendGridSDK\DTOs\V3\Teammates\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Teammates\Post $headers = null): \SendGridSDK\Responses\V3\Teammates\Post
     {
         /** @var \SendGridSDK\Responses\V3\Teammates\Post $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 
@@ -105,9 +105,9 @@ final class Teammates extends \SendGridSDK\Client
      *
      * **Only the parent user or an admin teammate can delete another teammate.**
      */
-    public function deleteByUsername(string $username, ?\SendGridSDK\DeleteParams\V3\Teammates\ByUsername $params = null): void
+    public function deleteByUsername(string $username, ?\SendGridSDK\Headers\V3\Teammates\ByUsername\Delete $headers = null): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_USERNAME), path: ['username' => $username], parameters: $params);
+        $this->executeInputs(self::operation(self::DELETE_BY_USERNAME), path: ['username' => $username], headers: $headers);
         return;
     }
 
@@ -129,10 +129,10 @@ final class Teammates extends \SendGridSDK\Client
      *
      * You can retrieve the username's for each of your Teammates using the "Retrieve all Teammates" endpoint.
      */
-    public function getByUsername(string $username, ?\SendGridSDK\GetParams\V3\Teammates\ByUsername $params = null): \SendGridSDK\Responses\V3\Teammates\ByUsername\Get
+    public function getByUsername(string $username, ?\SendGridSDK\Headers\V3\Teammates\ByUsername\Get $headers = null): \SendGridSDK\Responses\V3\Teammates\ByUsername\Get
     {
         /** @var \SendGridSDK\Responses\V3\Teammates\ByUsername\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_USERNAME), path: ['username' => $username], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_USERNAME), path: ['username' => $username], headers: $headers);
         return $result;
     }
 
@@ -160,7 +160,7 @@ final class Teammates extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\Responses\\V3\\Teammates\\ByUsername\\Patch',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Teammates\\ByUsername\\Patch',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Teammates\\ByUsername\\Patch',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -178,10 +178,10 @@ final class Teammates extends \SendGridSDK\Client
      *
      * **Admin users can only update permissions.**
      */
-    public function patchByUsername(string $username, ?\SendGridSDK\PatchParams\V3\Teammates\ByUsername $params = null): \SendGridSDK\Responses\V3\Teammates\ByUsername\Patch
+    public function patchByUsername(string $username, \SendGridSDK\DTOs\V3\Teammates\ByUsername\Patch|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Teammates\ByUsername\Patch $headers = null): \SendGridSDK\Responses\V3\Teammates\ByUsername\Patch
     {
         /** @var \SendGridSDK\Responses\V3\Teammates\ByUsername\Patch $result */
-        $result = $this->executeArguments(self::operation(self::PATCH_BY_USERNAME), path: ['username' => $username], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::PATCH_BY_USERNAME), path: ['username' => $username], body: $body, headers: $headers);
         return $result;
     }
 }

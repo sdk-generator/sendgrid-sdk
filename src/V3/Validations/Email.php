@@ -12,11 +12,8 @@ final class Email extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to validate an email address.**
      */
-    public static function post(?\SendGridSDK\Requests\V3\Validations\Email\Post $payload = null): \SendGridSDK\Responses\V3\Validations\Email\Post
+    public static function post(\SendGridSDK\DTOs\V3\Validations\Email\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\Responses\V3\Validations\Email\Post
     {
-        if (func_num_args() <= 0) {
-            return self::client()->resource(\SendGridSDK\Resources\V3\Validations\Email::class)->post();
-        }
-        return self::client()->resource(\SendGridSDK\Resources\V3\Validations\Email::class)->post($payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Validations\Email::class)->post($body);
     }
 }

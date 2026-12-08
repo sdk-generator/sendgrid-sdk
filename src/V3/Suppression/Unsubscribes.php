@@ -14,8 +14,8 @@ final class Unsubscribes extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You can use the `limit` query parameter to set the page size. If your list contains more items than the page size permits, you can make multiple requests. Use the `offset` query parameter to control the position in the list from which to start retrieving additional items.
      */
-    public static function get(?\SendGridSDK\GetParams\V3\Suppression\Unsubscribes $params = null): \SendGridSDK\Collections\V3\Suppression\Unsubscribes\Get\SuppressionUnsubscribesCollection
+    public static function get(?\SendGridSDK\Params\Query\V3\Suppression\Unsubscribes\Get $query = null, ?\SendGridSDK\Headers\V3\Suppression\Unsubscribes\Get $headers = null): \SendGridSDK\Collections\V3\Suppression\Unsubscribes\Get\SuppressionUnsubscribesCollection
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Suppression\Unsubscribes::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Suppression\Unsubscribes::class)->get($query, $headers);
     }
 }

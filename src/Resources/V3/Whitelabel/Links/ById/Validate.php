@@ -33,10 +33,10 @@ final class Validate extends \SendGridSDK\Client
      *
      * You can submit this request as one of your subusers if you include their ID in the `on-behalf-of` header in the request.
      */
-    public function post(int $id, ?\SendGridSDK\PostParams\V3\Whitelabel\Links\ById\Validate $params = null): \SendGridSDK\Responses\V3\Whitelabel\Links\ById\Validate\Post
+    public function post(int $id, ?\SendGridSDK\Headers\V3\Whitelabel\Links\ById\Validate\Post $headers = null): \SendGridSDK\Responses\V3\Whitelabel\Links\ById\Validate\Post
     {
         /** @var \SendGridSDK\Responses\V3\Whitelabel\Links\ById\Validate\Post $result */
-        $result = $this->executeArguments(self::operation(self::POST), path: ['id' => $id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['id' => $id], headers: $headers);
         return $result;
     }
 }

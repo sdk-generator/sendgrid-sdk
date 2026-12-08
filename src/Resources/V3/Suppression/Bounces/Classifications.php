@@ -31,10 +31,13 @@ final class Classifications extends \SendGridSDK\Client
      *
      * This endpoint will return the total number of bounces by classification in descending order for each day. You can retrieve the bounce classification totals in CSV format by specifying `"text/csv"` in the Accept header.
      */
-    public function get(\SendGridSDK\GetParams\V3\Suppression\Bounces\Classifications $params): \SendGridSDK\Responses\V3\Suppression\Bounces\Classifications\Get
+    public function get(?\SendGridSDK\Params\Query\V3\Suppression\Bounces\Classifications\Get $query = null, ?\SendGridSDK\Headers\V3\Suppression\Bounces\Classifications\Get $headers = null): \SendGridSDK\Responses\V3\Suppression\Bounces\Classifications\Get
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \SendGridSDK\Responses\V3\Suppression\Bounces\Classifications\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
 
@@ -54,10 +57,13 @@ final class Classifications extends \SendGridSDK\Client
      *
      * This endpoint will return the number of bounces for the classification specified in descending order for each day. You can retrieve the bounce classification totals in CSV format by specifying `"text/csv"` in the Accept header.
      */
-    public function getByClassification(\SendGridSDK\Enums\Classification1 $classification, \SendGridSDK\GetParams\V3\Suppression\Bounces\Classifications\ByClassification $params): \SendGridSDK\Responses\V3\Suppression\Bounces\Classifications\ByClassification\Get
+    public function getByClassification(\SendGridSDK\Enums\Classification1 $classification, ?\SendGridSDK\Params\Query\V3\Suppression\Bounces\Classifications\ByClassification\Get $query = null, ?\SendGridSDK\Headers\V3\Suppression\Bounces\Classifications\ByClassification\Get $headers = null): \SendGridSDK\Responses\V3\Suppression\Bounces\Classifications\ByClassification\Get
     {
+        if ($headers === null) {
+            throw new \InvalidArgumentException('Required header parameters are absent.');
+        }
         /** @var \SendGridSDK\Responses\V3\Suppression\Bounces\Classifications\ByClassification\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_CLASSIFICATION), path: ['classification' => $classification], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_CLASSIFICATION), path: ['classification' => $classification], query: $query, headers: $headers);
         return $result;
     }
 }

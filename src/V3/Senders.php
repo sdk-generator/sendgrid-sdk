@@ -12,9 +12,9 @@ final class Senders extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to retrieve a list of all sender identities that have been created for your account.**
      */
-    public static function get(?\SendGridSDK\GetParams\V3\Senders $params = null): \SendGridSDK\Responses\V3\Senders\Get
+    public static function get(?\SendGridSDK\Headers\V3\Senders\Get $headers = null): \SendGridSDK\Responses\V3\Senders\Get
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Senders::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Senders::class)->get($headers);
     }
 
     /** POST /v3/senders [operationId: CreateSender] */
@@ -25,9 +25,9 @@ final class Senders extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You may create up to 100 unique sender identities.
      */
-    public static function post(?\SendGridSDK\PostParams\V3\Senders $params = null): \SendGridSDK\DTOs\Sender\Id
+    public static function post(\SendGridSDK\DTOs\V3\Senders\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Senders\Post $headers = null): \SendGridSDK\DTOs\Sender\Id
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Senders::class)->post($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Senders::class)->post($body, $headers);
     }
 
     /** DELETE /v3/senders/{sender_id} [operationId: DeleteSender] */
@@ -36,9 +36,9 @@ final class Senders extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to delete one of your sender identities.**
      */
-    public static function deleteBySenderId(int $sender_id, ?\SendGridSDK\DeleteParams\V3\Senders\BySenderId $params = null): void
+    public static function deleteBySenderId(int $sender_id, ?\SendGridSDK\Headers\V3\Senders\BySenderId\Delete $headers = null): void
     {
-        self::client()->resource(\SendGridSDK\Resources\V3\Senders::class)->deleteBySenderId($sender_id, $params);
+        self::client()->resource(\SendGridSDK\Resources\V3\Senders::class)->deleteBySenderId($sender_id, $headers);
     }
 
     /** GET /v3/senders/{sender_id} [operationId: GetSender] */
@@ -47,9 +47,9 @@ final class Senders extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to retrieve a specific sender identity.**
      */
-    public static function getBySenderId(int $sender_id, ?\SendGridSDK\GetParams\V3\Senders\BySenderId $params = null): \SendGridSDK\DTOs\Sender\Id
+    public static function getBySenderId(int $sender_id, ?\SendGridSDK\Headers\V3\Senders\BySenderId\Get $headers = null): \SendGridSDK\DTOs\Sender\Id
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Senders::class)->getBySenderId($sender_id, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Senders::class)->getBySenderId($sender_id, $headers);
     }
 
     /** PATCH /v3/senders/{sender_id} [operationId: UpdateSender] */
@@ -62,8 +62,8 @@ final class Senders extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Partial updates are allowed, but fields that are marked as "required" in the POST (create) endpoint must not be nil if that field is included in the PATCH request.
      */
-    public static function patchBySenderId(int $sender_id, ?\SendGridSDK\PatchParams\V3\Senders\BySenderId $params = null): \SendGridSDK\DTOs\Sender\Id
+    public static function patchBySenderId(int $sender_id, \SendGridSDK\DTOs\Sender\Id\Request|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Senders\BySenderId\Patch $headers = null): \SendGridSDK\DTOs\Sender\Id
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Senders::class)->patchBySenderId($sender_id, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Senders::class)->patchBySenderId($sender_id, $body, $headers);
     }
 }

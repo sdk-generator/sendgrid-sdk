@@ -29,9 +29,9 @@ final class Subuser extends \SendGridSDK\Client
      *
      * Note that if you used the [`/v3/whitelabel/domains/{domain_id}/subuser:add` endpoint](https://www.twilio.com/docs/sendgrid/api-reference/domain-authentication/associate-an-authenticated-domain-with-a-subuser-multiple) to add multiple domains to the subuser, you should use the [`/v3/whitelabel/domains/{domain_id}/subuser` endpoint](https://www.twilio.com/docs/sendgrid/api-reference/domain-authentication/disassociate-an-authenticated-domain-from-a-subuser-multiple) to disassociate those domains.
      */
-    public function delete(?\SendGridSDK\DeleteParams\V3\Whitelabel\Domains\Subuser $params = null): void
+    public function delete(?\SendGridSDK\Params\Query\V3\Whitelabel\Domains\Subuser\Delete $query = null): void
     {
-        $this->executeArguments(self::operation(self::DELETE), parameters: $params);
+        $this->executeInputs(self::operation(self::DELETE), query: $query);
         return;
     }
 
@@ -56,10 +56,13 @@ final class Subuser extends \SendGridSDK\Client
      *
      * Note that if you used the [`/v3/whitelabel/domains/{domain_id}/subuser:add` endpoint]( https://www.twilio.com/docs/sendgrid/api-reference/domain-authentication/associate-an-authenticated-domain-with-a-subuser-multiple) to add multiple domains to the subuser, you can use the [`/v3/whitelabel/domains/subuser/all` endpoint](https://www.twilio.com/docs/sendgrid/api-reference/domain-authentication/list-the-authenticated-domain-associated-with-a-subuser-multiple) to list those associated domains.
      */
-    public function get(\SendGridSDK\GetParams\V3\Whitelabel\Domains\Subuser $params): \SendGridSDK\DTOs\AuthenticatedDomainSpf
+    public function get(?\SendGridSDK\Params\Query\V3\Whitelabel\Domains\Subuser\Get $query = null): \SendGridSDK\DTOs\AuthenticatedDomainSpf
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \SendGridSDK\DTOs\AuthenticatedDomainSpf $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

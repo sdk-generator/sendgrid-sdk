@@ -22,10 +22,10 @@ final class Alerts extends \SendGridSDK\Client
      *
      * **This endpoint allows you to retrieve all of your alerts.**
      */
-    public function get(?\SendGridSDK\GetParams\V3\Alerts $params = null): \SendGridSDK\Collections\V3\Alerts\Get\AlertsCollection
+    public function get(?\SendGridSDK\Headers\V3\Alerts\Get $headers = null): \SendGridSDK\Collections\V3\Alerts\Get\AlertsCollection
     {
         /** @var \SendGridSDK\Collections\V3\Alerts\Get\AlertsCollection $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), headers: $headers);
         return $result;
     }
 
@@ -51,7 +51,7 @@ final class Alerts extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\Responses\\V3\\Alerts\\Post',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Alerts\\Post',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Alerts\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -63,10 +63,10 @@ final class Alerts extends \SendGridSDK\Client
      *
      * **This endpoint allows you to create a new alert.**
      */
-    public function post(?\SendGridSDK\PostParams\V3\Alerts $params = null): \SendGridSDK\Responses\V3\Alerts\Post
+    public function post(\SendGridSDK\DTOs\V3\Alerts\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Alerts\Post $headers = null): \SendGridSDK\Responses\V3\Alerts\Post
     {
         /** @var \SendGridSDK\Responses\V3\Alerts\Post $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
         return $result;
     }
 
@@ -88,9 +88,9 @@ final class Alerts extends \SendGridSDK\Client
      *
      * **This endpoint allows you to delete an alert.**
      */
-    public function deleteByAlertId(int $alert_id, ?\SendGridSDK\DeleteParams\V3\Alerts\ByAlertId $params = null): void
+    public function deleteByAlertId(int $alert_id, ?\SendGridSDK\Headers\V3\Alerts\ByAlertId\Delete $headers = null): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_ALERT_ID), path: ['alert_id' => $alert_id], parameters: $params);
+        $this->executeInputs(self::operation(self::DELETE_BY_ALERT_ID), path: ['alert_id' => $alert_id], headers: $headers);
         return;
     }
 
@@ -110,10 +110,10 @@ final class Alerts extends \SendGridSDK\Client
      *
      * **This endpoint allows you to retrieve a specific alert.**
      */
-    public function getByAlertId(int $alert_id, ?\SendGridSDK\GetParams\V3\Alerts\ByAlertId $params = null): \SendGridSDK\Responses\V3\Alerts\ByAlertId\Get
+    public function getByAlertId(int $alert_id, ?\SendGridSDK\Headers\V3\Alerts\ByAlertId\Get $headers = null): \SendGridSDK\Responses\V3\Alerts\ByAlertId\Get
     {
         /** @var \SendGridSDK\Responses\V3\Alerts\ByAlertId\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ALERT_ID), path: ['alert_id' => $alert_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ALERT_ID), path: ['alert_id' => $alert_id], headers: $headers);
         return $result;
     }
 
@@ -127,7 +127,7 @@ final class Alerts extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\Responses\\V3\\Alerts\\ByAlertId\\Patch',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Alerts\\ByAlertId\\Patch',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Alerts\\ByAlertId\\Patch',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -139,10 +139,10 @@ final class Alerts extends \SendGridSDK\Client
      *
      * **This endpoint allows you to update an alert.**
      */
-    public function patchByAlertId(int $alert_id, ?\SendGridSDK\PatchParams\V3\Alerts\ByAlertId $params = null): \SendGridSDK\Responses\V3\Alerts\ByAlertId\Patch
+    public function patchByAlertId(int $alert_id, \SendGridSDK\DTOs\V3\Alerts\ByAlertId\Patch|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Alerts\ByAlertId\Patch $headers = null): \SendGridSDK\Responses\V3\Alerts\ByAlertId\Patch
     {
         /** @var \SendGridSDK\Responses\V3\Alerts\ByAlertId\Patch $result */
-        $result = $this->executeArguments(self::operation(self::PATCH_BY_ALERT_ID), path: ['alert_id' => $alert_id], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::PATCH_BY_ALERT_ID), path: ['alert_id' => $alert_id], body: $body, headers: $headers);
         return $result;
     }
 }

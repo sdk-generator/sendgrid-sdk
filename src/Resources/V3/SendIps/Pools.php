@@ -43,10 +43,10 @@ final class Pools extends \SendGridSDK\Client
      *
      * A maximum of 10 IPs will be returned per IP Pool by default. To retrieve additional IP addresses associated with a Pool, use the "Get IPs Assigned to an IP Pool" operation. Each user may have a maximum of 100 IP Pools.
      */
-    public function get(?\SendGridSDK\GetParams\V3\SendIps\Pools $params = null): \SendGridSDK\Responses\V3\SendIps\Pools\Get
+    public function get(?\SendGridSDK\Params\Query\V3\SendIps\Pools\Get $query = null): \SendGridSDK\Responses\V3\SendIps\Pools\Get
     {
         /** @var \SendGridSDK\Responses\V3\SendIps\Pools\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -82,7 +82,7 @@ final class Pools extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\Responses\\V3\\SendIps\\Pools\\Post',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\SendIps\\Pools\\Post',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\SendIps\\Pools\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -96,10 +96,10 @@ final class Pools extends \SendGridSDK\Client
      *
      * Each IP Pool may have a maximum of 100 assigned IP addresses.
      */
-    public function post(?\SendGridSDK\Requests\V3\SendIps\Pools\Post $payload = null): \SendGridSDK\Responses\V3\SendIps\Pools\Post
+    public function post(\SendGridSDK\DTOs\V3\SendIps\Pools\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\Responses\V3\SendIps\Pools\Post
     {
         /** @var \SendGridSDK\Responses\V3\SendIps\Pools\Post $result */
-        $result = func_num_args() > 0 ? $this->executeBody(self::operation(self::POST), $payload) : $this->executeArguments(self::operation(self::POST));
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -142,7 +142,7 @@ final class Pools extends \SendGridSDK\Client
      */
     public function deleteByPoolid(string $poolid): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_POOLID), path: ['poolid' => $poolid]);
+        $this->executeInputs(self::operation(self::DELETE_BY_POOLID), path: ['poolid' => $poolid]);
         return;
     }
 
@@ -183,10 +183,10 @@ final class Pools extends \SendGridSDK\Client
      *
      * A maximum of 10 IPs will be returned per IP Pool by default. To retrieve additional IP addresses associated with a Pool, use the "Get IPs Assigned to an IP Pool" operation.
      */
-    public function getByPoolid(string $poolid, ?\SendGridSDK\GetParams\V3\SendIps\Pools\ByPoolid $params = null): \SendGridSDK\Responses\V3\SendIps\Pools\ByPoolid\Get
+    public function getByPoolid(string $poolid, ?\SendGridSDK\Params\Query\V3\SendIps\Pools\ByPoolid\Get $query = null): \SendGridSDK\Responses\V3\SendIps\Pools\ByPoolid\Get
     {
         /** @var \SendGridSDK\Responses\V3\SendIps\Pools\ByPoolid\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_POOLID), path: ['poolid' => $poolid], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_POOLID), path: ['poolid' => $poolid], query: $query);
         return $result;
     }
 
@@ -219,7 +219,7 @@ final class Pools extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\Responses\\V3\\SendIps\\Pools\\ByPoolid\\Put',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\SendIps\\Pools\\ByPoolid\\Put',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\SendIps\\Pools\\ByPoolid\\Put',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -231,10 +231,10 @@ final class Pools extends \SendGridSDK\Client
      *
      * This operation will rename an IP Pool. An IP Pool name cannot start with a dot/period (.) or space.
      */
-    public function putByPoolid(string $poolid, ?\SendGridSDK\Requests\V3\SendIps\Pools\ByPoolid\Put $payload = null): \SendGridSDK\Responses\V3\SendIps\Pools\ByPoolid\Put
+    public function putByPoolid(string $poolid, \SendGridSDK\DTOs\V3\SendIps\Pools\ByPoolid\Put|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\Responses\V3\SendIps\Pools\ByPoolid\Put
     {
         /** @var \SendGridSDK\Responses\V3\SendIps\Pools\ByPoolid\Put $result */
-        $result = func_num_args() > 1 ? $this->executeBody(self::operation(self::PUT_BY_POOLID), $payload, path: ['poolid' => $poolid]) : $this->executeArguments(self::operation(self::PUT_BY_POOLID), path: ['poolid' => $poolid]);
+        $result = $this->executeInputs(self::operation(self::PUT_BY_POOLID), path: ['poolid' => $poolid], body: $body);
         return $result;
     }
 }

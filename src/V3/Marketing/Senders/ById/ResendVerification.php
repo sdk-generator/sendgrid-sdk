@@ -12,8 +12,8 @@ final class ResendVerification extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to resend the verification request for a specific Sender.**
      */
-    public static function post(int $id, ?\SendGridSDK\PostParams\V3\Marketing\Senders\ById\ResendVerification $params = null): void
+    public static function post(int $id, ?\SendGridSDK\Headers\V3\Marketing\Senders\ById\ResendVerification\Post $headers = null): void
     {
-        self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Senders\ById\ResendVerification::class)->post($id, $params);
+        self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Senders\ById\ResendVerification::class)->post($id, $headers);
     }
 }

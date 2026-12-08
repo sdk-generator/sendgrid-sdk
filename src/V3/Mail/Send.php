@@ -17,8 +17,8 @@ final class Send extends \SendGridSDK\TwilioSendGridV3APISDK
      * The overview page also includes links to SendGrid's Email API quickstarts and helper libraries to get you working with this endpoint even faster.
      *
      */
-    public static function post(?\SendGridSDK\PostParams\V3\Mail\Send $params = null): void
+    public static function post(\SendGridSDK\DTOs\V3\Mail\Send\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Mail\Send\Post $headers = null): void
     {
-        self::client()->resource(\SendGridSDK\Resources\V3\Mail\Send::class)->post($params);
+        self::client()->resource(\SendGridSDK\Resources\V3\Mail\Send::class)->post($body, $headers);
     }
 }

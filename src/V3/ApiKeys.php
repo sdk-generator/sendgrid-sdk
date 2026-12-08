@@ -18,9 +18,9 @@ final class ApiKeys extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * An `api_key_id` can be used to update or delete the key, as well as retrieve the key's details, such as its scopes.
      */
-    public static function get(?\SendGridSDK\GetParams\V3\ApiKeys $params = null): \SendGridSDK\Responses\V3\ApiKeys\Get
+    public static function get(?\SendGridSDK\Params\Query\V3\ApiKeys\Get $query = null, ?\SendGridSDK\Headers\V3\ApiKeys\Get $headers = null): \SendGridSDK\Responses\V3\ApiKeys\Get
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\ApiKeys::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\ApiKeys::class)->get($query, $headers);
     }
 
     /** POST /v3/api_keys [operationId: CreateApiKey] */
@@ -35,9 +35,9 @@ final class ApiKeys extends \SendGridSDK\TwilioSendGridV3APISDK
      * It is not necessary to pass a `scopes` field to the API when creating a key, but you should be aware that omitting the `scopes` field from your request will create a key with "Full Access" permissions by default.
      * See the [API Key Permissions List](https://docs.sendgrid.com/api-reference/how-to-use-the-sendgrid-v3-api/authorization) for all available scopes. An API key's scopes can be updated after creation using the "Update API keys" endpoint.
      */
-    public static function post(?\SendGridSDK\PostParams\V3\ApiKeys $params = null): \SendGridSDK\Responses\V3\ApiKeys\Post
+    public static function post(\SendGridSDK\DTOs\V3\ApiKeys\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\ApiKeys\Post $headers = null): \SendGridSDK\Responses\V3\ApiKeys\Post
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\ApiKeys::class)->post($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\ApiKeys::class)->post($body, $headers);
     }
 
     /** DELETE /v3/api_keys/{api_key_id} [operationId: DeleteApiKey] */
@@ -48,9 +48,9 @@ final class ApiKeys extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Authentications using a revoked API Key will fail after after some small propogation delay. If the API Key ID does not exist, a `404` status will be returned.
      */
-    public static function deleteByApiKeyId(string $api_key_id, ?\SendGridSDK\DeleteParams\V3\ApiKeys\ByApiKeyId $params = null): void
+    public static function deleteByApiKeyId(string $api_key_id, ?\SendGridSDK\Headers\V3\ApiKeys\ByApiKeyId\Delete $headers = null): void
     {
-        self::client()->resource(\SendGridSDK\Resources\V3\ApiKeys::class)->deleteByApiKeyId($api_key_id, $params);
+        self::client()->resource(\SendGridSDK\Resources\V3\ApiKeys::class)->deleteByApiKeyId($api_key_id, $headers);
     }
 
     /** GET /v3/api_keys/{api_key_id} [operationId: GetApiKey] */
@@ -63,9 +63,9 @@ final class ApiKeys extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * See the [API Key Permissions List](https://docs.sendgrid.com/api-reference/how-to-use-the-sendgrid-v3-api/authorization) for all available scopes. An API key's scopes can be updated after creation using the "Update API keys" endpoint.
      */
-    public static function getByApiKeyId(string $api_key_id, ?\SendGridSDK\GetParams\V3\ApiKeys\ByApiKeyId $params = null): \SendGridSDK\Responses\V3\ApiKeys\ByApiKeyId\Get
+    public static function getByApiKeyId(string $api_key_id, ?\SendGridSDK\Headers\V3\ApiKeys\ByApiKeyId\Get $headers = null): \SendGridSDK\Responses\V3\ApiKeys\ByApiKeyId\Get
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\ApiKeys::class)->getByApiKeyId($api_key_id, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\ApiKeys::class)->getByApiKeyId($api_key_id, $headers);
     }
 
     /** PATCH /v3/api_keys/{api_key_id} [operationId: UpdateApiKeyName] */
@@ -76,9 +76,9 @@ final class ApiKeys extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You must pass this endpoint a JSON request body with a `name` property, which will be used to rename the key associated with the `api_key_id` passed in the URL.
      */
-    public static function patchByApiKeyId(string $api_key_id, ?\SendGridSDK\PatchParams\V3\ApiKeys\ByApiKeyId $params = null): \SendGridSDK\DTOs\Api\Key\Response
+    public static function patchByApiKeyId(string $api_key_id, \SendGridSDK\DTOs\V3\ApiKeys\ByApiKeyId\Patch|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\ApiKeys\ByApiKeyId\Patch $headers = null): \SendGridSDK\DTOs\Api\Key\Response
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\ApiKeys::class)->patchByApiKeyId($api_key_id, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\ApiKeys::class)->patchByApiKeyId($api_key_id, $body, $headers);
     }
 
     /** PUT /v3/api_keys/{api_key_id} [operationId: UpdateApiKey] */
@@ -93,8 +93,8 @@ final class ApiKeys extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * See the [API Key Permissions List](https://docs.sendgrid.com/api-reference/how-to-use-the-sendgrid-v3-api/authorization) for all available scopes.
      */
-    public static function putByApiKeyId(string $api_key_id, ?\SendGridSDK\PutParams\V3\ApiKeys\ByApiKeyId $params = null): \SendGridSDK\DTOs\Api\Key\Response
+    public static function putByApiKeyId(string $api_key_id, \SendGridSDK\DTOs\V3\ApiKeys\ByApiKeyId\Put|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\ApiKeys\ByApiKeyId\Put $headers = null): \SendGridSDK\DTOs\Api\Key\Response
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\ApiKeys::class)->putByApiKeyId($api_key_id, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\ApiKeys::class)->putByApiKeyId($api_key_id, $body, $headers);
     }
 }

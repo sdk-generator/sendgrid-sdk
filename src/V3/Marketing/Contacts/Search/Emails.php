@@ -28,11 +28,8 @@ final class Emails extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Twilio SendGrid recommends exporting your contacts regularly as a backup to avoid issues or lost data.
      */
-    public static function post(?\SendGridSDK\Requests\V3\Marketing\Contacts\Search\Emails\Post $payload = null): \SendGridSDK\Responses\V3\Marketing\Contacts\Search\Emails\Post
+    public static function post(\SendGridSDK\DTOs\V3\Marketing\Contacts\Search\Emails\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\Responses\V3\Marketing\Contacts\Search\Emails\Post
     {
-        if (func_num_args() <= 0) {
-            return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Contacts\Search\Emails::class)->post();
-        }
-        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Contacts\Search\Emails::class)->post($payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Contacts\Search\Emails::class)->post($body);
     }
 }

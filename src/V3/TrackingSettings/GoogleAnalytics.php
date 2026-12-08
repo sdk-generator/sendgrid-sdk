@@ -17,9 +17,9 @@ final class GoogleAnalytics extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * We default the settings to Google’s recommendations. For more information, see [Google Analytics Demystified](https://sendgrid.com/docs/ui/analytics-and-reporting/google-analytics/).
      */
-    public static function get(?\SendGridSDK\GetParams\V3\TrackingSettings\GoogleAnalytics $params = null): \SendGridSDK\DTOs\GoogleAnalyticsSettings
+    public static function get(?\SendGridSDK\Headers\V3\TrackingSettings\GoogleAnalytics\Get $headers = null): \SendGridSDK\DTOs\GoogleAnalyticsSettings
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\TrackingSettings\GoogleAnalytics::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\TrackingSettings\GoogleAnalytics::class)->get($headers);
     }
 
     /** PATCH /v3/tracking_settings/google_analytics [operationId: UpdateGoogleAnalyticsTrackingSetting] */
@@ -32,8 +32,8 @@ final class GoogleAnalytics extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * We default the settings to Google’s recommendations. For more information, see [Google Analytics Demystified](https://sendgrid.com/docs/ui/analytics-and-reporting/google-analytics/).
      */
-    public static function patch(?\SendGridSDK\PatchParams\V3\TrackingSettings\GoogleAnalytics $params = null): \SendGridSDK\DTOs\GoogleAnalyticsSettings
+    public static function patch(\SendGridSDK\DTOs\GoogleAnalyticsSettings|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\TrackingSettings\GoogleAnalytics\Patch $headers = null): \SendGridSDK\DTOs\GoogleAnalyticsSettings
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\TrackingSettings\GoogleAnalytics::class)->patch($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\TrackingSettings\GoogleAnalytics::class)->patch($body, $headers);
     }
 }

@@ -28,10 +28,10 @@ final class Ips extends \SendGridSDK\Client
      *
      * You can use the `limit` query parameter to set the page size. If your list contains more items than the page size permits, you can make multiple requests. Use the `offset` query parameter to control the position in the list from which to start retrieving additional items.
      */
-    public function get(?\SendGridSDK\GetParams\V3\Ips $params = null): \SendGridSDK\Collections\V3\Ips\Get\IpsCollection
+    public function get(?\SendGridSDK\Params\Query\V3\Ips\Get $query = null): \SendGridSDK\Collections\V3\Ips\Get\IpsCollection
     {
         /** @var \SendGridSDK\Collections\V3\Ips\Get\IpsCollection $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -57,7 +57,7 @@ final class Ips extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\Responses\\V3\\Ips\\Post',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Ips\\Post',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Ips\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -69,10 +69,10 @@ final class Ips extends \SendGridSDK\Client
      *
      * **This endpoint is for adding a(n) IP Address(es) to your account.**
      */
-    public function post(?\SendGridSDK\Requests\V3\Ips\Post $payload = null): \SendGridSDK\Responses\V3\Ips\Post
+    public function post(\SendGridSDK\DTOs\V3\Ips\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\Responses\V3\Ips\Post
     {
         /** @var \SendGridSDK\Responses\V3\Ips\Post $result */
-        $result = func_num_args() > 0 ? $this->executeBody(self::operation(self::POST), $payload) : $this->executeArguments(self::operation(self::POST));
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -99,7 +99,7 @@ final class Ips extends \SendGridSDK\Client
     public function getByIpAddress(string $ip_address): \SendGridSDK\Responses\V3\Ips\ByIpAddress\Get
     {
         /** @var \SendGridSDK\Responses\V3\Ips\ByIpAddress\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_IP_ADDRESS), path: ['ip_address' => $ip_address]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_IP_ADDRESS), path: ['ip_address' => $ip_address]);
         return $result;
     }
 }

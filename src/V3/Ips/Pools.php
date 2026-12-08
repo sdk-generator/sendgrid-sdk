@@ -31,12 +31,9 @@ final class Pools extends \SendGridSDK\TwilioSendGridV3APISDK
      * 1. Check **Allow my account to send mail using this IP address**.
      * 1. Click **Save**.
      */
-    public static function post(?\SendGridSDK\Requests\V3\Ips\Pools\Post $payload = null): \SendGridSDK\DTOs\Ip\Pools200
+    public static function post(\SendGridSDK\DTOs\V3\Ips\Pools\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\Ip\Pools200
     {
-        if (func_num_args() <= 0) {
-            return self::client()->resource(\SendGridSDK\Resources\V3\Ips\Pools::class)->post();
-        }
-        return self::client()->resource(\SendGridSDK\Resources\V3\Ips\Pools::class)->post($payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Ips\Pools::class)->post($body);
     }
 
     /** DELETE /v3/ips/pools/{pool_name} [operationId: DeleteIpPoolIps] */
@@ -67,11 +64,8 @@ final class Pools extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to update the name of an IP pool.**
      */
-    public static function putByPoolName(string $pool_name, ?\SendGridSDK\Requests\V3\Ips\Pools\ByPoolName\Put $payload = null): \SendGridSDK\DTOs\Ip\Pools200
+    public static function putByPoolName(string $pool_name, \SendGridSDK\DTOs\V3\Ips\Pools\ByPoolName\Put|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\Ip\Pools200
     {
-        if (func_num_args() <= 1) {
-            return self::client()->resource(\SendGridSDK\Resources\V3\Ips\Pools::class)->putByPoolName($pool_name);
-        }
-        return self::client()->resource(\SendGridSDK\Resources\V3\Ips\Pools::class)->putByPoolName($pool_name, $payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Ips\Pools::class)->putByPoolName($pool_name, $body);
     }
 }

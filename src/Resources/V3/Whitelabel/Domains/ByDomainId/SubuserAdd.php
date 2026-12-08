@@ -19,7 +19,7 @@ final class SubuserAdd extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\DTOs\\AuthenticatedDomainSpf',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Requests\\V3\\Whitelabel\\Domains\\ByDomainId\\SubuserAdd\\Post',
+            'type' => '\\SendGridSDK\\DTOs\\V3\\Whitelabel\\Domains\\ByDomainId\\SubuserAdd\\Post',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -45,10 +45,10 @@ final class SubuserAdd extends \SendGridSDK\Client
      * 4. Parent user's default domain.
      * 5. sendgrid.net
      */
-    public function post(int $domain_id, ?\SendGridSDK\Requests\V3\Whitelabel\Domains\ByDomainId\SubuserAdd\Post $payload = null): \SendGridSDK\DTOs\AuthenticatedDomainSpf
+    public function post(int $domain_id, \SendGridSDK\DTOs\V3\Whitelabel\Domains\ByDomainId\SubuserAdd\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\DTOs\AuthenticatedDomainSpf
     {
         /** @var \SendGridSDK\DTOs\AuthenticatedDomainSpf $result */
-        $result = func_num_args() > 1 ? $this->executeBody(self::operation(self::POST), $payload, path: ['domain_id' => $domain_id]) : $this->executeArguments(self::operation(self::POST), path: ['domain_id' => $domain_id]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['domain_id' => $domain_id], body: $body);
         return $result;
     }
 }

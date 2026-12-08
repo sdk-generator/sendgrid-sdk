@@ -12,9 +12,9 @@ final class Ips extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Removes IP(s) from the specified account.
      */
-    public static function delete(string $accountID, \SendGridSDK\Requests\V3\Partners\Accounts\ByAccountID\Ips\Delete $payload): void
+    public static function delete(string $accountID, \SendGridSDK\DTOs\V3\Partners\Accounts\ByAccountID\Ips\Delete $body): void
     {
-        self::client()->resource(\SendGridSDK\Resources\V3\Partners\Accounts\ByAccountID\Ips::class)->delete($accountID, $payload);
+        self::client()->resource(\SendGridSDK\Resources\V3\Partners\Accounts\ByAccountID\Ips::class)->delete($accountID, $body);
     }
 
     /** GET /v3/partners/accounts/{accountID}/ips [operationId: ListAccountIps] */
@@ -23,9 +23,9 @@ final class Ips extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Retrieves a paginated list of IPs associated with the specified account, ordered by most recently added IP.
      */
-    public static function get(string $accountID, ?\SendGridSDK\GetParams\V3\Partners\Accounts\ByAccountID\Ips $params = null): \SendGridSDK\Responses\V3\Partners\Accounts\ByAccountID\Ips\Get
+    public static function get(string $accountID, ?\SendGridSDK\Params\Query\V3\Partners\Accounts\ByAccountID\Ips\Get $query = null): \SendGridSDK\Responses\V3\Partners\Accounts\ByAccountID\Ips\Get
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Partners\Accounts\ByAccountID\Ips::class)->get($accountID, $params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Partners\Accounts\ByAccountID\Ips::class)->get($accountID, $query);
     }
 
     /** POST /v3/partners/accounts/{accountID}/ips [operationId: AddAccountIps] */
@@ -34,8 +34,8 @@ final class Ips extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Adds IP(s) to the specified account.
      */
-    public static function post(string $accountID, \SendGridSDK\Requests\V3\Partners\Accounts\ByAccountID\Ips\Post $payload): \SendGridSDK\Responses\V3\Partners\Accounts\ByAccountID\Ips\Post
+    public static function post(string $accountID, \SendGridSDK\DTOs\V3\Partners\Accounts\ByAccountID\Ips\Post $body): \SendGridSDK\Responses\V3\Partners\Accounts\ByAccountID\Ips\Post
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Partners\Accounts\ByAccountID\Ips::class)->post($accountID, $payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Partners\Accounts\ByAccountID\Ips::class)->post($accountID, $body);
     }
 }

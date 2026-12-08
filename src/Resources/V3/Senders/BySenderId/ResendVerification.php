@@ -38,9 +38,9 @@ final class ResendVerification extends \SendGridSDK\Client
      *
      * **This endpoint allows you to resend a sender identity verification email.**
      */
-    public function post(int $sender_id, ?\SendGridSDK\PostParams\V3\Senders\BySenderId\ResendVerification $params = null): void
+    public function post(int $sender_id, ?\SendGridSDK\Headers\V3\Senders\BySenderId\ResendVerification\Post $headers = null): void
     {
-        $this->executeArguments(self::operation(self::POST), path: ['sender_id' => $sender_id], parameters: $params);
+        $this->executeInputs(self::operation(self::POST), path: ['sender_id' => $sender_id], headers: $headers);
         return;
     }
 }

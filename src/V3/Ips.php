@@ -18,9 +18,9 @@ final class Ips extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You can use the `limit` query parameter to set the page size. If your list contains more items than the page size permits, you can make multiple requests. Use the `offset` query parameter to control the position in the list from which to start retrieving additional items.
      */
-    public static function get(?\SendGridSDK\GetParams\V3\Ips $params = null): \SendGridSDK\Collections\V3\Ips\Get\IpsCollection
+    public static function get(?\SendGridSDK\Params\Query\V3\Ips\Get $query = null): \SendGridSDK\Collections\V3\Ips\Get\IpsCollection
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\Ips::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Ips::class)->get($query);
     }
 
     /** POST /v3/ips [operationId: AddIpIps] */
@@ -29,12 +29,9 @@ final class Ips extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint is for adding a(n) IP Address(es) to your account.**
      */
-    public static function post(?\SendGridSDK\Requests\V3\Ips\Post $payload = null): \SendGridSDK\Responses\V3\Ips\Post
+    public static function post(\SendGridSDK\DTOs\V3\Ips\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\Responses\V3\Ips\Post
     {
-        if (func_num_args() <= 0) {
-            return self::client()->resource(\SendGridSDK\Resources\V3\Ips::class)->post();
-        }
-        return self::client()->resource(\SendGridSDK\Resources\V3\Ips::class)->post($payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Ips::class)->post($body);
     }
 
     /** GET /v3/ips/{ip_address} [operationId: GetIpIps] */

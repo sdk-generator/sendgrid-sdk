@@ -59,7 +59,7 @@ final class Resend extends \SendGridSDK\Client
      */
     public function postById(string $id): void
     {
-        $this->executeArguments(self::operation(self::POST_BY_ID), path: ['id' => $id]);
+        $this->executeInputs(self::operation(self::POST_BY_ID), path: ['id' => $id]);
         return;
     }
 }

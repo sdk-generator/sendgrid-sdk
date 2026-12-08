@@ -16,8 +16,8 @@ final class Stats extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * There are a number of pre-made integrations for the SendGrid Parse Webhook which make processing events easy. You can find these integrations in the [Library Index](https://docs.sendgrid.com/for-developers/sending-email/libraries#webhook-libraries).
      */
-    public static function get(\SendGridSDK\GetParams\V3\User\Webhooks\Parse\Stats $params): \SendGridSDK\Collections\V3\User\Webhooks\Parse\Stats\Get\ParseStatsCollection
+    public static function get(?\SendGridSDK\Params\Query\V3\User\Webhooks\Parse\Stats\Get $query = null, ?\SendGridSDK\Headers\V3\User\Webhooks\Parse\Stats\Get $headers = null): \SendGridSDK\Collections\V3\User\Webhooks\Parse\Stats\Get\ParseStatsCollection
     {
-        return self::client()->resource(\SendGridSDK\Resources\V3\User\Webhooks\Parse\Stats::class)->get($params);
+        return self::client()->resource(\SendGridSDK\Resources\V3\User\Webhooks\Parse\Stats::class)->get($query, $headers);
     }
 }

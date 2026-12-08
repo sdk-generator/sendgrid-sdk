@@ -12,12 +12,8 @@ final class WebsiteAccess extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Enable/Disable website access for a Subuser, while still preserving email send functionality.
      */
-    public static function patch(string $subuser_name, ?\SendGridSDK\Requests\V3\Subusers\BySubuserName\WebsiteAccess\Patch $payload = null): void
+    public static function patch(string $subuser_name, \SendGridSDK\DTOs\V3\Subusers\BySubuserName\WebsiteAccess\Patch|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): void
     {
-        if (func_num_args() <= 1) {
-            self::client()->resource(\SendGridSDK\Resources\V3\Subusers\BySubuserName\WebsiteAccess::class)->patch($subuser_name);
-            return;
-        }
-        self::client()->resource(\SendGridSDK\Resources\V3\Subusers\BySubuserName\WebsiteAccess::class)->patch($subuser_name, $payload);
+        self::client()->resource(\SendGridSDK\Resources\V3\Subusers\BySubuserName\WebsiteAccess::class)->patch($subuser_name, $body);
     }
 }

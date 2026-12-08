@@ -25,11 +25,8 @@ final class Identifiers extends \SendGridSDK\TwilioSendGridV3APISDK
      * Twilio SendGrid recommends exporting your contacts regularly as a backup to avoid issues or lost data.
      *
      */
-    public static function postByIdentifierType(\SendGridSDK\Enums\IdentifierType1 $identifier_type, ?\SendGridSDK\Requests\V3\Marketing\Contacts\Search\Identifiers\ByIdentifierType\Post $payload = null): \SendGridSDK\Responses\V3\Marketing\Contacts\Search\Identifiers\ByIdentifierType\Post
+    public static function postByIdentifierType(\SendGridSDK\Enums\IdentifierType1 $identifier_type, \SendGridSDK\DTOs\V3\Marketing\Contacts\Search\Identifiers\ByIdentifierType\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\Responses\V3\Marketing\Contacts\Search\Identifiers\ByIdentifierType\Post
     {
-        if (func_num_args() <= 1) {
-            return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Contacts\Search\Identifiers::class)->postByIdentifierType($identifier_type);
-        }
-        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Contacts\Search\Identifiers::class)->postByIdentifierType($identifier_type, $payload);
+        return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Contacts\Search\Identifiers::class)->postByIdentifierType($identifier_type, $body);
     }
 }
