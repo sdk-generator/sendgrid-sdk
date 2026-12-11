@@ -6,7 +6,7 @@ namespace SendGridSDK\DTOs\Alerts\Error;
 
 final class Response extends \SDKGenerator\Runtime\DTO
 {
-    public \SendGridSDK\Collections\Alerts\Error\Response\ErrorsCollection $errors;
+    public \SendGridSDK\Collections\Alerts\Error\Response\ErrorsArray $errors;
     /**
      * When applicable, this property value will be an error ID.
      */

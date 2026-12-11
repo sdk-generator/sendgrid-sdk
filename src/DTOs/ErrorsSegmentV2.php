@@ -15,5 +15,5 @@ final class ErrorsSegmentV2 extends \SDKGenerator\Runtime\DTO
         'errors',
     ];
 
-    public \SendGridSDK\Collections\ErrorsSegmentV2\ErrorsCollection $errors;
+    public \SendGridSDK\Collections\ErrorsSegmentV2\ErrorsArray $errors;
 }

@@ -9,7 +9,7 @@ namespace SendGridSDK\DTOs;
  */
 final class ScopesErrorResponse extends \SDKGenerator\Runtime\DTO
 {
-    public \SendGridSDK\Collections\ScopesErrorResponse\ErrorsCollection $errors;
+    public \SendGridSDK\Collections\ScopesErrorResponse\ErrorsArray $errors;
     /**
      * When applicable, this property value will be an error ID.
      */

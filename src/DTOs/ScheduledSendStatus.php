@@ -30,13 +30,13 @@ final class ScheduledSendStatus extends \SDKGenerator\Runtime\DTO
     /**
      * The status of the scheduled send.
      */
-    public \SendGridSDK\Enums\ScheduledSends\Status2 $status;
+    public \SendGridSDK\Enums\Status\ScheduledSendsEnum $status;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'batch_id' => is_string($value) ? $this->batch_id = $value : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \SendGridSDK\Enums\ScheduledSends\Status2::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \SendGridSDK\Enums\Status\ScheduledSendsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

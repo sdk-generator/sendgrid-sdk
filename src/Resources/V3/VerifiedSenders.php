@@ -14,12 +14,6 @@ final class VerifiedSenders extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            401 => '\\SendGridSDK\\DTOs\\Verified\\SendersError\\Response',
-            403 => '\\SendGridSDK\\DTOs\\Verified\\SendersError\\Response',
-            404 => '\\SendGridSDK\\DTOs\\Verified\\SendersError\\Response',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Response',
-        ],
         'errorResponses' => [
             401 => [
                 'type' => '\\SendGridSDK\\DTOs\\Verified\\SendersError\\Response',
@@ -72,16 +66,9 @@ final class VerifiedSenders extends \SendGridSDK\Client
         'success' => [
             201,
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\Responses\\Errors\\Status400Variant17Response',
-            401 => '\\SendGridSDK\\DTOs\\Verified\\SendersError\\Response',
-            403 => '\\SendGridSDK\\DTOs\\Verified\\SendersError\\Response',
-            404 => '\\SendGridSDK\\DTOs\\Verified\\SendersError\\Response',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Response',
-        ],
         'errorResponses' => [
             400 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status400Variant17Response',
+                'type' => '\\SendGridSDK\\Responses\\Errors\\Status400Variant16Response',
                 'schemaNullable' => false,
             ],
             401 => [
@@ -139,12 +126,6 @@ final class VerifiedSenders extends \SendGridSDK\Client
         'success' => [
             204,
         ],
-        'errors' => [
-            401 => '\\SendGridSDK\\DTOs\\Verified\\SendersError\\Response',
-            403 => '\\SendGridSDK\\Responses\\Errors\\V3\\VerifiedSenders\\ById\\DeleteStatus403Response',
-            404 => '\\SendGridSDK\\Responses\\Errors\\Status404Variant11Response',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Response',
-        ],
         'errorResponses' => [
             401 => [
                 'type' => '\\SendGridSDK\\DTOs\\Verified\\SendersError\\Response',
@@ -155,7 +136,7 @@ final class VerifiedSenders extends \SendGridSDK\Client
                 'schemaNullable' => false,
             ],
             404 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Variant11Response',
+                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Variant10Response',
                 'schemaNullable' => false,
             ],
             500 => [
@@ -188,16 +169,9 @@ final class VerifiedSenders extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\Responses\\Errors\\Status400Variant17Response',
-            401 => '\\SendGridSDK\\DTOs\\Verified\\SendersError\\Response',
-            403 => '\\SendGridSDK\\Responses\\Errors\\V3\\VerifiedSenders\\ById\\PatchStatus403Response',
-            404 => '\\SendGridSDK\\Responses\\Errors\\Status404Variant11Response',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Response',
-        ],
         'errorResponses' => [
             400 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status400Variant17Response',
+                'type' => '\\SendGridSDK\\Responses\\Errors\\Status400Variant16Response',
                 'schemaNullable' => false,
             ],
             401 => [
@@ -209,7 +183,7 @@ final class VerifiedSenders extends \SendGridSDK\Client
                 'schemaNullable' => false,
             ],
             404 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Variant11Response',
+                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Variant10Response',
                 'schemaNullable' => false,
             ],
             500 => [

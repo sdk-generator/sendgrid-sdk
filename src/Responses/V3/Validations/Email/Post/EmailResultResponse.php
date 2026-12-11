@@ -53,7 +53,7 @@ final class EmailResultResponse extends \SDKGenerator\Runtime\DTO
     /**
      * A generic classification of whether or not the email address is valid.
      */
-    public \SendGridSDK\Enums\Verdict $verdict;
+    public \SendGridSDK\Enums\VerdictEnum $verdict;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -65,7 +65,7 @@ final class EmailResultResponse extends \SDKGenerator\Runtime\DTO
             'score' => is_float($value) ? $this->score = $value : parent::assignMember($name, $value),
             'source' => is_string($value) ? $this->source = $value : parent::assignMember($name, $value),
             'suggestion' => is_string($value) ? $this->suggestion = $value : parent::assignMember($name, $value),
-            'verdict' => is_string($value) ? $this->verdict = \SendGridSDK\Enums\Verdict::from($value) : parent::assignMember($name, $value),
+            'verdict' => is_string($value) ? $this->verdict = \SendGridSDK\Enums\VerdictEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -16,13 +16,13 @@ final class Delete extends \SDKGenerator\Runtime\DTO
     /**
      * A list of specific email addresses that you want to remove from the spam report list.
      */
-    public \SendGridSDK\Collections\StringCollection $emails;
+    public \TypedArray\StringArray $emails;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'delete_all' => is_bool($value) ? $this->delete_all = $value : parent::assignMember($name, $value),
-            'emails' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->emails = new \SendGridSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'emails' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->emails = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

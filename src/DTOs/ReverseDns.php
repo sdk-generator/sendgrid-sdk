@@ -53,7 +53,7 @@ final class ReverseDns extends \SDKGenerator\Runtime\DTO
     /**
      * The users who are able to send mail from the IP address.
      */
-    public \SendGridSDK\Collections\ReverseDns\UsersCollection $users;
+    public \SendGridSDK\Collections\ReverseDns\UsersArray $users;
     /**
      * Indicates if this is a valid Reverse DNS.
      */

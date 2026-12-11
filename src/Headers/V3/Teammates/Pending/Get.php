@@ -6,19 +6,7 @@ namespace SendGridSDK\Headers\V3\Teammates\Pending;
 
 final class Get extends \SDKGenerator\Runtime\Headers
 {
-    public const array OPERATION_FIELDS = [
-        'header' => [
-            'on-behalf-of' => 'onBehalfOf',
-        ],
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'on-behalf-of' => 'onBehalfOf',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'onBehalfOf' => 'on-behalf-of',
-    ];
-
+    #[\SDKGenerator\Runtime\Wire('on-behalf-of')]
     public ?string $onBehalfOf;
 
     public function __construct(string|null|\SDKGenerator\Runtime\Omitted $onBehalfOf = \SDKGenerator\Runtime\Omitted::Value)

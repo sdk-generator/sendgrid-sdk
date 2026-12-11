@@ -25,7 +25,7 @@ final class Search extends \SDKGenerator\Runtime\DTO
     /**
      * categories to associate with this Single Send, match any single send that has at least one of the categories
      */
-    public \SendGridSDK\Collections\AllSegments200\ListIdsCollection $categories {
+    public \TypedArray\StringArray $categories {
         set {
             $this->assigning('categories', $value);
             $this->categories = $value;
@@ -43,7 +43,7 @@ final class Search extends \SDKGenerator\Runtime\DTO
     /**
      * current status of the Single Send
      */
-    public \SendGridSDK\Collections\Singlesend\Search\StatusCollection $status {
+    public \SendGridSDK\Collections\SinglesendsItemsEnumArray $status {
         set {
             $this->assigning('status', $value);
             $this->status = $value;
@@ -53,7 +53,7 @@ final class Search extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'categories' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->categories = new \SendGridSDK\Collections\AllSegments200\ListIdsCollection($value) : parent::assignMember($name, $value),
+            'categories' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->categories = $list : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

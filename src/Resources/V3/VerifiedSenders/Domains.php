@@ -14,12 +14,6 @@ final class Domains extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            401 => '\\SendGridSDK\\DTOs\\Verified\\SendersError\\Response',
-            403 => '\\SendGridSDK\\DTOs\\Verified\\SendersError\\Response',
-            404 => '\\SendGridSDK\\DTOs\\Verified\\SendersError\\Response',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Response',
-        ],
         'errorResponses' => [
             401 => [
                 'type' => '\\SendGridSDK\\DTOs\\Verified\\SendersError\\Response',

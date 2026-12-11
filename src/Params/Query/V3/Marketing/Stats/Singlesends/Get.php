@@ -6,13 +6,7 @@ namespace SendGridSDK\Params\Query\V3\Marketing\Stats\Singlesends;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'page_size' => 'page_size',
-            'page_token' => 'page_token',
-            'singlesend_ids' => 'singlesend_ids',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array SERIALIZATION = [
         'singlesend_ids' => 'csv',

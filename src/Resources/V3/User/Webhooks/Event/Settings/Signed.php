@@ -14,12 +14,9 @@ final class Signed extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            404 => '\\SendGridSDK\\Responses\\Errors\\Status404Variant10Response',
-        ],
         'errorResponses' => [
             404 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Variant10Response',
+                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Variant9Response',
                 'schemaNullable' => false,
             ],
         ],
@@ -52,12 +49,9 @@ final class Signed extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            404 => '\\SendGridSDK\\Responses\\Errors\\Status404Variant10Response',
-        ],
         'errorResponses' => [
             404 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Variant10Response',
+                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Variant9Response',
                 'schemaNullable' => false,
             ],
         ],

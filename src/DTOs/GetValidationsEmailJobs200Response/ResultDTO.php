@@ -21,7 +21,7 @@ final class ResultDTO extends \SDKGenerator\Runtime\DTO
     /**
      * The status of the Bulk Email Address Validation Job.
      */
-    public \SendGridSDK\Enums\Email\ValidationStatus $status;
+    public \SendGridSDK\Enums\ValidationStatusEnum $status;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -29,7 +29,7 @@ final class ResultDTO extends \SDKGenerator\Runtime\DTO
             'finished_at' => is_float($value) ? $this->finished_at = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'started_at' => is_float($value) ? $this->started_at = $value : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \SendGridSDK\Enums\Email\ValidationStatus::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \SendGridSDK\Enums\ValidationStatusEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

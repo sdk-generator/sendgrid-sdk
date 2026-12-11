@@ -9,25 +9,17 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
     public const array REQUIRED_FIELDS = [
         'date',
     ];
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'date' => 'date',
-            'limit' => 'limit',
-            'offset' => 'offset',
-            'sort_by_direction' => 'sort_by_direction',
-            'sort_by_metric' => 'sort_by_metric',
-            'subuser' => 'subuser',
-        ],
-    ];
+
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public string $date;
     public ?int $limit;
     public ?int $offset;
-    public ?\SendGridSDK\Enums\SortBy\Direction1 $sort_by_direction;
-    public ?\SendGridSDK\Enums\SortBy\Metric $sort_by_metric;
+    public ?\SendGridSDK\Enums\DirectionEnum $sort_by_direction;
+    public ?\SendGridSDK\Enums\MetricEnum $sort_by_metric;
     public ?string $subuser;
 
-    public function __construct(string $date, int|null|\SDKGenerator\Runtime\Omitted $limit = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $offset = \SDKGenerator\Runtime\Omitted::Value, \SendGridSDK\Enums\SortBy\Direction1|null|\SDKGenerator\Runtime\Omitted $sort_by_direction = \SDKGenerator\Runtime\Omitted::Value, \SendGridSDK\Enums\SortBy\Metric|null|\SDKGenerator\Runtime\Omitted $sort_by_metric = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $subuser = \SDKGenerator\Runtime\Omitted::Value)
+    public function __construct(string $date, int|null|\SDKGenerator\Runtime\Omitted $limit = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $offset = \SDKGenerator\Runtime\Omitted::Value, \SendGridSDK\Enums\DirectionEnum|null|\SDKGenerator\Runtime\Omitted $sort_by_direction = \SDKGenerator\Runtime\Omitted::Value, \SendGridSDK\Enums\MetricEnum|null|\SDKGenerator\Runtime\Omitted $sort_by_metric = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $subuser = \SDKGenerator\Runtime\Omitted::Value)
     {
         $this->date = $date;
         if ($limit !== \SDKGenerator\Runtime\Omitted::Value) {

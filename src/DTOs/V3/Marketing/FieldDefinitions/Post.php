@@ -21,7 +21,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \SendGridSDK\Enums\Field\Type $field_type;
+    public \SendGridSDK\Enums\Type\FieldEnum $field_type;
     public string $name {
         set {
             $this->assigning('name', $value);
@@ -32,7 +32,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'field_type' => is_string($value) ? $this->field_type = \SendGridSDK\Enums\Field\Type::from($value) : parent::assignMember($name, $value),
+            'field_type' => is_string($value) ? $this->field_type = \SendGridSDK\Enums\Type\FieldEnum::from($value) : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

@@ -43,11 +43,11 @@ final class ByMsgIdEventsResponse extends \SDKGenerator\Runtime\DTO
     /**
      * Use to distinguish between types of bounces
      */
-    public \SendGridSDK\Enums\Email\ActivityBounceType $bounce_type;
+    public \SendGridSDK\Enums\Type1Enum $bounce_type;
     /**
      * Name of event
      */
-    public \SendGridSDK\Enums\EventName $event_name;
+    public \SendGridSDK\Enums\EventNameEnum $event_name;
     /**
      * Client recipient used to click or open message
      */
@@ -83,8 +83,8 @@ final class ByMsgIdEventsResponse extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'attempt_num' => is_int($value) ? $this->attempt_num = $value : parent::assignMember($name, $value),
-            'bounce_type' => is_string($value) ? $this->bounce_type = \SendGridSDK\Enums\Email\ActivityBounceType::from($value) : parent::assignMember($name, $value),
-            'event_name' => is_string($value) ? $this->event_name = \SendGridSDK\Enums\EventName::from($value) : parent::assignMember($name, $value),
+            'bounce_type' => is_string($value) ? $this->bounce_type = \SendGridSDK\Enums\Type1Enum::from($value) : parent::assignMember($name, $value),
+            'event_name' => is_string($value) ? $this->event_name = \SendGridSDK\Enums\EventNameEnum::from($value) : parent::assignMember($name, $value),
             'http_user_agent' => is_string($value) ? $this->http_user_agent = $value : parent::assignMember($name, $value),
             'mx_server' => is_string($value) ? $this->mx_server = $value : parent::assignMember($name, $value),
             'processed' => is_string($value) ? $this->processed = $value : parent::assignMember($name, $value),

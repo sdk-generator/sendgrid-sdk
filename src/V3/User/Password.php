@@ -12,7 +12,7 @@ final class Password extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to update your password.**
      */
-    public static function put(\SendGridSDK\DTOs\V3\User\Password\Put|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\User\Password\Put $headers = null): \SendGridSDK\Responses\V3\User\Password\Put
+    public static function put(\SendGridSDK\DTOs\V3\User\Password\Put|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\User\Password\Put $headers = null): \stdClass
     {
         return self::client()->resource(\SendGridSDK\Resources\V3\User\Password::class)->put($body, $headers);
     }

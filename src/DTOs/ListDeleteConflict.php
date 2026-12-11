@@ -16,5 +16,5 @@ final class ListDeleteConflict extends \SDKGenerator\Runtime\DTO
         'errors',
     ];
 
-    public \SendGridSDK\Collections\ListDeleteConflict\ErrorsCollection $errors;
+    public \SendGridSDK\Collections\ListDeleteConflict\ErrorsArray $errors;
 }

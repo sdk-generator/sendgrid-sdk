@@ -14,12 +14,9 @@ final class Resend extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            404 => '\\SendGridSDK\\Responses\\Errors\\Status404Variant7Response',
-        ],
         'errorResponses' => [
             404 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Variant7Response',
+                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Variant6Response',
                 'schemaNullable' => false,
             ],
         ],

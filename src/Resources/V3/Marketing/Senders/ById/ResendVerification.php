@@ -17,10 +17,6 @@ final class ResendVerification extends \SendGridSDK\Client
         'success' => [
             204,
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\Mc\\SendersError\\Response',
-            404 => '\\SendGridSDK\\DTOs\\Mc\\SendersError\\Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\SendGridSDK\\DTOs\\Mc\\SendersError\\Response',

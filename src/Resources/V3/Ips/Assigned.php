@@ -14,7 +14,7 @@ final class Assigned extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'responseType' => '\\SendGridSDK\\Collections\\V3\\Ips\\Assigned\\Get\\IpsAssignedCollection',
+        'responseType' => '\\SendGridSDK\\Collections\\Responses\\V3\\Ips\\Assigned\\Get\\IpsAssignedResponseArray',
     ];
 
     /**
@@ -24,9 +24,9 @@ final class Assigned extends \SendGridSDK\Client
      *
      * A single IP address or a range of IP addresses may be dedicated to an account in order to send email for multiple domains. The reputation of this IP is based on the aggregate performance of all the senders who use it.
      */
-    public function get(): \SendGridSDK\Collections\V3\Ips\Assigned\Get\IpsAssignedCollection
+    public function get(): \SendGridSDK\Collections\Responses\V3\Ips\Assigned\Get\IpsAssignedResponseArray
     {
-        /** @var \SendGridSDK\Collections\V3\Ips\Assigned\Get\IpsAssignedCollection $result */
+        /** @var \SendGridSDK\Collections\Responses\V3\Ips\Assigned\Get\IpsAssignedResponseArray $result */
         $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }

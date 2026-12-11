@@ -6,5 +6,5 @@ namespace SendGridSDK\Responses\V3\Messages;
 
 final class Get extends \SDKGenerator\Runtime\DTO
 {
-    public \SendGridSDK\Collections\V3\Messages\Get\MessagesMessagesCollection $messages;
+    public \SendGridSDK\Collections\Responses\V3\Messages\Get\MessagesMessagesResponseArray $messages;
 }

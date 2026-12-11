@@ -14,7 +14,7 @@ final class Domains extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'responseType' => '\\SendGridSDK\\Collections\\V3\\Whitelabel\\Domains\\Get\\WhitelabelDomainsCollection',
+        'responseType' => '\\SendGridSDK\\Collections\\Responses\\V3\\Whitelabel\\Domains\\Get\\WhitelabelDomainsResponseArray',
     ];
 
     /**
@@ -24,9 +24,9 @@ final class Domains extends \SendGridSDK\Client
      *
      * You can use the `limit` query parameter to set the page size. If your list contains more items than the page size permits, you can make multiple requests. Use the `offset` query parameter to control the position in the list from which to start retrieving additional items.
      */
-    public function get(?\SendGridSDK\Params\Query\V3\Whitelabel\Domains\Get $query = null, ?\SendGridSDK\Headers\V3\Whitelabel\Domains\Get $headers = null): \SendGridSDK\Collections\V3\Whitelabel\Domains\Get\WhitelabelDomainsCollection
+    public function get(?\SendGridSDK\Params\Query\V3\Whitelabel\Domains\Get $query = null, ?\SendGridSDK\Headers\V3\Whitelabel\Domains\Get $headers = null): \SendGridSDK\Collections\Responses\V3\Whitelabel\Domains\Get\WhitelabelDomainsResponseArray
     {
-        /** @var \SendGridSDK\Collections\V3\Whitelabel\Domains\Get\WhitelabelDomainsCollection $result */
+        /** @var \SendGridSDK\Collections\Responses\V3\Whitelabel\Domains\Get\WhitelabelDomainsResponseArray $result */
         $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
@@ -122,7 +122,7 @@ final class Domains extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'responseType' => '\\SendGridSDK\\Collections\\V3\\Whitelabel\\Domains\\ByDomainId\\Patch\\DomainsByDomainIdCollection',
+        'responseType' => '\\SendGridSDK\\Collections\\Responses\\V3\\Whitelabel\\Domains\\ByDomainId\\Patch\\DomainsByDomainIdResponseArray',
         'requestBody' => [
             'type' => '\\SendGridSDK\\DTOs\\V3\\Whitelabel\\Domains\\ByDomainId\\Patch',
             'nullable' => false,
@@ -136,9 +136,9 @@ final class Domains extends \SendGridSDK\Client
      *
      * **This endpoint allows you to update the settings for an authenticated domain.**
      */
-    public function patchByDomainId(string $domain_id, \SendGridSDK\DTOs\V3\Whitelabel\Domains\ByDomainId\Patch|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Whitelabel\Domains\ByDomainId\Patch $headers = null): \SendGridSDK\Collections\V3\Whitelabel\Domains\ByDomainId\Patch\DomainsByDomainIdCollection
+    public function patchByDomainId(string $domain_id, \SendGridSDK\DTOs\V3\Whitelabel\Domains\ByDomainId\Patch|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Whitelabel\Domains\ByDomainId\Patch $headers = null): \SendGridSDK\Collections\Responses\V3\Whitelabel\Domains\ByDomainId\Patch\DomainsByDomainIdResponseArray
     {
-        /** @var \SendGridSDK\Collections\V3\Whitelabel\Domains\ByDomainId\Patch\DomainsByDomainIdCollection $result */
+        /** @var \SendGridSDK\Collections\Responses\V3\Whitelabel\Domains\ByDomainId\Patch\DomainsByDomainIdResponseArray $result */
         $result = $this->executeInputs(self::operation(self::PATCH_BY_DOMAIN_ID), path: ['domain_id' => $domain_id], body: $body, headers: $headers);
         return $result;
     }

@@ -17,7 +17,7 @@ final class ErrorsDTO extends \SDKGenerator\Runtime\DTO
     /**
      * Helper text or docs for troubleshooting.
      */
-    public \SendGridSDK\DTOs\Email\ValidationError\Response\ErrorsItem\HelpDTO $help;
+    public \stdClass $help;
     /**
      * The message representing the error from the API.
      */

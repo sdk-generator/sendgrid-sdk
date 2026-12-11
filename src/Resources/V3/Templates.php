@@ -14,9 +14,6 @@ final class Templates extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\Responses\\Errors\\V3\\Templates\\GetStatus400Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\SendGridSDK\\Responses\\Errors\\V3\\Templates\\GetStatus400Response',

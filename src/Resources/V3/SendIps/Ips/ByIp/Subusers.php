@@ -14,11 +14,6 @@ final class Subusers extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\Ip\\AddressManagementError\\Response',
-            401 => '\\SendGridSDK\\DTOs\\Ip\\AddressManagementError\\Response',
-            500 => '\\SendGridSDK\\DTOs\\Ip\\AddressManagementError\\Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\SendGridSDK\\DTOs\\Ip\\AddressManagementError\\Response',

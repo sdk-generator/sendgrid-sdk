@@ -16,12 +16,12 @@ final class Put extends \SDKGenerator\Runtime\DTO
     /**
      * The format of the file you wish to upload.
      */
-    public \SendGridSDK\Enums\Email\ValidationFileType $file_type;
+    public \SendGridSDK\Enums\ValidationFileTypeEnum $file_type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'file_type' => is_string($value) ? $this->file_type = \SendGridSDK\Enums\Email\ValidationFileType::from($value) : parent::assignMember($name, $value),
+            'file_type' => is_string($value) ? $this->file_type = \SendGridSDK\Enums\ValidationFileTypeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -6,12 +6,7 @@ namespace SendGridSDK\Params\Query\V3\Marketing\Contacts;
 
 final class Delete extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'delete_all_contacts' => 'delete_all_contacts',
-            'ids' => 'ids',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?string $delete_all_contacts;
     public ?string $ids;

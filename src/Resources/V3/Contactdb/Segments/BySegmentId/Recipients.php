@@ -14,14 +14,9 @@ final class Recipients extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\Responses\\Errors\\Status400Variant3Response',
-            401 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
-            404 => '\\SendGridSDK\\Responses\\Errors\\Status404Response',
-        ],
         'errorResponses' => [
             400 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status400Variant3Response',
+                'type' => '\\stdClass',
                 'schemaNullable' => false,
             ],
             401 => [
@@ -29,7 +24,7 @@ final class Recipients extends \SendGridSDK\Client
                 'schemaNullable' => false,
             ],
             404 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Response',
+                'type' => '\\stdClass',
                 'schemaNullable' => false,
             ],
         ],

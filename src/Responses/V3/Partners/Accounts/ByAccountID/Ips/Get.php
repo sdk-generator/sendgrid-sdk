@@ -15,7 +15,7 @@ final class Get extends \SDKGenerator\Runtime\DTO
     ];
 
     public \SendGridSDK\DTOs\Ip\ProvisioningPagination $pages;
-    public \SendGridSDK\Collections\V3\Partners\Accounts\ByAccountID\Ips\Get\IpsResultCollection $result;
+    public \SendGridSDK\Collections\Responses\V3\Partners\Accounts\ByAccountID\Ips\Get\IpsResultResponseArray $result;
 
     protected function assignMember(string $name, mixed $value): void
     {

@@ -49,7 +49,7 @@ final class NextParamsResponse extends \SDKGenerator\Runtime\DTO
     /**
      * The region to which the IP address is assigned. This property will only be returned if the `include_region` query parameter is included and set to `true` as part of the API request,
      */
-    public \SendGridSDK\Enums\Ip\AddressManagementRegion1 $region;
+    public \SendGridSDK\Enums\AddressManagementRegion1Enum $region;
     /**
      * The beginning of the time window specified in the request with the `start_added_at` query parameter. This parameter is returned only when the `start_added_at` parameter is included in the request.
      */
@@ -68,7 +68,7 @@ final class NextParamsResponse extends \SDKGenerator\Runtime\DTO
             'is_parent_assigned' => is_bool($value) ? $this->is_parent_assigned = $value : parent::assignMember($name, $value),
             'limit' => is_string($value) ? $this->limit = $value : parent::assignMember($name, $value),
             'pool' => is_string($value) ? $this->pool = $value : parent::assignMember($name, $value),
-            'region' => is_string($value) ? $this->region = \SendGridSDK\Enums\Ip\AddressManagementRegion1::from($value) : parent::assignMember($name, $value),
+            'region' => is_string($value) ? $this->region = \SendGridSDK\Enums\AddressManagementRegion1Enum::from($value) : parent::assignMember($name, $value),
             'start_added_at' => is_string($value) ? $this->start_added_at = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

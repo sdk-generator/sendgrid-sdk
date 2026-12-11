@@ -10,5 +10,5 @@ final class PatchStatus403Response extends \SDKGenerator\Runtime\DTO
         'errors',
     ];
 
-    public \SendGridSDK\Collections\Errors\V3\VerifiedSenders\ById\PatchStatus403\PatchStatus403ErrorsCollection $errors;
+    public \SendGridSDK\Collections\Responses\Errors\V3\VerifiedSenders\ById\PatchStatus403\ErrorsItemResponseArray $errors;
 }

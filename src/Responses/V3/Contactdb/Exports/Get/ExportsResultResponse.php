@@ -27,8 +27,8 @@ final class ExportsResultResponse extends \SDKGenerator\Runtime\DTO
      * Export jobs ID.
      */
     public string $id;
-    public \SendGridSDK\Collections\V3\Contactdb\Exports\Get\ResultItem\ResultItemListsCollection $lists;
-    public \SendGridSDK\Collections\V3\Contactdb\Exports\Get\ResultItem\ResultItemSegmentsCollection $segments;
+    public \SendGridSDK\Collections\Responses\V3\Contactdb\Exports\Get\ResultItem\ResultItemListsResponseArray $lists;
+    public \SendGridSDK\Collections\Responses\V3\Contactdb\Exports\Get\ResultItem\ResultItemSegmentsResponseArray $segments;
     /**
      * Allowed values: `pending`, `ready`, or `failure`.
      */
@@ -36,7 +36,7 @@ final class ExportsResultResponse extends \SDKGenerator\Runtime\DTO
     /**
      * One or more download URLs for the recipient file(s) if the status is `ready`.
      */
-    public \SendGridSDK\Collections\StringCollection $urls;
+    public \TypedArray\StringArray $urls;
     /**
      * User ID.
      */
@@ -51,7 +51,7 @@ final class ExportsResultResponse extends \SDKGenerator\Runtime\DTO
             'export_type' => is_string($value) ? $this->export_type = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'status' => is_string($value) ? $this->status = $value : parent::assignMember($name, $value),
-            'urls' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->urls = new \SendGridSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'urls' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->urls = $list : parent::assignMember($name, $value),
             'user_id' => is_string($value) ? $this->user_id = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

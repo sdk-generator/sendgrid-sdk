@@ -34,7 +34,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
     /**
      * One or more primary and/or alternate email addresses to search for in your Marketing Campaigns contacts.
      */
-    public \SendGridSDK\Collections\V3\Marketing\Contacts\Search\Emails\Post\EmailsEmailsCollection $emails;
+    public \SendGridSDK\Collections\StringMaxLength100Array $emails;
     /**
      * The contact's External ID.
      */
@@ -53,7 +53,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'anonymous_id' => is_string($value) ? $this->anonymous_id = $value : parent::assignMember($name, $value),
-            'emails' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->emails = new \SendGridSDK\Collections\V3\Marketing\Contacts\Search\Emails\Post\EmailsEmailsCollection($value) : parent::assignMember($name, $value),
+            'emails' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \SendGridSDK\Collections\StringMaxLength100Array::class, 'string')) !== null ? $this->emails = $list : parent::assignMember($name, $value),
             'external_id' => is_string($value) ? $this->external_id = $value : parent::assignMember($name, $value),
             'phone_number_id' => is_string($value) ? $this->phone_number_id = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

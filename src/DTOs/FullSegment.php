@@ -40,7 +40,7 @@ final class FullSegment extends \SDKGenerator\Runtime\DTO
     ];
 
     public int $contacts_count;
-    public \SendGridSDK\Collections\FullSegment\ContactsSampleCollection $contacts_sample;
+    public \SendGridSDK\Collections\Contact\ResponseArray $contacts_sample;
     /**
      * ISO8601 of created timestamp
      *
@@ -82,7 +82,7 @@ final class FullSegment extends \SDKGenerator\Runtime\DTO
     /**
      * The array of list ids to filter contacts on when building this segment. It allows only one such list id for now. We will support more in future
      */
-    public \SendGridSDK\Collections\AllSegments200\ListIdsCollection $parent_list_ids {
+    public \TypedArray\StringArray $parent_list_ids {
         set {
             $this->assigning('parent_list_ids', $value);
             $this->parent_list_ids = $value;
@@ -95,7 +95,7 @@ final class FullSegment extends \SDKGenerator\Runtime\DTO
     /**
      * AST representation of the query DSL
      */
-    public \SendGridSDK\DTOs\FullSegment\QueryJsonDTO $query_json;
+    public \stdClass $query_json;
     /**
      * ISO8601 timestamp the sample was last updated
      * Format: date-time
@@ -111,13 +111,13 @@ final class FullSegment extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'contacts_count' => is_int($value) ? $this->contacts_count = $value : parent::assignMember($name, $value),
-            'contacts_sample' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->contacts_sample = new \SendGridSDK\Collections\FullSegment\ContactsSampleCollection(\SDKGenerator\Runtime\Hydrator::models($value, \SendGridSDK\DTOs\Contact\Response::class)) : parent::assignMember($name, $value),
+            'contacts_sample' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->contacts_sample = new \SendGridSDK\Collections\Contact\ResponseArray(\SDKGenerator\Runtime\Hydrator::models($value, \SendGridSDK\DTOs\Contact\Response::class)) : parent::assignMember($name, $value),
             'created_at' => is_string($value) ? $this->created_at = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             'next_sample_update' => is_string($value) ? $this->next_sample_update = $value : parent::assignMember($name, $value),
             'parent_list_id' => is_string($value) ? $this->parent_list_id = $value : parent::assignMember($name, $value),
-            'parent_list_ids' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->parent_list_ids = new \SendGridSDK\Collections\AllSegments200\ListIdsCollection($value) : parent::assignMember($name, $value),
+            'parent_list_ids' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->parent_list_ids = $list : parent::assignMember($name, $value),
             'query_dsl' => is_string($value) ? $this->query_dsl = $value : parent::assignMember($name, $value),
             'sample_updated_at' => is_string($value) ? $this->sample_updated_at = $value : parent::assignMember($name, $value),
             'updated_at' => is_string($value) ? $this->updated_at = $value : parent::assignMember($name, $value),

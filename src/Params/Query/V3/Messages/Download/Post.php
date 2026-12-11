@@ -6,11 +6,7 @@ namespace SendGridSDK\Params\Query\V3\Messages\Download;
 
 final class Post extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'query' => 'query',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?string $query;
 

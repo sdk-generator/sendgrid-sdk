@@ -14,7 +14,7 @@ final class Pools extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'responseType' => '\\SendGridSDK\\Collections\\V3\\Ips\\Pools\\Get\\IpsPoolsCollection',
+        'responseType' => '\\SendGridSDK\\Collections\\Ip\\Pools200Array',
     ];
 
     /**
@@ -22,9 +22,9 @@ final class Pools extends \SendGridSDK\Client
      *
      * **This endpoint allows you to get all of your IP pools.**
      */
-    public function get(): \SendGridSDK\Collections\V3\Ips\Pools\Get\IpsPoolsCollection
+    public function get(): \SendGridSDK\Collections\Ip\Pools200Array
     {
-        /** @var \SendGridSDK\Collections\V3\Ips\Pools\Get\IpsPoolsCollection $result */
+        /** @var \SendGridSDK\Collections\Ip\Pools200Array $result */
         $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }
@@ -77,9 +77,6 @@ final class Pools extends \SendGridSDK\Client
         'success' => [
             204,
         ],
-        'errors' => [
-            404 => '\\SendGridSDK\\Responses\\Errors\\V3\\Ips\\Pools\\ByPoolName\\DeleteStatus404Response',
-        ],
         'errorResponses' => [
             404 => [
                 'type' => '\\SendGridSDK\\Responses\\Errors\\V3\\Ips\\Pools\\ByPoolName\\DeleteStatus404Response',
@@ -106,9 +103,6 @@ final class Pools extends \SendGridSDK\Client
             [
                 'BearerAuth' => [],
             ],
-        ],
-        'errors' => [
-            404 => '\\SendGridSDK\\Responses\\Errors\\V3\\Ips\\Pools\\ByPoolName\\GetStatus404Response',
         ],
         'errorResponses' => [
             404 => [
@@ -138,9 +132,6 @@ final class Pools extends \SendGridSDK\Client
             [
                 'BearerAuth' => [],
             ],
-        ],
-        'errors' => [
-            404 => '\\SendGridSDK\\Responses\\Errors\\V3\\Ips\\Pools\\ByPoolName\\PutStatus404Response',
         ],
         'errorResponses' => [
             404 => [

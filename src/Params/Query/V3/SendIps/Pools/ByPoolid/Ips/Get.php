@@ -6,13 +6,7 @@ namespace SendGridSDK\Params\Query\V3\SendIps\Pools\ByPoolid\Ips;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'after_key' => 'after_key',
-            'include_region' => 'include_region',
-            'limit' => 'limit',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?int $after_key;
     public ?bool $include_region;

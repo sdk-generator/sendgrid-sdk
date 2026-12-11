@@ -33,11 +33,11 @@ final class IpsResultResponse extends \SDKGenerator\Runtime\DTO
     /**
      * An array of IP Pools the IP address is assigned to.
      */
-    public \SendGridSDK\Collections\V3\SendIps\Ips\Get\ResultItem\ResultItemPoolsCollection $pools;
+    public \SendGridSDK\Collections\Responses\V3\SendIps\Ips\Get\ResultItem\ResultItemPoolsResponseArray $pools;
     /**
      * The region to which the IP address is assigned. This property will only be returned if the `include_region` query parameter is included and set to `true` as part of the API request.
      */
-    public \SendGridSDK\Enums\Ip\AddressManagementRegion $region;
+    public \SendGridSDK\Enums\AddressManagementItemsEnum $region;
     /**
      * A timestamp indicating when the IP was last updated.
      */
@@ -52,7 +52,7 @@ final class IpsResultResponse extends \SDKGenerator\Runtime\DTO
             'is_enabled' => $value === null || is_bool($value) ? $this->is_enabled = $value : parent::assignMember($name, $value),
             'is_leased' => is_bool($value) ? $this->is_leased = $value : parent::assignMember($name, $value),
             'is_parent_assigned' => $value === null || is_bool($value) ? $this->is_parent_assigned = $value : parent::assignMember($name, $value),
-            'region' => is_string($value) ? $this->region = \SendGridSDK\Enums\Ip\AddressManagementRegion::from($value) : parent::assignMember($name, $value),
+            'region' => is_string($value) ? $this->region = \SendGridSDK\Enums\AddressManagementItemsEnum::from($value) : parent::assignMember($name, $value),
             'updated_at' => $value === null || is_int($value) ? $this->updated_at = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

@@ -14,13 +14,6 @@ final class Identifiers extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\ContactsError',
-            401 => '\\SendGridSDK\\DTOs\\Mc\\ContactsError\\Response',
-            403 => '\\SendGridSDK\\DTOs\\Mc\\ContactsError\\Response',
-            404 => '\\SendGridSDK\\DTOs\\ContactsError',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\SendGridSDK\\DTOs\\ContactsError',
@@ -70,7 +63,7 @@ final class Identifiers extends \SendGridSDK\Client
      * Twilio SendGrid recommends exporting your contacts regularly as a backup to avoid issues or lost data.
      *
      */
-    public function postByIdentifierType(\SendGridSDK\Enums\IdentifierType1 $identifier_type, \SendGridSDK\DTOs\V3\Marketing\Contacts\Search\Identifiers\ByIdentifierType\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\Responses\V3\Marketing\Contacts\Search\Identifiers\ByIdentifierType\Post
+    public function postByIdentifierType(\SendGridSDK\Enums\IdentifierType1Enum $identifier_type, \SendGridSDK\DTOs\V3\Marketing\Contacts\Search\Identifiers\ByIdentifierType\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\Responses\V3\Marketing\Contacts\Search\Identifiers\ByIdentifierType\Post
     {
         /** @var \SendGridSDK\Responses\V3\Marketing\Contacts\Search\Identifiers\ByIdentifierType\Post $result */
         $result = $this->executeInputs(self::operation(self::POST_BY_IDENTIFIER_TYPE), path: ['identifier_type' => $identifier_type], body: $body);

@@ -6,12 +6,12 @@ namespace SendGridSDK\Responses\Errors;
 
 final class Status403Variant2Response extends \SDKGenerator\Runtime\DTO
 {
-    public \SendGridSDK\Collections\Errors\Status403Variant2\Status403Variant2ErrorsCollection $errors;
+    public \SendGridSDK\Collections\ForbiddenArray $errors;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'errors' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->errors = new \SendGridSDK\Collections\Errors\Status403Variant2\Status403Variant2ErrorsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \SendGridSDK\DTOs\Forbidden::class)) : parent::assignMember($name, $value),
+            'errors' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->errors = new \SendGridSDK\Collections\ForbiddenArray(\SDKGenerator\Runtime\Hydrator::models($value, \SendGridSDK\DTOs\Forbidden::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

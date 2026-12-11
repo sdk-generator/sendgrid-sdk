@@ -14,7 +14,7 @@ final class Certificates extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * The `integration_id` expected by this endpoint is the `id` returned in the response by the "Get All SSO Integrations" endpoint.
      */
-    public static function get(string $integration_id): \SendGridSDK\Collections\V3\Sso\Integrations\ByIntegrationId\Certificates\Get\ByIntegrationIdCertificatesCollection
+    public static function get(string $integration_id): \SendGridSDK\Collections\Sso\CertificateBodyArray
     {
         return self::client()->resource(\SendGridSDK\Resources\V3\Sso\Integrations\ByIntegrationId\Certificates::class)->get($integration_id);
     }

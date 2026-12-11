@@ -4,21 +4,20 @@ declare(strict_types=1);
 
 namespace SendGridSDK\PathParams\V3\Templates\ByTemplateId\Versions;
 
-final class ByVersionId extends \SDKGenerator\Runtime\DTO
+final class ByVersionId extends \SDKGenerator\Runtime\PathParams
 {
     public const array REQUIRED_FIELDS = [
         'template_id',
         'version_id',
     ];
-    public const array OPERATION_FIELDS = [
-        'path' => [
-            'template_id' => 'template_id',
-            'version_id' => 'version_id',
-        ],
-        'query' => [],
-        'header' => [],
-    ];
 
     public string $template_id;
     public string $version_id;
+
+    public function __construct(string $template_id, string $version_id)
+    {
+        $this->template_id = $template_id;
+        $this->version_id = $version_id;
+        $this->validateLevel('request');
+    }
 }

@@ -14,16 +14,13 @@ final class Subusers extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            401 => '\\SendGridSDK\\DTOs\\Subusers\\Error\\Response',
-        ],
         'errorResponses' => [
             401 => [
                 'type' => '\\SendGridSDK\\DTOs\\Subusers\\Error\\Response',
                 'schemaNullable' => false,
             ],
         ],
-        'responseType' => '\\SendGridSDK\\Collections\\V3\\Subusers\\Get\\SubusersCollection',
+        'responseType' => '\\SendGridSDK\\Collections\\SubuserArray',
     ];
 
     /**
@@ -35,9 +32,9 @@ final class Subusers extends \SendGridSDK\Client
      *
      * You can use the `limit` query parameter to set the page size. If your list contains more items than the page size permits, you can make multiple requests. Use the `offset` query parameter to control the position in the list from which to start retrieving additional items.
      */
-    public function get(?\SendGridSDK\Params\Query\V3\Subusers\Get $query = null): \SendGridSDK\Collections\V3\Subusers\Get\SubusersCollection
+    public function get(?\SendGridSDK\Params\Query\V3\Subusers\Get $query = null): \SendGridSDK\Collections\SubuserArray
     {
-        /** @var \SendGridSDK\Collections\V3\Subusers\Get\SubusersCollection $result */
+        /** @var \SendGridSDK\Collections\SubuserArray $result */
         $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
@@ -49,12 +46,6 @@ final class Subusers extends \SendGridSDK\Client
             [
                 'BearerAuth' => [],
             ],
-        ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\Subusers\\Error\\Response',
-            401 => '\\SendGridSDK\\DTOs\\Subusers\\Error\\Response',
-            403 => '\\SendGridSDK\\DTOs\\Subusers\\Error\\Response',
-            500 => '\\SendGridSDK\\Responses\\Errors\\V3\\Subusers\\PostStatus500Response',
         ],
         'errorResponses' => [
             400 => [
@@ -70,7 +61,7 @@ final class Subusers extends \SendGridSDK\Client
                 'schemaNullable' => false,
             ],
             500 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\V3\\Subusers\\PostStatus500Response',
+                'type' => '\\stdClass',
                 'schemaNullable' => false,
             ],
         ],
@@ -106,9 +97,6 @@ final class Subusers extends \SendGridSDK\Client
         'success' => [
             204,
         ],
-        'errors' => [
-            401 => '\\SendGridSDK\\DTOs\\Subusers\\Error\\Response',
-        ],
         'errorResponses' => [
             401 => [
                 'type' => '\\SendGridSDK\\DTOs\\Subusers\\Error\\Response',
@@ -140,11 +128,6 @@ final class Subusers extends \SendGridSDK\Client
         ],
         'success' => [
             204,
-        ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\Subusers\\Error\\Response',
-            401 => '\\SendGridSDK\\DTOs\\Subusers\\Error\\Response',
-            500 => '\\SendGridSDK\\DTOs\\Subusers\\Error\\Response',
         ],
         'errorResponses' => [
             400 => [

@@ -13,5 +13,5 @@ final class Get extends \SDKGenerator\Runtime\DTO
         'recipients',
     ];
 
-    public \SendGridSDK\Collections\V3\Contactdb\Recipients\Get\RecipientsRecipientsCollection $recipients;
+    public \SendGridSDK\Collections\RecipientsArray $recipients;
 }

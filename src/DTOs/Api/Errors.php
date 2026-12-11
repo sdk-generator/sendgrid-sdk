@@ -9,12 +9,12 @@ namespace SendGridSDK\DTOs\Api;
  */
 final class Errors extends \SDKGenerator\Runtime\DTO
 {
-    public \SendGridSDK\Collections\Api\Errors\ErrorsCollection $errors;
+    public \SendGridSDK\Collections\Api\ErrorArray $errors;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'errors' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->errors = new \SendGridSDK\Collections\Api\Errors\ErrorsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \SendGridSDK\DTOs\Api\Error::class)) : parent::assignMember($name, $value),
+            'errors' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->errors = new \SendGridSDK\Collections\Api\ErrorArray(\SDKGenerator\Runtime\Hydrator::models($value, \SendGridSDK\DTOs\Api\Error::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

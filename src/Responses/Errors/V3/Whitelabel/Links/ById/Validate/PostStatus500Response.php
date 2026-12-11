@@ -13,5 +13,5 @@ final class PostStatus500Response extends \SDKGenerator\Runtime\DTO
     /**
      * The reasons why the validation failed.
      */
-    public \SendGridSDK\Collections\Errors\V3\Whitelabel\Links\ById\Validate\PostStatus500\PostStatus500ErrorsCollection $errors;
+    public \SendGridSDK\Collections\Responses\Errors\V3\Whitelabel\Links\ById\Validate\PostStatus500\ErrorsItemResponseArray $errors;
 }

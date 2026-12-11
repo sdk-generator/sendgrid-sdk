@@ -18,7 +18,7 @@ final class ParseStatsResponse extends \SDKGenerator\Runtime\DTO
     /**
      * The Parse Webhook usage statistics.
      */
-    public \SendGridSDK\Collections\V3\User\Webhooks\Parse\Stats\Get\ResponseItem\ResponseItemStatsCollection $stats;
+    public \SendGridSDK\Collections\Responses\V3\User\Webhooks\Parse\Stats\Get\ResponseItem\ResponseItemStatsResponseArray $stats;
 
     protected function assignMember(string $name, mixed $value): void
     {

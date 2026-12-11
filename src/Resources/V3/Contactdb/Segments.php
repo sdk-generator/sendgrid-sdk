@@ -14,9 +14,6 @@ final class Segments extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            401 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
-        ],
         'errorResponses' => [
             401 => [
                 'type' => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
@@ -45,10 +42,6 @@ final class Segments extends \SendGridSDK\Client
             [
                 'BearerAuth' => [],
             ],
-        ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
-            401 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
         ],
         'errorResponses' => [
             400 => [
@@ -131,11 +124,6 @@ final class Segments extends \SendGridSDK\Client
         'success' => [
             204,
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
-            401 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
-            404 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
@@ -173,11 +161,6 @@ final class Segments extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
-            401 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
-            404 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
@@ -214,10 +197,6 @@ final class Segments extends \SendGridSDK\Client
             [
                 'BearerAuth' => [],
             ],
-        ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
-            401 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
         ],
         'errorResponses' => [
             400 => [

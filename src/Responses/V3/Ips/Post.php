@@ -15,7 +15,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
     /**
      * List of IP objects.
      */
-    public \SendGridSDK\Collections\V3\Ips\Post\IpsIpsCollection $ips;
+    public \SendGridSDK\Collections\Responses\V3\Ips\Post\IpsIpsResponseArray $ips;
     /**
      * The number of IPs that can still be added to the user.
      */

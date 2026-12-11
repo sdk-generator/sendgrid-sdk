@@ -10,7 +10,7 @@ namespace SendGridSDK\DTOs\Email\ValidationError;
  */
 final class Response extends \SDKGenerator\Runtime\DTO
 {
-    public \SendGridSDK\Collections\Email\ValidationError\Response\ErrorsCollection $errors;
+    public \SendGridSDK\Collections\Email\ValidationError\Response\ErrorsArray $errors;
     /**
      * ID representing the error.
      */

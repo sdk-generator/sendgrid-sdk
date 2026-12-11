@@ -9,5 +9,5 @@ final class PostStatus404Response extends \SDKGenerator\Runtime\DTO
     /**
      * The error returned.
      */
-    public \SendGridSDK\Collections\Errors\V3\Ips\Pools\ByPoolName\Ips\PostStatus404\PostStatus404ErrorsCollection $errors;
+    public \SendGridSDK\Collections\Responses\Errors\V3\Ips\Pools\ByPoolName\Ips\PostStatus404\ErrorsItemResponseArray $errors;
 }

@@ -9,7 +9,7 @@ final class DomainsByDomainIdResponse extends \SDKGenerator\Runtime\DTO
     public const array REQUIRED_FIELDS = [
         'automatic_security',
         'custom_spf',
-        'default_',
+        'default',
         'dns',
         'domain',
         'id',
@@ -19,13 +19,6 @@ final class DomainsByDomainIdResponse extends \SDKGenerator\Runtime\DTO
         'user_id',
         'username',
         'valid',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'default' => 'default_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'default_' => 'default',
     ];
 
     /**
@@ -39,7 +32,7 @@ final class DomainsByDomainIdResponse extends \SDKGenerator\Runtime\DTO
     /**
      * Indicates if this is the default authenticated domain.
      */
-    public bool $default_;
+    public bool $default;
     /**
      * The DNS records used to authenticate the sending domain.
      */
@@ -55,7 +48,7 @@ final class DomainsByDomainIdResponse extends \SDKGenerator\Runtime\DTO
     /**
      * The IPs to be included in the custom SPF record for this authenticated domain.
      */
-    public \SendGridSDK\Collections\StringCollection $ips;
+    public \TypedArray\StringArray $ips;
     /**
      * A Unix epoch timestamp representing the last time of a validation attempt.
      */
@@ -68,7 +61,7 @@ final class DomainsByDomainIdResponse extends \SDKGenerator\Runtime\DTO
      * The subdomain or custom return-path to use for this authenticated domain.
      */
     public string $subdomain;
-    public \SendGridSDK\Collections\V3\Whitelabel\Domains\ByDomainId\Patch\ResponseItem\ResponseItemSubusersCollection $subusers;
+    public \SendGridSDK\Collections\Responses\V3\Whitelabel\Domains\ByDomainId\Patch\ResponseItem\ResponseItemSubusersResponseArray $subusers;
     /**
      * The ID of the user that this domain is associated with.
      */
@@ -87,10 +80,10 @@ final class DomainsByDomainIdResponse extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'automatic_security' => is_bool($value) ? $this->automatic_security = $value : parent::assignMember($name, $value),
             'custom_spf' => is_bool($value) ? $this->custom_spf = $value : parent::assignMember($name, $value),
-            'default' => is_bool($value) ? $this->default_ = $value : parent::assignMember($name, $value),
+            'default' => is_bool($value) ? $this->default = $value : parent::assignMember($name, $value),
             'domain' => is_string($value) ? $this->domain = $value : parent::assignMember($name, $value),
             'id' => is_float($value) ? $this->id = $value : parent::assignMember($name, $value),
-            'ips' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->ips = new \SendGridSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'ips' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->ips = $list : parent::assignMember($name, $value),
             'last_validation_attempt_at' => is_int($value) ? $this->last_validation_attempt_at = $value : parent::assignMember($name, $value),
             'legacy' => is_bool($value) ? $this->legacy = $value : parent::assignMember($name, $value),
             'subdomain' => is_string($value) ? $this->subdomain = $value : parent::assignMember($name, $value),

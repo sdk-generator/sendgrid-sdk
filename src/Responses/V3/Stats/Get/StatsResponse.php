@@ -18,7 +18,7 @@ final class StatsResponse extends \SDKGenerator\Runtime\DTO
     /**
      * The individual email activity stats.
      */
-    public \SendGridSDK\Collections\V3\Stats\Get\ResponseItem\ResponseItemStatsCollection $stats;
+    public \SendGridSDK\Collections\Responses\V3\Stats\Get\ResponseItem\ResponseItemStatsResponseArray $stats;
 
     protected function assignMember(string $name, mixed $value): void
     {

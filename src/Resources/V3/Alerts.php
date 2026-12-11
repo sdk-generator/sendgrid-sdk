@@ -14,7 +14,7 @@ final class Alerts extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'responseType' => '\\SendGridSDK\\Collections\\V3\\Alerts\\Get\\AlertsCollection',
+        'responseType' => '\\SendGridSDK\\Collections\\Responses\\V3\\Alerts\\Get\\AlertsResponseArray',
     ];
 
     /**
@@ -22,9 +22,9 @@ final class Alerts extends \SendGridSDK\Client
      *
      * **This endpoint allows you to retrieve all of your alerts.**
      */
-    public function get(?\SendGridSDK\Headers\V3\Alerts\Get $headers = null): \SendGridSDK\Collections\V3\Alerts\Get\AlertsCollection
+    public function get(?\SendGridSDK\Headers\V3\Alerts\Get $headers = null): \SendGridSDK\Collections\Responses\V3\Alerts\Get\AlertsResponseArray
     {
-        /** @var \SendGridSDK\Collections\V3\Alerts\Get\AlertsCollection $result */
+        /** @var \SendGridSDK\Collections\Responses\V3\Alerts\Get\AlertsResponseArray $result */
         $result = $this->executeInputs(self::operation(self::GET), headers: $headers);
         return $result;
     }
@@ -39,9 +39,6 @@ final class Alerts extends \SendGridSDK\Client
         ],
         'success' => [
             201,
-        ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\Alerts\\Error\\Response',
         ],
         'errorResponses' => [
             400 => [

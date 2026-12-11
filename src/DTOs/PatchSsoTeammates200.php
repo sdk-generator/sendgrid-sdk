@@ -63,7 +63,7 @@ final class PatchSsoTeammates200 extends \SDKGenerator\Runtime\DTO
     /**
      * The permissions or scopes currently assigned to the Teammate. See [**Teammate Permissions**](https://docs.sendgrid.com/ui/account-and-settings/teammate-permissions) for a complete list of available scopes.
      */
-    public \SendGridSDK\Collections\StringCollection $scopes;
+    public \TypedArray\StringArray $scopes;
     /**
      * The Teammate's state or province.
      */
@@ -71,11 +71,11 @@ final class PatchSsoTeammates200 extends \SDKGenerator\Runtime\DTO
     /**
      * Specifies which Subusers the Teammate may access and act on behalf of. If this property is populated, the `has_restricted_subuser_access` property will be `true`.
      */
-    public \SendGridSDK\Collections\PatchSsoTeammates200\SubuserAccessCollection $subuser_access;
+    public \SendGridSDK\Collections\PatchSsoTeammates200\SubuserAccessArray $subuser_access;
     /**
      * A Teammate can be an `admin`, `owner`, or `teammate`. Each role is associated with the scope of the Teammate's permissions.
      */
-    public \SendGridSDK\Enums\User\Type $user_type;
+    public \SendGridSDK\Enums\Type\UserEnum $user_type;
     /**
      * The Teammate's username. This property is set to the Teammate's email address.
      */
@@ -104,9 +104,9 @@ final class PatchSsoTeammates200 extends \SDKGenerator\Runtime\DTO
             'is_sso' => is_bool($value) ? $this->is_sso = $value : parent::assignMember($name, $value),
             'last_name' => is_string($value) ? $this->last_name = $value : parent::assignMember($name, $value),
             'phone' => is_string($value) ? $this->phone = $value : parent::assignMember($name, $value),
-            'scopes' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->scopes = new \SendGridSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'scopes' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->scopes = $list : parent::assignMember($name, $value),
             'state' => is_string($value) ? $this->state = $value : parent::assignMember($name, $value),
-            'user_type' => is_string($value) ? $this->user_type = \SendGridSDK\Enums\User\Type::from($value) : parent::assignMember($name, $value),
+            'user_type' => is_string($value) ? $this->user_type = \SendGridSDK\Enums\Type\UserEnum::from($value) : parent::assignMember($name, $value),
             'username' => is_string($value) ? $this->username = $value : parent::assignMember($name, $value),
             'website' => is_string($value) ? $this->website = $value : parent::assignMember($name, $value),
             'zip' => is_string($value) ? $this->zip = $value : parent::assignMember($name, $value),

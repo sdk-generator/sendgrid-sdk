@@ -21,7 +21,7 @@ final class Patch extends \SDKGenerator\Runtime\DTO
     /**
      * The categories you want to tag on this campaign.
      */
-    public \SendGridSDK\Collections\StringCollection $categories;
+    public \TypedArray\StringArray $categories;
     /**
      * The HTML content of this campaign.
      */
@@ -42,7 +42,7 @@ final class Patch extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'categories' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->categories = new \SendGridSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'categories' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->categories = $list : parent::assignMember($name, $value),
             'html_content' => is_string($value) ? $this->html_content = $value : parent::assignMember($name, $value),
             'plain_content' => is_string($value) ? $this->plain_content = $value : parent::assignMember($name, $value),
             'subject' => is_string($value) ? $this->subject = $value : parent::assignMember($name, $value),

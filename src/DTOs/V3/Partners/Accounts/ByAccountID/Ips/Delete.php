@@ -23,7 +23,7 @@ final class Delete extends \SDKGenerator\Runtime\DTO
     /**
      * List of specific IP addresses to remove (maximum 10 per request)
      */
-    public \SendGridSDK\Collections\StringCollection $ips {
+    public \TypedArray\StringArray $ips {
         set {
             $this->assigning('ips', $value);
             $this->ips = $value;
@@ -33,7 +33,7 @@ final class Delete extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'ips' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->ips = new \SendGridSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'ips' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->ips = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

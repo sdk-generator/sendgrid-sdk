@@ -18,7 +18,7 @@ final class OutputSummary extends \SDKGenerator\Runtime\DTO
     /**
      * The editor used in the UI.
      */
-    public \SendGridSDK\Enums\Editor $editor;
+    public \SendGridSDK\Enums\EditorEnum $editor;
     /**
      * ID of the Design.
      * Format: uuid
@@ -42,7 +42,7 @@ final class OutputSummary extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'created_at' => is_string($value) ? $this->created_at = $value : parent::assignMember($name, $value),
-            'editor' => is_string($value) ? $this->editor = \SendGridSDK\Enums\Editor::from($value) : parent::assignMember($name, $value),
+            'editor' => is_string($value) ? $this->editor = \SendGridSDK\Enums\EditorEnum::from($value) : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             'thumbnail_url' => is_string($value) ? $this->thumbnail_url = $value : parent::assignMember($name, $value),

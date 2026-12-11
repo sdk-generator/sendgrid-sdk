@@ -41,12 +41,9 @@ final class FieldDefinitions extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\Responses\\Errors\\Status400Variant9Response',
-        ],
         'errorResponses' => [
             400 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status400Variant9Response',
+                'type' => '\\SendGridSDK\\Responses\\Errors\\Status400Variant8Response',
                 'schemaNullable' => false,
             ],
         ],
@@ -88,12 +85,9 @@ final class FieldDefinitions extends \SendGridSDK\Client
         'success' => [
             204,
         ],
-        'errors' => [
-            404 => '\\SendGridSDK\\Responses\\Errors\\Status404Variant3Response',
-        ],
         'errorResponses' => [
             404 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Variant3Response',
+                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Variant2Response',
                 'schemaNullable' => false,
             ],
         ],
@@ -120,17 +114,13 @@ final class FieldDefinitions extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\Responses\\Errors\\Status400Variant9Response',
-            404 => '\\SendGridSDK\\Responses\\Errors\\Status404Variant3Response',
-        ],
         'errorResponses' => [
             400 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status400Variant9Response',
+                'type' => '\\SendGridSDK\\Responses\\Errors\\Status400Variant8Response',
                 'schemaNullable' => false,
             ],
             404 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Variant3Response',
+                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Variant2Response',
                 'schemaNullable' => false,
             ],
         ],

@@ -6,5 +6,9 @@ namespace SendGridSDK\Responses\Errors;
 
 final class Status400Variant5Response extends \SDKGenerator\Runtime\DTO
 {
-    public \SendGridSDK\Collections\Errors\Status400Variant5\Status400Variant5ErrorsCollection $errors;
+    public const array REQUIRED_FIELDS = [
+        'errors',
+    ];
+
+    public \SendGridSDK\Collections\RecipientsArray $errors;
 }

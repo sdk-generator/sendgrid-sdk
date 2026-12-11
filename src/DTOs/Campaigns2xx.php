@@ -17,7 +17,7 @@ final class Campaigns2xx extends \SDKGenerator\Runtime\DTO
     /**
      * The categories you would like associated to this campaign.
      */
-    public ?\SendGridSDK\Collections\StringCollection $categories;
+    public ?\TypedArray\StringArray $categories;
     /**
      * This is the url of the custom unsubscribe page that you provide for customers to unsubscribe from your suppression groups.
      */
@@ -25,7 +25,7 @@ final class Campaigns2xx extends \SDKGenerator\Runtime\DTO
     /**
      * The editor used in the UI.
      */
-    public \SendGridSDK\Enums\Editor $editor;
+    public \SendGridSDK\Enums\EditorEnum $editor;
     /**
      * The HTML of your marketing email.
      */
@@ -38,7 +38,7 @@ final class Campaigns2xx extends \SDKGenerator\Runtime\DTO
     /**
      * The IDs of the lists you are sending this campaign to. You can have both segment IDs and list IDs
      */
-    public ?\SendGridSDK\Collections\IntegerCollection $list_ids;
+    public ?\TypedArray\IntegerArray $list_ids;
     /**
      * The plain text content of your emails.
      */
@@ -46,7 +46,7 @@ final class Campaigns2xx extends \SDKGenerator\Runtime\DTO
     /**
      * The segment IDs that you are sending this list to. You can have both segment IDs and list IDs. Segments are limited to 10 segment IDs.
      */
-    public ?\SendGridSDK\Collections\IntegerCollection $segment_ids;
+    public ?\TypedArray\IntegerArray $segment_ids;
     /**
      * The ID of the "sender" identity that you have created. Your recipients will see this as the "from" on your marketing emails.
      */
@@ -71,15 +71,15 @@ final class Campaigns2xx extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'categories' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item))) ? $this->categories = $value === null ? null : new \SendGridSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'categories' => $value === null ? $this->categories = null : (($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->categories = $list : parent::assignMember($name, $value)),
             'custom_unsubscribe_url' => $value === null || is_string($value) ? $this->custom_unsubscribe_url = $value : parent::assignMember($name, $value),
-            'editor' => is_string($value) ? $this->editor = \SendGridSDK\Enums\Editor::from($value) : parent::assignMember($name, $value),
+            'editor' => is_string($value) ? $this->editor = \SendGridSDK\Enums\EditorEnum::from($value) : parent::assignMember($name, $value),
             'html_content' => $value === null || is_string($value) ? $this->html_content = $value : parent::assignMember($name, $value),
             'id' => is_int($value) ? $this->id = $value : parent::assignMember($name, $value),
             'ip_pool' => $value === null || is_string($value) ? $this->ip_pool = $value : parent::assignMember($name, $value),
-            'list_ids' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_int($item))) ? $this->list_ids = $value === null ? null : new \SendGridSDK\Collections\IntegerCollection($value) : parent::assignMember($name, $value),
+            'list_ids' => $value === null ? $this->list_ids = null : (($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\IntegerArray::class, 'int')) !== null ? $this->list_ids = $list : parent::assignMember($name, $value)),
             'plain_content' => $value === null || is_string($value) ? $this->plain_content = $value : parent::assignMember($name, $value),
-            'segment_ids' => $value === null || (is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_int($item))) ? $this->segment_ids = $value === null ? null : new \SendGridSDK\Collections\IntegerCollection($value) : parent::assignMember($name, $value),
+            'segment_ids' => $value === null ? $this->segment_ids = null : (($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\IntegerArray::class, 'int')) !== null ? $this->segment_ids = $list : parent::assignMember($name, $value)),
             'sender_id' => $value === null || is_int($value) ? $this->sender_id = $value : parent::assignMember($name, $value),
             'status' => is_string($value) ? $this->status = $value : parent::assignMember($name, $value),
             'subject' => $value === null || is_string($value) ? $this->subject = $value : parent::assignMember($name, $value),

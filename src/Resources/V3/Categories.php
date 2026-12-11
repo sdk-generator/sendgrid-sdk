@@ -14,16 +14,13 @@ final class Categories extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\Responses\\Errors\\V3\\Categories\\GetStatus400Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\SendGridSDK\\Responses\\Errors\\V3\\Categories\\GetStatus400Response',
                 'schemaNullable' => false,
             ],
         ],
-        'responseType' => '\\SendGridSDK\\Collections\\V3\\Categories\\Get\\CategoriesCollection',
+        'responseType' => '\\SendGridSDK\\Collections\\Responses\\V3\\Categories\\Get\\CategoriesResponseArray',
     ];
 
     /**
@@ -33,9 +30,9 @@ final class Categories extends \SendGridSDK\Client
      *
      * You can use the `limit` query parameter to set the page size. If your list contains more items than the page size permits, you can make multiple requests. Use the `offset` query parameter to control the position in the list from which to start retrieving additional items.
      */
-    public function get(?\SendGridSDK\Params\Query\V3\Categories\Get $query = null, ?\SendGridSDK\Headers\V3\Categories\Get $headers = null): \SendGridSDK\Collections\V3\Categories\Get\CategoriesCollection
+    public function get(?\SendGridSDK\Params\Query\V3\Categories\Get $query = null, ?\SendGridSDK\Headers\V3\Categories\Get $headers = null): \SendGridSDK\Collections\Responses\V3\Categories\Get\CategoriesResponseArray
     {
-        /** @var \SendGridSDK\Collections\V3\Categories\Get\CategoriesCollection $result */
+        /** @var \SendGridSDK\Collections\Responses\V3\Categories\Get\CategoriesResponseArray $result */
         $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }

@@ -49,7 +49,7 @@ final class Blocks extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'responseType' => '\\SendGridSDK\\Collections\\V3\\Suppression\\Blocks\\Get\\SuppressionBlocksCollection',
+        'responseType' => '\\SendGridSDK\\Collections\\Responses\\V3\\Suppression\\Blocks\\Get\\SuppressionBlocksResponseArray',
     ];
 
     /**
@@ -59,9 +59,9 @@ final class Blocks extends \SendGridSDK\Client
      *
      * You can use the `limit` query parameter to set the page size. If your list contains more items than the page size permits, you can make multiple requests. Use the `offset` query parameter to control the position in the list from which to start retrieving additional items.
      */
-    public function get(?\SendGridSDK\Params\Query\V3\Suppression\Blocks\Get $query = null, ?\SendGridSDK\Headers\V3\Suppression\Blocks\Get $headers = null): \SendGridSDK\Collections\V3\Suppression\Blocks\Get\SuppressionBlocksCollection
+    public function get(?\SendGridSDK\Params\Query\V3\Suppression\Blocks\Get $query = null, ?\SendGridSDK\Headers\V3\Suppression\Blocks\Get $headers = null): \SendGridSDK\Collections\Responses\V3\Suppression\Blocks\Get\SuppressionBlocksResponseArray
     {
-        /** @var \SendGridSDK\Collections\V3\Suppression\Blocks\Get\SuppressionBlocksCollection $result */
+        /** @var \SendGridSDK\Collections\Responses\V3\Suppression\Blocks\Get\SuppressionBlocksResponseArray $result */
         $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
@@ -98,7 +98,7 @@ final class Blocks extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'responseType' => '\\SendGridSDK\\Collections\\V3\\Suppression\\Blocks\\ByEmail\\Get\\BlocksByEmailCollection',
+        'responseType' => '\\SendGridSDK\\Collections\\Responses\\V3\\Suppression\\Blocks\\ByEmail\\Get\\BlocksByEmailResponseArray',
     ];
 
     /**
@@ -106,9 +106,9 @@ final class Blocks extends \SendGridSDK\Client
      *
      * **This endpoint allows you to retrieve a specific email address from your blocks list.**
      */
-    public function getByEmail(string $email, ?\SendGridSDK\Headers\V3\Suppression\Blocks\ByEmail\Get $headers = null): \SendGridSDK\Collections\V3\Suppression\Blocks\ByEmail\Get\BlocksByEmailCollection
+    public function getByEmail(string $email, ?\SendGridSDK\Headers\V3\Suppression\Blocks\ByEmail\Get $headers = null): \SendGridSDK\Collections\Responses\V3\Suppression\Blocks\ByEmail\Get\BlocksByEmailResponseArray
     {
-        /** @var \SendGridSDK\Collections\V3\Suppression\Blocks\ByEmail\Get\BlocksByEmailCollection $result */
+        /** @var \SendGridSDK\Collections\Responses\V3\Suppression\Blocks\ByEmail\Get\BlocksByEmailResponseArray $result */
         $result = $this->executeInputs(self::operation(self::GET_BY_EMAIL), path: ['email' => $email], headers: $headers);
         return $result;
     }

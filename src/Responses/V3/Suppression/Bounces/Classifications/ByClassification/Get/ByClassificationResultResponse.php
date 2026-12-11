@@ -7,7 +7,7 @@ namespace SendGridSDK\Responses\V3\Suppression\Bounces\Classifications\ByClassif
 final class ByClassificationResultResponse extends \SDKGenerator\Runtime\DTO
 {
     public string $date;
-    public \SendGridSDK\Collections\V3\Suppression\Bounces\Classifications\ByClassification\Get\ResultItem\ResultItemStatsCollection $stats;
+    public \SendGridSDK\Collections\Responses\V3\Suppression\Bounces\Classifications\ByClassification\Get\ResultItem\ResultItemStatsResponseArray $stats;
 
     protected function assignMember(string $name, mixed $value): void
     {

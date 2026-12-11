@@ -14,10 +14,6 @@ final class Recipients extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
-            401 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
@@ -28,9 +24,9 @@ final class Recipients extends \SendGridSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'responseType' => '\\SendGridSDK\\Responses\\V3\\Contactdb\\Recipients\\Delete',
+        'responseType' => '\\stdClass',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Collections\\StringCollection',
+            'type' => '\\TypedArray\\StringArray',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -44,9 +40,9 @@ final class Recipients extends \SendGridSDK\Client
      *
      * The body of an API call to this endpoint must include an array of recipient IDs of the recipients you want to delete.
      */
-    public function delete(\SendGridSDK\Collections\StringCollection|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Contactdb\Recipients\Delete $headers = null): \SendGridSDK\Responses\V3\Contactdb\Recipients\Delete
+    public function delete(\TypedArray\StringArray|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Contactdb\Recipients\Delete $headers = null): \stdClass
     {
-        /** @var \SendGridSDK\Responses\V3\Contactdb\Recipients\Delete $result */
+        /** @var \stdClass $result */
         $result = $this->executeInputs(self::operation(self::DELETE), body: $body, headers: $headers);
         return $result;
     }
@@ -59,13 +55,9 @@ final class Recipients extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\Responses\\Errors\\Status400Variant3Response',
-            401 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
-        ],
         'errorResponses' => [
             400 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status400Variant3Response',
+                'type' => '\\stdClass',
                 'schemaNullable' => false,
             ],
             401 => [
@@ -102,10 +94,6 @@ final class Recipients extends \SendGridSDK\Client
         'success' => [
             201,
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
-            401 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
@@ -118,7 +106,7 @@ final class Recipients extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\DTOs\\Contactdb\\RecipientResponse201',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Collections\\RecipientBodyCollection',
+            'type' => '\\SendGridSDK\\Collections\\Requests\\RecipientBodyRequestArray',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -134,7 +122,7 @@ final class Recipients extends \SendGridSDK\Client
      *
      * It is of note that you can add custom field data as parameters on recipient objects. We have provided an example using some of the default custom fields SendGrid provides.
      */
-    public function patch(\SendGridSDK\Collections\RecipientBodyCollection|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Contactdb\Recipients\Patch $headers = null): \SendGridSDK\DTOs\Contactdb\RecipientResponse201
+    public function patch(\SendGridSDK\Collections\Requests\RecipientBodyRequestArray|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Contactdb\Recipients\Patch $headers = null): \SendGridSDK\DTOs\Contactdb\RecipientResponse201
     {
         /** @var \SendGridSDK\DTOs\Contactdb\RecipientResponse201 $result */
         $result = $this->executeInputs(self::operation(self::PATCH), body: $body, headers: $headers);
@@ -152,10 +140,6 @@ final class Recipients extends \SendGridSDK\Client
         'success' => [
             201,
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
-            401 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
@@ -168,7 +152,7 @@ final class Recipients extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\DTOs\\Contactdb\\RecipientResponse201',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Collections\\AddRecipientBodyArray\\RecipientBodyCollection',
+            'type' => '\\SendGridSDK\\Collections\\Requests\\AddRecipientBodyItem\\RecipientBodyRequestArray',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -184,7 +168,7 @@ final class Recipients extends \SendGridSDK\Client
      *
      * The rate limit is three requests every 2 seconds. You can upload 1000  contacts per request. So the maximum upload rate is 1500 recipients per second.
      */
-    public function post(\SendGridSDK\Collections\AddRecipientBodyArray\RecipientBodyCollection|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Contactdb\Recipients\Post $headers = null): \SendGridSDK\DTOs\Contactdb\RecipientResponse201
+    public function post(\SendGridSDK\Collections\Requests\AddRecipientBodyItem\RecipientBodyRequestArray|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Contactdb\Recipients\Post $headers = null): \SendGridSDK\DTOs\Contactdb\RecipientResponse201
     {
         /** @var \SendGridSDK\DTOs\Contactdb\RecipientResponse201 $result */
         $result = $this->executeInputs(self::operation(self::POST), body: $body, headers: $headers);
@@ -201,11 +185,6 @@ final class Recipients extends \SendGridSDK\Client
         ],
         'success' => [
             204,
-        ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
-            401 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
-            404 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
         ],
         'errorResponses' => [
             400 => [
@@ -244,14 +223,9 @@ final class Recipients extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\Responses\\Errors\\Status400Variant3Response',
-            401 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
-            404 => '\\SendGridSDK\\Responses\\Errors\\Status404Response',
-        ],
         'errorResponses' => [
             400 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status400Variant3Response',
+                'type' => '\\stdClass',
                 'schemaNullable' => false,
             ],
             401 => [
@@ -259,7 +233,7 @@ final class Recipients extends \SendGridSDK\Client
                 'schemaNullable' => false,
             ],
             404 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Response',
+                'type' => '\\stdClass',
                 'schemaNullable' => false,
             ],
         ],

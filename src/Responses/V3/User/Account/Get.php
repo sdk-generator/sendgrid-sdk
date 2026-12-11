@@ -21,13 +21,13 @@ final class Get extends \SDKGenerator\Runtime\DTO
     /**
      * The type of account for this user.
      */
-    public \SendGridSDK\Enums\User\Type $type;
+    public \SendGridSDK\Enums\Type\UserEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'reputation' => is_float($value) ? $this->reputation = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \SendGridSDK\Enums\User\Type::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \SendGridSDK\Enums\Type\UserEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -14,17 +14,13 @@ final class Recipients extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
-            404 => '\\SendGridSDK\\Responses\\Errors\\Status404Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
                 'schemaNullable' => false,
             ],
             404 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Response',
+                'type' => '\\stdClass',
                 'schemaNullable' => false,
             ],
         ],
@@ -54,11 +50,6 @@ final class Recipients extends \SendGridSDK\Client
         'success' => [
             201,
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
-            401 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
-            404 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
@@ -76,7 +67,7 @@ final class Recipients extends \SendGridSDK\Client
         'responseType' => 'mixed',
         'schemaNullable' => true,
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Collections\\StringCollection',
+            'type' => '\\TypedArray\\StringArray',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -90,7 +81,7 @@ final class Recipients extends \SendGridSDK\Client
      *
      * Adds existing recipients to a list, passing in the recipient IDs to add. Recipient IDs (base64-encoded email addresses) should be passed exactly as they are returned from recipient endpoints.
      */
-    public function post(int $list_id, \SendGridSDK\Collections\StringCollection|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Contactdb\Lists\ByListId\Recipients\Post $headers = null): mixed
+    public function post(int $list_id, \TypedArray\StringArray|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Contactdb\Lists\ByListId\Recipients\Post $headers = null): mixed
     {
         /** @var mixed $result */
         $result = $this->executeInputs(self::operation(self::POST), path: ['list_id' => $list_id], body: $body, headers: $headers);
@@ -107,11 +98,6 @@ final class Recipients extends \SendGridSDK\Client
         ],
         'success' => [
             204,
-        ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
-            401 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
-            404 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
         ],
         'errorResponses' => [
             400 => [
@@ -150,11 +136,6 @@ final class Recipients extends \SendGridSDK\Client
         ],
         'success' => [
             201,
-        ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
-            401 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
-            404 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
         ],
         'errorResponses' => [
             400 => [

@@ -14,13 +14,9 @@ final class Schedule extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            404 => '\\SendGridSDK\\Responses\\Errors\\Status404Variant6Response',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Variant6Response',
-        ],
         'errorResponses' => [
             404 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Variant6Response',
+                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Variant5Response',
                 'schemaNullable' => false,
             ],
             500 => [
@@ -56,13 +52,9 @@ final class Schedule extends \SendGridSDK\Client
         'success' => [
             201,
         ],
-        'errors' => [
-            404 => '\\SendGridSDK\\Responses\\Errors\\Status404Variant6Response',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Variant6Response',
-        ],
         'errorResponses' => [
             404 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Variant6Response',
+                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Variant5Response',
                 'schemaNullable' => false,
             ],
             500 => [

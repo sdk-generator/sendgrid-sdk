@@ -30,7 +30,7 @@ final class InvalidEmails extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You can use the `limit` query parameter to set the page size. If your list contains more items than the page size permits, you can make multiple requests. Use the `offset` query parameter to control the position in the list from which to start retrieving additional items.
      */
-    public static function get(?\SendGridSDK\Params\Query\V3\Suppression\InvalidEmails\Get $query = null, ?\SendGridSDK\Headers\V3\Suppression\InvalidEmails\Get $headers = null): \SendGridSDK\Collections\V3\Suppression\InvalidEmails\Get\SuppressionInvalidEmailsCollection
+    public static function get(?\SendGridSDK\Params\Query\V3\Suppression\InvalidEmails\Get $query = null, ?\SendGridSDK\Headers\V3\Suppression\InvalidEmails\Get $headers = null): \SendGridSDK\Collections\Invalid\EmailArray
     {
         return self::client()->resource(\SendGridSDK\Resources\V3\Suppression\InvalidEmails::class)->get($query, $headers);
     }
@@ -52,7 +52,7 @@ final class InvalidEmails extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to retrieve a specific invalid email addresses.**
      */
-    public static function getByEmail(string $email, ?\SendGridSDK\Headers\V3\Suppression\InvalidEmails\ByEmail\Get $headers = null): \SendGridSDK\Collections\V3\Suppression\InvalidEmails\Get\SuppressionInvalidEmailsCollection
+    public static function getByEmail(string $email, ?\SendGridSDK\Headers\V3\Suppression\InvalidEmails\ByEmail\Get $headers = null): \SendGridSDK\Collections\ResponseArray
     {
         return self::client()->resource(\SendGridSDK\Resources\V3\Suppression\InvalidEmails::class)->getByEmail($email, $headers);
     }

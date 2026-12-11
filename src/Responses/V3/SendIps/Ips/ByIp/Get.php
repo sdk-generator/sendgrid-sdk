@@ -33,7 +33,7 @@ final class Get extends \SDKGenerator\Runtime\DTO
     /**
      * An array of IP Pools the IP address is assigned to.
      */
-    public \SendGridSDK\Collections\V3\SendIps\Ips\ByIp\Get\ByIpPoolsCollection $pools;
+    public \SendGridSDK\Collections\Responses\V3\SendIps\Ips\ByIp\Get\ByIpPoolsResponseArray $pools;
     /**
      * The region to which the IP address is assigned. This property will only be returned if the `include_region` query parameter is included and set to `true` as part of the API request. Possible values are `us` or `eu`.
      */

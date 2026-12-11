@@ -12,7 +12,7 @@ final class Alerts extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to retrieve all of your alerts.**
      */
-    public static function get(?\SendGridSDK\Headers\V3\Alerts\Get $headers = null): \SendGridSDK\Collections\V3\Alerts\Get\AlertsCollection
+    public static function get(?\SendGridSDK\Headers\V3\Alerts\Get $headers = null): \SendGridSDK\Collections\Responses\V3\Alerts\Get\AlertsResponseArray
     {
         return self::client()->resource(\SendGridSDK\Resources\V3\Alerts::class)->get($headers);
     }

@@ -9,13 +9,8 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
     public const array REQUIRED_FIELDS = [
         'date',
     ];
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'after_key' => 'after_key',
-            'date' => 'date',
-            'limit' => 'limit',
-        ],
-    ];
+
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array VALIDATION = [
         'limit' => [

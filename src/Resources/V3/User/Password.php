@@ -14,7 +14,7 @@ final class Password extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'responseType' => '\\SendGridSDK\\Responses\\V3\\User\\Password\\Put',
+        'responseType' => '\\stdClass',
         'requestBody' => [
             'type' => '\\SendGridSDK\\DTOs\\V3\\User\\Password\\Put',
             'nullable' => false,
@@ -28,9 +28,9 @@ final class Password extends \SendGridSDK\Client
      *
      * **This endpoint allows you to update your password.**
      */
-    public function put(\SendGridSDK\DTOs\V3\User\Password\Put|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\User\Password\Put $headers = null): \SendGridSDK\Responses\V3\User\Password\Put
+    public function put(\SendGridSDK\DTOs\V3\User\Password\Put|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\User\Password\Put $headers = null): \stdClass
     {
-        /** @var \SendGridSDK\Responses\V3\User\Password\Put $result */
+        /** @var \stdClass $result */
         $result = $this->executeInputs(self::operation(self::PUT), body: $body, headers: $headers);
         return $result;
     }

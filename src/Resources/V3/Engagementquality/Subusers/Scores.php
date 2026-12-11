@@ -18,16 +18,9 @@ final class Scores extends \SendGridSDK\Client
             200,
             202,
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\Responses\\Errors\\Status400Variant4Response',
-            401 => null,
-            403 => null,
-            404 => null,
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Variant2Response',
-        ],
         'errorResponses' => [
             400 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status400Variant4Response',
+                'type' => '\\SendGridSDK\\Responses\\Errors\\Status400Variant3Response',
                 'schemaNullable' => false,
             ],
             401 => [

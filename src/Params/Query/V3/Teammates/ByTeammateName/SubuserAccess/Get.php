@@ -6,13 +6,7 @@ namespace SendGridSDK\Params\Query\V3\Teammates\ByTeammateName\SubuserAccess;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'after_subuser_id' => 'after_subuser_id',
-            'limit' => 'limit',
-            'username' => 'username',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?int $after_subuser_id;
     public ?int $limit;

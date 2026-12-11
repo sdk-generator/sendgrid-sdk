@@ -17,12 +17,6 @@ final class Now extends \SendGridSDK\Client
         'success' => [
             201,
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\LmcCampaignsErrorResponse',
-            401 => '\\SendGridSDK\\DTOs\\LmcCampaignsErrorResponse',
-            403 => '\\SendGridSDK\\DTOs\\LmcCampaignsErrorResponse',
-            404 => '\\SendGridSDK\\DTOs\\LmcCampaignsErrorResponse',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\SendGridSDK\\DTOs\\LmcCampaignsErrorResponse',

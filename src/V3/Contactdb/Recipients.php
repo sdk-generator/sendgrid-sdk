@@ -14,7 +14,7 @@ final class Recipients extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * The body of an API call to this endpoint must include an array of recipient IDs of the recipients you want to delete.
      */
-    public static function delete(\SendGridSDK\Collections\StringCollection|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Contactdb\Recipients\Delete $headers = null): \SendGridSDK\Responses\V3\Contactdb\Recipients\Delete
+    public static function delete(\TypedArray\StringArray|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Contactdb\Recipients\Delete $headers = null): \stdClass
     {
         return self::client()->resource(\SendGridSDK\Resources\V3\Contactdb\Recipients::class)->delete($body, $headers);
     }
@@ -43,7 +43,7 @@ final class Recipients extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * It is of note that you can add custom field data as parameters on recipient objects. We have provided an example using some of the default custom fields SendGrid provides.
      */
-    public static function patch(\SendGridSDK\Collections\RecipientBodyCollection|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Contactdb\Recipients\Patch $headers = null): \SendGridSDK\DTOs\Contactdb\RecipientResponse201
+    public static function patch(\SendGridSDK\Collections\Requests\RecipientBodyRequestArray|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Contactdb\Recipients\Patch $headers = null): \SendGridSDK\DTOs\Contactdb\RecipientResponse201
     {
         return self::client()->resource(\SendGridSDK\Resources\V3\Contactdb\Recipients::class)->patch($body, $headers);
     }
@@ -58,7 +58,7 @@ final class Recipients extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * The rate limit is three requests every 2 seconds. You can upload 1000  contacts per request. So the maximum upload rate is 1500 recipients per second.
      */
-    public static function post(\SendGridSDK\Collections\AddRecipientBodyArray\RecipientBodyCollection|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Contactdb\Recipients\Post $headers = null): \SendGridSDK\DTOs\Contactdb\RecipientResponse201
+    public static function post(\SendGridSDK\Collections\Requests\AddRecipientBodyItem\RecipientBodyRequestArray|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Contactdb\Recipients\Post $headers = null): \SendGridSDK\DTOs\Contactdb\RecipientResponse201
     {
         return self::client()->resource(\SendGridSDK\Resources\V3\Contactdb\Recipients::class)->post($body, $headers);
     }

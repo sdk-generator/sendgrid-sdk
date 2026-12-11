@@ -20,7 +20,7 @@ final class CustomFieldIdValue extends \SDKGenerator\Runtime\DTO
     /**
      * The type of the field.
      */
-    public \SendGridSDK\Enums\LmcContactdb\Type $type;
+    public \SendGridSDK\Enums\Type\LmcContactdbEnum $type;
     /**
      * The value of this recipient's custom field
      */
@@ -31,7 +31,7 @@ final class CustomFieldIdValue extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'id' => is_float($value) ? $this->id = $value : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \SendGridSDK\Enums\LmcContactdb\Type::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \SendGridSDK\Enums\Type\LmcContactdbEnum::from($value) : parent::assignMember($name, $value),
             'value' => $value === null || is_string($value) ? $this->value = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

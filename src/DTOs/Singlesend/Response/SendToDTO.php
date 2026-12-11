@@ -22,7 +22,7 @@ final class SendToDTO extends \SDKGenerator\Runtime\DTO
     /**
      * The IDs of each contact list to which the Single Send will be sent.
      */
-    public \SendGridSDK\Collections\StringCollection $list_ids {
+    public \TypedArray\StringArray $list_ids {
         set {
             $this->assigning('list_ids', $value);
             $this->list_ids = $value;
@@ -31,7 +31,7 @@ final class SendToDTO extends \SDKGenerator\Runtime\DTO
     /**
      * The IDs of each segment to which the Single Send will be sent.
      */
-    public \SendGridSDK\Collections\StringCollection $segment_ids {
+    public \TypedArray\StringArray $segment_ids {
         set {
             $this->assigning('segment_ids', $value);
             $this->segment_ids = $value;
@@ -42,8 +42,8 @@ final class SendToDTO extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'all' => is_bool($value) ? $this->all = $value : parent::assignMember($name, $value),
-            'list_ids' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->list_ids = new \SendGridSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
-            'segment_ids' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->segment_ids = new \SendGridSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'list_ids' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->list_ids = $list : parent::assignMember($name, $value),
+            'segment_ids' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->segment_ids = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

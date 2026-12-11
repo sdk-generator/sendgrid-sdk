@@ -9,21 +9,9 @@ final class Get extends \SDKGenerator\Runtime\Headers
     public const array REQUIRED_FIELDS = [
         'Accept',
     ];
-    public const array OPERATION_FIELDS = [
-        'header' => [
-            'Accept' => 'Accept',
-            'on-behalf-of' => 'onBehalfOf',
-        ],
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'on-behalf-of' => 'onBehalfOf',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'onBehalfOf' => 'on-behalf-of',
-    ];
 
     public string $Accept;
+    #[\SDKGenerator\Runtime\Wire('on-behalf-of')]
     public ?string $onBehalfOf;
 
     public function __construct(string $Accept, string|null|\SDKGenerator\Runtime\Omitted $onBehalfOf = \SDKGenerator\Runtime\Omitted::Value)

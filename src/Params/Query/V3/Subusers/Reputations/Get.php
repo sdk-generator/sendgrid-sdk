@@ -6,11 +6,7 @@ namespace SendGridSDK\Params\Query\V3\Subusers\Reputations;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'usernames' => 'usernames',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?string $usernames;
 

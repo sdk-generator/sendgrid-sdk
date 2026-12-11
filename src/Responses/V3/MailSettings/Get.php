@@ -13,5 +13,5 @@ final class Get extends \SDKGenerator\Runtime\DTO
     /**
      * The list of all mail settings.
      */
-    public \SendGridSDK\Collections\V3\MailSettings\Get\MailSettingsResultCollection $result;
+    public \SendGridSDK\Collections\Responses\V3\MailSettings\Get\MailSettingsResultResponseArray $result;
 }

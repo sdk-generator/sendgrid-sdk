@@ -6,14 +6,7 @@ namespace SendGridSDK\Params\Query\V3\Marketing\Stats\Automations\ById\Links;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'group_by' => 'group_by',
-            'page_size' => 'page_size',
-            'page_token' => 'page_token',
-            'step_ids' => 'step_ids',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array SERIALIZATION = [
         'group_by' => 'csv',

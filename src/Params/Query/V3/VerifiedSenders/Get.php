@@ -6,13 +6,7 @@ namespace SendGridSDK\Params\Query\V3\VerifiedSenders;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'id' => 'id',
-            'lastSeenID' => 'lastSeenID',
-            'limit' => 'limit',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?int $id;
     public ?float $lastSeenID;

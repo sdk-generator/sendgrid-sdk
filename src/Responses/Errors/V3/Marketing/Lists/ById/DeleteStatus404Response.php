@@ -10,5 +10,5 @@ final class DeleteStatus404Response extends \SDKGenerator\Runtime\DTO
         'errors',
     ];
 
-    public \SendGridSDK\Collections\Errors\V3\Marketing\Lists\ById\DeleteStatus404\DeleteStatus404ErrorsCollection $errors;
+    public \SendGridSDK\Collections\RecipientsArray $errors;
 }

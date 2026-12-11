@@ -14,9 +14,6 @@ final class Validate extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            500 => '\\SendGridSDK\\Responses\\Errors\\V3\\Whitelabel\\Domains\\ById\\Validate\\PostStatus500Response',
-        ],
         'errorResponses' => [
             500 => [
                 'type' => '\\SendGridSDK\\Responses\\Errors\\V3\\Whitelabel\\Domains\\ById\\Validate\\PostStatus500Response',

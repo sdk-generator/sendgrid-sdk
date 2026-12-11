@@ -19,7 +19,7 @@ final class Get extends \SDKGenerator\Runtime\DTO
     /**
      * The list of scopes for which this user has access.
      */
-    public \SendGridSDK\Collections\AllSegments200\ListIdsCollection $scopes {
+    public \TypedArray\StringArray $scopes {
         set {
             $this->assigning('scopes', $value);
             $this->scopes = $value;
@@ -29,7 +29,7 @@ final class Get extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'scopes' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->scopes = new \SendGridSDK\Collections\AllSegments200\ListIdsCollection($value) : parent::assignMember($name, $value),
+            'scopes' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->scopes = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -13,5 +13,5 @@ final class PostStatus404Response extends \SDKGenerator\Runtime\DTO
     /**
      * The error messages for the failed validation.
      */
-    public \SendGridSDK\Collections\Errors\V3\Whitelabel\Ips\ById\Validate\PostStatus404\PostStatus404ErrorsCollection $errors;
+    public \SendGridSDK\Collections\Responses\Errors\V3\Whitelabel\Ips\ById\Validate\PostStatus404\ErrorsItemResponseArray $errors;
 }

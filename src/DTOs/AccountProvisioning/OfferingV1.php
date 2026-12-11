@@ -29,14 +29,14 @@ final class OfferingV1 extends \SDKGenerator\Runtime\DTO
     /**
      * Defines the type of offering (e.g., package or addon).
      */
-    public \SendGridSDK\Enums\AccountProvisioning\Type $type;
+    public \SendGridSDK\Enums\Type\AccountProvisioningEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             'quantity' => is_int($value) ? $this->quantity = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \SendGridSDK\Enums\AccountProvisioning\Type::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \SendGridSDK\Enums\Type\AccountProvisioningEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

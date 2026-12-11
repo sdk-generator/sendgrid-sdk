@@ -14,7 +14,7 @@ final class Reputations extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'responseType' => '\\SendGridSDK\\Collections\\V3\\Subusers\\Reputations\\Get\\SubusersReputationsCollection',
+        'responseType' => '\\SendGridSDK\\Collections\\Responses\\V3\\Subusers\\Reputations\\Get\\SubusersReputationsResponseArray',
     ];
 
     /**
@@ -24,9 +24,9 @@ final class Reputations extends \SendGridSDK\Client
      *
      * Subuser sender reputations give a good idea how well a sender is doing with regards to how recipients and recipient servers react to the mail that is being received. When a bounce, spam report, or other negative action happens on a sent email, it will affect your sender rating.  For Regional (EU) subusers, subuser reputation scores will not calculate accurately due to restrictions in place to maintain data residency.
      */
-    public function get(?\SendGridSDK\Params\Query\V3\Subusers\Reputations\Get $query = null): \SendGridSDK\Collections\V3\Subusers\Reputations\Get\SubusersReputationsCollection
+    public function get(?\SendGridSDK\Params\Query\V3\Subusers\Reputations\Get $query = null): \SendGridSDK\Collections\Responses\V3\Subusers\Reputations\Get\SubusersReputationsResponseArray
     {
-        /** @var \SendGridSDK\Collections\V3\Subusers\Reputations\Get\SubusersReputationsCollection $result */
+        /** @var \SendGridSDK\Collections\Responses\V3\Subusers\Reputations\Get\SubusersReputationsResponseArray $result */
         $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }

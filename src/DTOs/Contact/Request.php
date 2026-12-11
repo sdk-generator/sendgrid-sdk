@@ -67,7 +67,7 @@ final class Request extends \SDKGenerator\Runtime\DTO
     /**
      * Additional emails associated with the contact.
      */
-    public \SendGridSDK\Collections\Contact\Request\AlternateEmailsCollection $alternate_emails {
+    public \SendGridSDK\Collections\StringMaxLength254Array $alternate_emails {
         set {
             $this->assigning('alternate_emails', $value);
             $this->alternate_emails = $value;
@@ -164,7 +164,7 @@ final class Request extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'address_line_1' => is_string($value) ? $this->address_line_1 = $value : parent::assignMember($name, $value),
             'address_line_2' => is_string($value) ? $this->address_line_2 = $value : parent::assignMember($name, $value),
-            'alternate_emails' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->alternate_emails = new \SendGridSDK\Collections\Contact\Request\AlternateEmailsCollection($value) : parent::assignMember($name, $value),
+            'alternate_emails' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \SendGridSDK\Collections\StringMaxLength254Array::class, 'string')) !== null ? $this->alternate_emails = $list : parent::assignMember($name, $value),
             'anonymous_id' => is_string($value) ? $this->anonymous_id = $value : parent::assignMember($name, $value),
             'city' => is_string($value) ? $this->city = $value : parent::assignMember($name, $value),
             'country' => is_string($value) ? $this->country = $value : parent::assignMember($name, $value),

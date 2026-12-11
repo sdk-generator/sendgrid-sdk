@@ -10,12 +10,12 @@ final class Get extends \SDKGenerator\Runtime\DTO
     /**
      * An array of Subuser IDs that have been assigned the specified IP address.
      */
-    public \SendGridSDK\Collections\StringCollection $result;
+    public \TypedArray\StringArray $result;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'result' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->result = new \SendGridSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'result' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->result = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

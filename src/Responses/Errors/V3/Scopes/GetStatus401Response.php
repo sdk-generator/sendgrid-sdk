@@ -13,5 +13,5 @@ final class GetStatus401Response extends \SDKGenerator\Runtime\DTO
     /**
      * This 401 response indicates that the user making the call doesn't have the authorization to view the list of scopes.
      */
-    public \SendGridSDK\Collections\Errors\V3\Scopes\GetStatus401\GetStatus401ErrorsCollection $errors;
+    public \SendGridSDK\Collections\Responses\Errors\V3\Scopes\GetStatus401\ErrorsItemResponseArray $errors;
 }

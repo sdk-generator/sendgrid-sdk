@@ -9,7 +9,7 @@ namespace SendGridSDK\DTOs;
  */
 final class EnforcedTlsErrorResponse extends \SDKGenerator\Runtime\DTO
 {
-    public \SendGridSDK\Collections\EnforcedTlsErrorResponse\ErrorsCollection $errors;
+    public \SendGridSDK\Collections\EnforcedTlsErrorResponse\ErrorsArray $errors;
     /**
      * When applicable, this property value will be an error ID.
      */

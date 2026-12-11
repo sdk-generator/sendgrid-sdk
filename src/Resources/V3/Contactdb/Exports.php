@@ -14,13 +14,6 @@ final class Exports extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\Responses\\Errors\\Status400Response',
-            401 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
-            403 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
-            404 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\SendGridSDK\\Responses\\Errors\\Status400Response',
@@ -74,13 +67,6 @@ final class Exports extends \SendGridSDK\Client
         ],
         'success' => [
             202,
-        ],
-        'errors' => [
-            400 => '\\SendGridSDK\\Responses\\Errors\\Status400Variant2Response',
-            401 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
-            403 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
-            404 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Response',
         ],
         'errorResponses' => [
             400 => [
@@ -142,13 +128,6 @@ final class Exports extends \SendGridSDK\Client
             [
                 'BearerAuth' => [],
             ],
-        ],
-        'errors' => [
-            400 => '\\SendGridSDK\\Responses\\Errors\\Status400Variant2Response',
-            401 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
-            403 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
-            404 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Response',
         ],
         'errorResponses' => [
             400 => [

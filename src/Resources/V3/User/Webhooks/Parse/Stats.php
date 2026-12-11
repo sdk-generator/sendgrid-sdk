@@ -14,7 +14,7 @@ final class Stats extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'responseType' => '\\SendGridSDK\\Collections\\V3\\User\\Webhooks\\Parse\\Stats\\Get\\ParseStatsCollection',
+        'responseType' => '\\SendGridSDK\\Collections\\Responses\\V3\\User\\Webhooks\\Parse\\Stats\\Get\\ParseStatsResponseArray',
     ];
 
     /**
@@ -26,12 +26,12 @@ final class Stats extends \SendGridSDK\Client
      *
      * There are a number of pre-made integrations for the SendGrid Parse Webhook which make processing events easy. You can find these integrations in the [Library Index](https://docs.sendgrid.com/for-developers/sending-email/libraries#webhook-libraries).
      */
-    public function get(?\SendGridSDK\Params\Query\V3\User\Webhooks\Parse\Stats\Get $query = null, ?\SendGridSDK\Headers\V3\User\Webhooks\Parse\Stats\Get $headers = null): \SendGridSDK\Collections\V3\User\Webhooks\Parse\Stats\Get\ParseStatsCollection
+    public function get(?\SendGridSDK\Params\Query\V3\User\Webhooks\Parse\Stats\Get $query = null, ?\SendGridSDK\Headers\V3\User\Webhooks\Parse\Stats\Get $headers = null): \SendGridSDK\Collections\Responses\V3\User\Webhooks\Parse\Stats\Get\ParseStatsResponseArray
     {
         if ($query === null) {
             throw new \InvalidArgumentException('Required query parameters are absent.');
         }
-        /** @var \SendGridSDK\Collections\V3\User\Webhooks\Parse\Stats\Get\ParseStatsCollection $result */
+        /** @var \SendGridSDK\Collections\Responses\V3\User\Webhooks\Parse\Stats\Get\ParseStatsResponseArray $result */
         $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }

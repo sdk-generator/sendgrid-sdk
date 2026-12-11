@@ -14,7 +14,7 @@ final class Stats extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'responseType' => '\\SendGridSDK\\Collections\\V3\\Browsers\\Stats\\Get\\BrowsersStatsCollection',
+        'responseType' => '\\SendGridSDK\\Collections\\Responses\\V3\\Browsers\\Stats\\Get\\BrowsersStatsResponseArray',
     ];
 
     /**
@@ -24,12 +24,12 @@ final class Stats extends \SendGridSDK\Client
      * By default, 500 items will be returned per request via the Advanced Stats API endpoints.
      * Advanced Stats provide a more in-depth view of your email statistics and the actions taken by your recipients. You can segment these statistics by geographic location, device type, client type, browser, and mailbox provider. For more information about statistics, please see our [Statistics Overview](https://sendgrid.com/docs/ui/analytics-and-reporting/stats-overview/).
      */
-    public function get(?\SendGridSDK\Params\Query\V3\Browsers\Stats\Get $query = null, ?\SendGridSDK\Headers\V3\Browsers\Stats\Get $headers = null): \SendGridSDK\Collections\V3\Browsers\Stats\Get\BrowsersStatsCollection
+    public function get(?\SendGridSDK\Params\Query\V3\Browsers\Stats\Get $query = null, ?\SendGridSDK\Headers\V3\Browsers\Stats\Get $headers = null): \SendGridSDK\Collections\Responses\V3\Browsers\Stats\Get\BrowsersStatsResponseArray
     {
         if ($query === null) {
             throw new \InvalidArgumentException('Required query parameters are absent.');
         }
-        /** @var \SendGridSDK\Collections\V3\Browsers\Stats\Get\BrowsersStatsCollection $result */
+        /** @var \SendGridSDK\Collections\Responses\V3\Browsers\Stats\Get\BrowsersStatsResponseArray $result */
         $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }

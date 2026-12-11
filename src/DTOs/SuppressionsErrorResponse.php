@@ -9,7 +9,7 @@ namespace SendGridSDK\DTOs;
  */
 final class SuppressionsErrorResponse extends \SDKGenerator\Runtime\DTO
 {
-    public \SendGridSDK\Collections\SuppressionsErrorResponse\ErrorsCollection $errors;
+    public \SendGridSDK\Collections\SuppressionsErrorResponse\ErrorsArray $errors;
     /**
      * When applicable, this property value will be an error ID.
      */

@@ -6,12 +6,7 @@ namespace SendGridSDK\Params\Query\V3\Contactdb\Lists\ByListId\Recipients;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'page' => 'page',
-            'page_size' => 'page_size',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?int $page;
     public ?int $page_size;

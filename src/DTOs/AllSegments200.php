@@ -71,7 +71,7 @@ final class AllSegments200 extends \SDKGenerator\Runtime\DTO
     /**
      * The array of list ids to filter contacts on when building this segment. It allows only one such list id for now. We will support more in future
      */
-    public \SendGridSDK\Collections\AllSegments200\ListIdsCollection $parent_list_ids {
+    public \TypedArray\StringArray $parent_list_ids {
         set {
             $this->assigning('parent_list_ids', $value);
             $this->parent_list_ids = $value;
@@ -100,7 +100,7 @@ final class AllSegments200 extends \SDKGenerator\Runtime\DTO
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             'next_sample_update' => is_string($value) ? $this->next_sample_update = $value : parent::assignMember($name, $value),
-            'parent_list_ids' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->parent_list_ids = new \SendGridSDK\Collections\AllSegments200\ListIdsCollection($value) : parent::assignMember($name, $value),
+            'parent_list_ids' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->parent_list_ids = $list : parent::assignMember($name, $value),
             'query_version' => is_string($value) ? $this->query_version = $value : parent::assignMember($name, $value),
             'sample_updated_at' => is_string($value) ? $this->sample_updated_at = $value : parent::assignMember($name, $value),
             'status' => $value instanceof \stdClass ? $this->status = new \SendGridSDK\DTOs\Segment\Status\Response($value) : parent::assignMember($name, $value),

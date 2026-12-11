@@ -26,14 +26,14 @@ final class Post extends \SDKGenerator\Runtime\DTO
     /**
      * The status of your campaign.
      */
-    public \SendGridSDK\Enums\LmcCampaignsStatus $status;
+    public \SendGridSDK\Enums\LmcCampaignsStatusEnum $status;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'id' => is_int($value) ? $this->id = $value : parent::assignMember($name, $value),
             'send_at' => is_int($value) ? $this->send_at = $value : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \SendGridSDK\Enums\LmcCampaignsStatus::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \SendGridSDK\Enums\LmcCampaignsStatusEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

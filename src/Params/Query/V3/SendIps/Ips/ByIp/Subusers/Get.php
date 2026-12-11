@@ -6,12 +6,7 @@ namespace SendGridSDK\Params\Query\V3\SendIps\Ips\ByIp\Subusers;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'after_key' => 'after_key',
-            'limit' => 'limit',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array VALIDATION = [
         'limit' => [

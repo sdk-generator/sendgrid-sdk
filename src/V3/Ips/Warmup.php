@@ -12,7 +12,7 @@ final class Warmup extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to retrieve all of your IP addresses that are currently warming up.**
      */
-    public static function get(): \SendGridSDK\Collections\V3\Ips\Warmup\Get\IpsWarmupCollection
+    public static function get(): \SendGridSDK\Collections\Responses\V3\Ips\Warmup\Get\IpsWarmupResponseArray
     {
         return self::client()->resource(\SendGridSDK\Resources\V3\Ips\Warmup::class)->get();
     }
@@ -23,7 +23,7 @@ final class Warmup extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to put an IP address into warmup mode.**
      */
-    public static function post(\SendGridSDK\DTOs\V3\Ips\Warmup\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\Collections\V3\Ips\Warmup\Post\IpsWarmupCollection
+    public static function post(\SendGridSDK\DTOs\V3\Ips\Warmup\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\Collections\Responses\V3\Ips\Warmup\Post\IpsWarmupResponseArray
     {
         return self::client()->resource(\SendGridSDK\Resources\V3\Ips\Warmup::class)->post($body);
     }
@@ -49,7 +49,7 @@ final class Warmup extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You can retrieve all of your warming IPs using the "Retrieve all IPs currently in warmup" endpoint.
      */
-    public static function getByIpAddress(string $ip_address): \SendGridSDK\Collections\V3\Ips\Warmup\ByIpAddress\Get\WarmupByIpAddressCollection
+    public static function getByIpAddress(string $ip_address): \SendGridSDK\Collections\Responses\V3\Ips\Warmup\ByIpAddress\Get\WarmupByIpAddressResponseArray
     {
         return self::client()->resource(\SendGridSDK\Resources\V3\Ips\Warmup::class)->getByIpAddress($ip_address);
     }

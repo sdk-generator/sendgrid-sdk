@@ -42,7 +42,7 @@ final class Credits extends \SDKGenerator\Runtime\DTO
     /**
      * The frequency with which a Subuser's credits are reset if `type` is set to `recurring`, otherwise `null`.
      */
-    public ?\SendGridSDK\Enums\ResetFrequency $reset_frequency;
+    public ?\SendGridSDK\Enums\ResetFrequencyEnum $reset_frequency;
     /**
      * Total number of allowable credits. `total` is `null` if the reset `type` for the Subuser's credits is set to `unlimited` or `nonrecurring`.
      */
@@ -55,7 +55,7 @@ final class Credits extends \SDKGenerator\Runtime\DTO
     /**
      * Type determines how credits are reset for a Subuser. `unlimited` indicates that there is no limit to the Subuser's credits. `recurring` indicates that the credits for the Subuser are reset according to the frequency determined by `reset_frequency`. `nonrecurring` indicates that there is no recurring schedule to reset credits and resets must be done on an ad hoc basis.
      */
-    public \SendGridSDK\Enums\Subusers\Type $type;
+    public \SendGridSDK\Enums\Type\SubusersEnum $type;
     /**
      * Total number of used credits. `used` is `null` if the reset `type` for the Subuser's credits is set to `unlimited` or `nonrecurring`.
      */
@@ -70,9 +70,9 @@ final class Credits extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'remain' => $value === null || is_int($value) ? $this->remain = $value : parent::assignMember($name, $value),
-            'reset_frequency' => $value === null || is_string($value) ? $this->reset_frequency = $value === null ? null : \SendGridSDK\Enums\ResetFrequency::from($value) : parent::assignMember($name, $value),
+            'reset_frequency' => $value === null || is_string($value) ? $this->reset_frequency = $value === null ? null : \SendGridSDK\Enums\ResetFrequencyEnum::from($value) : parent::assignMember($name, $value),
             'total' => $value === null || is_int($value) ? $this->total = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \SendGridSDK\Enums\Subusers\Type::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \SendGridSDK\Enums\Type\SubusersEnum::from($value) : parent::assignMember($name, $value),
             'used' => $value === null || is_int($value) ? $this->used = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

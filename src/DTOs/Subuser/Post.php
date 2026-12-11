@@ -25,7 +25,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
     /**
      * The region this Subuser is assigned to. The property is returned only if the `include_region` parameter is included and set to `true` in the API request.
      */
-    public \SendGridSDK\Enums\Subusers\Region3 $region;
+    public \SendGridSDK\Enums\Region1Enum $region;
     /**
      * The user ID for this subuser.
      */
@@ -39,7 +39,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'email' => is_string($value) ? $this->email = $value : parent::assignMember($name, $value),
-            'region' => is_string($value) ? $this->region = \SendGridSDK\Enums\Subusers\Region3::from($value) : parent::assignMember($name, $value),
+            'region' => is_string($value) ? $this->region = \SendGridSDK\Enums\Region1Enum::from($value) : parent::assignMember($name, $value),
             'user_id' => is_float($value) ? $this->user_id = $value : parent::assignMember($name, $value),
             'username' => is_string($value) ? $this->username = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

@@ -15,7 +15,7 @@ final class SinglesendsResponse extends \SDKGenerator\Runtime\DTO
     ];
 
     public \SendGridSDK\DTOs\Mc\StatsMetadata $_metadata;
-    public \SendGridSDK\Collections\SinglesendsResponse\ResultsCollection $results;
+    public \SendGridSDK\Collections\SinglesendsResponse\ResultsArray $results;
 
     protected function assignMember(string $name, mixed $value): void
     {

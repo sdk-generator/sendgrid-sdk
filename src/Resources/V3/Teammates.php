@@ -42,12 +42,9 @@ final class Teammates extends \SendGridSDK\Client
         'success' => [
             201,
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\Responses\\Errors\\Status400Variant8Response',
-        ],
         'errorResponses' => [
             400 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status400Variant8Response',
+                'type' => '\\SendGridSDK\\Responses\\Errors\\Status400Variant7Response',
                 'schemaNullable' => false,
             ],
         ],
@@ -87,12 +84,9 @@ final class Teammates extends \SendGridSDK\Client
         'success' => [
             204,
         ],
-        'errors' => [
-            404 => '\\SendGridSDK\\Responses\\Errors\\Status404Variant7Response',
-        ],
         'errorResponses' => [
             404 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Variant7Response',
+                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Variant6Response',
                 'schemaNullable' => false,
             ],
         ],
@@ -144,17 +138,13 @@ final class Teammates extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\Responses\\Errors\\Status400Variant8Response',
-            404 => '\\SendGridSDK\\Responses\\Errors\\Status404Variant7Response',
-        ],
         'errorResponses' => [
             400 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status400Variant8Response',
+                'type' => '\\SendGridSDK\\Responses\\Errors\\Status400Variant7Response',
                 'schemaNullable' => false,
             ],
             404 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Variant7Response',
+                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Variant6Response',
                 'schemaNullable' => false,
             ],
         ],

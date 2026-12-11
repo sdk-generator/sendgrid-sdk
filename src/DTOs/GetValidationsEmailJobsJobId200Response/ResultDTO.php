@@ -9,7 +9,7 @@ final class ResultDTO extends \SDKGenerator\Runtime\DTO
     /**
      * Array containing error messages related to the Bulk Email Address Validation Job. Array is empty if no errors ocurred.
      */
-    public \SendGridSDK\Collections\GetValidationsEmailJobsJobId200Response\Result\ErrorsCollection $errors;
+    public \SendGridSDK\Collections\GetValidationsEmailJobsJobId200Response\Result\ErrorsArray $errors;
     /**
      * The ISO8601 timestamp when the Job was finished.
      */
@@ -37,7 +37,7 @@ final class ResultDTO extends \SDKGenerator\Runtime\DTO
     /**
      * The status of the Bulk Email Address Validation Job.
      */
-    public \SendGridSDK\Enums\Email\ValidationStatus1 $status;
+    public \SendGridSDK\Enums\ValidationStatusEnum $status;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -48,7 +48,7 @@ final class ResultDTO extends \SDKGenerator\Runtime\DTO
             'segments' => is_float($value) ? $this->segments = $value : parent::assignMember($name, $value),
             'segments_processed' => is_float($value) ? $this->segments_processed = $value : parent::assignMember($name, $value),
             'started_at' => is_float($value) ? $this->started_at = $value : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \SendGridSDK\Enums\Email\ValidationStatus1::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \SendGridSDK\Enums\ValidationStatusEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

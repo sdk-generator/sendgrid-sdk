@@ -6,13 +6,7 @@ namespace SendGridSDK\Params\Query\V3\Marketing\Segments\Resource20;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'ids' => 'ids',
-            'no_parent_list_id' => 'no_parent_list_id',
-            'parent_list_ids' => 'parent_list_ids',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array SERIALIZATION = [
         'ids' => 'multi',

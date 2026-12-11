@@ -23,14 +23,14 @@ final class SpamReportEvent extends \SDKGenerator\Runtime\DTO
     /**
      * Message categories
      */
-    public \SendGridSDK\Collections\StringCollection $category;
+    public \TypedArray\StringArray $category;
     public \SendGridSDK\DTOs\Custom\Args $custom_args;
     /**
      * Recipient email address.
      *
      */
     public string $email;
-    public \SendGridSDK\Enums\Event8 $event;
+    public \SendGridSDK\Enums\Event8Enum $event;
     /**
      * SendGrid Event ID, a string that uniquely identifies the event
      */
@@ -47,9 +47,9 @@ final class SpamReportEvent extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'category' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->category = new \SendGridSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'category' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->category = $list : parent::assignMember($name, $value),
             'email' => is_string($value) ? $this->email = $value : parent::assignMember($name, $value),
-            'event' => is_string($value) ? $this->event = \SendGridSDK\Enums\Event8::from($value) : parent::assignMember($name, $value),
+            'event' => is_string($value) ? $this->event = \SendGridSDK\Enums\Event8Enum::from($value) : parent::assignMember($name, $value),
             'sg_event_id' => is_string($value) ? $this->sg_event_id = $value : parent::assignMember($name, $value),
             'sg_message_id' => is_string($value) ? $this->sg_message_id = $value : parent::assignMember($name, $value),
             'timestamp' => is_int($value) ? $this->timestamp = $value : parent::assignMember($name, $value),

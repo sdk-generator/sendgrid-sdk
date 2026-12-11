@@ -17,12 +17,6 @@ final class Verify extends \SendGridSDK\Client
         'success' => [
             204,
         ],
-        'errors' => [
-            401 => '\\SendGridSDK\\DTOs\\Verified\\SendersError\\Response',
-            403 => '\\SendGridSDK\\DTOs\\Verified\\SendersError\\Response',
-            404 => '\\SendGridSDK\\Responses\\Errors\\Status404Variant11Response',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Response',
-        ],
         'errorResponses' => [
             401 => [
                 'type' => '\\SendGridSDK\\DTOs\\Verified\\SendersError\\Response',
@@ -33,7 +27,7 @@ final class Verify extends \SendGridSDK\Client
                 'schemaNullable' => false,
             ],
             404 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Variant11Response',
+                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Variant10Response',
                 'schemaNullable' => false,
             ],
             500 => [

@@ -17,13 +17,6 @@ final class Resend extends \SendGridSDK\Client
         'success' => [
             204,
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\Responses\\Errors\\V3\\VerifiedSenders\\Resend\\ById\\PostStatus400Response',
-            401 => '\\SendGridSDK\\DTOs\\Verified\\SendersError\\Response',
-            403 => '\\SendGridSDK\\DTOs\\Verified\\SendersError\\Response',
-            404 => '\\SendGridSDK\\Responses\\Errors\\Status404Variant11Response',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\SendGridSDK\\Responses\\Errors\\V3\\VerifiedSenders\\Resend\\ById\\PostStatus400Response',
@@ -38,7 +31,7 @@ final class Resend extends \SendGridSDK\Client
                 'schemaNullable' => false,
             ],
             404 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Variant11Response',
+                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Variant10Response',
                 'schemaNullable' => false,
             ],
             500 => [

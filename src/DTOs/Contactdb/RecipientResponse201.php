@@ -24,8 +24,8 @@ final class RecipientResponse201 extends \SDKGenerator\Runtime\DTO
     /**
      * The indices of the recipient(s) sent that caused the error.
      */
-    public \SendGridSDK\Collections\FloatCollection $error_indices;
-    public \SendGridSDK\Collections\Contactdb\RecipientResponse201\ErrorsCollection $errors;
+    public \TypedArray\FloatArray $error_indices;
+    public \SendGridSDK\Collections\Contactdb\RecipientResponse201\ErrorsArray $errors;
     /**
      * The count of new recipients added to the contactdb.
      */
@@ -33,7 +33,7 @@ final class RecipientResponse201 extends \SDKGenerator\Runtime\DTO
     /**
      * The recipient IDs of the recipients that already existed from this request.
      */
-    public \SendGridSDK\Collections\StringCollection $persisted_recipients;
+    public \TypedArray\StringArray $persisted_recipients;
     /**
      * The recipients who were updated from this request.
      */
@@ -43,9 +43,9 @@ final class RecipientResponse201 extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'error_count' => is_float($value) ? $this->error_count = $value : parent::assignMember($name, $value),
-            'error_indices' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_float($item)) ? $this->error_indices = new \SendGridSDK\Collections\FloatCollection($value) : parent::assignMember($name, $value),
+            'error_indices' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\FloatArray::class, 'float')) !== null ? $this->error_indices = $list : parent::assignMember($name, $value),
             'new_count' => is_float($value) ? $this->new_count = $value : parent::assignMember($name, $value),
-            'persisted_recipients' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->persisted_recipients = new \SendGridSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'persisted_recipients' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->persisted_recipients = $list : parent::assignMember($name, $value),
             'updated_count' => is_float($value) ? $this->updated_count = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

@@ -16,5 +16,5 @@ final class Post extends \SDKGenerator\Runtime\DTO
     /**
      * An array containing the IP(s) you want to allow.
      */
-    public \SendGridSDK\Collections\V3\AccessSettings\Whitelist\Post\WhitelistIpsCollection $ips;
+    public \SendGridSDK\Collections\V3\AccessSettings\Whitelist\Post\WhitelistIpsArray $ips;
 }

@@ -14,12 +14,6 @@ final class EnforcedTls extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            401 => '\\SendGridSDK\\DTOs\\EnforcedTlsErrorResponse',
-            403 => '\\SendGridSDK\\DTOs\\EnforcedTlsErrorResponse',
-            404 => '\\SendGridSDK\\DTOs\\EnforcedTlsErrorResponse',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Response',
-        ],
         'errorResponses' => [
             401 => [
                 'type' => '\\SendGridSDK\\DTOs\\EnforcedTlsErrorResponse',
@@ -64,12 +58,6 @@ final class EnforcedTls extends \SendGridSDK\Client
             [
                 'BearerAuth' => [],
             ],
-        ],
-        'errors' => [
-            401 => '\\SendGridSDK\\DTOs\\EnforcedTlsErrorResponse',
-            403 => '\\SendGridSDK\\DTOs\\EnforcedTlsErrorResponse',
-            404 => '\\SendGridSDK\\DTOs\\EnforcedTlsErrorResponse',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Response',
         ],
         'errorResponses' => [
             401 => [

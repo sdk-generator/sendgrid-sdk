@@ -9,7 +9,7 @@ namespace SendGridSDK\DTOs;
  */
 final class IpsErrorResponse extends \SDKGenerator\Runtime\DTO
 {
-    public \SendGridSDK\Collections\IpsErrorResponse\ErrorsCollection $errors;
+    public \SendGridSDK\Collections\IpsErrorResponse\ErrorsArray $errors;
     /**
      * When applicable, this property value will be an error ID.
      */

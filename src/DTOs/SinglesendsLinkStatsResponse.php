@@ -18,7 +18,7 @@ final class SinglesendsLinkStatsResponse extends \SDKGenerator\Runtime\DTO
     /**
      * This is the index of the link's location in the email contents.
      */
-    public \SendGridSDK\Collections\SinglesendsLinkStatsResponse\ResultsCollection $results;
+    public \SendGridSDK\Collections\SinglesendsLinkStatsResponse\ResultsArray $results;
     public int $total_clicks;
 
     protected function assignMember(string $name, mixed $value): void

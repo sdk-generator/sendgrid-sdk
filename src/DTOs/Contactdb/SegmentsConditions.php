@@ -15,17 +15,17 @@ final class SegmentsConditions extends \SDKGenerator\Runtime\DTO
         'value',
     ];
 
-    public \SendGridSDK\Enums\AndOr $and_or;
+    public \SendGridSDK\Enums\AndOrEnum $and_or;
     public string $field;
-    public \SendGridSDK\Enums\Operator $operator;
+    public \SendGridSDK\Enums\OperatorEnum $operator;
     public string $value;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'and_or' => is_string($value) ? $this->and_or = \SendGridSDK\Enums\AndOr::from($value) : parent::assignMember($name, $value),
+            'and_or' => is_string($value) ? $this->and_or = \SendGridSDK\Enums\AndOrEnum::from($value) : parent::assignMember($name, $value),
             'field' => is_string($value) ? $this->field = $value : parent::assignMember($name, $value),
-            'operator' => is_string($value) ? $this->operator = \SendGridSDK\Enums\Operator::from($value) : parent::assignMember($name, $value),
+            'operator' => is_string($value) ? $this->operator = \SendGridSDK\Enums\OperatorEnum::from($value) : parent::assignMember($name, $value),
             'value' => is_string($value) ? $this->value = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

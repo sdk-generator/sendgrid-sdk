@@ -6,12 +6,7 @@ namespace SendGridSDK\Params\Query\V3\Marketing\Lists;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'page_size' => 'page_size',
-            'page_token' => 'page_token',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array VALIDATION = [
         'page_size' => [

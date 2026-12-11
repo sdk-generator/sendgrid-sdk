@@ -17,10 +17,6 @@ final class Contacts extends \SendGridSDK\Client
         'success' => [
             202,
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\Mc\\ListsError',
-            404 => null,
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\SendGridSDK\\DTOs\\Mc\\ListsError',

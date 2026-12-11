@@ -23,7 +23,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
     /**
      * The conditions by which this segment should be created.
      */
-    public \SendGridSDK\Collections\Contactdb\Segments\ConditionsCollection $conditions;
+    public \SendGridSDK\Collections\Contactdb\SegmentsConditionsArray $conditions;
     /**
      * Format: int32
      */
@@ -37,7 +37,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'conditions' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->conditions = new \SendGridSDK\Collections\Contactdb\Segments\ConditionsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \SendGridSDK\DTOs\Contactdb\SegmentsConditions::class)) : parent::assignMember($name, $value),
+            'conditions' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->conditions = new \SendGridSDK\Collections\Contactdb\SegmentsConditionsArray(\SDKGenerator\Runtime\Hydrator::models($value, \SendGridSDK\DTOs\Contactdb\SegmentsConditions::class)) : parent::assignMember($name, $value),
             'list_id' => is_int($value) ? $this->list_id = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

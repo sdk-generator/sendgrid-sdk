@@ -14,7 +14,7 @@ final class Stats extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Parent accounts can see either aggregated stats for the parent account or aggregated stats for a subuser specified in the `on-behalf-of` header. Subuser accounts will see only their own stats.
      */
-    public static function get(?\SendGridSDK\Params\Query\V3\Stats\Get $query = null, ?\SendGridSDK\Headers\V3\Stats\Get $headers = null): \SendGridSDK\Collections\V3\Stats\Get\StatsCollection
+    public static function get(?\SendGridSDK\Params\Query\V3\Stats\Get $query = null, ?\SendGridSDK\Headers\V3\Stats\Get $headers = null): \SendGridSDK\Collections\Responses\V3\Stats\Get\StatsResponseArray
     {
         return self::client()->resource(\SendGridSDK\Resources\V3\Stats::class)->get($query, $headers);
     }

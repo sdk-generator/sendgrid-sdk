@@ -25,7 +25,7 @@ final class Recipients extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Adds existing recipients to a list, passing in the recipient IDs to add. Recipient IDs (base64-encoded email addresses) should be passed exactly as they are returned from recipient endpoints.
      */
-    public static function post(int $list_id, \SendGridSDK\Collections\StringCollection|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Contactdb\Lists\ByListId\Recipients\Post $headers = null): mixed
+    public static function post(int $list_id, \TypedArray\StringArray|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Contactdb\Lists\ByListId\Recipients\Post $headers = null): mixed
     {
         return self::client()->resource(\SendGridSDK\Resources\V3\Contactdb\Lists\ByListId\Recipients::class)->post($list_id, $body, $headers);
     }

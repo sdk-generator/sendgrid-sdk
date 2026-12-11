@@ -14,7 +14,7 @@ final class Integrations extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * The IDs returned by this endpoint can be used by the APIs additional endpoints to modify your SSO integrations.
      */
-    public static function get(?\SendGridSDK\Params\Query\V3\Sso\Integrations\Get $query = null): \SendGridSDK\Collections\V3\Sso\Integrations\Get\SsoIntegrationsCollection
+    public static function get(?\SendGridSDK\Params\Query\V3\Sso\Integrations\Get $query = null): \SendGridSDK\Collections\Sso\IntegrationArray
     {
         return self::client()->resource(\SendGridSDK\Resources\V3\Sso\Integrations::class)->get($query);
     }

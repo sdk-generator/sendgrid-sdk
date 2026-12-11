@@ -9,27 +9,18 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
     public const array REQUIRED_FIELDS = [
         'start_date',
     ];
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'aggregated_by' => 'aggregated_by',
-            'end_date' => 'end_date',
-            'limit' => 'limit',
-            'offset' => 'offset',
-            'sort_by_direction' => 'sort_by_direction',
-            'sort_by_metric' => 'sort_by_metric',
-            'start_date' => 'start_date',
-        ],
-    ];
+
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?string $aggregated_by;
     public ?string $end_date;
     public ?int $limit;
     public ?int $offset;
-    public ?\SendGridSDK\Enums\SortBy\Direction2 $sort_by_direction;
+    public ?\SendGridSDK\Enums\DirectionEnum $sort_by_direction;
     public ?string $sort_by_metric;
     public string $start_date;
 
-    public function __construct(string $start_date, string|null|\SDKGenerator\Runtime\Omitted $aggregated_by = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $end_date = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $limit = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $offset = \SDKGenerator\Runtime\Omitted::Value, \SendGridSDK\Enums\SortBy\Direction2|null|\SDKGenerator\Runtime\Omitted $sort_by_direction = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $sort_by_metric = \SDKGenerator\Runtime\Omitted::Value)
+    public function __construct(string $start_date, string|null|\SDKGenerator\Runtime\Omitted $aggregated_by = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $end_date = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $limit = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $offset = \SDKGenerator\Runtime\Omitted::Value, \SendGridSDK\Enums\DirectionEnum|null|\SDKGenerator\Runtime\Omitted $sort_by_direction = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $sort_by_metric = \SDKGenerator\Runtime\Omitted::Value)
     {
         if ($aggregated_by !== \SDKGenerator\Runtime\Omitted::Value) {
             $this->aggregated_by = $aggregated_by;

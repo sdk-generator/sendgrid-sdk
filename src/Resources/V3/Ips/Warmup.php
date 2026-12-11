@@ -14,7 +14,7 @@ final class Warmup extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'responseType' => '\\SendGridSDK\\Collections\\V3\\Ips\\Warmup\\Get\\IpsWarmupCollection',
+        'responseType' => '\\SendGridSDK\\Collections\\Responses\\V3\\Ips\\Warmup\\Get\\IpsWarmupResponseArray',
     ];
 
     /**
@@ -22,9 +22,9 @@ final class Warmup extends \SendGridSDK\Client
      *
      * **This endpoint allows you to retrieve all of your IP addresses that are currently warming up.**
      */
-    public function get(): \SendGridSDK\Collections\V3\Ips\Warmup\Get\IpsWarmupCollection
+    public function get(): \SendGridSDK\Collections\Responses\V3\Ips\Warmup\Get\IpsWarmupResponseArray
     {
-        /** @var \SendGridSDK\Collections\V3\Ips\Warmup\Get\IpsWarmupCollection $result */
+        /** @var \SendGridSDK\Collections\Responses\V3\Ips\Warmup\Get\IpsWarmupResponseArray $result */
         $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }
@@ -37,16 +37,13 @@ final class Warmup extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            404 => '\\SendGridSDK\\Responses\\Errors\\V3\\Ips\\Warmup\\PostStatus404Response',
-        ],
         'errorResponses' => [
             404 => [
                 'type' => '\\SendGridSDK\\Responses\\Errors\\V3\\Ips\\Warmup\\PostStatus404Response',
                 'schemaNullable' => false,
             ],
         ],
-        'responseType' => '\\SendGridSDK\\Collections\\V3\\Ips\\Warmup\\Post\\IpsWarmupCollection',
+        'responseType' => '\\SendGridSDK\\Collections\\Responses\\V3\\Ips\\Warmup\\Post\\IpsWarmupResponseArray',
         'requestBody' => [
             'type' => '\\SendGridSDK\\DTOs\\V3\\Ips\\Warmup\\Post',
             'nullable' => false,
@@ -60,9 +57,9 @@ final class Warmup extends \SendGridSDK\Client
      *
      * **This endpoint allows you to put an IP address into warmup mode.**
      */
-    public function post(\SendGridSDK\DTOs\V3\Ips\Warmup\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\Collections\V3\Ips\Warmup\Post\IpsWarmupCollection
+    public function post(\SendGridSDK\DTOs\V3\Ips\Warmup\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\Collections\Responses\V3\Ips\Warmup\Post\IpsWarmupResponseArray
     {
-        /** @var \SendGridSDK\Collections\V3\Ips\Warmup\Post\IpsWarmupCollection $result */
+        /** @var \SendGridSDK\Collections\Responses\V3\Ips\Warmup\Post\IpsWarmupResponseArray $result */
         $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
@@ -77,9 +74,6 @@ final class Warmup extends \SendGridSDK\Client
         ],
         'success' => [
             204,
-        ],
-        'errors' => [
-            404 => '\\SendGridSDK\\Responses\\Errors\\V3\\Ips\\Warmup\\ByIpAddress\\DeleteStatus404Response',
         ],
         'errorResponses' => [
             404 => [
@@ -110,16 +104,13 @@ final class Warmup extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            404 => '\\SendGridSDK\\Responses\\Errors\\V3\\Ips\\Warmup\\ByIpAddress\\GetStatus404Response',
-        ],
         'errorResponses' => [
             404 => [
                 'type' => '\\SendGridSDK\\Responses\\Errors\\V3\\Ips\\Warmup\\ByIpAddress\\GetStatus404Response',
                 'schemaNullable' => false,
             ],
         ],
-        'responseType' => '\\SendGridSDK\\Collections\\V3\\Ips\\Warmup\\ByIpAddress\\Get\\WarmupByIpAddressCollection',
+        'responseType' => '\\SendGridSDK\\Collections\\Responses\\V3\\Ips\\Warmup\\ByIpAddress\\Get\\WarmupByIpAddressResponseArray',
     ];
 
     /**
@@ -129,9 +120,9 @@ final class Warmup extends \SendGridSDK\Client
      *
      * You can retrieve all of your warming IPs using the "Retrieve all IPs currently in warmup" endpoint.
      */
-    public function getByIpAddress(string $ip_address): \SendGridSDK\Collections\V3\Ips\Warmup\ByIpAddress\Get\WarmupByIpAddressCollection
+    public function getByIpAddress(string $ip_address): \SendGridSDK\Collections\Responses\V3\Ips\Warmup\ByIpAddress\Get\WarmupByIpAddressResponseArray
     {
-        /** @var \SendGridSDK\Collections\V3\Ips\Warmup\ByIpAddress\Get\WarmupByIpAddressCollection $result */
+        /** @var \SendGridSDK\Collections\Responses\V3\Ips\Warmup\ByIpAddress\Get\WarmupByIpAddressResponseArray $result */
         $result = $this->executeInputs(self::operation(self::GET_BY_IP_ADDRESS), path: ['ip_address' => $ip_address]);
         return $result;
     }

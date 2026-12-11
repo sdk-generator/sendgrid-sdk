@@ -13,5 +13,5 @@ final class Get extends \SDKGenerator\Runtime\DTO
     /**
      * An array containing the IPs that recently attempted to access your account.
      */
-    public \SendGridSDK\Collections\V3\AccessSettings\Activity\Get\ActivityResultCollection $result;
+    public \SendGridSDK\Collections\Responses\V3\AccessSettings\Activity\Get\ActivityResultResponseArray $result;
 }

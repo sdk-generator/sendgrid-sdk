@@ -12,7 +12,7 @@ final class AuthenticatedDomainSpf extends \SDKGenerator\Runtime\DTO
     public const array REQUIRED_FIELDS = [
         'automatic_security',
         'custom_spf',
-        'default_',
+        'default',
         'dns',
         'domain',
         'id',
@@ -21,13 +21,6 @@ final class AuthenticatedDomainSpf extends \SDKGenerator\Runtime\DTO
         'user_id',
         'username',
         'valid',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'default' => 'default_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'default_' => 'default',
     ];
 
     /**
@@ -41,7 +34,7 @@ final class AuthenticatedDomainSpf extends \SDKGenerator\Runtime\DTO
     /**
      * Indicates if this is the default domain.
      */
-    public bool $default_;
+    public bool $default;
     /**
      * The DNS records for this authenticated domain.
      */
@@ -86,7 +79,7 @@ final class AuthenticatedDomainSpf extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'automatic_security' => is_bool($value) ? $this->automatic_security = $value : parent::assignMember($name, $value),
             'custom_spf' => is_bool($value) ? $this->custom_spf = $value : parent::assignMember($name, $value),
-            'default' => is_bool($value) ? $this->default_ = $value : parent::assignMember($name, $value),
+            'default' => is_bool($value) ? $this->default = $value : parent::assignMember($name, $value),
             'domain' => is_string($value) ? $this->domain = $value : parent::assignMember($name, $value),
             'id' => is_int($value) ? $this->id = $value : parent::assignMember($name, $value),
             'legacy' => is_bool($value) ? $this->legacy = $value : parent::assignMember($name, $value),

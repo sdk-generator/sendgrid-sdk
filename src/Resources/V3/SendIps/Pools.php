@@ -14,11 +14,6 @@ final class Pools extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\Ip\\AddressManagementError\\Response',
-            401 => '\\SendGridSDK\\DTOs\\Ip\\AddressManagementError\\Response',
-            500 => '\\SendGridSDK\\DTOs\\Ip\\AddressManagementError\\Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\SendGridSDK\\DTOs\\Ip\\AddressManagementError\\Response',
@@ -60,11 +55,6 @@ final class Pools extends \SendGridSDK\Client
         ],
         'success' => [
             201,
-        ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\Ip\\AddressManagementError\\Response',
-            401 => '\\SendGridSDK\\DTOs\\Ip\\AddressManagementError\\Response',
-            500 => '\\SendGridSDK\\DTOs\\Ip\\AddressManagementError\\Response',
         ],
         'errorResponses' => [
             400 => [
@@ -114,11 +104,6 @@ final class Pools extends \SendGridSDK\Client
         'success' => [
             204,
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\Ip\\AddressManagementError\\Response',
-            401 => '\\SendGridSDK\\DTOs\\Ip\\AddressManagementError\\Response',
-            500 => '\\SendGridSDK\\DTOs\\Ip\\AddressManagementError\\Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\SendGridSDK\\DTOs\\Ip\\AddressManagementError\\Response',
@@ -153,11 +138,6 @@ final class Pools extends \SendGridSDK\Client
             [
                 'BearerAuth' => [],
             ],
-        ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\Ip\\AddressManagementError\\Response',
-            401 => '\\SendGridSDK\\DTOs\\Ip\\AddressManagementError\\Response',
-            500 => '\\SendGridSDK\\DTOs\\Ip\\AddressManagementError\\Response',
         ],
         'errorResponses' => [
             400 => [
@@ -197,11 +177,6 @@ final class Pools extends \SendGridSDK\Client
             [
                 'BearerAuth' => [],
             ],
-        ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\Ip\\AddressManagementError\\Response',
-            401 => '\\SendGridSDK\\DTOs\\Ip\\AddressManagementError\\Response',
-            500 => '\\SendGridSDK\\DTOs\\Ip\\AddressManagementError\\Response',
         ],
         'errorResponses' => [
             400 => [

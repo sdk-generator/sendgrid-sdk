@@ -11,4 +11,12 @@ namespace SendGridSDK\Responses\V3\Marketing\Contacts\Search\Identifiers\ByIdent
 final class Post extends \SDKGenerator\Runtime\DTO
 {
     public \SendGridSDK\Responses\V3\Marketing\Contacts\Search\Identifiers\ByIdentifierType\Post\ResultMapResponse $result;
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'result' => $value instanceof \stdClass ? $this->result = new \SendGridSDK\Responses\V3\Marketing\Contacts\Search\Identifiers\ByIdentifierType\Post\ResultMapResponse($value) : parent::assignMember($name, $value),
+            default => parent::assignMember($name, $value),
+        };
+    }
 }

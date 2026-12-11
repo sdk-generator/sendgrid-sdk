@@ -26,7 +26,7 @@ final class SendAsmDTO extends \SDKGenerator\Runtime\DTO
     /**
      * An array containing the unsubscribe groups that you would like to be displayed to a recipient on the unsubscribe preferences page. This page is displayed in the recipient's browser when they click the unsubscribe link in your message.
      */
-    public \SendGridSDK\Collections\IntegerCollection $groups_to_display {
+    public \TypedArray\IntegerArray $groups_to_display {
         set {
             $this->assigning('groups_to_display', $value);
             $this->groups_to_display = $value;
@@ -37,7 +37,7 @@ final class SendAsmDTO extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'group_id' => is_int($value) ? $this->group_id = $value : parent::assignMember($name, $value),
-            'groups_to_display' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_int($item)) ? $this->groups_to_display = new \SendGridSDK\Collections\IntegerCollection($value) : parent::assignMember($name, $value),
+            'groups_to_display' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\IntegerArray::class, 'int')) !== null ? $this->groups_to_display = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

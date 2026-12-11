@@ -17,12 +17,6 @@ final class Whitelist extends \SendGridSDK\Client
         'success' => [
             204,
         ],
-        'errors' => [
-            401 => '\\SendGridSDK\\DTOs\\Ip\\AccessManagementError\\Response',
-            403 => '\\SendGridSDK\\DTOs\\Ip\\AccessManagementError\\Response',
-            404 => '\\SendGridSDK\\DTOs\\Ip\\AccessManagementError\\Response',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Response',
-        ],
         'errorResponses' => [
             401 => [
                 'type' => '\\SendGridSDK\\DTOs\\Ip\\AccessManagementError\\Response',
@@ -72,12 +66,6 @@ final class Whitelist extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            401 => '\\SendGridSDK\\DTOs\\Ip\\AccessManagementError\\Response',
-            403 => '\\SendGridSDK\\DTOs\\Ip\\AccessManagementError\\Response',
-            404 => '\\SendGridSDK\\DTOs\\Ip\\AccessManagementError\\Response',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Response',
-        ],
         'errorResponses' => [
             401 => [
                 'type' => '\\SendGridSDK\\DTOs\\Ip\\AccessManagementError\\Response',
@@ -123,12 +111,6 @@ final class Whitelist extends \SendGridSDK\Client
         ],
         'success' => [
             201,
-        ],
-        'errors' => [
-            401 => '\\SendGridSDK\\DTOs\\Ip\\AccessManagementError\\Response',
-            403 => '\\SendGridSDK\\DTOs\\Ip\\AccessManagementError\\Response',
-            404 => '\\SendGridSDK\\DTOs\\Ip\\AccessManagementError\\Response',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Response',
         ],
         'errorResponses' => [
             401 => [

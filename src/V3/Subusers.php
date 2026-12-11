@@ -16,7 +16,7 @@ final class Subusers extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You can use the `limit` query parameter to set the page size. If your list contains more items than the page size permits, you can make multiple requests. Use the `offset` query parameter to control the position in the list from which to start retrieving additional items.
      */
-    public static function get(?\SendGridSDK\Params\Query\V3\Subusers\Get $query = null): \SendGridSDK\Collections\V3\Subusers\Get\SubusersCollection
+    public static function get(?\SendGridSDK\Params\Query\V3\Subusers\Get $query = null): \SendGridSDK\Collections\SubuserArray
     {
         return self::client()->resource(\SendGridSDK\Resources\V3\Subusers::class)->get($query);
     }

@@ -19,13 +19,13 @@ final class IpsResultResponse extends \SDKGenerator\Runtime\DTO
     /**
      * Region associated with the IP
      */
-    public \SendGridSDK\Enums\Ip\ProvisioningRegion $region;
+    public \SendGridSDK\Enums\AddressManagementItemsEnum $region;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'ip' => is_string($value) ? $this->ip = $value : parent::assignMember($name, $value),
-            'region' => is_string($value) ? $this->region = \SendGridSDK\Enums\Ip\ProvisioningRegion::from($value) : parent::assignMember($name, $value),
+            'region' => is_string($value) ? $this->region = \SendGridSDK\Enums\AddressManagementItemsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

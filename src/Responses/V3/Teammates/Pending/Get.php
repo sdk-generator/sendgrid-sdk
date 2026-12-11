@@ -6,5 +6,5 @@ namespace SendGridSDK\Responses\V3\Teammates\Pending;
 
 final class Get extends \SDKGenerator\Runtime\DTO
 {
-    public \SendGridSDK\Collections\V3\Teammates\Pending\Get\PendingResultCollection $result;
+    public \SendGridSDK\Collections\Responses\V3\Teammates\Pending\Get\PendingResultResponseArray $result;
 }

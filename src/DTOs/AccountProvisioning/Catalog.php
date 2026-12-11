@@ -14,5 +14,5 @@ final class Catalog extends \SDKGenerator\Runtime\DTO
         'catalog',
     ];
 
-    public \SendGridSDK\Collections\AccountProvisioning\Catalog\CatalogCollection $catalog;
+    public \SendGridSDK\Collections\AccountProvisioning\Catalog\CatalogArray $catalog;
 }

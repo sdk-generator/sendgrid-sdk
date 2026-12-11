@@ -20,7 +20,7 @@ final class Get extends \SDKGenerator\Runtime\DTO
     /**
      * Specifies which Subusers the Teammate may access and act on behalf of. If this property is populated, the `has_restricted_subuser_access` property will be `true`.
      */
-    public \SendGridSDK\Collections\V3\Teammates\ByTeammateName\SubuserAccess\Get\SubuserAccessCollection $subuser_access;
+    public \SendGridSDK\Collections\Responses\V3\Teammates\ByTeammateName\SubuserAccess\Get\SubuserAccessResponseArray $subuser_access;
 
     protected function assignMember(string $name, mixed $value): void
     {

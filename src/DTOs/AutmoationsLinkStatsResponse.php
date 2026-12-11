@@ -16,7 +16,7 @@ final class AutmoationsLinkStatsResponse extends \SDKGenerator\Runtime\DTO
     ];
 
     public \SendGridSDK\DTOs\Link\TrackingMetadata $_metadata;
-    public \SendGridSDK\Collections\AutmoationsLinkStatsResponse\ResultsCollection $results;
+    public \SendGridSDK\Collections\AutmoationsLinkStatsResponse\ResultsArray $results;
     public int $total_clicks;
 
     protected function assignMember(string $name, mixed $value): void

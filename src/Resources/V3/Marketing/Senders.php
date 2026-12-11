@@ -14,9 +14,6 @@ final class Senders extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            404 => '\\SendGridSDK\\DTOs\\Mc\\SendersError\\Response',
-        ],
         'errorResponses' => [
             404 => [
                 'type' => '\\SendGridSDK\\DTOs\\Mc\\SendersError\\Response',
@@ -48,12 +45,6 @@ final class Senders extends \SendGridSDK\Client
         ],
         'success' => [
             201,
-        ],
-        'errors' => [
-            401 => '\\SendGridSDK\\DTOs\\Mc\\SendersError\\Response',
-            403 => '\\SendGridSDK\\DTOs\\Mc\\SendersError\\Response',
-            404 => '\\SendGridSDK\\DTOs\\Mc\\SendersError\\Response',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Response',
         ],
         'errorResponses' => [
             401 => [
@@ -109,10 +100,6 @@ final class Senders extends \SendGridSDK\Client
         'success' => [
             204,
         ],
-        'errors' => [
-            403 => '\\SendGridSDK\\DTOs\\Mc\\SendersError\\Response',
-            404 => '\\SendGridSDK\\DTOs\\Mc\\SendersError\\Response',
-        ],
         'errorResponses' => [
             403 => [
                 'type' => '\\SendGridSDK\\DTOs\\Mc\\SendersError\\Response',
@@ -144,9 +131,6 @@ final class Senders extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            404 => '\\SendGridSDK\\DTOs\\Mc\\SendersError\\Response',
-        ],
         'errorResponses' => [
             404 => [
                 'type' => '\\SendGridSDK\\DTOs\\Mc\\SendersError\\Response',
@@ -175,11 +159,6 @@ final class Senders extends \SendGridSDK\Client
             [
                 'BearerAuth' => [],
             ],
-        ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\Mc\\SendersError\\Response',
-            403 => '\\SendGridSDK\\DTOs\\Mc\\SendersError\\Response',
-            404 => '\\SendGridSDK\\DTOs\\Mc\\SendersError\\Response',
         ],
         'errorResponses' => [
             400 => [

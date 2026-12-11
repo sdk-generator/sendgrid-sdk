@@ -22,4 +22,12 @@ final class Post extends \SDKGenerator\Runtime\DTO
             $this->result = $value;
         }
     }
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'result' => $value instanceof \stdClass ? $this->result = new \SendGridSDK\Responses\V3\Marketing\Contacts\Search\Emails\Post\ResultMapResponse($value) : parent::assignMember($name, $value),
+            default => parent::assignMember($name, $value),
+        };
+    }
 }

@@ -14,32 +14,25 @@ final class Certificates extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => null,
-            401 => null,
-            403 => null,
-            429 => null,
-            500 => null,
-        ],
         'errorResponses' => [
             400 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Certificates\\CertificatesStatus400Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Certificates\\PostStatus400ItemResponseArray',
                 'schemaNullable' => false,
             ],
             401 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Certificates\\CertificatesStatus401Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Certificates\\PostStatus401ItemResponseArray',
                 'schemaNullable' => false,
             ],
             403 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Certificates\\CertificatesStatus403Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Certificates\\PostStatus403ItemResponseArray',
                 'schemaNullable' => false,
             ],
             429 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Certificates\\CertificatesStatus429Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Certificates\\PostStatus429ItemResponseArray',
                 'schemaNullable' => false,
             ],
             500 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Certificates\\CertificatesStatus500Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Certificates\\PostStatus500ItemResponseArray',
                 'schemaNullable' => false,
             ],
         ],
@@ -72,32 +65,25 @@ final class Certificates extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => null,
-            401 => null,
-            403 => null,
-            429 => null,
-            500 => null,
-        ],
         'errorResponses' => [
             400 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Certificates\\ByCertId\\ByCertIdStatus400Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Certificates\\ByCertId\\DeleteStatus400ItemResponseArray',
                 'schemaNullable' => false,
             ],
             401 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Certificates\\ByCertId\\ByCertIdStatus401Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Certificates\\ByCertId\\DeleteStatus401ItemResponseArray',
                 'schemaNullable' => false,
             ],
             403 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Certificates\\ByCertId\\ByCertIdStatus403Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Certificates\\ByCertId\\DeleteStatus403ItemResponseArray',
                 'schemaNullable' => false,
             ],
             429 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Certificates\\ByCertId\\ByCertIdStatus429Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Certificates\\ByCertId\\DeleteStatus429ItemResponseArray',
                 'schemaNullable' => false,
             ],
             500 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Certificates\\ByCertId\\ByCertIdStatus500Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Certificates\\ByCertId\\DeleteStatus500ItemResponseArray',
                 'schemaNullable' => false,
             ],
         ],
@@ -126,32 +112,25 @@ final class Certificates extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => null,
-            401 => null,
-            403 => null,
-            429 => null,
-            500 => null,
-        ],
         'errorResponses' => [
             400 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Certificates\\ByCertId\\GetStatus400Array\\ByCertIdStatus400Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Certificates\\ByCertId\\GetStatus400ItemResponseArray',
                 'schemaNullable' => false,
             ],
             401 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Certificates\\ByCertId\\GetStatus401Array\\ByCertIdStatus401Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Certificates\\ByCertId\\GetStatus401ItemResponseArray',
                 'schemaNullable' => false,
             ],
             403 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Certificates\\ByCertId\\GetStatus403Array\\ByCertIdStatus403Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Certificates\\ByCertId\\GetStatus403ItemResponseArray',
                 'schemaNullable' => false,
             ],
             429 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Certificates\\ByCertId\\GetStatus429Array\\ByCertIdStatus429Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Certificates\\ByCertId\\GetStatus429ItemResponseArray',
                 'schemaNullable' => false,
             ],
             500 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Certificates\\ByCertId\\GetStatus500Array\\ByCertIdStatus500Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Certificates\\ByCertId\\GetStatus500ItemResponseArray',
                 'schemaNullable' => false,
             ],
         ],
@@ -178,32 +157,25 @@ final class Certificates extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => null,
-            401 => null,
-            403 => null,
-            429 => null,
-            500 => null,
-        ],
         'errorResponses' => [
             400 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Certificates\\ByCertId\\PatchStatus400Array\\ByCertIdStatus400Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Certificates\\ByCertId\\PatchStatus400ItemResponseArray',
                 'schemaNullable' => false,
             ],
             401 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Certificates\\ByCertId\\PatchStatus401Array\\ByCertIdStatus401Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Certificates\\ByCertId\\PatchStatus401ItemResponseArray',
                 'schemaNullable' => false,
             ],
             403 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Certificates\\ByCertId\\PatchStatus403Array\\ByCertIdStatus403Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Certificates\\ByCertId\\PatchStatus403ItemResponseArray',
                 'schemaNullable' => false,
             ],
             429 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Certificates\\ByCertId\\PatchStatus429Array\\ByCertIdStatus429Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Certificates\\ByCertId\\PatchStatus429ItemResponseArray',
                 'schemaNullable' => false,
             ],
             500 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Certificates\\ByCertId\\PatchStatus500Array\\ByCertIdStatus500Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Certificates\\ByCertId\\PatchStatus500ItemResponseArray',
                 'schemaNullable' => false,
             ],
         ],

@@ -27,14 +27,14 @@ final class GroupResubscribeEvent extends \SDKGenerator\Runtime\DTO
     /**
      * Message categories
      */
-    public \SendGridSDK\Collections\StringCollection $category;
+    public \TypedArray\StringArray $category;
     public \SendGridSDK\DTOs\Custom\Args $custom_args;
     /**
      * Recipient email address.
      *
      */
     public string $email;
-    public \SendGridSDK\Enums\Event10 $event;
+    public \SendGridSDK\Enums\Event10Enum $event;
     /**
      * IPv4 or IPv6 address
      */
@@ -60,9 +60,9 @@ final class GroupResubscribeEvent extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'asm_group_id' => is_int($value) ? $this->asm_group_id = $value : parent::assignMember($name, $value),
-            'category' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->category = new \SendGridSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'category' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->category = $list : parent::assignMember($name, $value),
             'email' => is_string($value) ? $this->email = $value : parent::assignMember($name, $value),
-            'event' => is_string($value) ? $this->event = \SendGridSDK\Enums\Event10::from($value) : parent::assignMember($name, $value),
+            'event' => is_string($value) ? $this->event = \SendGridSDK\Enums\Event10Enum::from($value) : parent::assignMember($name, $value),
             'ip' => is_string($value) ? $this->ip = $value : parent::assignMember($name, $value),
             'sg_event_id' => is_string($value) ? $this->sg_event_id = $value : parent::assignMember($name, $value),
             'sg_message_id' => is_string($value) ? $this->sg_message_id = $value : parent::assignMember($name, $value),

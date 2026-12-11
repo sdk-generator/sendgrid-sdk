@@ -34,11 +34,11 @@ final class TestSummary extends \SDKGenerator\Runtime\DTO
     /**
      * What differs between the A/B tests
      */
-    public \SendGridSDK\Enums\Mc\SinglesendsType $type;
+    public \SendGridSDK\Enums\SinglesendsTypeEnum $type;
     /**
      * How the winner will be decided
      */
-    public \SendGridSDK\Enums\WinnerCriteria $winner_criteria;
+    public \SendGridSDK\Enums\WinnerCriteriaEnum $winner_criteria;
     /**
      * When the winner was selected
      */
@@ -54,8 +54,8 @@ final class TestSummary extends \SDKGenerator\Runtime\DTO
             'duration' => is_string($value) ? $this->duration = $value : parent::assignMember($name, $value),
             'expiration_date' => $value === null || is_string($value) ? $this->expiration_date = $value : parent::assignMember($name, $value),
             'test_percentage' => is_int($value) ? $this->test_percentage = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \SendGridSDK\Enums\Mc\SinglesendsType::from($value) : parent::assignMember($name, $value),
-            'winner_criteria' => is_string($value) ? $this->winner_criteria = \SendGridSDK\Enums\WinnerCriteria::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \SendGridSDK\Enums\SinglesendsTypeEnum::from($value) : parent::assignMember($name, $value),
+            'winner_criteria' => is_string($value) ? $this->winner_criteria = \SendGridSDK\Enums\WinnerCriteriaEnum::from($value) : parent::assignMember($name, $value),
             'winner_selected_at' => $value === null || is_string($value) ? $this->winner_selected_at = $value : parent::assignMember($name, $value),
             'winning_template_id' => is_string($value) ? $this->winning_template_id = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

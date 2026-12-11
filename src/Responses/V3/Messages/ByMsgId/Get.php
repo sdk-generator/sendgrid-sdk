@@ -60,11 +60,11 @@ final class Get extends \SDKGenerator\Runtime\DTO
     /**
      * Categories users associated to the message
      */
-    public \SendGridSDK\Collections\StringCollection $categories;
+    public \TypedArray\StringArray $categories;
     /**
      * List of events related to email message
      */
-    public \SendGridSDK\Collections\V3\Messages\ByMsgId\Get\ByMsgIdEventsCollection $events;
+    public \SendGridSDK\Collections\Responses\V3\Messages\ByMsgId\Get\ByMsgIdEventsResponseArray $events;
     /**
      * The 'From' email address used to deliver the message. This address should be a verified sender in your Twilio SendGrid account.
      * Format: email
@@ -87,11 +87,11 @@ final class Get extends \SDKGenerator\Runtime\DTO
     /**
      * Whether or not the outbound IP is dedicated vs shared
      */
-    public \SendGridSDK\Enums\OutboundIp\Type $outbound_ip_type;
+    public \SendGridSDK\Enums\Type\OutboundIpEnum $outbound_ip_type;
     /**
      * The message's status.
      */
-    public \SendGridSDK\Enums\Email\ActivityStatus3 $status;
+    public \SendGridSDK\Enums\ActivityStatusEnum $status;
     /**
      * The email's subject line.
      */
@@ -124,13 +124,13 @@ final class Get extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'api_key_id' => is_string($value) ? $this->api_key_id = $value : parent::assignMember($name, $value),
             'asm_group_id' => is_int($value) ? $this->asm_group_id = $value : parent::assignMember($name, $value),
-            'categories' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->categories = new \SendGridSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'categories' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->categories = $list : parent::assignMember($name, $value),
             'from_email' => is_string($value) ? $this->from_email = $value : parent::assignMember($name, $value),
             'msg_id' => is_string($value) ? $this->msg_id = $value : parent::assignMember($name, $value),
             'originating_ip' => is_string($value) ? $this->originating_ip = $value : parent::assignMember($name, $value),
             'outbound_ip' => is_string($value) ? $this->outbound_ip = $value : parent::assignMember($name, $value),
-            'outbound_ip_type' => is_string($value) ? $this->outbound_ip_type = \SendGridSDK\Enums\OutboundIp\Type::from($value) : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \SendGridSDK\Enums\Email\ActivityStatus3::from($value) : parent::assignMember($name, $value),
+            'outbound_ip_type' => is_string($value) ? $this->outbound_ip_type = \SendGridSDK\Enums\Type\OutboundIpEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \SendGridSDK\Enums\ActivityStatusEnum::from($value) : parent::assignMember($name, $value),
             'subject' => is_string($value) ? $this->subject = $value : parent::assignMember($name, $value),
             'teammate' => is_string($value) ? $this->teammate = $value : parent::assignMember($name, $value),
             'template_id' => is_string($value) ? $this->template_id = $value : parent::assignMember($name, $value),

@@ -13,7 +13,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
     /**
      * An array of IP addresses assigned to the IP Pool. All assignments must succeed.
      */
-    public \SendGridSDK\Collections\StringCollection $ips;
+    public \TypedArray\StringArray $ips;
     /**
      * The name assigned to the IP Pool.
      */
@@ -23,7 +23,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
-            'ips' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->ips = new \SendGridSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'ips' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->ips = $list : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

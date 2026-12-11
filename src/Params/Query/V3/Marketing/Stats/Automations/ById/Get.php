@@ -6,18 +6,7 @@ namespace SendGridSDK\Params\Query\V3\Marketing\Stats\Automations\ById;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'aggregated_by' => 'aggregated_by',
-            'end_date' => 'end_date',
-            'group_by' => 'group_by',
-            'page_size' => 'page_size',
-            'page_token' => 'page_token',
-            'start_date' => 'start_date',
-            'step_ids' => 'step_ids',
-            'timezone' => 'timezone',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array SERIALIZATION = [
         'group_by' => 'csv',
@@ -48,7 +37,7 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
         ],
     ];
 
-    public ?\SendGridSDK\Enums\Mc\StatsAggregatedBy $aggregated_by;
+    public ?\SendGridSDK\Enums\StatsAggregatedByEnum $aggregated_by;
     public ?string $end_date;
     /** @var list<string>|null */
     public ?array $group_by;
@@ -68,7 +57,7 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
      * @param list<string>|null|\SDKGenerator\Runtime\Omitted $group_by
      * @param list<string>|null|\SDKGenerator\Runtime\Omitted $step_ids
      */
-    public function __construct(\SendGridSDK\Enums\Mc\StatsAggregatedBy|null|\SDKGenerator\Runtime\Omitted $aggregated_by = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $end_date = \SDKGenerator\Runtime\Omitted::Value, array|null|\SDKGenerator\Runtime\Omitted $group_by = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $page_size = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $page_token = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $start_date = \SDKGenerator\Runtime\Omitted::Value, array|null|\SDKGenerator\Runtime\Omitted $step_ids = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $timezone = \SDKGenerator\Runtime\Omitted::Value)
+    public function __construct(\SendGridSDK\Enums\StatsAggregatedByEnum|null|\SDKGenerator\Runtime\Omitted $aggregated_by = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $end_date = \SDKGenerator\Runtime\Omitted::Value, array|null|\SDKGenerator\Runtime\Omitted $group_by = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $page_size = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $page_token = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $start_date = \SDKGenerator\Runtime\Omitted::Value, array|null|\SDKGenerator\Runtime\Omitted $step_ids = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $timezone = \SDKGenerator\Runtime\Omitted::Value)
     {
         if ($aggregated_by !== \SDKGenerator\Runtime\Omitted::Value) {
             $this->aggregated_by = $aggregated_by;

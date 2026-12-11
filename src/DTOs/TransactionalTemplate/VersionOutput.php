@@ -26,11 +26,11 @@ final class VersionOutput extends \SDKGenerator\Runtime\DTO
     /**
      * Set the version as the active version associated with the template. Only one version of a template can be active. The first version created for a template will automatically be set to Active.
      */
-    public \SendGridSDK\Enums\Active1 $active;
+    public \SendGridSDK\Enums\ActiveEnum $active;
     /**
      * The editor used in the UI.
      */
-    public \SendGridSDK\Enums\Editor1 $editor;
+    public \SendGridSDK\Enums\EditorEnum $editor;
     /**
      * If true, plain_content is always generated from html_content. If false, plain_content is not altered.
      */
@@ -82,13 +82,13 @@ final class VersionOutput extends \SDKGenerator\Runtime\DTO
      * The date and time that this transactional template version was updated.
      */
     public string $updated_at;
-    public \SendGridSDK\Collections\TransactionalTemplate\VersionOutput\WarningsCollection $warnings;
+    public \SendGridSDK\Collections\TransactionalTemplate\WarningArray $warnings;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'active' => is_int($value) ? $this->active = \SendGridSDK\Enums\Active1::from($value) : parent::assignMember($name, $value),
-            'editor' => is_string($value) ? $this->editor = \SendGridSDK\Enums\Editor1::from($value) : parent::assignMember($name, $value),
+            'active' => is_int($value) ? $this->active = \SendGridSDK\Enums\ActiveEnum::from($value) : parent::assignMember($name, $value),
+            'editor' => is_string($value) ? $this->editor = \SendGridSDK\Enums\EditorEnum::from($value) : parent::assignMember($name, $value),
             'generate_plain_content' => is_bool($value) ? $this->generate_plain_content = $value : parent::assignMember($name, $value),
             'html_content' => is_string($value) ? $this->html_content = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
@@ -99,7 +99,7 @@ final class VersionOutput extends \SDKGenerator\Runtime\DTO
             'test_data' => is_string($value) ? $this->test_data = $value : parent::assignMember($name, $value),
             'thumbnail_url' => is_string($value) ? $this->thumbnail_url = $value : parent::assignMember($name, $value),
             'updated_at' => is_string($value) ? $this->updated_at = $value : parent::assignMember($name, $value),
-            'warnings' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->warnings = new \SendGridSDK\Collections\TransactionalTemplate\VersionOutput\WarningsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \SendGridSDK\DTOs\TransactionalTemplate\Warning::class)) : parent::assignMember($name, $value),
+            'warnings' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->warnings = new \SendGridSDK\Collections\TransactionalTemplate\WarningArray(\SDKGenerator\Runtime\Hydrator::models($value, \SendGridSDK\DTOs\TransactionalTemplate\Warning::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

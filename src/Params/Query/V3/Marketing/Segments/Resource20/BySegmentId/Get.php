@@ -6,11 +6,7 @@ namespace SendGridSDK\Params\Query\V3\Marketing\Segments\Resource20\BySegmentId;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'contacts_sample' => 'contacts_sample',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?bool $contacts_sample;
 

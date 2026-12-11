@@ -14,10 +14,6 @@ final class Messages extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\Responses\\Errors\\V3\\Messages\\GetStatus400Response',
-            429 => '\\SendGridSDK\\Responses\\Errors\\Status429Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\SendGridSDK\\Responses\\Errors\\V3\\Messages\\GetStatus400Response',
@@ -66,18 +62,13 @@ final class Messages extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\Responses\\Errors\\Status400Variant13Response',
-            404 => '\\SendGridSDK\\Responses\\Errors\\Status404Variant7Response',
-            429 => '\\SendGridSDK\\Responses\\Errors\\Status429Response',
-        ],
         'errorResponses' => [
             400 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status400Variant13Response',
+                'type' => '\\SendGridSDK\\Responses\\Errors\\Status400Variant12Response',
                 'schemaNullable' => false,
             ],
             404 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Variant7Response',
+                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Variant6Response',
                 'schemaNullable' => false,
             ],
             429 => [

@@ -49,7 +49,7 @@ final class InvalidEmails extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'responseType' => '\\SendGridSDK\\Collections\\V3\\Suppression\\InvalidEmails\\Get\\SuppressionInvalidEmailsCollection',
+        'responseType' => '\\SendGridSDK\\Collections\\Invalid\\EmailArray',
     ];
 
     /**
@@ -59,9 +59,9 @@ final class InvalidEmails extends \SendGridSDK\Client
      *
      * You can use the `limit` query parameter to set the page size. If your list contains more items than the page size permits, you can make multiple requests. Use the `offset` query parameter to control the position in the list from which to start retrieving additional items.
      */
-    public function get(?\SendGridSDK\Params\Query\V3\Suppression\InvalidEmails\Get $query = null, ?\SendGridSDK\Headers\V3\Suppression\InvalidEmails\Get $headers = null): \SendGridSDK\Collections\V3\Suppression\InvalidEmails\Get\SuppressionInvalidEmailsCollection
+    public function get(?\SendGridSDK\Params\Query\V3\Suppression\InvalidEmails\Get $query = null, ?\SendGridSDK\Headers\V3\Suppression\InvalidEmails\Get $headers = null): \SendGridSDK\Collections\Invalid\EmailArray
     {
-        /** @var \SendGridSDK\Collections\V3\Suppression\InvalidEmails\Get\SuppressionInvalidEmailsCollection $result */
+        /** @var \SendGridSDK\Collections\Invalid\EmailArray $result */
         $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
@@ -98,11 +98,7 @@ final class InvalidEmails extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'responseType' => '\\SendGridSDK\\Collections\\V3\\Suppression\\InvalidEmails\\Get\\SuppressionInvalidEmailsCollection',
-        'responseValidation' => [
-            'minItems' => 0,
-            'maxItems' => 1,
-        ],
+        'responseType' => '\\SendGridSDK\\Collections\\ResponseArray',
     ];
 
     /**
@@ -110,9 +106,9 @@ final class InvalidEmails extends \SendGridSDK\Client
      *
      * **This endpoint allows you to retrieve a specific invalid email addresses.**
      */
-    public function getByEmail(string $email, ?\SendGridSDK\Headers\V3\Suppression\InvalidEmails\ByEmail\Get $headers = null): \SendGridSDK\Collections\V3\Suppression\InvalidEmails\Get\SuppressionInvalidEmailsCollection
+    public function getByEmail(string $email, ?\SendGridSDK\Headers\V3\Suppression\InvalidEmails\ByEmail\Get $headers = null): \SendGridSDK\Collections\ResponseArray
     {
-        /** @var \SendGridSDK\Collections\V3\Suppression\InvalidEmails\Get\SuppressionInvalidEmailsCollection $result */
+        /** @var \SendGridSDK\Collections\ResponseArray $result */
         $result = $this->executeInputs(self::operation(self::GET_BY_EMAIL), path: ['email' => $email], headers: $headers);
         return $result;
     }

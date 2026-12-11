@@ -6,11 +6,7 @@ namespace SendGridSDK\Params\Query\V3\Whitelabel\Links\DefaultResource;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'domain' => 'domain',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?string $domain;
 

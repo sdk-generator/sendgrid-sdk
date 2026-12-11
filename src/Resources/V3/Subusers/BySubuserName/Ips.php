@@ -14,9 +14,6 @@ final class Ips extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            401 => '\\SendGridSDK\\DTOs\\Subusers\\Error\\Response',
-        ],
         'errorResponses' => [
             401 => [
                 'type' => '\\SendGridSDK\\DTOs\\Subusers\\Error\\Response',
@@ -25,7 +22,7 @@ final class Ips extends \SendGridSDK\Client
         ],
         'responseType' => '\\SendGridSDK\\Responses\\V3\\Subusers\\BySubuserName\\Ips\\Put',
         'requestBody' => [
-            'type' => '\\SendGridSDK\\Collections\\StringCollection',
+            'type' => '\\TypedArray\\StringArray',
             'nullable' => false,
             'required' => false,
             'rules' => [],
@@ -44,7 +41,7 @@ final class Ips extends \SendGridSDK\Client
      * * [How to request more IPs](https://sendgrid.com/docs/ui/account-and-settings/dedicated-ip-addresses/)
      * * [Setup Reverse DNS](https://sendgrid.com/docs/ui/account-and-settings/how-to-set-up-reverse-dns/)
      */
-    public function put(string $subuser_name, \SendGridSDK\Collections\StringCollection|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\Responses\V3\Subusers\BySubuserName\Ips\Put
+    public function put(string $subuser_name, \TypedArray\StringArray|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\Responses\V3\Subusers\BySubuserName\Ips\Put
     {
         /** @var \SendGridSDK\Responses\V3\Subusers\BySubuserName\Ips\Put $result */
         $result = $this->executeInputs(self::operation(self::PUT), path: ['subuser_name' => $subuser_name], body: $body);

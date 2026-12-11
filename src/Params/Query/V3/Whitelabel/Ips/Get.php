@@ -6,13 +6,7 @@ namespace SendGridSDK\Params\Query\V3\Whitelabel\Ips;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'ip' => 'ip',
-            'limit' => 'limit',
-            'offset' => 'offset',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array VALIDATION = [
         'offset' => [

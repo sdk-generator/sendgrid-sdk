@@ -14,11 +14,6 @@ final class Resource20 extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\ErrorsSegmentV2',
-            404 => null,
-            500 => '\\SendGridSDK\\DTOs\\ErrorsSegmentV2',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\SendGridSDK\\DTOs\\ErrorsSegmentV2',
@@ -68,12 +63,6 @@ final class Resource20 extends \SendGridSDK\Client
         ],
         'success' => [
             201,
-        ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\ErrorsSegmentV2',
-            404 => null,
-            429 => null,
-            500 => '\\SendGridSDK\\DTOs\\ErrorsSegmentV2',
         ],
         'errorResponses' => [
             400 => [
@@ -125,11 +114,6 @@ final class Resource20 extends \SendGridSDK\Client
         'success' => [
             202,
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\Mc\\Segments20SegmentDeleteConflict',
-            404 => null,
-            500 => '\\SendGridSDK\\DTOs\\ErrorsSegmentV2',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\SendGridSDK\\DTOs\\Mc\\Segments20SegmentDeleteConflict',
@@ -165,10 +149,6 @@ final class Resource20 extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\ErrorsSegmentV2',
-            500 => '\\SendGridSDK\\DTOs\\ErrorsSegmentV2',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\SendGridSDK\\DTOs\\ErrorsSegmentV2',
@@ -201,11 +181,6 @@ final class Resource20 extends \SendGridSDK\Client
             [
                 'BearerAuth' => [],
             ],
-        ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\ErrorsSegmentV2',
-            429 => null,
-            500 => '\\SendGridSDK\\DTOs\\ErrorsSegmentV2',
         ],
         'errorResponses' => [
             400 => [

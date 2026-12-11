@@ -14,7 +14,7 @@ final class ScheduledSends extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * This endpoint will return only the scheduled sends that are associated with a `batch_id`. If you have scheduled a send using the `/mail/send` endpoint and the `send_at` field but no `batch_id`, the send will be scheduled for delivery; however, it will not be returned by this endpoint. For this reason, you should assign a `batch_id` to any scheduled send you may need to pause or cancel in the future.
      */
-    public static function get(?\SendGridSDK\Headers\V3\User\ScheduledSends\Get $headers = null): \SendGridSDK\Collections\V3\User\ScheduledSends\Get\UserScheduledSendsCollection
+    public static function get(?\SendGridSDK\Headers\V3\User\ScheduledSends\Get $headers = null): \SendGridSDK\Collections\ScheduledSendStatusArray
     {
         return self::client()->resource(\SendGridSDK\Resources\V3\User\ScheduledSends::class)->get($headers);
     }
@@ -55,7 +55,7 @@ final class ScheduledSends extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to retrieve the cancel/paused scheduled send information for a specific `batch_id`.**
      */
-    public static function getByBatchId(string $batch_id, ?\SendGridSDK\Headers\V3\User\ScheduledSends\ByBatchId\Get $headers = null): \SendGridSDK\Collections\V3\User\ScheduledSends\Get\UserScheduledSendsCollection
+    public static function getByBatchId(string $batch_id, ?\SendGridSDK\Headers\V3\User\ScheduledSends\ByBatchId\Get $headers = null): \SendGridSDK\Collections\ScheduledSendStatusArray
     {
         return self::client()->resource(\SendGridSDK\Resources\V3\User\ScheduledSends::class)->getByBatchId($batch_id, $headers);
     }

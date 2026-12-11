@@ -6,5 +6,5 @@ namespace SendGridSDK\Responses\V3\User\Webhooks\Security\Policies;
 
 final class Get extends \SDKGenerator\Runtime\DTO
 {
-    public \SendGridSDK\Collections\V3\User\Webhooks\Security\Policies\Get\PoliciesPoliciesCollection $policies;
+    public \SendGridSDK\Collections\Responses\V3\User\Webhooks\Security\Policies\Get\PoliciesPoliciesResponseArray $policies;
 }

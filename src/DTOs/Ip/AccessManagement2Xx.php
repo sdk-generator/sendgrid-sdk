@@ -13,5 +13,5 @@ final class AccessManagement2Xx extends \SDKGenerator\Runtime\DTO
     /**
      * An array listing one or more of your allowed IPs.
      */
-    public \SendGridSDK\Collections\Ip\AccessManagement2Xx\ResultCollection $result;
+    public \SendGridSDK\Collections\Ip\AccessManagement2Xx\ResultArray $result;
 }
