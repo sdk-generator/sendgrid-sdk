@@ -14,36 +14,29 @@ final class Integrations extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => null,
-            401 => null,
-            403 => null,
-            429 => null,
-            500 => null,
-        ],
         'errorResponses' => [
             400 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Integrations\\IntegrationsStatus400Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Integrations\\GetStatus400ItemResponseArray',
                 'schemaNullable' => false,
             ],
             401 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Integrations\\IntegrationsStatus401Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Integrations\\GetStatus401ItemResponseArray',
                 'schemaNullable' => false,
             ],
             403 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Integrations\\IntegrationsStatus403Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Integrations\\GetStatus403ItemResponseArray',
                 'schemaNullable' => false,
             ],
             429 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Integrations\\IntegrationsStatus429Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Integrations\\GetStatus429ItemResponseArray',
                 'schemaNullable' => false,
             ],
             500 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Integrations\\IntegrationsStatus500Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Integrations\\GetStatus500ItemResponseArray',
                 'schemaNullable' => false,
             ],
         ],
-        'responseType' => '\\SendGridSDK\\Collections\\V3\\Sso\\Integrations\\Get\\SsoIntegrationsCollection',
+        'responseType' => '\\SendGridSDK\\Collections\\Sso\\IntegrationArray',
     ];
 
     /**
@@ -53,9 +46,9 @@ final class Integrations extends \SendGridSDK\Client
      *
      * The IDs returned by this endpoint can be used by the APIs additional endpoints to modify your SSO integrations.
      */
-    public function get(?\SendGridSDK\Params\Query\V3\Sso\Integrations\Get $query = null): \SendGridSDK\Collections\V3\Sso\Integrations\Get\SsoIntegrationsCollection
+    public function get(?\SendGridSDK\Params\Query\V3\Sso\Integrations\Get $query = null): \SendGridSDK\Collections\Sso\IntegrationArray
     {
-        /** @var \SendGridSDK\Collections\V3\Sso\Integrations\Get\SsoIntegrationsCollection $result */
+        /** @var \SendGridSDK\Collections\Sso\IntegrationArray $result */
         $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
@@ -68,32 +61,25 @@ final class Integrations extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => null,
-            401 => null,
-            403 => null,
-            429 => null,
-            500 => null,
-        ],
         'errorResponses' => [
             400 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Integrations\\PostStatus400Array\\IntegrationsStatus400Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Integrations\\PostStatus400ItemResponseArray',
                 'schemaNullable' => false,
             ],
             401 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Integrations\\PostStatus401Array\\IntegrationsStatus401Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Integrations\\PostStatus401ItemResponseArray',
                 'schemaNullable' => false,
             ],
             403 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Integrations\\PostStatus403Array\\IntegrationsStatus403Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Integrations\\PostStatus403ItemResponseArray',
                 'schemaNullable' => false,
             ],
             429 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Integrations\\PostStatus429Array\\IntegrationsStatus429Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Integrations\\PostStatus429ItemResponseArray',
                 'schemaNullable' => false,
             ],
             500 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Integrations\\PostStatus500Array\\IntegrationsStatus500Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Integrations\\PostStatus500ItemResponseArray',
                 'schemaNullable' => false,
             ],
         ],
@@ -129,32 +115,25 @@ final class Integrations extends \SendGridSDK\Client
         'success' => [
             204,
         ],
-        'errors' => [
-            400 => null,
-            401 => null,
-            403 => null,
-            429 => null,
-            500 => null,
-        ],
         'errorResponses' => [
             400 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Integrations\\ById\\ByIdStatus400Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Integrations\\ById\\DeleteStatus400ItemResponseArray',
                 'schemaNullable' => false,
             ],
             401 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Integrations\\ById\\ByIdStatus401Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Integrations\\ById\\DeleteStatus401ItemResponseArray',
                 'schemaNullable' => false,
             ],
             403 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Integrations\\ById\\ByIdStatus403Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Integrations\\ById\\DeleteStatus403ItemResponseArray',
                 'schemaNullable' => false,
             ],
             429 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Integrations\\ById\\ByIdStatus429Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Integrations\\ById\\DeleteStatus429ItemResponseArray',
                 'schemaNullable' => false,
             ],
             500 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Integrations\\ById\\ByIdStatus500Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Integrations\\ById\\DeleteStatus500ItemResponseArray',
                 'schemaNullable' => false,
             ],
         ],
@@ -181,32 +160,25 @@ final class Integrations extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => null,
-            401 => null,
-            403 => null,
-            429 => null,
-            500 => null,
-        ],
         'errorResponses' => [
             400 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Integrations\\ById\\GetStatus400Array\\ByIdStatus400Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Integrations\\ById\\GetStatus400ItemResponseArray',
                 'schemaNullable' => false,
             ],
             401 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Integrations\\ById\\GetStatus401Array\\ByIdStatus401Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Integrations\\ById\\GetStatus401ItemResponseArray',
                 'schemaNullable' => false,
             ],
             403 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Integrations\\ById\\GetStatus403Array\\ByIdStatus403Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Integrations\\ById\\GetStatus403ItemResponseArray',
                 'schemaNullable' => false,
             ],
             429 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Integrations\\ById\\GetStatus429Array\\ByIdStatus429Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Integrations\\ById\\GetStatus429ItemResponseArray',
                 'schemaNullable' => false,
             ],
             500 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Integrations\\ById\\GetStatus500Array\\ByIdStatus500Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Integrations\\ById\\GetStatus500ItemResponseArray',
                 'schemaNullable' => false,
             ],
         ],
@@ -235,32 +207,25 @@ final class Integrations extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => null,
-            401 => null,
-            403 => null,
-            429 => null,
-            500 => null,
-        ],
         'errorResponses' => [
             400 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Integrations\\ById\\PatchStatus400Array\\ByIdStatus400Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Integrations\\ById\\PatchStatus400ItemResponseArray',
                 'schemaNullable' => false,
             ],
             401 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Integrations\\ById\\PatchStatus401Array\\ByIdStatus401Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Integrations\\ById\\PatchStatus401ItemResponseArray',
                 'schemaNullable' => false,
             ],
             403 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Integrations\\ById\\PatchStatus403Array\\ByIdStatus403Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Integrations\\ById\\PatchStatus403ItemResponseArray',
                 'schemaNullable' => false,
             ],
             429 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Integrations\\ById\\PatchStatus429Array\\ByIdStatus429Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Integrations\\ById\\PatchStatus429ItemResponseArray',
                 'schemaNullable' => false,
             ],
             500 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Integrations\\ById\\PatchStatus500Array\\ByIdStatus500Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Integrations\\ById\\PatchStatus500ItemResponseArray',
                 'schemaNullable' => false,
             ],
         ],

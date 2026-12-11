@@ -21,11 +21,11 @@ final class Post extends \SDKGenerator\Runtime\DTO
     /**
      * The region to which the IP address is assigned. This property will only be returned if the `include_region` query parameter is included and set to `true` as part of the API request.
      */
-    public \SendGridSDK\Enums\Ip\AddressManagementRegion2 $region;
+    public \SendGridSDK\Enums\AddressManagementItemsEnum $region;
     /**
      * An array of Subuser IDs the IP address was assigned to.
      */
-    public \SendGridSDK\Collections\StringCollection $subusers;
+    public \TypedArray\StringArray $subusers;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -33,8 +33,8 @@ final class Post extends \SDKGenerator\Runtime\DTO
             'ip' => is_string($value) ? $this->ip = $value : parent::assignMember($name, $value),
             'is_auto_warmup' => is_bool($value) ? $this->is_auto_warmup = $value : parent::assignMember($name, $value),
             'is_parent_assigned' => is_bool($value) ? $this->is_parent_assigned = $value : parent::assignMember($name, $value),
-            'region' => is_string($value) ? $this->region = \SendGridSDK\Enums\Ip\AddressManagementRegion2::from($value) : parent::assignMember($name, $value),
-            'subusers' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->subusers = new \SendGridSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'region' => is_string($value) ? $this->region = \SendGridSDK\Enums\AddressManagementItemsEnum::from($value) : parent::assignMember($name, $value),
+            'subusers' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->subusers = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

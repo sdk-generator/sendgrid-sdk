@@ -12,7 +12,7 @@ final class Suppressions extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to retrieve a list of all suppressions.**
      */
-    public static function get(?\SendGridSDK\Headers\V3\Asm\Suppressions\Get $headers = null): \SendGridSDK\Collections\V3\Asm\Suppressions\Get\AsmSuppressionsCollection
+    public static function get(?\SendGridSDK\Headers\V3\Asm\Suppressions\Get $headers = null): \SendGridSDK\Collections\Responses\V3\Asm\Suppressions\Get\AsmSuppressionsResponseArray
     {
         return self::client()->resource(\SendGridSDK\Resources\V3\Asm\Suppressions::class)->get($headers);
     }

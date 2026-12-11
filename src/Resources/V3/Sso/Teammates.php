@@ -17,32 +17,25 @@ final class Teammates extends \SendGridSDK\Client
         'success' => [
             201,
         ],
-        'errors' => [
-            400 => null,
-            401 => null,
-            403 => null,
-            429 => null,
-            500 => null,
-        ],
         'errorResponses' => [
             400 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Teammates\\TeammatesStatus400Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Teammates\\PostStatus400ItemResponseArray',
                 'schemaNullable' => false,
             ],
             401 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Teammates\\TeammatesStatus401Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Teammates\\PostStatus401ItemResponseArray',
                 'schemaNullable' => false,
             ],
             403 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Teammates\\TeammatesStatus403Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Teammates\\PostStatus403ItemResponseArray',
                 'schemaNullable' => false,
             ],
             429 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Teammates\\TeammatesStatus429Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Teammates\\PostStatus429ItemResponseArray',
                 'schemaNullable' => false,
             ],
             500 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Teammates\\TeammatesStatus500Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Teammates\\PostStatus500ItemResponseArray',
                 'schemaNullable' => false,
             ],
         ],
@@ -89,32 +82,25 @@ final class Teammates extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => null,
-            401 => null,
-            403 => null,
-            429 => null,
-            500 => null,
-        ],
         'errorResponses' => [
             400 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Teammates\\ByUsername\\ByUsernameStatus400Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Teammates\\ByUsername\\PatchStatus400ItemResponseArray',
                 'schemaNullable' => false,
             ],
             401 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Teammates\\ByUsername\\ByUsernameStatus401Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Teammates\\ByUsername\\PatchStatus401ItemResponseArray',
                 'schemaNullable' => false,
             ],
             403 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Teammates\\ByUsername\\ByUsernameStatus403Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Teammates\\ByUsername\\PatchStatus403ItemResponseArray',
                 'schemaNullable' => false,
             ],
             429 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Teammates\\ByUsername\\ByUsernameStatus429Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Teammates\\ByUsername\\PatchStatus429ItemResponseArray',
                 'schemaNullable' => false,
             ],
             500 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Teammates\\ByUsername\\ByUsernameStatus500Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Teammates\\ByUsername\\PatchStatus500ItemResponseArray',
                 'schemaNullable' => false,
             ],
         ],

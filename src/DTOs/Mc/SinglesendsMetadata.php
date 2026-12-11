@@ -9,13 +9,6 @@ namespace SendGridSDK\DTOs\Mc;
  */
 final class SinglesendsMetadata extends \SDKGenerator\Runtime\DTO
 {
-    protected const array PROPERTY_MAP = [
-        'self' => 'self_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'self_' => 'self',
-    ];
-
     protected const array VALIDATION = [
         'count' => [
             'minimum' => 0,
@@ -39,7 +32,7 @@ final class SinglesendsMetadata extends \SDKGenerator\Runtime\DTO
     /**
      * Format: uri
      */
-    public string $self_;
+    public string $self;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -47,7 +40,7 @@ final class SinglesendsMetadata extends \SDKGenerator\Runtime\DTO
             'count' => is_int($value) ? $this->count = $value : parent::assignMember($name, $value),
             'next' => is_string($value) ? $this->next = $value : parent::assignMember($name, $value),
             'prev' => is_string($value) ? $this->prev = $value : parent::assignMember($name, $value),
-            'self' => is_string($value) ? $this->self_ = $value : parent::assignMember($name, $value),
+            'self' => is_string($value) ? $this->self = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

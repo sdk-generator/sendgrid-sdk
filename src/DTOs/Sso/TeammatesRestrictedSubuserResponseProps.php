@@ -13,7 +13,7 @@ final class TeammatesRestrictedSubuserResponseProps extends \SDKGenerator\Runtim
     /**
      * Specifies which Subusers the Teammate may access and act on behalf of. If this property is populated, the `has_restricted_subuser_access` property will be `true`.
      */
-    public \SendGridSDK\Collections\Sso\TeammatesRestrictedSubuserResponseProps\SubuserAccessCollection $subuser_access;
+    public \SendGridSDK\Collections\Sso\TeammatesRestrictedSubuserResponseProps\SubuserAccessArray $subuser_access;
 
     protected function assignMember(string $name, mixed $value): void
     {

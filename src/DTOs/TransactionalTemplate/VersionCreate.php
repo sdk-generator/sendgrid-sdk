@@ -33,11 +33,11 @@ final class VersionCreate extends \SDKGenerator\Runtime\DTO
     /**
      * Set the version as the active version associated with the template (0 is inactive, 1 is active). Only one version of a template can be active. The first version created for a template will automatically be set to Active.
      */
-    public \SendGridSDK\Enums\Active $active;
+    public \SendGridSDK\Enums\ActiveEnum $active;
     /**
      * The editor used in the UI.
      */
-    public \SendGridSDK\Enums\Editor $editor;
+    public \SendGridSDK\Enums\EditorEnum $editor;
     /**
      * If true, plain_content is always generated from html_content. If false, plain_content is not altered.
      */
@@ -86,8 +86,8 @@ final class VersionCreate extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'active' => is_int($value) ? $this->active = \SendGridSDK\Enums\Active::from($value) : parent::assignMember($name, $value),
-            'editor' => is_string($value) ? $this->editor = \SendGridSDK\Enums\Editor::from($value) : parent::assignMember($name, $value),
+            'active' => is_int($value) ? $this->active = \SendGridSDK\Enums\ActiveEnum::from($value) : parent::assignMember($name, $value),
+            'editor' => is_string($value) ? $this->editor = \SendGridSDK\Enums\EditorEnum::from($value) : parent::assignMember($name, $value),
             'generate_plain_content' => is_bool($value) ? $this->generate_plain_content = $value : parent::assignMember($name, $value),
             'html_content' => is_string($value) ? $this->html_content = $value : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),

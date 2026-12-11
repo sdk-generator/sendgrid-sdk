@@ -20,7 +20,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \SendGridSDK\Collections\StringCollection $ids {
+    public \TypedArray\StringArray $ids {
         set {
             $this->assigning('ids', $value);
             $this->ids = $value;
@@ -30,7 +30,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'ids' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->ids = new \SendGridSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'ids' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->ids = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -14,9 +14,6 @@ final class Export extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => null,
-        ],
         'errorResponses' => [
             400 => [
                 'type' => null,

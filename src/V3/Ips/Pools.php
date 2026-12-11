@@ -12,7 +12,7 @@ final class Pools extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to get all of your IP pools.**
      */
-    public static function get(): \SendGridSDK\Collections\V3\Ips\Pools\Get\IpsPoolsCollection
+    public static function get(): \SendGridSDK\Collections\Ip\Pools200Array
     {
         return self::client()->resource(\SendGridSDK\Resources\V3\Ips\Pools::class)->get();
     }

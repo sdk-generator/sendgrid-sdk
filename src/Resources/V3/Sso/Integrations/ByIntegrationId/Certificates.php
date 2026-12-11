@@ -14,36 +14,29 @@ final class Certificates extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => null,
-            401 => null,
-            403 => null,
-            429 => null,
-            500 => null,
-        ],
         'errorResponses' => [
             400 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Integrations\\ByIntegrationId\\Certificates\\CertificatesStatus400Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Integrations\\ByIntegrationId\\Certificates\\GetStatus400ItemResponseArray',
                 'schemaNullable' => false,
             ],
             401 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Integrations\\ByIntegrationId\\Certificates\\CertificatesStatus401Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Integrations\\ByIntegrationId\\Certificates\\GetStatus401ItemResponseArray',
                 'schemaNullable' => false,
             ],
             403 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Integrations\\ByIntegrationId\\Certificates\\CertificatesStatus403Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Integrations\\ByIntegrationId\\Certificates\\GetStatus403ItemResponseArray',
                 'schemaNullable' => false,
             ],
             429 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Integrations\\ByIntegrationId\\Certificates\\CertificatesStatus429Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Integrations\\ByIntegrationId\\Certificates\\GetStatus429ItemResponseArray',
                 'schemaNullable' => false,
             ],
             500 => [
-                'type' => '\\SendGridSDK\\Collections\\Errors\\V3\\Sso\\Integrations\\ByIntegrationId\\Certificates\\CertificatesStatus500Collection',
+                'type' => '\\SendGridSDK\\Collections\\Responses\\Errors\\V3\\Sso\\Integrations\\ByIntegrationId\\Certificates\\GetStatus500ItemResponseArray',
                 'schemaNullable' => false,
             ],
         ],
-        'responseType' => '\\SendGridSDK\\Collections\\V3\\Sso\\Integrations\\ByIntegrationId\\Certificates\\Get\\ByIntegrationIdCertificatesCollection',
+        'responseType' => '\\SendGridSDK\\Collections\\Sso\\CertificateBodyArray',
     ];
 
     /**
@@ -53,9 +46,9 @@ final class Certificates extends \SendGridSDK\Client
      *
      * The `integration_id` expected by this endpoint is the `id` returned in the response by the "Get All SSO Integrations" endpoint.
      */
-    public function get(string $integration_id): \SendGridSDK\Collections\V3\Sso\Integrations\ByIntegrationId\Certificates\Get\ByIntegrationIdCertificatesCollection
+    public function get(string $integration_id): \SendGridSDK\Collections\Sso\CertificateBodyArray
     {
-        /** @var \SendGridSDK\Collections\V3\Sso\Integrations\ByIntegrationId\Certificates\Get\ByIntegrationIdCertificatesCollection $result */
+        /** @var \SendGridSDK\Collections\Sso\CertificateBodyArray $result */
         $result = $this->executeInputs(self::operation(self::GET), path: ['integration_id' => $integration_id]);
         return $result;
     }

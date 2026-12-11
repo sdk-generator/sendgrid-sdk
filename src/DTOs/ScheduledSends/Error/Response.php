@@ -9,7 +9,7 @@ namespace SendGridSDK\DTOs\ScheduledSends\Error;
  */
 final class Response extends \SDKGenerator\Runtime\DTO
 {
-    public \SendGridSDK\Collections\ScheduledSends\Error\Response\ErrorsCollection $errors;
+    public \SendGridSDK\Collections\ScheduledSends\Error\Response\ErrorsArray $errors;
     /**
      * When applicable, this property value will be an error ID.
      */

@@ -6,5 +6,5 @@ namespace SendGridSDK\Responses\V3\Contactdb\ReservedFields;
 
 final class Get extends \SDKGenerator\Runtime\DTO
 {
-    public \SendGridSDK\Collections\V3\Contactdb\ReservedFields\Get\ReservedFieldsCollection $reserved_fields;
+    public \SendGridSDK\Collections\Responses\V3\Contactdb\ReservedFields\Get\ReservedFieldsResponseArray $reserved_fields;
 }

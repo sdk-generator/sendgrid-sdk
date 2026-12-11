@@ -30,7 +30,7 @@ final class Blocks extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You can use the `limit` query parameter to set the page size. If your list contains more items than the page size permits, you can make multiple requests. Use the `offset` query parameter to control the position in the list from which to start retrieving additional items.
      */
-    public static function get(?\SendGridSDK\Params\Query\V3\Suppression\Blocks\Get $query = null, ?\SendGridSDK\Headers\V3\Suppression\Blocks\Get $headers = null): \SendGridSDK\Collections\V3\Suppression\Blocks\Get\SuppressionBlocksCollection
+    public static function get(?\SendGridSDK\Params\Query\V3\Suppression\Blocks\Get $query = null, ?\SendGridSDK\Headers\V3\Suppression\Blocks\Get $headers = null): \SendGridSDK\Collections\Responses\V3\Suppression\Blocks\Get\SuppressionBlocksResponseArray
     {
         return self::client()->resource(\SendGridSDK\Resources\V3\Suppression\Blocks::class)->get($query, $headers);
     }
@@ -52,7 +52,7 @@ final class Blocks extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to retrieve a specific email address from your blocks list.**
      */
-    public static function getByEmail(string $email, ?\SendGridSDK\Headers\V3\Suppression\Blocks\ByEmail\Get $headers = null): \SendGridSDK\Collections\V3\Suppression\Blocks\ByEmail\Get\BlocksByEmailCollection
+    public static function getByEmail(string $email, ?\SendGridSDK\Headers\V3\Suppression\Blocks\ByEmail\Get $headers = null): \SendGridSDK\Collections\Responses\V3\Suppression\Blocks\ByEmail\Get\BlocksByEmailResponseArray
     {
         return self::client()->resource(\SendGridSDK\Resources\V3\Suppression\Blocks::class)->getByEmail($email, $headers);
     }

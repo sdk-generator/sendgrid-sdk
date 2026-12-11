@@ -17,15 +17,6 @@ final class Send extends \SendGridSDK\Client
         'success' => [
             202,
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\Mail\\Error\\Response',
-            401 => '\\SendGridSDK\\DTOs\\Mail\\Error\\Response',
-            403 => '\\SendGridSDK\\DTOs\\Mail\\Error\\Response',
-            404 => '\\SendGridSDK\\DTOs\\Mail\\Error\\Response',
-            405 => '\\SendGridSDK\\DTOs\\Mail\\Error\\Response',
-            413 => '\\SendGridSDK\\DTOs\\Mail\\Error\\Response',
-            500 => '\\SendGridSDK\\DTOs\\Mail\\Error\\Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\SendGridSDK\\DTOs\\Mail\\Error\\Response',

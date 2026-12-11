@@ -14,20 +14,13 @@ final class AddressWhitelist extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\Responses\\Errors\\Status400Variant5Response',
-            401 => '\\SendGridSDK\\Responses\\Errors\\Status401Variant2Response',
-            403 => '\\SendGridSDK\\Responses\\Errors\\Status403Response',
-            404 => '\\SendGridSDK\\Responses\\Errors\\Status404Variant2Response',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Variant3Response',
-        ],
         'errorResponses' => [
             400 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status400Variant5Response',
+                'type' => '\\SendGridSDK\\Responses\\Errors\\Status400Variant4Response',
                 'schemaNullable' => false,
             ],
             401 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status401Variant2Response',
+                'type' => '\\SendGridSDK\\Responses\\Errors\\Status401Response',
                 'schemaNullable' => false,
             ],
             403 => [
@@ -35,7 +28,7 @@ final class AddressWhitelist extends \SendGridSDK\Client
                 'schemaNullable' => false,
             ],
             404 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Variant2Response',
+                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Response',
                 'schemaNullable' => false,
             ],
             500 => [
@@ -72,20 +65,13 @@ final class AddressWhitelist extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\Responses\\Errors\\Status400Variant5Response',
-            401 => '\\SendGridSDK\\Responses\\Errors\\Status401Variant2Response',
-            403 => '\\SendGridSDK\\Responses\\Errors\\Status403Response',
-            404 => '\\SendGridSDK\\Responses\\Errors\\Status404Variant2Response',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Variant3Response',
-        ],
         'errorResponses' => [
             400 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status400Variant5Response',
+                'type' => '\\SendGridSDK\\Responses\\Errors\\Status400Variant4Response',
                 'schemaNullable' => false,
             ],
             401 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status401Variant2Response',
+                'type' => '\\SendGridSDK\\Responses\\Errors\\Status401Response',
                 'schemaNullable' => false,
             ],
             403 => [
@@ -93,7 +79,7 @@ final class AddressWhitelist extends \SendGridSDK\Client
                 'schemaNullable' => false,
             ],
             404 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Variant2Response',
+                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Response',
                 'schemaNullable' => false,
             ],
             500 => [

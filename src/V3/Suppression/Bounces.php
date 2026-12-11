@@ -32,7 +32,7 @@ final class Bounces extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You can use the `limit` query parameter to set the page size. If your list contains more items than the page size permits, you can make multiple requests. Use the `offset` query parameter to control the position in the list from which to start retrieving additional items.
      */
-    public static function get(?\SendGridSDK\Params\Query\V3\Suppression\Bounces\Get $query = null, ?\SendGridSDK\Headers\V3\Suppression\Bounces\Get $headers = null): \SendGridSDK\Collections\V3\Suppression\Bounces\Get\SuppressionBouncesCollection
+    public static function get(?\SendGridSDK\Params\Query\V3\Suppression\Bounces\Get $query = null, ?\SendGridSDK\Headers\V3\Suppression\Bounces\Get $headers = null): \SendGridSDK\Collections\Bounce\ResponseArray
     {
         return self::client()->resource(\SendGridSDK\Resources\V3\Suppression\Bounces::class)->get($query, $headers);
     }
@@ -54,7 +54,7 @@ final class Bounces extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to retrieve a specific bounce by email address.**
      */
-    public static function getByEmail(string $email, ?\SendGridSDK\Headers\V3\Suppression\Bounces\ByEmail\Get $headers = null): \SendGridSDK\Collections\V3\Suppression\Bounces\Get\SuppressionBouncesCollection
+    public static function getByEmail(string $email, ?\SendGridSDK\Headers\V3\Suppression\Bounces\ByEmail\Get $headers = null): \SendGridSDK\Collections\Bounce\ResponseArray
     {
         return self::client()->resource(\SendGridSDK\Resources\V3\Suppression\Bounces::class)->getByEmail($email, $headers);
     }

@@ -18,13 +18,13 @@ final class Schedule extends \SDKGenerator\Runtime\DTO
      * Format: date-time
      */
     public string $send_at;
-    public \SendGridSDK\Enums\Mc\SinglesendsStatus1 $status;
+    public \SendGridSDK\Enums\SinglesendsItemsEnum $status;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'send_at' => is_string($value) ? $this->send_at = $value : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \SendGridSDK\Enums\Mc\SinglesendsStatus1::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \SendGridSDK\Enums\SinglesendsItemsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

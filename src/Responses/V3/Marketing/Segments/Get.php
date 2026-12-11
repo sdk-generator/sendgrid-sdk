@@ -17,7 +17,7 @@ final class Get extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \SendGridSDK\Collections\V3\Marketing\Segments\Get\SegmentsResultsCollection $results {
+    public \SendGridSDK\Collections\Segment\SummaryArray $results {
         set {
             $this->assigning('results', $value);
             $this->results = $value;
@@ -27,7 +27,7 @@ final class Get extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'results' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->results = new \SendGridSDK\Collections\V3\Marketing\Segments\Get\SegmentsResultsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \SendGridSDK\DTOs\Segment\Summary::class)) : parent::assignMember($name, $value),
+            'results' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->results = new \SendGridSDK\Collections\Segment\SummaryArray(\SDKGenerator\Runtime\Hydrator::models($value, \SendGridSDK\DTOs\Segment\Summary::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -9,7 +9,7 @@ namespace SendGridSDK\DTOs\Mc\TestError;
  */
 final class Response extends \SDKGenerator\Runtime\DTO
 {
-    public \SendGridSDK\Collections\Mc\TestError\Response\ErrorsCollection $errors;
+    public \SendGridSDK\Collections\Mc\TestError\Response\ErrorsArray $errors;
     /**
      * When applicable, this property value will be an error ID.
      */

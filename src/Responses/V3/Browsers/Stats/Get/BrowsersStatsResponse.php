@@ -13,7 +13,7 @@ final class BrowsersStatsResponse extends \SDKGenerator\Runtime\DTO
     /**
      * The list of statistics.
      */
-    public \SendGridSDK\Collections\V3\Browsers\Stats\Get\ResponseItem\ResponseItemStatsCollection $stats;
+    public \SendGridSDK\Collections\Responses\V3\Browsers\Stats\Get\ResponseItem\ResponseItemStatsResponseArray $stats;
 
     protected function assignMember(string $name, mixed $value): void
     {

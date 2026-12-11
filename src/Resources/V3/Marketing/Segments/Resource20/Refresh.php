@@ -17,12 +17,6 @@ final class Refresh extends \SendGridSDK\Client
         'success' => [
             202,
         ],
-        'errors' => [
-            403 => null,
-            404 => '\\SendGridSDK\\DTOs\\Segment\\Error',
-            429 => null,
-            500 => '\\SendGridSDK\\DTOs\\Segment\\Error',
-        ],
         'errorResponses' => [
             403 => [
                 'type' => null,

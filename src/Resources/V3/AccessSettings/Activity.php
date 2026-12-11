@@ -14,12 +14,6 @@ final class Activity extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            401 => '\\SendGridSDK\\DTOs\\Ip\\AccessManagementError\\Response',
-            403 => '\\SendGridSDK\\DTOs\\Ip\\AccessManagementError\\Response',
-            404 => '\\SendGridSDK\\DTOs\\Ip\\AccessManagementError\\Response',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Response',
-        ],
         'errorResponses' => [
             401 => [
                 'type' => '\\SendGridSDK\\DTOs\\Ip\\AccessManagementError\\Response',

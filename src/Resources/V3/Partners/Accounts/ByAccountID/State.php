@@ -14,23 +14,13 @@ final class State extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\Responses\\Errors\\Status400Variant14Response',
-            401 => '\\SendGridSDK\\Responses\\Errors\\Status401Variant3Response',
-            403 => '\\SendGridSDK\\Responses\\Errors\\Status403Variant3Response',
-            404 => '\\SendGridSDK\\Responses\\Errors\\Status404Variant8Response',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Variant7Response',
-            502 => '\\SendGridSDK\\Responses\\Errors\\Status502Response',
-            503 => '\\SendGridSDK\\Responses\\Errors\\Status503Response',
-            504 => '\\SendGridSDK\\Responses\\Errors\\Status504Response',
-        ],
         'errorResponses' => [
             400 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status400Variant14Response',
+                'type' => '\\SendGridSDK\\Responses\\Errors\\Status400Variant13Response',
                 'schemaNullable' => false,
             ],
             401 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status401Variant3Response',
+                'type' => '\\SendGridSDK\\Responses\\Errors\\Status401Variant2Response',
                 'schemaNullable' => false,
             ],
             403 => [
@@ -38,7 +28,7 @@ final class State extends \SendGridSDK\Client
                 'schemaNullable' => false,
             ],
             404 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Variant8Response',
+                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Variant7Response',
                 'schemaNullable' => false,
             ],
             500 => [
@@ -84,22 +74,13 @@ final class State extends \SendGridSDK\Client
         'success' => [
             204,
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\Responses\\Errors\\Status400Variant14Response',
-            401 => '\\SendGridSDK\\Responses\\Errors\\Status401Variant3Response',
-            403 => '\\SendGridSDK\\Responses\\Errors\\Status403Variant3Response',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Variant7Response',
-            502 => '\\SendGridSDK\\Responses\\Errors\\Status502Response',
-            503 => '\\SendGridSDK\\Responses\\Errors\\Status503Response',
-            504 => '\\SendGridSDK\\Responses\\Errors\\Status504Response',
-        ],
         'errorResponses' => [
             400 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status400Variant14Response',
+                'type' => '\\SendGridSDK\\Responses\\Errors\\Status400Variant13Response',
                 'schemaNullable' => false,
             ],
             401 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status401Variant3Response',
+                'type' => '\\SendGridSDK\\Responses\\Errors\\Status401Variant2Response',
                 'schemaNullable' => false,
             ],
             403 => [

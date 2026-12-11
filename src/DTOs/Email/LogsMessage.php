@@ -39,7 +39,7 @@ final class LogsMessage extends \SDKGenerator\Runtime\DTO
      * Format: string
      */
     public string $sg_message_id_created_at;
-    public \SendGridSDK\Enums\Email\LogsMessageStatus $status;
+    public \SendGridSDK\Enums\LogsMessageStatusEnum $status;
     /**
      * Email subject line.
      */
@@ -56,7 +56,7 @@ final class LogsMessage extends \SDKGenerator\Runtime\DTO
             'reason' => is_string($value) ? $this->reason = $value : parent::assignMember($name, $value),
             'sg_message_id' => is_string($value) ? $this->sg_message_id = $value : parent::assignMember($name, $value),
             'sg_message_id_created_at' => is_string($value) ? $this->sg_message_id_created_at = $value : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \SendGridSDK\Enums\Email\LogsMessageStatus::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \SendGridSDK\Enums\LogsMessageStatusEnum::from($value) : parent::assignMember($name, $value),
             'subject' => is_string($value) ? $this->subject = $value : parent::assignMember($name, $value),
             'to_email' => is_string($value) ? $this->to_email = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

@@ -14,12 +14,6 @@ final class Settings extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            401 => '\\SendGridSDK\\DTOs\\WebhooksErrorResponse',
-            403 => '\\SendGridSDK\\DTOs\\WebhooksErrorResponse',
-            404 => '\\SendGridSDK\\DTOs\\WebhooksErrorResponse',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Response',
-        ],
         'errorResponses' => [
             401 => [
                 'type' => '\\SendGridSDK\\DTOs\\WebhooksErrorResponse',
@@ -63,12 +57,6 @@ final class Settings extends \SendGridSDK\Client
         ],
         'success' => [
             201,
-        ],
-        'errors' => [
-            401 => '\\SendGridSDK\\DTOs\\WebhooksErrorResponse',
-            403 => '\\SendGridSDK\\DTOs\\WebhooksErrorResponse',
-            404 => '\\SendGridSDK\\DTOs\\WebhooksErrorResponse',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Response',
         ],
         'errorResponses' => [
             401 => [
@@ -128,12 +116,6 @@ final class Settings extends \SendGridSDK\Client
         'success' => [
             204,
         ],
-        'errors' => [
-            401 => '\\SendGridSDK\\DTOs\\WebhooksErrorResponse',
-            403 => '\\SendGridSDK\\DTOs\\WebhooksErrorResponse',
-            404 => '\\SendGridSDK\\DTOs\\WebhooksErrorResponse',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Response',
-        ],
         'errorResponses' => [
             401 => [
                 'type' => '\\SendGridSDK\\DTOs\\WebhooksErrorResponse',
@@ -174,12 +156,6 @@ final class Settings extends \SendGridSDK\Client
             [
                 'BearerAuth' => [],
             ],
-        ],
-        'errors' => [
-            401 => '\\SendGridSDK\\DTOs\\WebhooksErrorResponse',
-            403 => '\\SendGridSDK\\DTOs\\WebhooksErrorResponse',
-            404 => '\\SendGridSDK\\DTOs\\WebhooksErrorResponse',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Response',
         ],
         'errorResponses' => [
             401 => [
@@ -223,12 +199,6 @@ final class Settings extends \SendGridSDK\Client
             [
                 'BearerAuth' => [],
             ],
-        ],
-        'errors' => [
-            401 => '\\SendGridSDK\\DTOs\\WebhooksErrorResponse',
-            403 => '\\SendGridSDK\\DTOs\\WebhooksErrorResponse',
-            404 => '\\SendGridSDK\\DTOs\\WebhooksErrorResponse',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Response',
         ],
         'errorResponses' => [
             401 => [

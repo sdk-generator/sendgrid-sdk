@@ -45,7 +45,7 @@ final class ReceivedEvent extends \SDKGenerator\Runtime\DTO
      * Example: "192.168.1.1"
      */
     public string $client_ip;
-    public \SendGridSDK\Enums\Event7 $event;
+    public \SendGridSDK\Enums\Event7Enum $event;
     /**
      * Example: "HTTP"
      */
@@ -86,7 +86,7 @@ final class ReceivedEvent extends \SDKGenerator\Runtime\DTO
             'api_key_id' => is_string($value) ? $this->api_key_id = $value : parent::assignMember($name, $value),
             'api_version' => is_string($value) ? $this->api_version = $value : parent::assignMember($name, $value),
             'client_ip' => is_string($value) ? $this->client_ip = $value : parent::assignMember($name, $value),
-            'event' => is_string($value) ? $this->event = \SendGridSDK\Enums\Event7::from($value) : parent::assignMember($name, $value),
+            'event' => is_string($value) ? $this->event = \SendGridSDK\Enums\Event7Enum::from($value) : parent::assignMember($name, $value),
             'protocol' => is_string($value) ? $this->protocol = $value : parent::assignMember($name, $value),
             'recipient_count' => is_int($value) ? $this->recipient_count = $value : parent::assignMember($name, $value),
             'recv_msgid' => is_string($value) ? $this->recv_msgid = $value : parent::assignMember($name, $value),
@@ -95,6 +95,7 @@ final class ReceivedEvent extends \SDKGenerator\Runtime\DTO
             'size' => is_int($value) ? $this->size = $value : parent::assignMember($name, $value),
             'timestamp' => is_int($value) ? $this->timestamp = $value : parent::assignMember($name, $value),
             'useragent' => is_string($value) ? $this->useragent = $value : parent::assignMember($name, $value),
+            'v3_payload_details' => $value instanceof \stdClass ? $this->v3_payload_details = new \SendGridSDK\DTOs\ReceivedEvent\PayloadDetailsMap($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

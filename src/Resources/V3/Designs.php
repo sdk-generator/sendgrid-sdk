@@ -44,9 +44,6 @@ final class Designs extends \SendGridSDK\Client
         'success' => [
             201,
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\Api\\Errors',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\SendGridSDK\\DTOs\\Api\\Errors',
@@ -91,10 +88,6 @@ final class Designs extends \SendGridSDK\Client
         'success' => [
             204,
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\Api\\Errors',
-            404 => '\\SendGridSDK\\DTOs\\Api\\Errors',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\SendGridSDK\\DTOs\\Api\\Errors',
@@ -127,10 +120,6 @@ final class Designs extends \SendGridSDK\Client
             [
                 'BearerAuth' => [],
             ],
-        ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\Api\\Errors',
-            404 => '\\SendGridSDK\\DTOs\\Api\\Errors',
         ],
         'errorResponses' => [
             400 => [
@@ -168,10 +157,6 @@ final class Designs extends \SendGridSDK\Client
             [
                 'BearerAuth' => [],
             ],
-        ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\Api\\Errors',
-            404 => '\\SendGridSDK\\DTOs\\Api\\Errors',
         ],
         'errorResponses' => [
             400 => [
@@ -224,10 +209,6 @@ final class Designs extends \SendGridSDK\Client
         ],
         'success' => [
             201,
-        ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\Api\\Error',
-            404 => '\\SendGridSDK\\DTOs\\Api\\Errors',
         ],
         'errorResponses' => [
             400 => [

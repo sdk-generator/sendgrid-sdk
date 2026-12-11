@@ -49,7 +49,7 @@ final class TeammatesResultResponse extends \SDKGenerator\Runtime\DTO
     /**
      * Indicate the type of user: owner user, teammate admin user, or normal teammate
      */
-    public \SendGridSDK\Enums\User\Type $user_type;
+    public \SendGridSDK\Enums\Type\UserEnum $user_type;
     /**
      * Teammate's username
      */
@@ -76,7 +76,7 @@ final class TeammatesResultResponse extends \SDKGenerator\Runtime\DTO
             'last_name' => is_string($value) ? $this->last_name = $value : parent::assignMember($name, $value),
             'phone' => is_string($value) ? $this->phone = $value : parent::assignMember($name, $value),
             'state' => is_string($value) ? $this->state = $value : parent::assignMember($name, $value),
-            'user_type' => is_string($value) ? $this->user_type = \SendGridSDK\Enums\User\Type::from($value) : parent::assignMember($name, $value),
+            'user_type' => is_string($value) ? $this->user_type = \SendGridSDK\Enums\Type\UserEnum::from($value) : parent::assignMember($name, $value),
             'username' => is_string($value) ? $this->username = $value : parent::assignMember($name, $value),
             'website' => is_string($value) ? $this->website = $value : parent::assignMember($name, $value),
             'zip' => is_string($value) ? $this->zip = $value : parent::assignMember($name, $value),

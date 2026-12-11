@@ -33,7 +33,7 @@ final class DomainCnameDTO extends \SDKGenerator\Runtime\DTO
     /**
      * The type of DNS record that was generated.
      */
-    public \SendGridSDK\Enums\Link\BrandingType $type;
+    public \SendGridSDK\Enums\BrandingTypeEnum $type;
     /**
      * Indicates if the DNS record is valid.
      */
@@ -49,7 +49,7 @@ final class DomainCnameDTO extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'data' => is_string($value) ? $this->data = $value : parent::assignMember($name, $value),
             'host' => is_string($value) ? $this->host = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \SendGridSDK\Enums\Link\BrandingType::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \SendGridSDK\Enums\BrandingTypeEnum::from($value) : parent::assignMember($name, $value),
             'valid' => is_bool($value) ? $this->valid = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

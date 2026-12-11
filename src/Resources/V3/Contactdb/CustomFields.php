@@ -14,9 +14,6 @@ final class CustomFields extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            401 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
-        ],
         'errorResponses' => [
             401 => [
                 'type' => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
@@ -48,9 +45,6 @@ final class CustomFields extends \SendGridSDK\Client
         ],
         'success' => [
             201,
-        ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
         ],
         'errorResponses' => [
             400 => [
@@ -92,11 +86,6 @@ final class CustomFields extends \SendGridSDK\Client
         'success' => [
             202,
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
-            401 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
-            404 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
@@ -133,11 +122,6 @@ final class CustomFields extends \SendGridSDK\Client
             [
                 'BearerAuth' => [],
             ],
-        ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
-            401 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
-            404 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
         ],
         'errorResponses' => [
             400 => [

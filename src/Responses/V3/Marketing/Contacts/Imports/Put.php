@@ -13,7 +13,7 @@ final class Put extends \SDKGenerator\Runtime\DTO
     /**
      * A list of headers that must be included in PUT request.
      */
-    public \SendGridSDK\Collections\V3\Marketing\Contacts\Imports\Put\UploadHeadersCollection $upload_headers;
+    public \SendGridSDK\Collections\Responses\V3\Marketing\Contacts\Imports\Put\UploadHeadersResponseArray $upload_headers;
     /**
      * The URI to PUT the upload file to.
      */

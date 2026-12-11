@@ -7,5 +7,5 @@ namespace SendGridSDK\Responses\V3\Marketing\Contacts\Exports;
 final class Get extends \SDKGenerator\Runtime\DTO
 {
     public \SendGridSDK\Responses\V3\Marketing\Contacts\Exports\Get\ExportsMetadataResponse $_metadata;
-    public \SendGridSDK\Collections\V3\Marketing\Contacts\Exports\Get\ExportsResultCollection $result;
+    public \SendGridSDK\Collections\Responses\V3\Marketing\Contacts\Exports\Get\ExportsResultResponseArray $result;
 }

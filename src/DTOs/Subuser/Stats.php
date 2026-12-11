@@ -17,7 +17,7 @@ final class Stats extends \SDKGenerator\Runtime\DTO
     /**
      * The list of statistics.
      */
-    public \SendGridSDK\Collections\Subuser\Stats\StatsCollection $stats;
+    public \SendGridSDK\Collections\Subuser\Stats\StatsArray $stats;
 
     protected function assignMember(string $name, mixed $value): void
     {

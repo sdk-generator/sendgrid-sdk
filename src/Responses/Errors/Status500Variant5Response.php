@@ -10,5 +10,5 @@ final class Status500Variant5Response extends \SDKGenerator\Runtime\DTO
         'errors',
     ];
 
-    public \SendGridSDK\Collections\Errors\Status500Variant5\Status500Variant5ErrorsCollection $errors;
+    public \SendGridSDK\Collections\Responses\Errors\Status500Variant5\ErrorsItemResponseArray $errors;
 }

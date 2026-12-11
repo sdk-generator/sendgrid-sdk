@@ -9,12 +9,8 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
     public const array REQUIRED_FIELDS = [
         'query',
     ];
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'limit' => 'limit',
-            'query' => 'query',
-        ],
-    ];
+
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array VALIDATION = [
         'limit' => [

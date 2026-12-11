@@ -37,7 +37,7 @@ final class Get extends \SDKGenerator\Runtime\DTO
     /**
      * The type of alert.
      */
-    public \SendGridSDK\Enums\Type2 $type;
+    public \SendGridSDK\Enums\Type\AlertsEnum $type;
     /**
      * A Unix timestamp indicating when the alert was last modified.
      */
@@ -51,7 +51,7 @@ final class Get extends \SDKGenerator\Runtime\DTO
             'frequency' => is_string($value) ? $this->frequency = $value : parent::assignMember($name, $value),
             'id' => is_int($value) ? $this->id = $value : parent::assignMember($name, $value),
             'percentage' => is_int($value) ? $this->percentage = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \SendGridSDK\Enums\Type2::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \SendGridSDK\Enums\Type\AlertsEnum::from($value) : parent::assignMember($name, $value),
             'updated_at' => is_int($value) ? $this->updated_at = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

@@ -9,7 +9,7 @@ namespace SendGridSDK\DTOs;
  */
 final class LmcCampaignsErrorResponse extends \SDKGenerator\Runtime\DTO
 {
-    public \SendGridSDK\Collections\LmcCampaignsErrorResponse\ErrorsCollection $errors;
+    public \SendGridSDK\Collections\LmcCampaignsErrorResponse\ErrorsArray $errors;
     /**
      * When applicable, this property value will be an error ID.
      */

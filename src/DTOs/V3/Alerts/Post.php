@@ -34,7 +34,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
      * The type of alert you want to create. Can be either usage_limit or stats_notification.
      * Example: usage_limit
      */
-    public \SendGridSDK\Enums\Alerts\Type $type;
+    public \SendGridSDK\Enums\Type\AlertsEnum $type;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -42,7 +42,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
             'email_to' => $value === null || is_string($value) ? $this->email_to = $value : parent::assignMember($name, $value),
             'frequency' => is_string($value) ? $this->frequency = $value : parent::assignMember($name, $value),
             'percentage' => is_int($value) ? $this->percentage = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \SendGridSDK\Enums\Alerts\Type::from($value) : parent::assignMember($name, $value),
+            'type' => is_string($value) ? $this->type = \SendGridSDK\Enums\Type\AlertsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

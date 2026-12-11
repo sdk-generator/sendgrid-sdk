@@ -16,7 +16,7 @@ final class DefaultResource extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * This endpoint will return a default domain and its details only if a default is set. You are not required to set a default. If you do not set a default domain, this endpoint will return general information about your domain authentication status.
      */
-    public static function get(?\SendGridSDK\Params\Query\V3\Whitelabel\Domains\DefaultResource\Get $query = null, ?\SendGridSDK\Headers\V3\Whitelabel\Domains\DefaultResource\Get $headers = null): \SendGridSDK\Collections\V3\Whitelabel\Domains\DefaultResource\Get\DomainsDefaultResourceCollection
+    public static function get(?\SendGridSDK\Params\Query\V3\Whitelabel\Domains\DefaultResource\Get $query = null, ?\SendGridSDK\Headers\V3\Whitelabel\Domains\DefaultResource\Get $headers = null): \SendGridSDK\Collections\Responses\V3\Whitelabel\Domains\DefaultResource\Get\DomainsDefaultResourceResponseArray
     {
         return self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Domains\DefaultResource::class)->get($query, $headers);
     }

@@ -14,10 +14,6 @@ final class Jobs extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            404 => '\\SendGridSDK\\DTOs\\Email\\ValidationError\\Response',
-            500 => '\\SendGridSDK\\DTOs\\Email\\ValidationError\\Response',
-        ],
         'errorResponses' => [
             404 => [
                 'type' => '\\SendGridSDK\\DTOs\\Email\\ValidationError\\Response',
@@ -50,10 +46,6 @@ final class Jobs extends \SendGridSDK\Client
             [
                 'BearerAuth' => [],
             ],
-        ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\Email\\ValidationError\\Response',
-            500 => '\\SendGridSDK\\DTOs\\Email\\ValidationError\\Response',
         ],
         'errorResponses' => [
             400 => [
@@ -98,10 +90,6 @@ final class Jobs extends \SendGridSDK\Client
             [
                 'BearerAuth' => [],
             ],
-        ],
-        'errors' => [
-            404 => '\\SendGridSDK\\DTOs\\Email\\ValidationError\\Response',
-            500 => '\\SendGridSDK\\DTOs\\Email\\ValidationError\\Response',
         ],
         'errorResponses' => [
             404 => [

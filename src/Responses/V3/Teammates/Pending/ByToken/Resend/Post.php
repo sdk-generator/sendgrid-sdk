@@ -17,7 +17,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
     /**
      * Initial set of permissions to give to teammate if they accept the invite
      */
-    public \SendGridSDK\Collections\StringCollection $scopes;
+    public \TypedArray\StringArray $scopes;
     /**
      * ID to identify invite
      */
@@ -28,7 +28,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'email' => is_string($value) ? $this->email = $value : parent::assignMember($name, $value),
             'is_admin' => is_bool($value) ? $this->is_admin = $value : parent::assignMember($name, $value),
-            'scopes' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->scopes = new \SendGridSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'scopes' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->scopes = $list : parent::assignMember($name, $value),
             'token' => is_string($value) ? $this->token = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

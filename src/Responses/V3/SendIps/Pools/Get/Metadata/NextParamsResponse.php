@@ -28,7 +28,7 @@ final class NextParamsResponse extends \SDKGenerator\Runtime\DTO
     /**
      * The region to which the IP address is assigned. This property will only be returned if the `include_region` query parameter is included and set to `true` as part of the API request.
      */
-    public \SendGridSDK\Enums\Region4 $region;
+    public \SendGridSDK\Enums\AddressManagementRegion1Enum $region;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -37,7 +37,7 @@ final class NextParamsResponse extends \SDKGenerator\Runtime\DTO
             'include_region' => is_string($value) ? $this->include_region = $value : parent::assignMember($name, $value),
             'ip' => is_string($value) ? $this->ip = $value : parent::assignMember($name, $value),
             'limit' => is_string($value) ? $this->limit = $value : parent::assignMember($name, $value),
-            'region' => is_string($value) ? $this->region = \SendGridSDK\Enums\Region4::from($value) : parent::assignMember($name, $value),
+            'region' => is_string($value) ? $this->region = \SendGridSDK\Enums\AddressManagementRegion1Enum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -6,15 +6,7 @@ namespace SendGridSDK\Params\Query\V3\Marketing\Stats\Singlesends\ById\Links;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'ab_phase_id' => 'ab_phase_id',
-            'ab_variation_id' => 'ab_variation_id',
-            'group_by' => 'group_by',
-            'page_size' => 'page_size',
-            'page_token' => 'page_token',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array SERIALIZATION = [
         'group_by' => 'csv',
@@ -38,7 +30,7 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
         ],
     ];
 
-    public ?\SendGridSDK\Enums\Ab\PhaseId $ab_phase_id;
+    public ?\SendGridSDK\Enums\PhaseIdEnum $ab_phase_id;
     public ?string $ab_variation_id;
     /** @var list<string>|null */
     public ?array $group_by;
@@ -53,7 +45,7 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
     /**
      * @param list<string>|null|\SDKGenerator\Runtime\Omitted $group_by
      */
-    public function __construct(\SendGridSDK\Enums\Ab\PhaseId|null|\SDKGenerator\Runtime\Omitted $ab_phase_id = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $ab_variation_id = \SDKGenerator\Runtime\Omitted::Value, array|null|\SDKGenerator\Runtime\Omitted $group_by = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $page_size = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $page_token = \SDKGenerator\Runtime\Omitted::Value)
+    public function __construct(\SendGridSDK\Enums\PhaseIdEnum|null|\SDKGenerator\Runtime\Omitted $ab_phase_id = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $ab_variation_id = \SDKGenerator\Runtime\Omitted::Value, array|null|\SDKGenerator\Runtime\Omitted $group_by = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $page_size = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $page_token = \SDKGenerator\Runtime\Omitted::Value)
     {
         if ($ab_phase_id !== \SDKGenerator\Runtime\Omitted::Value) {
             $this->ab_phase_id = $ab_phase_id;

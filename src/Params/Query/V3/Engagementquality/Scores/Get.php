@@ -10,12 +10,8 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
         'from',
         'to',
     ];
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'from' => 'from',
-            'to' => 'to',
-        ],
-    ];
+
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public string $from;
     public string $to;

@@ -10,25 +10,17 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
         'start_date',
         'subusers',
     ];
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'aggregated_by' => 'aggregated_by',
-            'end_date' => 'end_date',
-            'limit' => 'limit',
-            'offset' => 'offset',
-            'start_date' => 'start_date',
-            'subusers' => 'subusers',
-        ],
-    ];
 
-    public ?\SendGridSDK\Enums\Subusers\AggregatedBy $aggregated_by;
+    protected const bool USES_WIRE_ATTRIBUTES = false;
+
+    public ?\SendGridSDK\Enums\By1Enum $aggregated_by;
     public ?string $end_date;
     public ?int $limit;
     public ?int $offset;
     public string $start_date;
     public string $subusers;
 
-    public function __construct(string $start_date, string $subusers, \SendGridSDK\Enums\Subusers\AggregatedBy|null|\SDKGenerator\Runtime\Omitted $aggregated_by = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $end_date = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $limit = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $offset = \SDKGenerator\Runtime\Omitted::Value)
+    public function __construct(string $start_date, string $subusers, \SendGridSDK\Enums\By1Enum|null|\SDKGenerator\Runtime\Omitted $aggregated_by = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $end_date = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $limit = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $offset = \SDKGenerator\Runtime\Omitted::Value)
     {
         if ($aggregated_by !== \SDKGenerator\Runtime\Omitted::Value) {
             $this->aggregated_by = $aggregated_by;

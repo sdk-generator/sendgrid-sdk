@@ -16,7 +16,7 @@ final class PutValidationsEmailJobs200Response extends \SDKGenerator\Runtime\DTO
     /**
      * Array containing headers and header values.
      */
-    public \SendGridSDK\Collections\PutValidationsEmailJobs200Response\UploadHeadersCollection $upload_headers;
+    public \SendGridSDK\Collections\PutValidationsEmailJobs200Response\UploadHeadersArray $upload_headers;
     /**
      * The URI to use for the request to upload your list of email addresses.
      */

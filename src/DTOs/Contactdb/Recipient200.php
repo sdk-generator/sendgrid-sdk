@@ -9,5 +9,5 @@ namespace SendGridSDK\DTOs\Contactdb;
  */
 final class Recipient200 extends \SDKGenerator\Runtime\DTO
 {
-    public \SendGridSDK\Collections\Contactdb\Recipient200\RecipientsCollection $recipients;
+    public \SendGridSDK\Collections\Contactdb\Recipient200\RecipientsArray $recipients;
 }

@@ -10,5 +10,5 @@ final class PostStatus400Response extends \SDKGenerator\Runtime\DTO
         'errors',
     ];
 
-    public \SendGridSDK\Collections\Errors\V3\VerifiedSenders\Resend\ById\PostStatus400\PostStatus400ErrorsCollection $errors;
+    public \SendGridSDK\Collections\Responses\Errors\V3\VerifiedSenders\Resend\ById\PostStatus400\ErrorsItemResponseArray $errors;
 }

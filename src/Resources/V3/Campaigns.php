@@ -46,17 +46,13 @@ final class Campaigns extends \SendGridSDK\Client
         'success' => [
             201,
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\LmcCampaignsErrorResponse',
-            401 => '\\SendGridSDK\\Responses\\Errors\\Status401Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\SendGridSDK\\DTOs\\LmcCampaignsErrorResponse',
                 'schemaNullable' => false,
             ],
             401 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status401Response',
+                'type' => '\\stdClass',
                 'schemaNullable' => false,
             ],
         ],
@@ -94,17 +90,13 @@ final class Campaigns extends \SendGridSDK\Client
         'success' => [
             204,
         ],
-        'errors' => [
-            401 => '\\SendGridSDK\\Responses\\Errors\\Status401Response',
-            404 => '\\SendGridSDK\\Responses\\Errors\\Status404Response',
-        ],
         'errorResponses' => [
             401 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status401Response',
+                'type' => '\\stdClass',
                 'schemaNullable' => false,
             ],
             404 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Response',
+                'type' => '\\stdClass',
                 'schemaNullable' => false,
             ],
         ],
@@ -129,17 +121,13 @@ final class Campaigns extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            401 => '\\SendGridSDK\\Responses\\Errors\\Status401Response',
-            404 => '\\SendGridSDK\\Responses\\Errors\\Status404Response',
-        ],
         'errorResponses' => [
             401 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status401Response',
+                'type' => '\\stdClass',
                 'schemaNullable' => false,
             ],
             404 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Response',
+                'type' => '\\stdClass',
                 'schemaNullable' => false,
             ],
         ],
@@ -165,12 +153,6 @@ final class Campaigns extends \SendGridSDK\Client
             [
                 'BearerAuth' => [],
             ],
-        ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\LmcCampaignsErrorResponse',
-            401 => '\\SendGridSDK\\DTOs\\LmcCampaignsErrorResponse',
-            403 => '\\SendGridSDK\\DTOs\\LmcCampaignsErrorResponse',
-            404 => '\\SendGridSDK\\DTOs\\LmcCampaignsErrorResponse',
         ],
         'errorResponses' => [
             400 => [

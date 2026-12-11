@@ -29,7 +29,7 @@ final class MessagesMessagesResponse extends \SDKGenerator\Runtime\DTO
     public string $last_event_time;
     public string $msg_id;
     public int $opens_count;
-    public \SendGridSDK\Enums\Email\ActivityStatus $status;
+    public \SendGridSDK\Enums\ActivityStatusEnum $status;
     public string $subject;
     public string $to_email;
 
@@ -41,7 +41,7 @@ final class MessagesMessagesResponse extends \SDKGenerator\Runtime\DTO
             'last_event_time' => is_string($value) ? $this->last_event_time = $value : parent::assignMember($name, $value),
             'msg_id' => is_string($value) ? $this->msg_id = $value : parent::assignMember($name, $value),
             'opens_count' => is_int($value) ? $this->opens_count = $value : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \SendGridSDK\Enums\Email\ActivityStatus::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \SendGridSDK\Enums\ActivityStatusEnum::from($value) : parent::assignMember($name, $value),
             'subject' => is_string($value) ? $this->subject = $value : parent::assignMember($name, $value),
             'to_email' => is_string($value) ? $this->to_email = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

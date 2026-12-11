@@ -18,13 +18,6 @@ final class ProcessedEvent extends \SDKGenerator\Runtime\DTO
         'timestamp',
     ];
 
-    protected const array PROPERTY_MAP = [
-        'smtp-id' => 'smtpId',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'smtpId' => 'smtp-id',
-    ];
-
     protected const string ADDITIONAL_PROPERTIES_TYPE = 'mixed';
     protected const bool ADDITIONAL_PROPERTIES_NULLABLE = false;
 
@@ -35,14 +28,14 @@ final class ProcessedEvent extends \SDKGenerator\Runtime\DTO
     /**
      * Message categories
      */
-    public \SendGridSDK\Collections\StringCollection $category;
+    public \TypedArray\StringArray $category;
     public \SendGridSDK\DTOs\Custom\Args $custom_args;
     /**
      * Recipient email address.
      *
      */
     public string $email;
-    public \SendGridSDK\Enums\Event6 $event;
+    public \SendGridSDK\Enums\Event6Enum $event;
     public \SendGridSDK\DTOs\OutboundIp\PoolMetadata $pool;
     /**
      * The Unix timestamp in seconds of when the email is scheduled to be sent.
@@ -60,6 +53,7 @@ final class ProcessedEvent extends \SDKGenerator\Runtime\DTO
     /**
      * Example: "<14c5d75ce93.dfd.64b469&#64;ismtpd-555>"
      */
+    #[\SDKGenerator\Runtime\Wire('smtp-id')]
     public string $smtpId;
     /**
      * Unix timestamp
@@ -70,9 +64,9 @@ final class ProcessedEvent extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'asm_group_id' => is_int($value) ? $this->asm_group_id = $value : parent::assignMember($name, $value),
-            'category' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->category = new \SendGridSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'category' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->category = $list : parent::assignMember($name, $value),
             'email' => is_string($value) ? $this->email = $value : parent::assignMember($name, $value),
-            'event' => is_string($value) ? $this->event = \SendGridSDK\Enums\Event6::from($value) : parent::assignMember($name, $value),
+            'event' => is_string($value) ? $this->event = \SendGridSDK\Enums\Event6Enum::from($value) : parent::assignMember($name, $value),
             'pool' => $value instanceof \stdClass ? $this->pool = new \SendGridSDK\DTOs\OutboundIp\PoolMetadata($value) : parent::assignMember($name, $value),
             'send_at' => is_int($value) ? $this->send_at = $value : parent::assignMember($name, $value),
             'sg_event_id' => is_string($value) ? $this->sg_event_id = $value : parent::assignMember($name, $value),

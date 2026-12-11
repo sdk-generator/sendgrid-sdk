@@ -14,10 +14,6 @@ final class Search extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
-            401 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
@@ -59,9 +55,6 @@ final class Search extends \SendGridSDK\Client
             [
                 'BearerAuth' => [],
             ],
-        ],
-        'errors' => [
-            400 => null,
         ],
         'errorResponses' => [
             400 => [

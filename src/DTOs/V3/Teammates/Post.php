@@ -39,14 +39,14 @@ final class Post extends \SDKGenerator\Runtime\DTO
     /**
      * Set to specify list of scopes that teammate should have. Should be empty if teammate is an admin.
      */
-    public \SendGridSDK\Collections\StringCollection $scopes;
+    public \TypedArray\StringArray $scopes;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'email' => is_string($value) ? $this->email = $value : parent::assignMember($name, $value),
             'is_admin' => is_bool($value) ? $this->is_admin = $value : parent::assignMember($name, $value),
-            'scopes' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->scopes = new \SendGridSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'scopes' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->scopes = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

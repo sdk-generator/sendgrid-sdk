@@ -9,7 +9,7 @@ final class Integration extends \SDKGenerator\Runtime\DTO
     /**
      * The third-party application you would like to forward your events to.
      */
-    public \SendGridSDK\Enums\Destination3 $destination;
+    public \SendGridSDK\Enums\DestinationEnum $destination;
     /**
      * The configurable filters for SendGrid to destination email event forwarding.
      */
@@ -37,7 +37,7 @@ final class Integration extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'destination' => is_string($value) ? $this->destination = \SendGridSDK\Enums\Destination3::from($value) : parent::assignMember($name, $value),
+            'destination' => is_string($value) ? $this->destination = \SendGridSDK\Enums\DestinationEnum::from($value) : parent::assignMember($name, $value),
             'integration_id' => is_string($value) ? $this->integration_id = $value : parent::assignMember($name, $value),
             'label' => is_string($value) ? $this->label = $value : parent::assignMember($name, $value),
             'user_id' => is_string($value) ? $this->user_id = $value : parent::assignMember($name, $value),

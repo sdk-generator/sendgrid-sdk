@@ -51,7 +51,7 @@ final class SpamReports extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'responseType' => '\\SendGridSDK\\Collections\\V3\\Suppression\\SpamReports\\Get\\SuppressionSpamReportsCollection',
+        'responseType' => '\\SendGridSDK\\Collections\\Responses\\V3\\Suppression\\SpamReports\\Get\\SuppressionSpamReportsResponseArray',
     ];
 
     /**
@@ -61,9 +61,9 @@ final class SpamReports extends \SendGridSDK\Client
      *
      * You can use the `limit` query parameter to set the page size. If your list contains more items than the page size permits, you can make multiple requests. Use the `offset` query parameter to control the position in the list from which to start retrieving additional items.
      */
-    public function get(?\SendGridSDK\Params\Query\V3\Suppression\SpamReports\Get $query = null, ?\SendGridSDK\Headers\V3\Suppression\SpamReports\Get $headers = null): \SendGridSDK\Collections\V3\Suppression\SpamReports\Get\SuppressionSpamReportsCollection
+    public function get(?\SendGridSDK\Params\Query\V3\Suppression\SpamReports\Get $query = null, ?\SendGridSDK\Headers\V3\Suppression\SpamReports\Get $headers = null): \SendGridSDK\Collections\Responses\V3\Suppression\SpamReports\Get\SuppressionSpamReportsResponseArray
     {
-        /** @var \SendGridSDK\Collections\V3\Suppression\SpamReports\Get\SuppressionSpamReportsCollection $result */
+        /** @var \SendGridSDK\Collections\Responses\V3\Suppression\SpamReports\Get\SuppressionSpamReportsResponseArray $result */
         $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }
@@ -102,7 +102,7 @@ final class SpamReports extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'responseType' => '\\SendGridSDK\\Collections\\V3\\Suppression\\SpamReports\\ByEmail\\Get\\SpamReportsByEmailCollection',
+        'responseType' => '\\SendGridSDK\\Collections\\Responses\\V3\\Suppression\\SpamReports\\ByEmail\\Get\\SpamReportsByEmailResponseArray',
     ];
 
     /**
@@ -110,9 +110,9 @@ final class SpamReports extends \SendGridSDK\Client
      *
      * **This endpoint allows you to retrieve a specific spam report by email address.**
      */
-    public function getByEmail(string $email, ?\SendGridSDK\Headers\V3\Suppression\SpamReports\ByEmail\Get $headers = null): \SendGridSDK\Collections\V3\Suppression\SpamReports\ByEmail\Get\SpamReportsByEmailCollection
+    public function getByEmail(string $email, ?\SendGridSDK\Headers\V3\Suppression\SpamReports\ByEmail\Get $headers = null): \SendGridSDK\Collections\Responses\V3\Suppression\SpamReports\ByEmail\Get\SpamReportsByEmailResponseArray
     {
-        /** @var \SendGridSDK\Collections\V3\Suppression\SpamReports\ByEmail\Get\SpamReportsByEmailCollection $result */
+        /** @var \SendGridSDK\Collections\Responses\V3\Suppression\SpamReports\ByEmail\Get\SpamReportsByEmailResponseArray $result */
         $result = $this->executeInputs(self::operation(self::GET_BY_EMAIL), path: ['email' => $email], headers: $headers);
         return $result;
     }

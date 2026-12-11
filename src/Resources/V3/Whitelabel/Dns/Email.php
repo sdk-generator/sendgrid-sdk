@@ -17,9 +17,6 @@ final class Email extends \SendGridSDK\Client
         'success' => [
             204,
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\Responses\\Errors\\V3\\Whitelabel\\Dns\\Email\\PostStatus400Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\SendGridSDK\\Responses\\Errors\\V3\\Whitelabel\\Dns\\Email\\PostStatus400Response',

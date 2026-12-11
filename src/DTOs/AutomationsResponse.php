@@ -14,7 +14,7 @@ final class AutomationsResponse extends \SDKGenerator\Runtime\DTO
     ];
 
     public \SendGridSDK\DTOs\Mc\StatsMetadata $_metadata;
-    public \SendGridSDK\Collections\AutomationsResponse\ResultsCollection $results;
+    public \SendGridSDK\Collections\AutomationsResponse\ResultsArray $results;
 
     protected function assignMember(string $name, mixed $value): void
     {

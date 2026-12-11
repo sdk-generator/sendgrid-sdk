@@ -9,15 +9,8 @@ namespace SendGridSDK\DTOs\V3\Whitelabel\Links\ById;
  */
 final class Patch extends \SDKGenerator\Runtime\DTO
 {
-    protected const array PROPERTY_MAP = [
-        'default' => 'default_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'default_' => 'default',
-    ];
-
     protected const array VALIDATION = [
-        'default_' => [
+        'default' => [
             'jsonSchema' => '{"enum":[false,true]}',
         ],
     ];
@@ -25,17 +18,17 @@ final class Patch extends \SDKGenerator\Runtime\DTO
     /**
      * Indicates if the branded link is set as the default. When setting a new default, the existing default link branding will have its default status removed automatically.
      */
-    public bool $default_ {
+    public bool $default {
         set {
-            $this->assigning('default_', $value);
-            $this->default_ = $value;
+            $this->assigning('default', $value);
+            $this->default = $value;
         }
     }
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'default' => is_bool($value) ? $this->default_ = $value : parent::assignMember($name, $value),
+            'default' => is_bool($value) ? $this->default = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

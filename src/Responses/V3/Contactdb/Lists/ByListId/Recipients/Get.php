@@ -6,12 +6,12 @@ namespace SendGridSDK\Responses\V3\Contactdb\Lists\ByListId\Recipients;
 
 final class Get extends \SDKGenerator\Runtime\DTO
 {
-    public \SendGridSDK\Collections\V3\Contactdb\Lists\ByListId\Recipients\Get\RecipientsRecipientsCollection $recipients;
+    public \SendGridSDK\Collections\Contactdb\Recipient200Array $recipients;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'recipients' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->recipients = new \SendGridSDK\Collections\V3\Contactdb\Lists\ByListId\Recipients\Get\RecipientsRecipientsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \SendGridSDK\DTOs\Contactdb\Recipient200::class)) : parent::assignMember($name, $value),
+            'recipients' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->recipients = new \SendGridSDK\Collections\Contactdb\Recipient200Array(\SDKGenerator\Runtime\Hydrator::models($value, \SendGridSDK\DTOs\Contactdb\Recipient200::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -42,7 +42,7 @@ final class Export extends \SDKGenerator\Runtime\DTO
     /**
      * The export job's status. Allowed values: `pending`, `ready`, or `failure`.
      */
-    public \SendGridSDK\Enums\Mc\ContactsStatus $status;
+    public \SendGridSDK\Enums\Status\LmcContactdbEnum $status;
     /**
      * The ISO8601 timestamp when the export was updated.
      */
@@ -50,7 +50,7 @@ final class Export extends \SDKGenerator\Runtime\DTO
     /**
      * One or more download URLs for the contact file if the status is `ready`.
      */
-    public \SendGridSDK\Collections\StringCollection $urls;
+    public \TypedArray\StringArray $urls;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -62,9 +62,9 @@ final class Export extends \SDKGenerator\Runtime\DTO
             'expires_at' => is_string($value) ? $this->expires_at = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'message' => is_string($value) ? $this->message = $value : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \SendGridSDK\Enums\Mc\ContactsStatus::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \SendGridSDK\Enums\Status\LmcContactdbEnum::from($value) : parent::assignMember($name, $value),
             'updated_at' => is_string($value) ? $this->updated_at = $value : parent::assignMember($name, $value),
-            'urls' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->urls = new \SendGridSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'urls' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->urls = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

@@ -13,12 +13,12 @@ final class Get extends \SDKGenerator\Runtime\DTO
         'segments',
     ];
 
-    public \SendGridSDK\Collections\V3\Contactdb\Segments\Get\SegmentsSegmentsCollection $segments;
+    public \SendGridSDK\Collections\Contactdb\SegmentsArray $segments;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'segments' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->segments = new \SendGridSDK\Collections\V3\Contactdb\Segments\Get\SegmentsSegmentsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \SendGridSDK\DTOs\Contactdb\Segments::class)) : parent::assignMember($name, $value),
+            'segments' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->segments = new \SendGridSDK\Collections\Contactdb\SegmentsArray(\SDKGenerator\Runtime\Hydrator::models($value, \SendGridSDK\DTOs\Contactdb\Segments::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

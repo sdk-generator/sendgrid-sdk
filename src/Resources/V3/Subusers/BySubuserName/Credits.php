@@ -14,9 +14,6 @@ final class Credits extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\Subusers\\Error\\Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\SendGridSDK\\DTOs\\Subusers\\Error\\Response',
@@ -45,9 +42,6 @@ final class Credits extends \SendGridSDK\Client
             [
                 'BearerAuth' => [],
             ],
-        ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\Subusers\\Error\\Response',
         ],
         'errorResponses' => [
             400 => [

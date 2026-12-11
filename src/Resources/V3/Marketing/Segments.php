@@ -14,12 +14,6 @@ final class Segments extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            401 => '\\SendGridSDK\\DTOs\\Mc\\SegmentsError\\Response',
-            403 => '\\SendGridSDK\\DTOs\\Mc\\SegmentsError\\Response',
-            404 => '\\SendGridSDK\\DTOs\\Mc\\SegmentsError\\Response',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Variant5Response',
-        ],
         'errorResponses' => [
             401 => [
                 'type' => '\\SendGridSDK\\DTOs\\Mc\\SegmentsError\\Response',
@@ -74,13 +68,6 @@ final class Segments extends \SendGridSDK\Client
         'success' => [
             202,
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\Mc\\SegmentsSegmentDeleteConflict',
-            401 => '\\SendGridSDK\\DTOs\\Mc\\SegmentsError\\Response',
-            403 => '\\SendGridSDK\\DTOs\\Mc\\SegmentsError\\Response',
-            404 => '\\SendGridSDK\\Responses\\Errors\\Status404Variant5Response',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Variant5Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\SendGridSDK\\DTOs\\Mc\\SegmentsSegmentDeleteConflict',
@@ -95,7 +82,7 @@ final class Segments extends \SendGridSDK\Client
                 'schemaNullable' => false,
             ],
             404 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Variant5Response',
+                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Variant4Response',
                 'schemaNullable' => false,
             ],
             500 => [
@@ -103,7 +90,7 @@ final class Segments extends \SendGridSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'responseType' => '\\SendGridSDK\\Responses\\V3\\Marketing\\Segments\\BySegmentId\\Delete',
+        'responseType' => '\\stdClass',
         'validation' => [
             'segment_id' => [
                 'minLength' => 36,
@@ -119,9 +106,9 @@ final class Segments extends \SendGridSDK\Client
      *
      * Note that deleting a segment does not delete the contacts associated with the segment by default. Contacts associated with a deleted segment will remain in your list of all contacts and any other segments they belong to.
      */
-    public function deleteBySegmentId(string $segment_id): \SendGridSDK\Responses\V3\Marketing\Segments\BySegmentId\Delete
+    public function deleteBySegmentId(string $segment_id): \stdClass
     {
-        /** @var \SendGridSDK\Responses\V3\Marketing\Segments\BySegmentId\Delete $result */
+        /** @var \stdClass $result */
         $result = $this->executeInputs(self::operation(self::DELETE_BY_SEGMENT_ID), path: ['segment_id' => $segment_id]);
         return $result;
     }
@@ -134,12 +121,6 @@ final class Segments extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            401 => '\\SendGridSDK\\DTOs\\Mc\\SegmentsError\\Response',
-            403 => '\\SendGridSDK\\DTOs\\Mc\\SegmentsError\\Response',
-            404 => '\\SendGridSDK\\Responses\\Errors\\Status404Variant5Response',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Variant5Response',
-        ],
         'errorResponses' => [
             401 => [
                 'type' => '\\SendGridSDK\\DTOs\\Mc\\SegmentsError\\Response',
@@ -150,7 +131,7 @@ final class Segments extends \SendGridSDK\Client
                 'schemaNullable' => false,
             ],
             404 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Variant5Response',
+                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Variant4Response',
                 'schemaNullable' => false,
             ],
             500 => [

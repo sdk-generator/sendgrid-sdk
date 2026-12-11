@@ -9,13 +9,8 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
     public const array REQUIRED_FIELDS = [
         'page_size',
     ];
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'generations' => 'generations',
-            'page_size' => 'page_size',
-            'page_token' => 'page_token',
-        ],
-    ];
+
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array VALIDATION = [
         'page_size' => [
@@ -24,7 +19,7 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
         ],
     ];
 
-    public ?\SendGridSDK\Enums\Generations $generations;
+    public ?\SendGridSDK\Enums\GenerationsEnum $generations;
     public float $page_size {
         set {
             $this->assigning('page_size', $value);
@@ -33,7 +28,7 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
     }
     public ?string $page_token;
 
-    public function __construct(float $page_size, \SendGridSDK\Enums\Generations|null|\SDKGenerator\Runtime\Omitted $generations = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $page_token = \SDKGenerator\Runtime\Omitted::Value)
+    public function __construct(float $page_size, \SendGridSDK\Enums\GenerationsEnum|null|\SDKGenerator\Runtime\Omitted $generations = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $page_token = \SDKGenerator\Runtime\Omitted::Value)
     {
         if ($generations !== \SDKGenerator\Runtime\Omitted::Value) {
             $this->generations = $generations;

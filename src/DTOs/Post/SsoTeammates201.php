@@ -39,11 +39,11 @@ final class SsoTeammates201 extends \SDKGenerator\Runtime\DTO
     /**
      * The permissions or scopes currently assigned to the Teammate. See [**Teammate Permissions**](https://docs.sendgrid.com/ui/account-and-settings/teammate-permissions) for a complete list of available scopes.
      */
-    public \SendGridSDK\Collections\StringCollection $scopes;
+    public \TypedArray\StringArray $scopes;
     /**
      * Specifies which Subusers the Teammate may access and act on behalf of. If this property is populated, the `has_restricted_subuser_access` property will be `true`.
      */
-    public \SendGridSDK\Collections\Post\SsoTeammates201\SubuserAccessCollection $subuser_access;
+    public \SendGridSDK\Collections\Post\SsoTeammates201\SubuserAccessArray $subuser_access;
 
     protected function assignMember(string $name, mixed $value): void
     {
@@ -54,7 +54,7 @@ final class SsoTeammates201 extends \SDKGenerator\Runtime\DTO
             'is_admin' => is_bool($value) ? $this->is_admin = $value : parent::assignMember($name, $value),
             'is_sso' => is_bool($value) ? $this->is_sso = $value : parent::assignMember($name, $value),
             'last_name' => is_string($value) ? $this->last_name = $value : parent::assignMember($name, $value),
-            'scopes' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->scopes = new \SendGridSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'scopes' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->scopes = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

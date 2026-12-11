@@ -14,7 +14,7 @@ final class Stats extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'responseType' => '\\SendGridSDK\\Collections\\V3\\Categories\\Stats\\Get\\CategoriesStatsCollection',
+        'responseType' => '\\SendGridSDK\\Collections\\CategoryStatsArray',
     ];
 
     /**
@@ -24,12 +24,12 @@ final class Stats extends \SendGridSDK\Client
      *
      * You may retrieve statistics for up to 10 different subusers by including an additional _subusers_ parameter for each additional subuser.
      */
-    public function get(?\SendGridSDK\Params\Query\V3\Subusers\Stats\Get $query = null): \SendGridSDK\Collections\V3\Categories\Stats\Get\CategoriesStatsCollection
+    public function get(?\SendGridSDK\Params\Query\V3\Subusers\Stats\Get $query = null): \SendGridSDK\Collections\CategoryStatsArray
     {
         if ($query === null) {
             throw new \InvalidArgumentException('Required query parameters are absent.');
         }
-        /** @var \SendGridSDK\Collections\V3\Categories\Stats\Get\CategoriesStatsCollection $result */
+        /** @var \SendGridSDK\Collections\CategoryStatsArray $result */
         $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }

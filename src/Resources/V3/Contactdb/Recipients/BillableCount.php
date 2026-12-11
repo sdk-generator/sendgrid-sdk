@@ -14,9 +14,6 @@ final class BillableCount extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            401 => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',
-        ],
         'errorResponses' => [
             401 => [
                 'type' => '\\SendGridSDK\\DTOs\\LmcContactdb\\Error\\Response',

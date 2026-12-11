@@ -17,16 +17,9 @@ final class Identifiers extends \SendGridSDK\Client
         'success' => [
             202,
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\Responses\\Errors\\Status400Variant6Response',
-            401 => '\\SendGridSDK\\DTOs\\Mc\\ContactsError\\Response',
-            403 => '\\SendGridSDK\\DTOs\\Mc\\ContactsError\\Response',
-            404 => '\\SendGridSDK\\DTOs\\Mc\\ContactsError\\Response',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Response',
-        ],
         'errorResponses' => [
             400 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status400Variant6Response',
+                'type' => '\\SendGridSDK\\Responses\\Errors\\Status400Variant5Response',
                 'schemaNullable' => false,
             ],
             401 => [

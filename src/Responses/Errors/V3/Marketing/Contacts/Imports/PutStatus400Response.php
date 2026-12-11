@@ -16,7 +16,7 @@ final class PutStatus400Response extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \SendGridSDK\Collections\Errors\V3\Marketing\Contacts\Imports\PutStatus400\PutStatus400ErrorsCollection $errors {
+    public \SendGridSDK\Collections\ContactsErrorArray $errors {
         set {
             $this->assigning('errors', $value);
             $this->errors = $value;
@@ -26,7 +26,7 @@ final class PutStatus400Response extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'errors' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->errors = new \SendGridSDK\Collections\Errors\V3\Marketing\Contacts\Imports\PutStatus400\PutStatus400ErrorsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \SendGridSDK\DTOs\ContactsError::class)) : parent::assignMember($name, $value),
+            'errors' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->errors = new \SendGridSDK\Collections\ContactsErrorArray(\SDKGenerator\Runtime\Hydrator::models($value, \SendGridSDK\DTOs\ContactsError::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

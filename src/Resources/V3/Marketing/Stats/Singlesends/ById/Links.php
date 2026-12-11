@@ -14,17 +14,13 @@ final class Links extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\Mc\\StatsError\\Response',
-            404 => '\\SendGridSDK\\Responses\\Errors\\Status404Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\SendGridSDK\\DTOs\\Mc\\StatsError\\Response',
                 'schemaNullable' => false,
             ],
             404 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Response',
+                'type' => '\\stdClass',
                 'schemaNullable' => false,
             ],
         ],

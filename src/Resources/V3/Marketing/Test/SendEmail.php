@@ -17,16 +17,13 @@ final class SendEmail extends \SendGridSDK\Client
         'success' => [
             202,
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\Mc\\TestError\\Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\SendGridSDK\\DTOs\\Mc\\TestError\\Response',
                 'schemaNullable' => false,
             ],
         ],
-        'responseType' => '\\SendGridSDK\\Responses\\V3\\Marketing\\Test\\SendEmail\\Post',
+        'responseType' => '\\stdClass',
         'requestBody' => [
             'type' => '\\SendGridSDK\\DTOs\\V3\\Marketing\\Test\\SendEmail\\Post',
             'nullable' => false,
@@ -48,9 +45,9 @@ final class SendEmail extends \SendGridSDK\Client
      *
      * You can also test your Single Sends in the [Twilio SendGrid Marketing Campaigns UI](https://mc.sendgrid.com/single-sends).
      */
-    public function post(\SendGridSDK\DTOs\V3\Marketing\Test\SendEmail\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \SendGridSDK\Responses\V3\Marketing\Test\SendEmail\Post
+    public function post(\SendGridSDK\DTOs\V3\Marketing\Test\SendEmail\Post|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \stdClass
     {
-        /** @var \SendGridSDK\Responses\V3\Marketing\Test\SendEmail\Post $result */
+        /** @var \stdClass $result */
         $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }

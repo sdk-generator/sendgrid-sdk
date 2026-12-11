@@ -22,7 +22,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
     /**
      * Defines whether the template supports dynamic replacement.
      */
-    public \SendGridSDK\Enums\Generation $generation;
+    public \SendGridSDK\Enums\GenerationEnum $generation;
     /**
      * The name for the new transactional template.
      */
@@ -36,7 +36,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'generation' => is_string($value) ? $this->generation = \SendGridSDK\Enums\Generation::from($value) : parent::assignMember($name, $value),
+            'generation' => is_string($value) ? $this->generation = \SendGridSDK\Enums\GenerationEnum::from($value) : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

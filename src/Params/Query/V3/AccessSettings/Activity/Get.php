@@ -6,11 +6,7 @@ namespace SendGridSDK\Params\Query\V3\AccessSettings\Activity;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'limit' => 'limit',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?int $limit;
 

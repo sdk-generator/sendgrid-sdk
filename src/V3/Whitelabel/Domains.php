@@ -14,7 +14,7 @@ final class Domains extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You can use the `limit` query parameter to set the page size. If your list contains more items than the page size permits, you can make multiple requests. Use the `offset` query parameter to control the position in the list from which to start retrieving additional items.
      */
-    public static function get(?\SendGridSDK\Params\Query\V3\Whitelabel\Domains\Get $query = null, ?\SendGridSDK\Headers\V3\Whitelabel\Domains\Get $headers = null): \SendGridSDK\Collections\V3\Whitelabel\Domains\Get\WhitelabelDomainsCollection
+    public static function get(?\SendGridSDK\Params\Query\V3\Whitelabel\Domains\Get $query = null, ?\SendGridSDK\Headers\V3\Whitelabel\Domains\Get $headers = null): \SendGridSDK\Collections\Responses\V3\Whitelabel\Domains\Get\WhitelabelDomainsResponseArray
     {
         return self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Domains::class)->get($query, $headers);
     }
@@ -62,7 +62,7 @@ final class Domains extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to update the settings for an authenticated domain.**
      */
-    public static function patchByDomainId(string $domain_id, \SendGridSDK\DTOs\V3\Whitelabel\Domains\ByDomainId\Patch|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Whitelabel\Domains\ByDomainId\Patch $headers = null): \SendGridSDK\Collections\V3\Whitelabel\Domains\ByDomainId\Patch\DomainsByDomainIdCollection
+    public static function patchByDomainId(string $domain_id, \SendGridSDK\DTOs\V3\Whitelabel\Domains\ByDomainId\Patch|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Whitelabel\Domains\ByDomainId\Patch $headers = null): \SendGridSDK\Collections\Responses\V3\Whitelabel\Domains\ByDomainId\Patch\DomainsByDomainIdResponseArray
     {
         return self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Domains::class)->patchByDomainId($domain_id, $body, $headers);
     }

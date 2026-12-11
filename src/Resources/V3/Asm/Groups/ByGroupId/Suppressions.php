@@ -14,7 +14,7 @@ final class Suppressions extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'responseType' => '\\SendGridSDK\\Collections\\StringCollection',
+        'responseType' => '\\TypedArray\\StringArray',
     ];
 
     /**
@@ -22,9 +22,9 @@ final class Suppressions extends \SendGridSDK\Client
      *
      * **This endpoint allows you to retrieve all suppressed email addresses belonging to the given group.**
      */
-    public function get(string $group_id, ?\SendGridSDK\Headers\V3\Asm\Groups\ByGroupId\Suppressions\Get $headers = null): \SendGridSDK\Collections\StringCollection
+    public function get(string $group_id, ?\SendGridSDK\Headers\V3\Asm\Groups\ByGroupId\Suppressions\Get $headers = null): \TypedArray\StringArray
     {
-        /** @var \SendGridSDK\Collections\StringCollection $result */
+        /** @var \TypedArray\StringArray $result */
         $result = $this->executeInputs(self::operation(self::GET), path: ['group_id' => $group_id], headers: $headers);
         return $result;
     }

@@ -17,9 +17,6 @@ final class Ips extends \SendGridSDK\Client
         'success' => [
             201,
         ],
-        'errors' => [
-            404 => '\\SendGridSDK\\Responses\\Errors\\V3\\Ips\\Pools\\ByPoolName\\Ips\\PostStatus404Response',
-        ],
         'errorResponses' => [
             404 => [
                 'type' => '\\SendGridSDK\\Responses\\Errors\\V3\\Ips\\Pools\\ByPoolName\\Ips\\PostStatus404Response',
@@ -69,9 +66,6 @@ final class Ips extends \SendGridSDK\Client
         ],
         'success' => [
             204,
-        ],
-        'errors' => [
-            404 => '\\SendGridSDK\\Responses\\Errors\\V3\\Ips\\Pools\\ByPoolName\\Ips\\ByIp\\DeleteStatus404Response',
         ],
         'errorResponses' => [
             404 => [

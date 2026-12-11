@@ -50,7 +50,7 @@ final class Response extends \SDKGenerator\Runtime\DTO
     /**
      * The categories associated with the message.
      */
-    public \SendGridSDK\Collections\StringCollection $category;
+    public \TypedArray\StringArray $category;
     /**
      * The IP address of the user who sent the message.
      */
@@ -62,7 +62,7 @@ final class Response extends \SDKGenerator\Runtime\DTO
     /**
      * All events recorded for this message. Most recent events will be returned upto the maximum of 100 events.
      */
-    public \SendGridSDK\Collections\Email\LogsGetMessageById\Response\EventsCollection $events {
+    public \SendGridSDK\Collections\Email\OneOfLogsEventArray $events {
         set {
             $this->assigning('events', $value);
             $this->events = $value;
@@ -103,7 +103,7 @@ final class Response extends \SDKGenerator\Runtime\DTO
      * A unique ID assigned to the message.
      */
     public string $sg_message_id;
-    public \SendGridSDK\Enums\Email\LogsMessageStatus $status;
+    public \SendGridSDK\Enums\LogsMessageStatusEnum $status;
     /**
      * The email's subject line.
      */
@@ -131,8 +131,9 @@ final class Response extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'api_key_id' => is_string($value) ? $this->api_key_id = $value : parent::assignMember($name, $value),
             'asm_group_id' => is_int($value) ? $this->asm_group_id = $value : parent::assignMember($name, $value),
-            'category' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->category = new \SendGridSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'category' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->category = $list : parent::assignMember($name, $value),
             'client_ip' => is_string($value) ? $this->client_ip = $value : parent::assignMember($name, $value),
+            'custom_args' => $value instanceof \stdClass ? $this->custom_args = new \SendGridSDK\DTOs\Email\LogsGetMessageById\Response\CustomArgsMap($value) : parent::assignMember($name, $value),
             'from_email' => is_string($value) ? $this->from_email = $value : parent::assignMember($name, $value),
             'marketing_campaign_id' => is_int($value) ? $this->marketing_campaign_id = $value : parent::assignMember($name, $value),
             'marketing_campaign_name' => is_string($value) ? $this->marketing_campaign_name = $value : parent::assignMember($name, $value),
@@ -141,7 +142,7 @@ final class Response extends \SDKGenerator\Runtime\DTO
             'outbound_ip' => is_string($value) ? $this->outbound_ip = $value : parent::assignMember($name, $value),
             'outbound_ip_type' => is_string($value) ? $this->outbound_ip_type = $value : parent::assignMember($name, $value),
             'sg_message_id' => is_string($value) ? $this->sg_message_id = $value : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \SendGridSDK\Enums\Email\LogsMessageStatus::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \SendGridSDK\Enums\LogsMessageStatusEnum::from($value) : parent::assignMember($name, $value),
             'subject' => is_string($value) ? $this->subject = $value : parent::assignMember($name, $value),
             'teammate' => is_string($value) ? $this->teammate = $value : parent::assignMember($name, $value),
             'template_id' => is_string($value) ? $this->template_id = $value : parent::assignMember($name, $value),

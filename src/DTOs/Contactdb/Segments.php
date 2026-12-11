@@ -18,7 +18,7 @@ final class Segments extends \SDKGenerator\Runtime\DTO
     /**
      * The conditions for a recipient to be included in this segment.
      */
-    public \SendGridSDK\Collections\Contactdb\Segments\ConditionsCollection $conditions;
+    public \SendGridSDK\Collections\Contactdb\SegmentsConditionsArray $conditions;
     /**
      * The list id from which to make this segment. Not including this ID will mean your segment is created from the main contactdb rather than a list.
      */
@@ -35,7 +35,7 @@ final class Segments extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'conditions' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->conditions = new \SendGridSDK\Collections\Contactdb\Segments\ConditionsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \SendGridSDK\DTOs\Contactdb\SegmentsConditions::class)) : parent::assignMember($name, $value),
+            'conditions' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->conditions = new \SendGridSDK\Collections\Contactdb\SegmentsConditionsArray(\SDKGenerator\Runtime\Hydrator::models($value, \SendGridSDK\DTOs\Contactdb\SegmentsConditions::class)) : parent::assignMember($name, $value),
             'list_id' => is_int($value) ? $this->list_id = $value : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             'recipient_count' => is_float($value) ? $this->recipient_count = $value : parent::assignMember($name, $value),

@@ -72,7 +72,7 @@ final class Request extends \SDKGenerator\Runtime\DTO
      *
      * Example: ["20223230"]
      */
-    public \SendGridSDK\Collections\StringCollection $subusers {
+    public \TypedArray\StringArray $subusers {
         set {
             $this->assigning('subusers', $value);
             $this->subusers = $value;
@@ -84,7 +84,7 @@ final class Request extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'limit' => is_int($value) ? $this->limit = $value : parent::assignMember($name, $value),
             'query' => is_string($value) ? $this->query = $value : parent::assignMember($name, $value),
-            'subusers' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->subusers = new \SendGridSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'subusers' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->subusers = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

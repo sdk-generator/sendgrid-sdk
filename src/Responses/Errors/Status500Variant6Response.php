@@ -6,5 +6,5 @@ namespace SendGridSDK\Responses\Errors;
 
 final class Status500Variant6Response extends \SDKGenerator\Runtime\DTO
 {
-    public \SendGridSDK\Collections\Errors\Status500Variant6\Status500Variant6ErrorsCollection $errors;
+    public \SendGridSDK\Collections\Responses\Errors\Status500Variant6\ErrorsItemResponseArray $errors;
 }

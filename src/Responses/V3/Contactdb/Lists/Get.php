@@ -13,12 +13,12 @@ final class Get extends \SDKGenerator\Runtime\DTO
         'lists',
     ];
 
-    public \SendGridSDK\Collections\V3\Contactdb\Lists\Get\ListsListsCollection $lists;
+    public \SendGridSDK\Collections\Contactdb\List2XxArray $lists;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'lists' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->lists = new \SendGridSDK\Collections\V3\Contactdb\Lists\Get\ListsListsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \SendGridSDK\DTOs\Contactdb\List2Xx::class)) : parent::assignMember($name, $value),
+            'lists' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->lists = new \SendGridSDK\Collections\Contactdb\List2XxArray(\SDKGenerator\Runtime\Hydrator::models($value, \SendGridSDK\DTOs\Contactdb\List2Xx::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

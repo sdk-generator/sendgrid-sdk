@@ -45,7 +45,7 @@ final class Patch extends \SDKGenerator\Runtime\DTO
     /**
      * Scopes given to teammate
      */
-    public \SendGridSDK\Collections\StringCollection $scopes;
+    public \TypedArray\StringArray $scopes;
     /**
      * (optional) Teammate's state
      */
@@ -53,7 +53,7 @@ final class Patch extends \SDKGenerator\Runtime\DTO
     /**
      * Indicate the type of user: owner user, teammate admin user, or normal teammate
      */
-    public \SendGridSDK\Enums\User\Type2 $user_type;
+    public \SendGridSDK\Enums\Type\UserEnum $user_type;
     /**
      * Teammate's username
      */
@@ -79,9 +79,9 @@ final class Patch extends \SDKGenerator\Runtime\DTO
             'is_admin' => is_bool($value) ? $this->is_admin = $value : parent::assignMember($name, $value),
             'last_name' => is_string($value) ? $this->last_name = $value : parent::assignMember($name, $value),
             'phone' => is_string($value) ? $this->phone = $value : parent::assignMember($name, $value),
-            'scopes' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->scopes = new \SendGridSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'scopes' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->scopes = $list : parent::assignMember($name, $value),
             'state' => is_string($value) ? $this->state = $value : parent::assignMember($name, $value),
-            'user_type' => is_string($value) ? $this->user_type = \SendGridSDK\Enums\User\Type2::from($value) : parent::assignMember($name, $value),
+            'user_type' => is_string($value) ? $this->user_type = \SendGridSDK\Enums\Type\UserEnum::from($value) : parent::assignMember($name, $value),
             'username' => is_string($value) ? $this->username = $value : parent::assignMember($name, $value),
             'website' => is_string($value) ? $this->website = $value : parent::assignMember($name, $value),
             'zip' => is_string($value) ? $this->zip = $value : parent::assignMember($name, $value),

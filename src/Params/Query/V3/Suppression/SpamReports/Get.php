@@ -6,15 +6,7 @@ namespace SendGridSDK\Params\Query\V3\Suppression\SpamReports;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'email' => 'email',
-            'end_time' => 'end_time',
-            'limit' => 'limit',
-            'offset' => 'offset',
-            'start_time' => 'start_time',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array VALIDATION = [
         'limit' => [

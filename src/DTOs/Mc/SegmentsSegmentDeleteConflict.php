@@ -16,5 +16,5 @@ final class SegmentsSegmentDeleteConflict extends \SDKGenerator\Runtime\DTO
         'errors',
     ];
 
-    public \SendGridSDK\Collections\Mc\SegmentsSegmentDeleteConflict\ErrorsCollection $errors;
+    public \SendGridSDK\Collections\Mc\SegmentsSegmentDeleteConflict\ErrorsArray $errors;
 }

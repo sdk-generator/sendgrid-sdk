@@ -20,7 +20,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
     /**
      * Array of usernames to be assigned a send IP.
      */
-    public \SendGridSDK\Collections\StringCollection $subusers;
+    public \TypedArray\StringArray $subusers;
     /**
      * Whether or not to warmup the IPs being added.
      */
@@ -30,7 +30,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'count' => is_int($value) ? $this->count = $value : parent::assignMember($name, $value),
-            'subusers' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->subusers = new \SendGridSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'subusers' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->subusers = $list : parent::assignMember($name, $value),
             'warmup' => is_bool($value) ? $this->warmup = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

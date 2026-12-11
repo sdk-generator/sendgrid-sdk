@@ -14,7 +14,7 @@ final class Groups extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * This endpoint can also return information for multiple group IDs that you include in your request. To add a group ID to your request, simply append `?id=123456&id=123456`, with the appropriate group IDs.
      */
-    public static function get(?\SendGridSDK\Params\Query\V3\Asm\Groups\Get $query = null, ?\SendGridSDK\Headers\V3\Asm\Groups\Get $headers = null): \SendGridSDK\Collections\V3\Asm\Groups\Get\AsmGroupsCollection
+    public static function get(?\SendGridSDK\Params\Query\V3\Asm\Groups\Get $query = null, ?\SendGridSDK\Headers\V3\Asm\Groups\Get $headers = null): \SendGridSDK\Collections\SuppressionGroupArray
     {
         return self::client()->resource(\SendGridSDK\Resources\V3\Asm\Groups::class)->get($query, $headers);
     }

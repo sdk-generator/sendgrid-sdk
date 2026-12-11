@@ -21,7 +21,7 @@ final class ActivityResponseBaseProps extends \SDKGenerator\Runtime\DTO
     /**
      * The message's status.
      */
-    public \SendGridSDK\Enums\Email\ActivityStatus3 $status;
+    public \SendGridSDK\Enums\ActivityStatusEnum $status;
     /**
      * The email's subject line.
      */
@@ -37,7 +37,7 @@ final class ActivityResponseBaseProps extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'from_email' => is_string($value) ? $this->from_email = $value : parent::assignMember($name, $value),
             'msg_id' => is_string($value) ? $this->msg_id = $value : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \SendGridSDK\Enums\Email\ActivityStatus3::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \SendGridSDK\Enums\ActivityStatusEnum::from($value) : parent::assignMember($name, $value),
             'subject' => is_string($value) ? $this->subject = $value : parent::assignMember($name, $value),
             'to_email' => is_string($value) ? $this->to_email = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

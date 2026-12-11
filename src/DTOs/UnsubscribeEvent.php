@@ -24,7 +24,7 @@ final class UnsubscribeEvent extends \SDKGenerator\Runtime\DTO
     /**
      * Message categories
      */
-    public \SendGridSDK\Collections\StringCollection $category;
+    public \TypedArray\StringArray $category;
     public \SendGridSDK\DTOs\Custom\Args $custom_args;
     /**
      * A date in the format YYYY-MM-DD, after converting the timestamp to the customer's timezone.
@@ -36,7 +36,7 @@ final class UnsubscribeEvent extends \SDKGenerator\Runtime\DTO
      *
      */
     public string $email;
-    public \SendGridSDK\Enums\Event11 $event;
+    public \SendGridSDK\Enums\Event11Enum $event;
     /**
      * IPv4 or IPv6 address
      */
@@ -62,10 +62,10 @@ final class UnsubscribeEvent extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'category' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->category = new \SendGridSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'category' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->category = $list : parent::assignMember($name, $value),
             'date' => is_string($value) ? $this->date = $value : parent::assignMember($name, $value),
             'email' => is_string($value) ? $this->email = $value : parent::assignMember($name, $value),
-            'event' => is_string($value) ? $this->event = \SendGridSDK\Enums\Event11::from($value) : parent::assignMember($name, $value),
+            'event' => is_string($value) ? $this->event = \SendGridSDK\Enums\Event11Enum::from($value) : parent::assignMember($name, $value),
             'ip' => is_string($value) ? $this->ip = $value : parent::assignMember($name, $value),
             'reseller_id' => is_string($value) ? $this->reseller_id = $value : parent::assignMember($name, $value),
             'sg_event_id' => is_string($value) ? $this->sg_event_id = $value : parent::assignMember($name, $value),

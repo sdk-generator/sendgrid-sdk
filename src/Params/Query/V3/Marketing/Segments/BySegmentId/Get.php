@@ -6,11 +6,7 @@ namespace SendGridSDK\Params\Query\V3\Marketing\Segments\BySegmentId;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'query_json' => 'query_json',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?bool $query_json;
 

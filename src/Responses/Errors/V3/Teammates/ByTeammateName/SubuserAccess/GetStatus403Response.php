@@ -9,5 +9,5 @@ namespace SendGridSDK\Responses\Errors\V3\Teammates\ByTeammateName\SubuserAccess
  */
 final class GetStatus403Response extends \SDKGenerator\Runtime\DTO
 {
-    public \SendGridSDK\Collections\Errors\V3\Teammates\ByTeammateName\SubuserAccess\GetStatus403\GetStatus403ErrorsCollection $errors;
+    public \SendGridSDK\Collections\Responses\Errors\V3\Teammates\ByTeammateName\SubuserAccess\GetStatus403\ErrorsItemResponseArray $errors;
 }

@@ -36,7 +36,7 @@ final class WriteV2 extends \SDKGenerator\Runtime\DTO
     /**
      * The array of list ids to filter contacts on when building this segment. It allows only one such list id for now. We will support more in future
      */
-    public \SendGridSDK\Collections\AllSegments200\ListIdsCollection $parent_list_ids {
+    public \TypedArray\StringArray $parent_list_ids {
         set {
             $this->assigning('parent_list_ids', $value);
             $this->parent_list_ids = $value;
@@ -51,7 +51,7 @@ final class WriteV2 extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
-            'parent_list_ids' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->parent_list_ids = new \SendGridSDK\Collections\AllSegments200\ListIdsCollection($value) : parent::assignMember($name, $value),
+            'parent_list_ids' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->parent_list_ids = $list : parent::assignMember($name, $value),
             'query_dsl' => is_string($value) ? $this->query_dsl = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

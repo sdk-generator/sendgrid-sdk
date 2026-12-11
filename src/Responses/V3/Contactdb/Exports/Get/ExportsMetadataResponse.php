@@ -6,13 +6,6 @@ namespace SendGridSDK\Responses\V3\Contactdb\Exports\Get;
 
 final class ExportsMetadataResponse extends \SDKGenerator\Runtime\DTO
 {
-    protected const array PROPERTY_MAP = [
-        'self' => 'self_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'self_' => 'self',
-    ];
-
     /**
      * Link to next page.
      */
@@ -21,14 +14,14 @@ final class ExportsMetadataResponse extends \SDKGenerator\Runtime\DTO
     /**
      * Link to this page.
      */
-    public string $self_;
+    public string $self;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'next' => is_string($value) ? $this->next = $value : parent::assignMember($name, $value),
             'prev' => is_string($value) ? $this->prev = $value : parent::assignMember($name, $value),
-            'self' => is_string($value) ? $this->self_ = $value : parent::assignMember($name, $value),
+            'self' => is_string($value) ? $this->self = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

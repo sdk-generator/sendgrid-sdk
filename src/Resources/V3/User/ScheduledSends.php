@@ -14,13 +14,6 @@ final class ScheduledSends extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\ScheduledSends\\Error\\Response',
-            401 => '\\SendGridSDK\\DTOs\\ScheduledSends\\Error\\Response',
-            403 => '\\SendGridSDK\\DTOs\\ScheduledSends\\Error\\Response',
-            404 => '\\SendGridSDK\\DTOs\\ScheduledSends\\Error\\Response',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\SendGridSDK\\DTOs\\ScheduledSends\\Error\\Response',
@@ -43,7 +36,7 @@ final class ScheduledSends extends \SendGridSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'responseType' => '\\SendGridSDK\\Collections\\V3\\User\\ScheduledSends\\Get\\UserScheduledSendsCollection',
+        'responseType' => '\\SendGridSDK\\Collections\\ScheduledSendStatusArray',
     ];
 
     /**
@@ -53,9 +46,9 @@ final class ScheduledSends extends \SendGridSDK\Client
      *
      * This endpoint will return only the scheduled sends that are associated with a `batch_id`. If you have scheduled a send using the `/mail/send` endpoint and the `send_at` field but no `batch_id`, the send will be scheduled for delivery; however, it will not be returned by this endpoint. For this reason, you should assign a `batch_id` to any scheduled send you may need to pause or cancel in the future.
      */
-    public function get(?\SendGridSDK\Headers\V3\User\ScheduledSends\Get $headers = null): \SendGridSDK\Collections\V3\User\ScheduledSends\Get\UserScheduledSendsCollection
+    public function get(?\SendGridSDK\Headers\V3\User\ScheduledSends\Get $headers = null): \SendGridSDK\Collections\ScheduledSendStatusArray
     {
-        /** @var \SendGridSDK\Collections\V3\User\ScheduledSends\Get\UserScheduledSendsCollection $result */
+        /** @var \SendGridSDK\Collections\ScheduledSendStatusArray $result */
         $result = $this->executeInputs(self::operation(self::GET), headers: $headers);
         return $result;
     }
@@ -70,13 +63,6 @@ final class ScheduledSends extends \SendGridSDK\Client
         ],
         'success' => [
             201,
-        ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\ScheduledSends\\Error\\Response',
-            401 => '\\SendGridSDK\\DTOs\\ScheduledSends\\Error\\Response',
-            403 => '\\SendGridSDK\\DTOs\\ScheduledSends\\Error\\Response',
-            404 => '\\SendGridSDK\\DTOs\\ScheduledSends\\Error\\Response',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Response',
         ],
         'errorResponses' => [
             400 => [
@@ -138,13 +124,6 @@ final class ScheduledSends extends \SendGridSDK\Client
         'success' => [
             204,
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\ScheduledSends\\Error\\Response',
-            401 => '\\SendGridSDK\\DTOs\\ScheduledSends\\Error\\Response',
-            403 => '\\SendGridSDK\\DTOs\\ScheduledSends\\Error\\Response',
-            404 => '\\SendGridSDK\\DTOs\\ScheduledSends\\Error\\Response',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\SendGridSDK\\DTOs\\ScheduledSends\\Error\\Response',
@@ -190,13 +169,6 @@ final class ScheduledSends extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\ScheduledSends\\Error\\Response',
-            401 => '\\SendGridSDK\\DTOs\\ScheduledSends\\Error\\Response',
-            403 => '\\SendGridSDK\\DTOs\\ScheduledSends\\Error\\Response',
-            404 => '\\SendGridSDK\\DTOs\\ScheduledSends\\Error\\Response',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\SendGridSDK\\DTOs\\ScheduledSends\\Error\\Response',
@@ -219,7 +191,7 @@ final class ScheduledSends extends \SendGridSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'responseType' => '\\SendGridSDK\\Collections\\V3\\User\\ScheduledSends\\Get\\UserScheduledSendsCollection',
+        'responseType' => '\\SendGridSDK\\Collections\\ScheduledSendStatusArray',
     ];
 
     /**
@@ -227,9 +199,9 @@ final class ScheduledSends extends \SendGridSDK\Client
      *
      * **This endpoint allows you to retrieve the cancel/paused scheduled send information for a specific `batch_id`.**
      */
-    public function getByBatchId(string $batch_id, ?\SendGridSDK\Headers\V3\User\ScheduledSends\ByBatchId\Get $headers = null): \SendGridSDK\Collections\V3\User\ScheduledSends\Get\UserScheduledSendsCollection
+    public function getByBatchId(string $batch_id, ?\SendGridSDK\Headers\V3\User\ScheduledSends\ByBatchId\Get $headers = null): \SendGridSDK\Collections\ScheduledSendStatusArray
     {
-        /** @var \SendGridSDK\Collections\V3\User\ScheduledSends\Get\UserScheduledSendsCollection $result */
+        /** @var \SendGridSDK\Collections\ScheduledSendStatusArray $result */
         $result = $this->executeInputs(self::operation(self::GET_BY_BATCH_ID), path: ['batch_id' => $batch_id], headers: $headers);
         return $result;
     }
@@ -244,13 +216,6 @@ final class ScheduledSends extends \SendGridSDK\Client
         ],
         'success' => [
             204,
-        ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\ScheduledSends\\Error\\Response',
-            401 => '\\SendGridSDK\\DTOs\\ScheduledSends\\Error\\Response',
-            403 => '\\SendGridSDK\\DTOs\\ScheduledSends\\Error\\Response',
-            404 => '\\SendGridSDK\\DTOs\\ScheduledSends\\Error\\Response',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Response',
         ],
         'errorResponses' => [
             400 => [

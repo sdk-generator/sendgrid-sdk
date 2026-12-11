@@ -9,12 +9,12 @@ final class Post extends \SDKGenerator\Runtime\DTO
     /**
      * The email addresses you added to the unsubscribe group
      */
-    public \SendGridSDK\Collections\StringCollection $recipient_emails;
+    public \TypedArray\StringArray $recipient_emails;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'recipient_emails' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->recipient_emails = new \SendGridSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'recipient_emails' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->recipient_emails = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

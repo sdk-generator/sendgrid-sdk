@@ -18,7 +18,7 @@ final class EmailConfigDTO extends \SDKGenerator\Runtime\DTO
     /**
      * The editor — `"design"` or `"code"` — used to modify the Single Send's design in the Marketing Campaigns App.
      */
-    public \SendGridSDK\Enums\Editor $editor;
+    public \SendGridSDK\Enums\EditorEnum $editor;
     /**
      * If set to `true`, `plain_content` is always generated from `html_content`. If set to false, `plain_content` is not altered.
      */
@@ -53,7 +53,7 @@ final class EmailConfigDTO extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'custom_unsubscribe_url' => $value === null || is_string($value) ? $this->custom_unsubscribe_url = $value : parent::assignMember($name, $value),
             'design_id' => is_string($value) ? $this->design_id = $value : parent::assignMember($name, $value),
-            'editor' => is_string($value) ? $this->editor = \SendGridSDK\Enums\Editor::from($value) : parent::assignMember($name, $value),
+            'editor' => is_string($value) ? $this->editor = \SendGridSDK\Enums\EditorEnum::from($value) : parent::assignMember($name, $value),
             'generate_plain_content' => is_bool($value) ? $this->generate_plain_content = $value : parent::assignMember($name, $value),
             'html_content' => is_string($value) ? $this->html_content = $value : parent::assignMember($name, $value),
             'ip_pool' => $value === null || is_string($value) ? $this->ip_pool = $value : parent::assignMember($name, $value),

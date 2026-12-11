@@ -12,7 +12,7 @@ final class Lists extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to delete multiple recipient lists.**
      */
-    public static function delete(\SendGridSDK\Collections\IntegerCollection|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Contactdb\Lists\Delete $headers = null): void
+    public static function delete(\TypedArray\IntegerArray|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value, ?\SendGridSDK\Headers\V3\Contactdb\Lists\Delete $headers = null): void
     {
         self::client()->resource(\SendGridSDK\Resources\V3\Contactdb\Lists::class)->delete($body, $headers);
     }

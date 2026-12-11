@@ -13,17 +13,17 @@ final class IpsResultResponse extends \SDKGenerator\Runtime\DTO
     /**
      * IP Pools the IP address is assigned to.
      */
-    public \SendGridSDK\Collections\V3\SendIps\Pools\ByPoolid\Ips\Get\ResultItem\ResultItemPoolsCollection $pools;
+    public \SendGridSDK\Collections\Responses\V3\SendIps\Pools\ByPoolid\Ips\Get\ResultItem\ResultItemPoolsResponseArray $pools;
     /**
      * The region to which the IP address is assigned. This property will only be returned if the `include_region` query parameter is included and set to `true` as part of the API request.
      */
-    public \SendGridSDK\Enums\Region6 $region;
+    public \SendGridSDK\Enums\AddressManagementItemsEnum $region;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'ip' => is_string($value) ? $this->ip = $value : parent::assignMember($name, $value),
-            'region' => is_string($value) ? $this->region = \SendGridSDK\Enums\Region6::from($value) : parent::assignMember($name, $value),
+            'region' => is_string($value) ? $this->region = \SendGridSDK\Enums\AddressManagementItemsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

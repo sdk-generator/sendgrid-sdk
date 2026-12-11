@@ -9,11 +9,8 @@ final class Delete extends \SDKGenerator\Runtime\QueryParams
     public const array REQUIRED_FIELDS = [
         'username',
     ];
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'username' => 'username',
-        ],
-    ];
+
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public string $username;
 

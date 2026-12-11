@@ -13,7 +13,7 @@ final class ErrorsDTO extends \SDKGenerator\Runtime\DTO
     /**
      * When applicable, this property value will be helper text or a link to documentation to help you troubleshoot the error.
      */
-    public \SendGridSDK\DTOs\LmcCampaignsErrorResponse\ErrorsItem\HelpDTO $help;
+    public \stdClass $help;
     /**
      * An error message.
      */

@@ -9,7 +9,7 @@ namespace SendGridSDK\DTOs\Ip\AccessManagementError;
  */
 final class Response extends \SDKGenerator\Runtime\DTO
 {
-    public \SendGridSDK\Collections\Ip\AccessManagementError\Response\ErrorsCollection $errors;
+    public \SendGridSDK\Collections\Ip\AccessManagementError\Response\ErrorsArray $errors;
     /**
      * When applicable, this property value will be an error ID.
      */

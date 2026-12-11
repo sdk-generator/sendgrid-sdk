@@ -9,7 +9,7 @@ namespace SendGridSDK\DTOs;
  */
 final class WebhooksErrorResponse extends \SDKGenerator\Runtime\DTO
 {
-    public \SendGridSDK\Collections\WebhooksErrorResponse\ErrorsCollection $errors;
+    public \SendGridSDK\Collections\WebhooksErrorResponse\ErrorsArray $errors;
     /**
      * When applicable, this property value will be an error ID.
      */

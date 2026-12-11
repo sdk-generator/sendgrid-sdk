@@ -14,7 +14,7 @@ final class Groups extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'responseType' => '\\SendGridSDK\\Collections\\V3\\Asm\\Groups\\Get\\AsmGroupsCollection',
+        'responseType' => '\\SendGridSDK\\Collections\\SuppressionGroupArray',
     ];
 
     /**
@@ -24,9 +24,9 @@ final class Groups extends \SendGridSDK\Client
      *
      * This endpoint can also return information for multiple group IDs that you include in your request. To add a group ID to your request, simply append `?id=123456&id=123456`, with the appropriate group IDs.
      */
-    public function get(?\SendGridSDK\Params\Query\V3\Asm\Groups\Get $query = null, ?\SendGridSDK\Headers\V3\Asm\Groups\Get $headers = null): \SendGridSDK\Collections\V3\Asm\Groups\Get\AsmGroupsCollection
+    public function get(?\SendGridSDK\Params\Query\V3\Asm\Groups\Get $query = null, ?\SendGridSDK\Headers\V3\Asm\Groups\Get $headers = null): \SendGridSDK\Collections\SuppressionGroupArray
     {
-        /** @var \SendGridSDK\Collections\V3\Asm\Groups\Get\AsmGroupsCollection $result */
+        /** @var \SendGridSDK\Collections\SuppressionGroupArray $result */
         $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }

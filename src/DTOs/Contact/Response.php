@@ -97,7 +97,7 @@ final class Response extends \SDKGenerator\Runtime\DTO
     /**
      * Alternate emails of the contact. This is a reserved field.
      */
-    public \SendGridSDK\Collections\Contact\Response\AlternateEmailsCollection $alternate_emails {
+    public \SendGridSDK\Collections\StringMaxLength254MinLength3Array $alternate_emails {
         set {
             $this->assigning('alternate_emails', $value);
             $this->alternate_emails = $value;
@@ -189,7 +189,7 @@ final class Response extends \SDKGenerator\Runtime\DTO
     /**
      * IDs of all lists the contact is part of
      */
-    public \SendGridSDK\Collections\AllSegments200\ListIdsCollection $list_ids {
+    public \TypedArray\StringArray $list_ids {
         set {
             $this->assigning('list_ids', $value);
             $this->list_ids = $value;
@@ -206,7 +206,7 @@ final class Response extends \SDKGenerator\Runtime\DTO
     /**
      * IDs of all segments the contact is part of
      */
-    public \SendGridSDK\Collections\AllSegments200\ListIdsCollection $segment_ids {
+    public \TypedArray\StringArray $segment_ids {
         set {
             $this->assigning('segment_ids', $value);
             $this->segment_ids = $value;
@@ -227,7 +227,7 @@ final class Response extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'address_line_1' => is_string($value) ? $this->address_line_1 = $value : parent::assignMember($name, $value),
             'address_line_2' => is_string($value) ? $this->address_line_2 = $value : parent::assignMember($name, $value),
-            'alternate_emails' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->alternate_emails = new \SendGridSDK\Collections\Contact\Response\AlternateEmailsCollection($value) : parent::assignMember($name, $value),
+            'alternate_emails' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \SendGridSDK\Collections\StringMaxLength254MinLength3Array::class, 'string')) !== null ? $this->alternate_emails = $list : parent::assignMember($name, $value),
             'anonymous_id' => is_string($value) ? $this->anonymous_id = $value : parent::assignMember($name, $value),
             'city' => is_string($value) ? $this->city = $value : parent::assignMember($name, $value),
             'country' => is_string($value) ? $this->country = $value : parent::assignMember($name, $value),
@@ -236,10 +236,10 @@ final class Response extends \SDKGenerator\Runtime\DTO
             'first_name' => is_string($value) ? $this->first_name = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'last_name' => is_string($value) ? $this->last_name = $value : parent::assignMember($name, $value),
-            'list_ids' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->list_ids = new \SendGridSDK\Collections\AllSegments200\ListIdsCollection($value) : parent::assignMember($name, $value),
+            'list_ids' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->list_ids = $list : parent::assignMember($name, $value),
             'phone_number_id' => is_string($value) ? $this->phone_number_id = $value : parent::assignMember($name, $value),
             'postal_code' => is_int($value) ? $this->postal_code = $value : parent::assignMember($name, $value),
-            'segment_ids' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->segment_ids = new \SendGridSDK\Collections\AllSegments200\ListIdsCollection($value) : parent::assignMember($name, $value),
+            'segment_ids' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->segment_ids = $list : parent::assignMember($name, $value),
             'state_province_region' => is_string($value) ? $this->state_province_region = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

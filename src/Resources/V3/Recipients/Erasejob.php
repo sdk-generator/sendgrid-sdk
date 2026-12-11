@@ -17,14 +17,6 @@ final class Erasejob extends \SendGridSDK\Client
         'success' => [
             202,
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\Responses\\Errors\\V3\\Recipients\\Erasejob\\PostStatus400Response',
-            401 => '\\SendGridSDK\\Responses\\Errors\\V3\\Recipients\\Erasejob\\PostStatus401Response',
-            403 => '\\SendGridSDK\\Responses\\Errors\\V3\\Recipients\\Erasejob\\PostStatus403Response',
-            404 => '\\SendGridSDK\\Responses\\Errors\\V3\\Recipients\\Erasejob\\PostStatus404Response',
-            429 => null,
-            500 => '\\SendGridSDK\\Responses\\Errors\\V3\\Recipients\\Erasejob\\PostStatus500Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\SendGridSDK\\Responses\\Errors\\V3\\Recipients\\Erasejob\\PostStatus400Response',

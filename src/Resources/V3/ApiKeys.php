@@ -14,12 +14,6 @@ final class ApiKeys extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            401 => '\\SendGridSDK\\DTOs\\Api\\KeysError\\Response',
-            403 => '\\SendGridSDK\\DTOs\\Api\\KeysError\\Response',
-            404 => '\\SendGridSDK\\DTOs\\Api\\KeysError\\Response',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Response',
-        ],
         'errorResponses' => [
             401 => [
                 'type' => '\\SendGridSDK\\DTOs\\Api\\KeysError\\Response',
@@ -69,13 +63,6 @@ final class ApiKeys extends \SendGridSDK\Client
         ],
         'success' => [
             201,
-        ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\Api\\KeysError\\Response',
-            401 => '\\SendGridSDK\\DTOs\\Api\\KeysError\\Response',
-            403 => '\\SendGridSDK\\DTOs\\Api\\KeysError\\Response',
-            404 => '\\SendGridSDK\\DTOs\\Api\\KeysError\\Response',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Response',
         ],
         'errorResponses' => [
             400 => [
@@ -137,13 +124,6 @@ final class ApiKeys extends \SendGridSDK\Client
         'success' => [
             204,
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\Api\\KeysError\\Response',
-            401 => '\\SendGridSDK\\DTOs\\Api\\KeysError\\Response',
-            403 => '\\SendGridSDK\\DTOs\\Api\\KeysError\\Response',
-            404 => '\\SendGridSDK\\DTOs\\Api\\KeysError\\Response',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\SendGridSDK\\DTOs\\Api\\KeysError\\Response',
@@ -188,13 +168,6 @@ final class ApiKeys extends \SendGridSDK\Client
             [
                 'BearerAuth' => [],
             ],
-        ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\Api\\KeysError\\Response',
-            401 => '\\SendGridSDK\\DTOs\\Api\\KeysError\\Response',
-            403 => '\\SendGridSDK\\DTOs\\Api\\KeysError\\Response',
-            404 => '\\SendGridSDK\\DTOs\\Api\\KeysError\\Response',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Response',
         ],
         'errorResponses' => [
             400 => [
@@ -244,13 +217,6 @@ final class ApiKeys extends \SendGridSDK\Client
             [
                 'BearerAuth' => [],
             ],
-        ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\Api\\KeysError\\Response',
-            401 => '\\SendGridSDK\\DTOs\\Api\\KeysError\\Response',
-            403 => '\\SendGridSDK\\DTOs\\Api\\KeysError\\Response',
-            404 => '\\SendGridSDK\\DTOs\\Api\\KeysError\\Response',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Response',
         ],
         'errorResponses' => [
             400 => [
@@ -304,13 +270,6 @@ final class ApiKeys extends \SendGridSDK\Client
             [
                 'BearerAuth' => [],
             ],
-        ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\Api\\KeysError\\Response',
-            401 => '\\SendGridSDK\\DTOs\\Api\\KeysError\\Response',
-            403 => '\\SendGridSDK\\DTOs\\Api\\KeysError\\Response',
-            404 => '\\SendGridSDK\\DTOs\\Api\\KeysError\\Response',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Response',
         ],
         'errorResponses' => [
             400 => [

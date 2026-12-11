@@ -7,5 +7,5 @@ namespace SendGridSDK\Responses\V3\SendIps\Pools;
 final class Get extends \SDKGenerator\Runtime\DTO
 {
     public \SendGridSDK\Responses\V3\SendIps\Pools\Get\PoolsMetadataResponse $_metadata;
-    public \SendGridSDK\Collections\V3\SendIps\Pools\Get\PoolsResultCollection $result;
+    public \SendGridSDK\Collections\Responses\V3\SendIps\Pools\Get\PoolsResultResponseArray $result;
 }

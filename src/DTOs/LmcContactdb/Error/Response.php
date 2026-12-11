@@ -9,7 +9,7 @@ namespace SendGridSDK\DTOs\LmcContactdb\Error;
  */
 final class Response extends \SDKGenerator\Runtime\DTO
 {
-    public \SendGridSDK\Collections\LmcContactdb\Error\Response\ErrorsCollection $errors;
+    public \SendGridSDK\Collections\LmcContactdb\Error\Response\ErrorsArray $errors;
     /**
      * When applicable, this property value will be an error ID.
      */

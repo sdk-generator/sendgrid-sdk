@@ -10,5 +10,5 @@ final class Get extends \SDKGenerator\Runtime\DTO
         'results',
     ];
 
-    public \SendGridSDK\Collections\V3\Ips\Remaining\Get\RemainingResultsCollection $results;
+    public \SendGridSDK\Collections\Responses\V3\Ips\Remaining\Get\RemainingResultsResponseArray $results;
 }

@@ -12,5 +12,5 @@ final class Response extends \SDKGenerator\Runtime\DTO
     /**
      * An array of error objects.
      */
-    public \SendGridSDK\Collections\Ip\AddressManagementError\Response\ErrorsCollection $errors;
+    public \SendGridSDK\Collections\Ip\AddressManagementError\Response\ErrorsArray $errors;
 }

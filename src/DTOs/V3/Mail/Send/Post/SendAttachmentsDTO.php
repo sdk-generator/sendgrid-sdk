@@ -36,7 +36,7 @@ final class SendAttachmentsDTO extends \SDKGenerator\Runtime\DTO
     /**
      * The attachment's content-disposition specifies how you would like the attachment to be displayed. For example, `inline` results in the attached file being displayed automatically within the message while `attachment` results in the attached file requiring some action to be taken before it is displayed such as opening or downloading the file.
      */
-    public \SendGridSDK\Enums\Disposition $disposition;
+    public \SendGridSDK\Enums\DispositionEnum $disposition;
     /**
      * The attachment's filename, including the file extension.
      */
@@ -56,7 +56,7 @@ final class SendAttachmentsDTO extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'content' => is_string($value) ? $this->content = $value : parent::assignMember($name, $value),
             'content_id' => is_string($value) ? $this->content_id = $value : parent::assignMember($name, $value),
-            'disposition' => is_string($value) ? $this->disposition = \SendGridSDK\Enums\Disposition::from($value) : parent::assignMember($name, $value),
+            'disposition' => is_string($value) ? $this->disposition = \SendGridSDK\Enums\DispositionEnum::from($value) : parent::assignMember($name, $value),
             'filename' => is_string($value) ? $this->filename = $value : parent::assignMember($name, $value),
             'type' => is_string($value) ? $this->type = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

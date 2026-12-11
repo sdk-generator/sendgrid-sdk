@@ -22,7 +22,7 @@ final class CommonProperties extends \SDKGenerator\Runtime\DTO
     /**
      * The list of categories applied to the design
      */
-    public \SendGridSDK\Collections\Design\CommonProperties\CategoriesCollection $categories {
+    public \SendGridSDK\Collections\StringMaxLength255Array $categories {
         set {
             $this->assigning('categories', $value);
             $this->categories = $value;
@@ -31,7 +31,7 @@ final class CommonProperties extends \SDKGenerator\Runtime\DTO
     /**
      * The editor used in the UI.
      */
-    public \SendGridSDK\Enums\Editor $editor;
+    public \SendGridSDK\Enums\EditorEnum $editor;
     /**
      * If true, plain_content is always generated from html_content. If false, plain_content is not altered.
      */
@@ -53,8 +53,8 @@ final class CommonProperties extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'categories' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->categories = new \SendGridSDK\Collections\Design\CommonProperties\CategoriesCollection($value) : parent::assignMember($name, $value),
-            'editor' => is_string($value) ? $this->editor = \SendGridSDK\Enums\Editor::from($value) : parent::assignMember($name, $value),
+            'categories' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \SendGridSDK\Collections\StringMaxLength255Array::class, 'string')) !== null ? $this->categories = $list : parent::assignMember($name, $value),
+            'editor' => is_string($value) ? $this->editor = \SendGridSDK\Enums\EditorEnum::from($value) : parent::assignMember($name, $value),
             'generate_plain_content' => is_bool($value) ? $this->generate_plain_content = $value : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             'subject' => is_string($value) ? $this->subject = $value : parent::assignMember($name, $value),

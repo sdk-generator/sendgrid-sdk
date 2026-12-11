@@ -14,7 +14,7 @@ final class Links extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * You can submit this request as one of your subusers if you include their ID in the `on-behalf-of` header in the request.
      */
-    public static function get(?\SendGridSDK\Params\Query\V3\Whitelabel\Links\Get $query = null, ?\SendGridSDK\Headers\V3\Whitelabel\Links\Get $headers = null): \SendGridSDK\Collections\V3\Whitelabel\Links\Get\WhitelabelLinksCollection
+    public static function get(?\SendGridSDK\Params\Query\V3\Whitelabel\Links\Get $query = null, ?\SendGridSDK\Headers\V3\Whitelabel\Links\Get $headers = null): \SendGridSDK\Collections\Link\Branding200Array
     {
         return self::client()->resource(\SendGridSDK\Resources\V3\Whitelabel\Links::class)->get($query, $headers);
     }

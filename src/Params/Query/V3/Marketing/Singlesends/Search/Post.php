@@ -6,12 +6,7 @@ namespace SendGridSDK\Params\Query\V3\Marketing\Singlesends\Search;
 
 final class Post extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'page_size' => 'page_size',
-            'page_token' => 'page_token',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?int $page_size;
     public ?string $page_token;

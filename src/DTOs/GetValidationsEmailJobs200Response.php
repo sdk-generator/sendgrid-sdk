@@ -9,5 +9,5 @@ namespace SendGridSDK\DTOs;
  */
 final class GetValidationsEmailJobs200Response extends \SDKGenerator\Runtime\DTO
 {
-    public \SendGridSDK\Collections\GetValidationsEmailJobs200Response\ResultCollection $result;
+    public \SendGridSDK\Collections\GetValidationsEmailJobs200Response\ResultArray $result;
 }

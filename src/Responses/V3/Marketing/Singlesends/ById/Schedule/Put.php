@@ -11,13 +11,13 @@ final class Put extends \SDKGenerator\Runtime\DTO
      * Format: date-time
      */
     public string $send_at;
-    public \SendGridSDK\Enums\Mc\SinglesendsStatus $status;
+    public \SendGridSDK\Enums\SinglesendsStatusEnum $status;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'send_at' => is_string($value) ? $this->send_at = $value : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \SendGridSDK\Enums\Mc\SinglesendsStatus::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \SendGridSDK\Enums\SinglesendsStatusEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

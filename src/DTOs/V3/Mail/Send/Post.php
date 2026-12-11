@@ -40,7 +40,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
     /**
      * An array of objects where you can define any attachments to be included with the message. Each object contains a `content` property, which must be a Base64 encoded string of the attachment itself, and `type`, `filename`, `disposition`, and `content_id` properties that tell SendGrid how to handle the attachment.
      */
-    public \SendGridSDK\Collections\V3\Mail\Send\Post\SendAttachmentsCollection $attachments;
+    public \SendGridSDK\Collections\V3\Mail\Send\Post\SendAttachmentsArray $attachments;
     /**
      * An ID representing a batch of emails to be sent at the same time. Including a `batch_id` in your request allows you to include this email in that batch. It also enables you to cancel or pause the delivery of that batch. See the [Scheduled Sends API](https://sendgrid.com/docs/api-reference/) for more information about scheduling your email.
      */
@@ -48,7 +48,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
     /**
      * An array of category names assigned to this message. Categories allow you to group messages by categories you define. Categories should be used sparingly to create general groups that are relevant to you. Categories are not meant to be used to track individual mail sends. For more granular categorization and tracking, use the `custom_args` property. A category name cannot exceed 255 characters. See [**Working with Categories**](https://docs.sendgrid.com/for-developers/sending-email/categories) for more information.
      */
-    public \SendGridSDK\Collections\Design\CommonProperties\CategoriesCollection $categories {
+    public \SendGridSDK\Collections\StringMaxLength255Array $categories {
         set {
             $this->assigning('categories', $value);
             $this->categories = $value;
@@ -57,7 +57,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
     /**
      * An array of objects, each containing a message body's content and [MIME type](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types). You must specify at least one MIME type and may include multiple. To include more than one MIME type, add an object for each type to the array.
      */
-    public \SendGridSDK\Collections\V3\Mail\Send\Post\SendContentCollection $content;
+    public \SendGridSDK\Collections\V3\Mail\Send\Post\SendContentArray $content;
     /**
      * Values that are specific to the entire send that will be carried along with the email and its activity data. Substitutions will not be made on custom arguments, so any string that is assigned to this property will be assumed to be the custom argument that you would like to be used. This parameter is overridden by `custom_args` set at the personalizations level. Total `custom_args` size may not exceed 10,000 bytes.
      */
@@ -66,7 +66,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
     /**
      * A collection of JSON property name and property value pairs allowing you to specify handling instructions for your email. You may not override the following headers: `x-sg-id`, `x-sg-eid`, `received`, `dkim-signature`, `Content-Type`, `Content-Transfer-Encoding`, `To`, `From`, `Subject`, `Reply-To`, `CC`, `BCC`.
      */
-    public \SendGridSDK\DTOs\V3\Mail\Send\Post\SendHeadersDTO $headers;
+    public \stdClass $headers;
     /**
      * The IP Pool that you would like to send this email from. IP Pools allow you to group your dedicated Twilio SendGrid IP addresses in order to have more control over your deliverability. See [**IP Pools**](https://docs.sendgrid.com/ui/account-and-settings/ip-pools) for more information.
      */
@@ -83,7 +83,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
     /**
      * An array of messages and their metadata. Each object within the `personalizations` array can be thought of as a mail envelope—it defines who should receive an individual message and how that message should be handled. See [**Personalizations**](https://sendgrid.com/docs/for-developers/sending-email/personalizations/) for more information.
      */
-    public \SendGridSDK\Collections\V3\Mail\Send\Post\SendPersonalizationsCollection $personalizations {
+    public \SendGridSDK\Collections\V3\Mail\Send\Post\SendPersonalizationsArray $personalizations {
         set {
             $this->assigning('personalizations', $value);
             $this->personalizations = $value;
@@ -93,7 +93,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
     /**
      * An array of recipients to whom replies will be sent. Each object in this array must contain a recipient's email address. Each object in the array may optionally contain a recipient's name. You can use either the `reply_to` property or `reply_to_list` property but not both.
      */
-    public \SendGridSDK\Collections\V3\Mail\Send\Post\ToListCollection $reply_to_list {
+    public \SendGridSDK\Collections\Mail\ToArray $reply_to_list {
         set {
             $this->assigning('reply_to_list', $value);
             $this->reply_to_list = $value;
@@ -125,12 +125,12 @@ final class Post extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'batch_id' => is_string($value) ? $this->batch_id = $value : parent::assignMember($name, $value),
-            'categories' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->categories = new \SendGridSDK\Collections\Design\CommonProperties\CategoriesCollection($value) : parent::assignMember($name, $value),
+            'categories' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \SendGridSDK\Collections\StringMaxLength255Array::class, 'string')) !== null ? $this->categories = $list : parent::assignMember($name, $value),
             'custom_args' => is_string($value) ? $this->custom_args = $value : parent::assignMember($name, $value),
             'from' => $value instanceof \stdClass ? $this->from = new \SendGridSDK\DTOs\Mail\From($value) : parent::assignMember($name, $value),
             'ip_pool_name' => is_string($value) ? $this->ip_pool_name = $value : parent::assignMember($name, $value),
             'reply_to' => $value instanceof \stdClass ? $this->reply_to = new \SendGridSDK\DTOs\Mail\To($value) : parent::assignMember($name, $value),
-            'reply_to_list' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->reply_to_list = new \SendGridSDK\Collections\V3\Mail\Send\Post\ToListCollection(\SDKGenerator\Runtime\Hydrator::models($value, \SendGridSDK\DTOs\Mail\To::class)) : parent::assignMember($name, $value),
+            'reply_to_list' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->reply_to_list = new \SendGridSDK\Collections\Mail\ToArray(\SDKGenerator\Runtime\Hydrator::models($value, \SendGridSDK\DTOs\Mail\To::class)) : parent::assignMember($name, $value),
             'send_at' => is_int($value) ? $this->send_at = $value : parent::assignMember($name, $value),
             'subject' => is_string($value) ? $this->subject = $value : parent::assignMember($name, $value),
             'template_id' => is_string($value) ? $this->template_id = $value : parent::assignMember($name, $value),

@@ -14,7 +14,7 @@ final class Links extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'responseType' => '\\SendGridSDK\\Collections\\V3\\Whitelabel\\Links\\Get\\WhitelabelLinksCollection',
+        'responseType' => '\\SendGridSDK\\Collections\\Link\\Branding200Array',
     ];
 
     /**
@@ -24,9 +24,9 @@ final class Links extends \SendGridSDK\Client
      *
      * You can submit this request as one of your subusers if you include their ID in the `on-behalf-of` header in the request.
      */
-    public function get(?\SendGridSDK\Params\Query\V3\Whitelabel\Links\Get $query = null, ?\SendGridSDK\Headers\V3\Whitelabel\Links\Get $headers = null): \SendGridSDK\Collections\V3\Whitelabel\Links\Get\WhitelabelLinksCollection
+    public function get(?\SendGridSDK\Params\Query\V3\Whitelabel\Links\Get $query = null, ?\SendGridSDK\Headers\V3\Whitelabel\Links\Get $headers = null): \SendGridSDK\Collections\Link\Branding200Array
     {
-        /** @var \SendGridSDK\Collections\V3\Whitelabel\Links\Get\WhitelabelLinksCollection $result */
+        /** @var \SendGridSDK\Collections\Link\Branding200Array $result */
         $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }

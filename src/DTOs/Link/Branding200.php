@@ -10,7 +10,7 @@ namespace SendGridSDK\DTOs\Link;
 final class Branding200 extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
-        'default_',
+        'default',
         'dns',
         'domain',
         'id',
@@ -20,15 +20,8 @@ final class Branding200 extends \SDKGenerator\Runtime\DTO
         'valid',
     ];
 
-    protected const array PROPERTY_MAP = [
-        'default' => 'default_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'default_' => 'default',
-    ];
-
     protected const array VALIDATION = [
-        'default_' => [
+        'default' => [
             'jsonSchema' => '{"enum":[false,true]}',
         ],
         'legacy' => [
@@ -42,10 +35,10 @@ final class Branding200 extends \SDKGenerator\Runtime\DTO
     /**
      * Indicates if this is the default link branding.
      */
-    public bool $default_ {
+    public bool $default {
         set {
-            $this->assigning('default_', $value);
-            $this->default_ = $value;
+            $this->assigning('default', $value);
+            $this->default = $value;
         }
     }
     /**
@@ -94,7 +87,7 @@ final class Branding200 extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'default' => is_bool($value) ? $this->default_ = $value : parent::assignMember($name, $value),
+            'default' => is_bool($value) ? $this->default = $value : parent::assignMember($name, $value),
             'domain' => is_string($value) ? $this->domain = $value : parent::assignMember($name, $value),
             'id' => is_int($value) ? $this->id = $value : parent::assignMember($name, $value),
             'legacy' => is_bool($value) ? $this->legacy = $value : parent::assignMember($name, $value),

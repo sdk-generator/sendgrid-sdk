@@ -43,10 +43,6 @@ final class PreBuilts extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\Api\\Errors',
-            404 => '\\SendGridSDK\\DTOs\\Api\\Errors',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\SendGridSDK\\DTOs\\Api\\Errors',
@@ -83,10 +79,6 @@ final class PreBuilts extends \SendGridSDK\Client
             [
                 'BearerAuth' => [],
             ],
-        ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\Api\\Errors',
-            404 => '\\SendGridSDK\\DTOs\\Api\\Errors',
         ],
         'errorResponses' => [
             400 => [

@@ -33,13 +33,13 @@ final class Post extends \SDKGenerator\Runtime\DTO
     /**
      * The status of the send you would like to implement. This can be pause or cancel. To delete a pause or cancel status see DELETE /v3/user/scheduled_sends/{batch_id}
      */
-    public \SendGridSDK\Enums\ScheduledSends\Status $status;
+    public \SendGridSDK\Enums\Status\ScheduledSendsEnum $status;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'batch_id' => is_string($value) ? $this->batch_id = $value : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \SendGridSDK\Enums\ScheduledSends\Status::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \SendGridSDK\Enums\Status\ScheduledSendsEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

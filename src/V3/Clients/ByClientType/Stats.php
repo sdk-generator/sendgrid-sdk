@@ -22,7 +22,7 @@ final class Stats extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Advanced Stats provide a more in-depth view of your email statistics and the actions taken by your recipients. You can segment these statistics by geographic location, device type, client type, browser, and mailbox provider. For more information about statistics, please see our [Statistics Overview](https://sendgrid.com/docs/ui/analytics-and-reporting/stats-overview/).
      */
-    public static function get(\SendGridSDK\Enums\ClientType $client_type, ?\SendGridSDK\Params\Query\V3\Clients\ByClientType\Stats\Get $query = null, ?\SendGridSDK\Headers\V3\Clients\ByClientType\Stats\Get $headers = null): \SendGridSDK\Collections\V3\Clients\ByClientType\Stats\Get\ByClientTypeStatsCollection
+    public static function get(\SendGridSDK\Enums\ClientTypeEnum $client_type, ?\SendGridSDK\Params\Query\V3\Clients\ByClientType\Stats\Get $query = null, ?\SendGridSDK\Headers\V3\Clients\ByClientType\Stats\Get $headers = null): \SendGridSDK\Collections\Responses\V3\Clients\ByClientType\Stats\Get\ByClientTypeStatsResponseArray
     {
         return self::client()->resource(\SendGridSDK\Resources\V3\Clients\ByClientType\Stats::class)->get($client_type, $query, $headers);
     }

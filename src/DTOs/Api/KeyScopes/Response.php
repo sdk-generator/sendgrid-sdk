@@ -21,14 +21,14 @@ final class Response extends \SDKGenerator\Runtime\DTO
     /**
      * The permissions this API Key has access to.
      */
-    public \SendGridSDK\Collections\StringCollection $scopes;
+    public \TypedArray\StringArray $scopes;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
             'api_key_id' => is_string($value) ? $this->api_key_id = $value : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
-            'scopes' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->scopes = new \SendGridSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'scopes' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->scopes = $list : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

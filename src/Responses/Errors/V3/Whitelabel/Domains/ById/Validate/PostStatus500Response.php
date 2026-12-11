@@ -6,5 +6,5 @@ namespace SendGridSDK\Responses\Errors\V3\Whitelabel\Domains\ById\Validate;
 
 final class PostStatus500Response extends \SDKGenerator\Runtime\DTO
 {
-    public \SendGridSDK\Collections\Errors\V3\Whitelabel\Domains\ById\Validate\PostStatus500\PostStatus500ErrorsCollection $errors;
+    public \SendGridSDK\Collections\Responses\Errors\V3\Whitelabel\Domains\ById\Validate\PostStatus500\ErrorsItemResponseArray $errors;
 }

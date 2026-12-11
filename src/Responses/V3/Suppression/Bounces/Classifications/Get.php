@@ -6,5 +6,5 @@ namespace SendGridSDK\Responses\V3\Suppression\Bounces\Classifications;
 
 final class Get extends \SDKGenerator\Runtime\DTO
 {
-    public \SendGridSDK\Collections\V3\Suppression\Bounces\Classifications\Get\ClassificationsResultCollection $result;
+    public \SendGridSDK\Collections\Responses\V3\Suppression\Bounces\Classifications\Get\ClassificationsResultResponseArray $result;
 }

@@ -6,11 +6,7 @@ namespace SendGridSDK\Params\Query\V3\Whitelabel\Domains\Subuser;
 
 final class Delete extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'username' => 'username',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?string $username;
 

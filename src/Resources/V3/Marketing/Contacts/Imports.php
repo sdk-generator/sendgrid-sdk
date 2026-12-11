@@ -14,13 +14,6 @@ final class Imports extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\Responses\\Errors\\V3\\Marketing\\Contacts\\Imports\\PutStatus400Response',
-            401 => '\\SendGridSDK\\DTOs\\Mc\\ContactsError\\Response',
-            403 => '\\SendGridSDK\\DTOs\\Mc\\ContactsError\\Response',
-            404 => '\\SendGridSDK\\Responses\\Errors\\V3\\Marketing\\Contacts\\Imports\\PutStatus404Response',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\SendGridSDK\\Responses\\Errors\\V3\\Marketing\\Contacts\\Imports\\PutStatus400Response',
@@ -90,13 +83,6 @@ final class Imports extends \SendGridSDK\Client
             [
                 'BearerAuth' => [],
             ],
-        ],
-        'errors' => [
-            400 => '\\SendGridSDK\\Responses\\Errors\\V3\\Marketing\\Contacts\\Imports\\ById\\GetStatus400Response',
-            401 => '\\SendGridSDK\\DTOs\\Mc\\ContactsError\\Response',
-            403 => '\\SendGridSDK\\DTOs\\Mc\\ContactsError\\Response',
-            404 => '\\SendGridSDK\\DTOs\\Mc\\ContactsError\\Response',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Response',
         ],
         'errorResponses' => [
             400 => [

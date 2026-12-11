@@ -6,11 +6,7 @@ namespace SendGridSDK\Params\Query\V3\User\Webhooks\Security\Policies\ById;
 
 final class Delete extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'force' => 'force',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?bool $force;
 

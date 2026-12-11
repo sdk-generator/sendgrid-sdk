@@ -14,12 +14,6 @@ final class SubuserAccess extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\Responses\\Errors\\V3\\Teammates\\ByTeammateName\\SubuserAccess\\GetStatus400Response',
-            401 => '\\SendGridSDK\\Responses\\Errors\\V3\\Teammates\\ByTeammateName\\SubuserAccess\\GetStatus401Response',
-            403 => '\\SendGridSDK\\Responses\\Errors\\V3\\Teammates\\ByTeammateName\\SubuserAccess\\GetStatus403Response',
-            500 => '\\SendGridSDK\\Responses\\Errors\\V3\\Teammates\\ByTeammateName\\SubuserAccess\\GetStatus500Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\SendGridSDK\\Responses\\Errors\\V3\\Teammates\\ByTeammateName\\SubuserAccess\\GetStatus400Response',

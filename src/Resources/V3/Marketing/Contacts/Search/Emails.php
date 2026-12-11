@@ -14,13 +14,6 @@ final class Emails extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\Mc\\ContactsError\\Response',
-            401 => '\\SendGridSDK\\DTOs\\Mc\\ContactsError\\Response',
-            403 => '\\SendGridSDK\\DTOs\\Mc\\ContactsError\\Response',
-            404 => '\\SendGridSDK\\DTOs\\Mc\\ContactsError\\Response',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\SendGridSDK\\DTOs\\Mc\\ContactsError\\Response',

@@ -6,16 +6,7 @@ namespace SendGridSDK\Params\Query\V3\Ips;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'exclude_whitelabels' => 'exclude_whitelabels',
-            'ip' => 'ip',
-            'limit' => 'limit',
-            'offset' => 'offset',
-            'sort_by_direction' => 'sort_by_direction',
-            'subuser' => 'subuser',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array VALIDATION = [
         'limit' => [
@@ -40,10 +31,10 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
             $this->offset = $value;
         }
     }
-    public ?\SendGridSDK\Enums\SortBy\Direction $sort_by_direction;
+    public ?\SendGridSDK\Enums\DirectionEnum $sort_by_direction;
     public ?string $subuser;
 
-    public function __construct(bool|null|\SDKGenerator\Runtime\Omitted $exclude_whitelabels = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $ip = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $limit = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $offset = \SDKGenerator\Runtime\Omitted::Value, \SendGridSDK\Enums\SortBy\Direction|null|\SDKGenerator\Runtime\Omitted $sort_by_direction = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $subuser = \SDKGenerator\Runtime\Omitted::Value)
+    public function __construct(bool|null|\SDKGenerator\Runtime\Omitted $exclude_whitelabels = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $ip = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $limit = \SDKGenerator\Runtime\Omitted::Value, int|null|\SDKGenerator\Runtime\Omitted $offset = \SDKGenerator\Runtime\Omitted::Value, \SendGridSDK\Enums\DirectionEnum|null|\SDKGenerator\Runtime\Omitted $sort_by_direction = \SDKGenerator\Runtime\Omitted::Value, string|null|\SDKGenerator\Runtime\Omitted $subuser = \SDKGenerator\Runtime\Omitted::Value)
     {
         if ($exclude_whitelabels !== \SDKGenerator\Runtime\Omitted::Value) {
             $this->exclude_whitelabels = $exclude_whitelabels;

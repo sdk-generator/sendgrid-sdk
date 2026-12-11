@@ -6,15 +6,7 @@ namespace SendGridSDK\Params\Query\V3\Whitelabel\Domains;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'domain' => 'domain',
-            'exclude_subusers' => 'exclude_subusers',
-            'limit' => 'limit',
-            'offset' => 'offset',
-            'username' => 'username',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array VALIDATION = [
         'offset' => [

@@ -14,7 +14,7 @@ final class Suppressions extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'responseType' => '\\SendGridSDK\\Collections\\V3\\Asm\\Suppressions\\Get\\AsmSuppressionsCollection',
+        'responseType' => '\\SendGridSDK\\Collections\\Responses\\V3\\Asm\\Suppressions\\Get\\AsmSuppressionsResponseArray',
     ];
 
     /**
@@ -22,9 +22,9 @@ final class Suppressions extends \SendGridSDK\Client
      *
      * **This endpoint allows you to retrieve a list of all suppressions.**
      */
-    public function get(?\SendGridSDK\Headers\V3\Asm\Suppressions\Get $headers = null): \SendGridSDK\Collections\V3\Asm\Suppressions\Get\AsmSuppressionsCollection
+    public function get(?\SendGridSDK\Headers\V3\Asm\Suppressions\Get $headers = null): \SendGridSDK\Collections\Responses\V3\Asm\Suppressions\Get\AsmSuppressionsResponseArray
     {
-        /** @var \SendGridSDK\Collections\V3\Asm\Suppressions\Get\AsmSuppressionsCollection $result */
+        /** @var \SendGridSDK\Collections\Responses\V3\Asm\Suppressions\Get\AsmSuppressionsResponseArray $result */
         $result = $this->executeInputs(self::operation(self::GET), headers: $headers);
         return $result;
     }

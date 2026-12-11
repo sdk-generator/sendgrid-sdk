@@ -17,7 +17,7 @@ final class Delete extends \SDKGenerator\Runtime\DTO
     /**
      * The type of identifier you are removing from the contact.
      */
-    public \SendGridSDK\Enums\IdentifierType $identifier_type;
+    public \SendGridSDK\Enums\IdentifierTypeEnum $identifier_type;
     /**
      * The value of the identifier you want to remove from the contact.
      */
@@ -26,7 +26,7 @@ final class Delete extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'identifier_type' => is_string($value) ? $this->identifier_type = \SendGridSDK\Enums\IdentifierType::from($value) : parent::assignMember($name, $value),
+            'identifier_type' => is_string($value) ? $this->identifier_type = \SendGridSDK\Enums\IdentifierTypeEnum::from($value) : parent::assignMember($name, $value),
             'identifier_value' => is_string($value) ? $this->identifier_value = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

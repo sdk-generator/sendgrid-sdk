@@ -35,7 +35,7 @@ final class Segments extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * Note that deleting a segment does not delete the contacts associated with the segment by default. Contacts associated with a deleted segment will remain in your list of all contacts and any other segments they belong to.
      */
-    public static function deleteBySegmentId(string $segment_id): \SendGridSDK\Responses\V3\Marketing\Segments\BySegmentId\Delete
+    public static function deleteBySegmentId(string $segment_id): \stdClass
     {
         return self::client()->resource(\SendGridSDK\Resources\V3\Marketing\Segments::class)->deleteBySegmentId($segment_id);
     }

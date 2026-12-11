@@ -14,7 +14,7 @@ final class Stats extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'responseType' => '\\SendGridSDK\\Collections\\V3\\Stats\\Get\\StatsCollection',
+        'responseType' => '\\SendGridSDK\\Collections\\Responses\\V3\\Stats\\Get\\StatsResponseArray',
     ];
 
     /**
@@ -24,12 +24,12 @@ final class Stats extends \SendGridSDK\Client
      *
      * Parent accounts can see either aggregated stats for the parent account or aggregated stats for a subuser specified in the `on-behalf-of` header. Subuser accounts will see only their own stats.
      */
-    public function get(?\SendGridSDK\Params\Query\V3\Stats\Get $query = null, ?\SendGridSDK\Headers\V3\Stats\Get $headers = null): \SendGridSDK\Collections\V3\Stats\Get\StatsCollection
+    public function get(?\SendGridSDK\Params\Query\V3\Stats\Get $query = null, ?\SendGridSDK\Headers\V3\Stats\Get $headers = null): \SendGridSDK\Collections\Responses\V3\Stats\Get\StatsResponseArray
     {
         if ($query === null) {
             throw new \InvalidArgumentException('Required query parameters are absent.');
         }
-        /** @var \SendGridSDK\Collections\V3\Stats\Get\StatsCollection $result */
+        /** @var \SendGridSDK\Collections\Responses\V3\Stats\Get\StatsResponseArray $result */
         $result = $this->executeInputs(self::operation(self::GET), query: $query, headers: $headers);
         return $result;
     }

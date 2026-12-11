@@ -27,7 +27,7 @@ final class IpsResponse extends \SDKGenerator\Runtime\DTO
     /**
      * The IP pools that this IP has been added to.
      */
-    public \SendGridSDK\Collections\StringCollection $pools;
+    public \TypedArray\StringArray $pools;
     /**
      * The reverse DNS record for this IP address.
      */
@@ -39,7 +39,7 @@ final class IpsResponse extends \SDKGenerator\Runtime\DTO
     /**
      * The subusers that are able to send email from this IP.
      */
-    public \SendGridSDK\Collections\StringCollection $subusers;
+    public \TypedArray\StringArray $subusers;
     /**
      * Indicates if this IP address is currently warming up.
      */
@@ -54,10 +54,10 @@ final class IpsResponse extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'assigned_at' => $value === null || is_int($value) ? $this->assigned_at = $value : parent::assignMember($name, $value),
             'ip' => is_string($value) ? $this->ip = $value : parent::assignMember($name, $value),
-            'pools' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->pools = new \SendGridSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'pools' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->pools = $list : parent::assignMember($name, $value),
             'rdns' => is_string($value) ? $this->rdns = $value : parent::assignMember($name, $value),
             'start_date' => $value === null || is_float($value) ? $this->start_date = $value : parent::assignMember($name, $value),
-            'subusers' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->subusers = new \SendGridSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'subusers' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->subusers = $list : parent::assignMember($name, $value),
             'warmup' => is_bool($value) ? $this->warmup = $value : parent::assignMember($name, $value),
             'whitelabeled' => is_bool($value) ? $this->whitelabeled = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

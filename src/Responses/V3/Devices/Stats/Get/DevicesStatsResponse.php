@@ -13,7 +13,7 @@ final class DevicesStatsResponse extends \SDKGenerator\Runtime\DTO
     /**
      * The list of statistics.
      */
-    public \SendGridSDK\Collections\V3\Devices\Stats\Get\ResponseItem\ResponseItemStatsCollection $stats;
+    public \SendGridSDK\Collections\Responses\V3\Devices\Stats\Get\ResponseItem\ResponseItemStatsResponseArray $stats;
 
     protected function assignMember(string $name, mixed $value): void
     {

@@ -13,7 +13,7 @@ final class ReservedFieldsResponse extends \SDKGenerator\Runtime\DTO
         ],
     ];
 
-    public \SendGridSDK\Enums\Field\Type1 $field_type;
+    public \SendGridSDK\Enums\Type\FieldEnum $field_type;
     public string $name {
         set {
             $this->assigning('name', $value);
@@ -28,7 +28,7 @@ final class ReservedFieldsResponse extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'field_type' => is_string($value) ? $this->field_type = \SendGridSDK\Enums\Field\Type1::from($value) : parent::assignMember($name, $value),
+            'field_type' => is_string($value) ? $this->field_type = \SendGridSDK\Enums\Type\FieldEnum::from($value) : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             'read_only' => is_bool($value) ? $this->read_only = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

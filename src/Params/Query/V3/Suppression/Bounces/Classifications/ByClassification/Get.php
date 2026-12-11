@@ -6,12 +6,7 @@ namespace SendGridSDK\Params\Query\V3\Suppression\Bounces\Classifications\ByClas
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'end_date' => 'end_date',
-            'start_date' => 'start_date',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?string $end_date;
     public ?string $start_date;

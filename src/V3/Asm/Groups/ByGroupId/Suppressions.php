@@ -12,7 +12,7 @@ final class Suppressions extends \SendGridSDK\TwilioSendGridV3APISDK
      *
      * **This endpoint allows you to retrieve all suppressed email addresses belonging to the given group.**
      */
-    public static function get(string $group_id, ?\SendGridSDK\Headers\V3\Asm\Groups\ByGroupId\Suppressions\Get $headers = null): \SendGridSDK\Collections\StringCollection
+    public static function get(string $group_id, ?\SendGridSDK\Headers\V3\Asm\Groups\ByGroupId\Suppressions\Get $headers = null): \TypedArray\StringArray
     {
         return self::client()->resource(\SendGridSDK\Resources\V3\Asm\Groups\ByGroupId\Suppressions::class)->get($group_id, $headers);
     }

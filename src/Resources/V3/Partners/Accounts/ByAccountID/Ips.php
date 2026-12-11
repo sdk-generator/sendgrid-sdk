@@ -17,23 +17,13 @@ final class Ips extends \SendGridSDK\Client
         'success' => [
             204,
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\Responses\\Errors\\Status400Variant15Response',
-            401 => '\\SendGridSDK\\Responses\\Errors\\Status401Variant4Response',
-            403 => '\\SendGridSDK\\Responses\\Errors\\Status403Variant4Response',
-            404 => '\\SendGridSDK\\Responses\\Errors\\Status404Variant9Response',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Variant8Response',
-            502 => '\\SendGridSDK\\Responses\\Errors\\Status502Variant2Response',
-            503 => '\\SendGridSDK\\Responses\\Errors\\Status503Variant2Response',
-            504 => '\\SendGridSDK\\Responses\\Errors\\Status504Variant2Response',
-        ],
         'errorResponses' => [
             400 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status400Variant15Response',
+                'type' => '\\SendGridSDK\\Responses\\Errors\\Status400Variant14Response',
                 'schemaNullable' => false,
             ],
             401 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status401Variant4Response',
+                'type' => '\\SendGridSDK\\Responses\\Errors\\Status401Variant3Response',
                 'schemaNullable' => false,
             ],
             403 => [
@@ -41,7 +31,7 @@ final class Ips extends \SendGridSDK\Client
                 'schemaNullable' => false,
             ],
             404 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Variant9Response',
+                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Variant8Response',
                 'schemaNullable' => false,
             ],
             500 => [
@@ -88,23 +78,13 @@ final class Ips extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\Responses\\Errors\\Status400Variant15Response',
-            401 => '\\SendGridSDK\\Responses\\Errors\\Status401Variant4Response',
-            403 => '\\SendGridSDK\\Responses\\Errors\\Status403Variant4Response',
-            404 => '\\SendGridSDK\\Responses\\Errors\\Status404Variant9Response',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Variant8Response',
-            502 => '\\SendGridSDK\\Responses\\Errors\\Status502Variant2Response',
-            503 => '\\SendGridSDK\\Responses\\Errors\\Status503Variant2Response',
-            504 => '\\SendGridSDK\\Responses\\Errors\\Status504Variant2Response',
-        ],
         'errorResponses' => [
             400 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status400Variant15Response',
+                'type' => '\\SendGridSDK\\Responses\\Errors\\Status400Variant14Response',
                 'schemaNullable' => false,
             ],
             401 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status401Variant4Response',
+                'type' => '\\SendGridSDK\\Responses\\Errors\\Status401Variant3Response',
                 'schemaNullable' => false,
             ],
             403 => [
@@ -112,7 +92,7 @@ final class Ips extends \SendGridSDK\Client
                 'schemaNullable' => false,
             ],
             404 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Variant9Response',
+                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Variant8Response',
                 'schemaNullable' => false,
             ],
             500 => [
@@ -158,23 +138,13 @@ final class Ips extends \SendGridSDK\Client
         'success' => [
             201,
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\Responses\\Errors\\Status400Variant15Response',
-            401 => '\\SendGridSDK\\Responses\\Errors\\Status401Variant4Response',
-            403 => '\\SendGridSDK\\Responses\\Errors\\Status403Variant4Response',
-            404 => '\\SendGridSDK\\Responses\\Errors\\Status404Variant9Response',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Variant8Response',
-            502 => '\\SendGridSDK\\Responses\\Errors\\Status502Variant2Response',
-            503 => '\\SendGridSDK\\Responses\\Errors\\Status503Variant2Response',
-            504 => '\\SendGridSDK\\Responses\\Errors\\Status504Variant2Response',
-        ],
         'errorResponses' => [
             400 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status400Variant15Response',
+                'type' => '\\SendGridSDK\\Responses\\Errors\\Status400Variant14Response',
                 'schemaNullable' => false,
             ],
             401 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status401Variant4Response',
+                'type' => '\\SendGridSDK\\Responses\\Errors\\Status401Variant3Response',
                 'schemaNullable' => false,
             ],
             403 => [
@@ -182,7 +152,7 @@ final class Ips extends \SendGridSDK\Client
                 'schemaNullable' => false,
             ],
             404 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Variant9Response',
+                'type' => '\\SendGridSDK\\Responses\\Errors\\Status404Variant8Response',
                 'schemaNullable' => false,
             ],
             500 => [

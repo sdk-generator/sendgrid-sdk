@@ -7,7 +7,7 @@ namespace SendGridSDK\Responses\V3\Contactdb\Recipients\Search;
 final class Post extends \SDKGenerator\Runtime\DTO
 {
     public int $recipient_count;
-    public \SendGridSDK\Collections\V3\Contactdb\Recipients\Search\Post\SearchRecipientsCollection $recipients;
+    public \SendGridSDK\Collections\Responses\V3\Contactdb\Recipients\Search\Post\SearchRecipientsResponseArray $recipients;
 
     protected function assignMember(string $name, mixed $value): void
     {

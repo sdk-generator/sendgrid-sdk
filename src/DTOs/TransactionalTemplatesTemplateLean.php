@@ -33,7 +33,7 @@ final class TransactionalTemplatesTemplateLean extends \SDKGenerator\Runtime\DTO
     /**
      * Defines the generation of the template.
      */
-    public \SendGridSDK\Enums\Generation1 $generation;
+    public \SendGridSDK\Enums\GenerationEnum $generation;
     /**
      * The ID of the transactional template.
      * Format: uuid
@@ -65,16 +65,16 @@ final class TransactionalTemplatesTemplateLean extends \SDKGenerator\Runtime\DTO
     /**
      * The different versions of this transactional template.
      */
-    public \SendGridSDK\Collections\TransactionalTemplate\VersionsCollection $versions;
+    public \SendGridSDK\Collections\TransactionalTemplatesVersionOutputLeanArray $versions;
 
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'generation' => is_string($value) ? $this->generation = \SendGridSDK\Enums\Generation1::from($value) : parent::assignMember($name, $value),
+            'generation' => is_string($value) ? $this->generation = \SendGridSDK\Enums\GenerationEnum::from($value) : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             'updated_at' => is_string($value) ? $this->updated_at = $value : parent::assignMember($name, $value),
-            'versions' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->versions = new \SendGridSDK\Collections\TransactionalTemplate\VersionsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \SendGridSDK\DTOs\TransactionalTemplatesVersionOutputLean::class)) : parent::assignMember($name, $value),
+            'versions' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->versions = new \SendGridSDK\Collections\TransactionalTemplatesVersionOutputLeanArray(\SDKGenerator\Runtime\Hydrator::models($value, \SendGridSDK\DTOs\TransactionalTemplatesVersionOutputLean::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

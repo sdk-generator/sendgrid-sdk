@@ -14,12 +14,6 @@ final class Scopes extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            401 => '\\SendGridSDK\\Responses\\Errors\\V3\\Scopes\\GetStatus401Response',
-            403 => '\\SendGridSDK\\DTOs\\ScopesErrorResponse',
-            404 => '\\SendGridSDK\\DTOs\\ScopesErrorResponse',
-            500 => '\\SendGridSDK\\DTOs\\ScopesErrorResponse',
-        ],
         'errorResponses' => [
             401 => [
                 'type' => '\\SendGridSDK\\Responses\\Errors\\V3\\Scopes\\GetStatus401Response',

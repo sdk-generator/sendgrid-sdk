@@ -13,5 +13,5 @@ final class Get extends \SDKGenerator\Runtime\DTO
     /**
      * The array of suppression groups.
      */
-    public \SendGridSDK\Collections\V3\Asm\Suppressions\ByEmail\Get\ByEmailSuppressionsCollection $suppressions;
+    public \SendGridSDK\Collections\Responses\V3\Asm\Suppressions\ByEmail\Get\ByEmailSuppressionsResponseArray $suppressions;
 }

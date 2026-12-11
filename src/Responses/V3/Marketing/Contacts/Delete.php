@@ -16,5 +16,5 @@ final class Delete extends \SDKGenerator\Runtime\DTO
     /**
      * The deletion job ID.
      */
-    public \SendGridSDK\Responses\V3\Marketing\Contacts\Delete\JobIdResponse $job_id;
+    public \stdClass $job_id;
 }

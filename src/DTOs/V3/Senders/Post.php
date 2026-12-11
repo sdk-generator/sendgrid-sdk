@@ -32,12 +32,12 @@ final class Post extends \SDKGenerator\Runtime\DTO
      * The country of the sender identity.
      */
     public string $country;
-    public \SendGridSDK\DTOs\V3\Senders\Post\SendersFromDTO $from;
+    public \stdClass $from;
     /**
      * A nickname for the sender identity. Not used for sending.
      */
     public string $nickname;
-    public \SendGridSDK\DTOs\V3\Senders\Post\ReplyToDTO $reply_to;
+    public \stdClass $reply_to;
     /**
      * The state of the sender identity.
      */

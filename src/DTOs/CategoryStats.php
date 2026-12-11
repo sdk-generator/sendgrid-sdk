@@ -18,7 +18,7 @@ final class CategoryStats extends \SDKGenerator\Runtime\DTO
      * The date the statistics were gathered.
      */
     public string $date;
-    public \SendGridSDK\Collections\CategoryStats\StatsCollection $stats;
+    public \SendGridSDK\Collections\CategoryStats\StatsArray $stats;
 
     protected function assignMember(string $name, mixed $value): void
     {

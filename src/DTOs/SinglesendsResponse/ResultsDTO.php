@@ -15,7 +15,7 @@ final class ResultsDTO extends \SDKGenerator\Runtime\DTO
     /**
      * This is the A/B phase of the Single Send stat returned. If the `group_by` parameter doesn't include `ab_phase` in the request, then the value is "all".
      */
-    public \SendGridSDK\Enums\Ab\Phase $ab_phase;
+    public \SendGridSDK\Enums\PhaseEnum $ab_phase;
     /**
      * This is the A/B variation of the Single Send stat returned. If the `group_by` parameter doesn't include `ab_variation` in the request, then the value is "all".
      * Format: uuid
@@ -35,7 +35,7 @@ final class ResultsDTO extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'ab_phase' => is_string($value) ? $this->ab_phase = \SendGridSDK\Enums\Ab\Phase::from($value) : parent::assignMember($name, $value),
+            'ab_phase' => is_string($value) ? $this->ab_phase = \SendGridSDK\Enums\PhaseEnum::from($value) : parent::assignMember($name, $value),
             'ab_variation' => is_string($value) ? $this->ab_variation = $value : parent::assignMember($name, $value),
             'aggregation' => is_string($value) ? $this->aggregation = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),

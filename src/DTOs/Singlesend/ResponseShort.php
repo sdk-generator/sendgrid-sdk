@@ -35,7 +35,7 @@ final class ResponseShort extends \SDKGenerator\Runtime\DTO
     /**
      * categories to associate with this Single Send
      */
-    public \SendGridSDK\Collections\AllSegments200\ListIdsCollection $categories {
+    public \TypedArray\StringArray $categories {
         set {
             $this->assigning('categories', $value);
             $this->categories = $value;
@@ -71,7 +71,7 @@ final class ResponseShort extends \SDKGenerator\Runtime\DTO
     /**
      * current status of the Single Send
      */
-    public \SendGridSDK\Enums\Mc\SinglesendsStatus3 $status;
+    public \SendGridSDK\Enums\SinglesendsItemsEnum $status;
     /**
      * the ISO 8601 time at which the Single Send was last updated
      * Format: date-time
@@ -82,13 +82,13 @@ final class ResponseShort extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'abtest' => $value instanceof \stdClass ? $this->abtest = new \SendGridSDK\DTOs\Ab\TestSummary($value) : parent::assignMember($name, $value),
-            'categories' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->categories = new \SendGridSDK\Collections\AllSegments200\ListIdsCollection($value) : parent::assignMember($name, $value),
+            'categories' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->categories = $list : parent::assignMember($name, $value),
             'created_at' => is_string($value) ? $this->created_at = $value : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'is_abtest' => is_bool($value) ? $this->is_abtest = $value : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             'send_at' => is_string($value) ? $this->send_at = $value : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \SendGridSDK\Enums\Mc\SinglesendsStatus3::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \SendGridSDK\Enums\SinglesendsItemsEnum::from($value) : parent::assignMember($name, $value),
             'updated_at' => is_string($value) ? $this->updated_at = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

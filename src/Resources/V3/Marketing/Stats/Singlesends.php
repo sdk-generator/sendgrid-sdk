@@ -14,9 +14,6 @@ final class Singlesends extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\Mc\\StatsError\\Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\SendGridSDK\\DTOs\\Mc\\StatsError\\Response',
@@ -51,10 +48,6 @@ final class Singlesends extends \SendGridSDK\Client
             [
                 'BearerAuth' => [],
             ],
-        ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\Mc\\StatsError\\Response',
-            404 => null,
         ],
         'errorResponses' => [
             400 => [

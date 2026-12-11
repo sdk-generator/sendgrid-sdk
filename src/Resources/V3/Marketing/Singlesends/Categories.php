@@ -14,9 +14,6 @@ final class Categories extends \SendGridSDK\Client
                 'BearerAuth' => [],
             ],
         ],
-        'errors' => [
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Variant6Response',
-        ],
         'errorResponses' => [
             500 => [
                 'type' => '\\SendGridSDK\\Responses\\Errors\\Status500Variant6Response',

@@ -29,7 +29,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
     /**
      * An array of email addresses you want to send the test message to.
      */
-    public \SendGridSDK\Collections\AllSegments200\ListIdsCollection $emails {
+    public \TypedArray\StringArray $emails {
         set {
             $this->assigning('emails', $value);
             $this->emails = $value;
@@ -60,7 +60,7 @@ final class Post extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'custom_unsubscribe_url' => is_string($value) ? $this->custom_unsubscribe_url = $value : parent::assignMember($name, $value),
-            'emails' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->emails = new \SendGridSDK\Collections\AllSegments200\ListIdsCollection($value) : parent::assignMember($name, $value),
+            'emails' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->emails = $list : parent::assignMember($name, $value),
             'from_address' => is_string($value) ? $this->from_address = $value : parent::assignMember($name, $value),
             'sender_id' => is_int($value) ? $this->sender_id = $value : parent::assignMember($name, $value),
             'suppression_group_id' => is_int($value) ? $this->suppression_group_id = $value : parent::assignMember($name, $value),

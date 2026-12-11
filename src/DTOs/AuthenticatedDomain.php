@@ -13,7 +13,7 @@ final class AuthenticatedDomain extends \SDKGenerator\Runtime\DTO
     public const array REQUIRED_FIELDS = [
         'automatic_security',
         'custom_spf',
-        'default_',
+        'default',
         'dns',
         'domain',
         'id',
@@ -23,13 +23,6 @@ final class AuthenticatedDomain extends \SDKGenerator\Runtime\DTO
         'user_id',
         'username',
         'valid',
-    ];
-
-    protected const array PROPERTY_MAP = [
-        'default' => 'default_',
-    ];
-    protected const array WIRE_PROPERTY_MAP = [
-        'default_' => 'default',
     ];
 
     /**
@@ -43,7 +36,7 @@ final class AuthenticatedDomain extends \SDKGenerator\Runtime\DTO
     /**
      * Indicates if this is the default authenticated domain.
      */
-    public bool $default_;
+    public bool $default;
     /**
      * The DNS records used to authenticate the sending domain.
      */
@@ -59,7 +52,7 @@ final class AuthenticatedDomain extends \SDKGenerator\Runtime\DTO
     /**
      * The IPs to be included in the custom SPF record for this authenticated domain.
      */
-    public \SendGridSDK\Collections\StringCollection $ips;
+    public \TypedArray\StringArray $ips;
     /**
      * Indicates if this authenticated domain was created using the legacy whitelabel tool. If it is a legacy whitelabel, it will still function, but you'll need to create a new authenticated domain if you need to update it.
      */
@@ -86,10 +79,10 @@ final class AuthenticatedDomain extends \SDKGenerator\Runtime\DTO
         match ($name) {
             'automatic_security' => is_bool($value) ? $this->automatic_security = $value : parent::assignMember($name, $value),
             'custom_spf' => is_bool($value) ? $this->custom_spf = $value : parent::assignMember($name, $value),
-            'default' => is_bool($value) ? $this->default_ = $value : parent::assignMember($name, $value),
+            'default' => is_bool($value) ? $this->default = $value : parent::assignMember($name, $value),
             'domain' => is_string($value) ? $this->domain = $value : parent::assignMember($name, $value),
             'id' => is_float($value) ? $this->id = $value : parent::assignMember($name, $value),
-            'ips' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->ips = new \SendGridSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
+            'ips' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->ips = $list : parent::assignMember($name, $value),
             'legacy' => is_bool($value) ? $this->legacy = $value : parent::assignMember($name, $value),
             'subdomain' => is_string($value) ? $this->subdomain = $value : parent::assignMember($name, $value),
             'user_id' => is_float($value) ? $this->user_id = $value : parent::assignMember($name, $value),

@@ -18,12 +18,6 @@ final class Logs extends \SendGridSDK\Client
             200,
             'default',
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\Logs\\Error\\Response',
-            403 => '\\SendGridSDK\\DTOs\\Logs\\Error\\Response',
-            429 => '\\SendGridSDK\\DTOs\\Logs\\Error\\Response',
-            'default' => '\\SendGridSDK\\DTOs\\Logs\\Error\\Response',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\SendGridSDK\\DTOs\\Logs\\Error\\Response',
@@ -84,13 +78,6 @@ final class Logs extends \SendGridSDK\Client
         'success' => [
             200,
             'default',
-        ],
-        'errors' => [
-            400 => '\\SendGridSDK\\DTOs\\Logs\\Error\\Response',
-            403 => '\\SendGridSDK\\DTOs\\Logs\\Error\\Response',
-            404 => '\\SendGridSDK\\DTOs\\Logs\\Error\\Response',
-            429 => '\\SendGridSDK\\DTOs\\Logs\\Error\\Response',
-            'default' => '\\SendGridSDK\\DTOs\\Logs\\Error\\Response',
         ],
         'errorResponses' => [
             400 => [

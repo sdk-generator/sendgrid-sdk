@@ -17,14 +17,9 @@ final class Download extends \SendGridSDK\Client
         'success' => [
             202,
         ],
-        'errors' => [
-            400 => '\\SendGridSDK\\Responses\\Errors\\Status400Variant13Response',
-            429 => '\\SendGridSDK\\Responses\\Errors\\Status429Response',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Response',
-        ],
         'errorResponses' => [
             400 => [
-                'type' => '\\SendGridSDK\\Responses\\Errors\\Status400Variant13Response',
+                'type' => '\\SendGridSDK\\Responses\\Errors\\Status400Variant12Response',
                 'schemaNullable' => false,
             ],
             429 => [
@@ -62,10 +57,6 @@ final class Download extends \SendGridSDK\Client
             [
                 'BearerAuth' => [],
             ],
-        ],
-        'errors' => [
-            404 => '\\SendGridSDK\\Responses\\Errors\\V3\\Messages\\Download\\ByDownloadUuid\\GetStatus404Response',
-            500 => '\\SendGridSDK\\Responses\\Errors\\Status500Response',
         ],
         'errorResponses' => [
             404 => [

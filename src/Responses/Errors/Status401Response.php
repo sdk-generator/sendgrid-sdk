@@ -6,4 +6,5 @@ namespace SendGridSDK\Responses\Errors;
 
 final class Status401Response extends \SDKGenerator\Runtime\DTO
 {
+    public \SendGridSDK\Collections\Responses\Errors\Status401\ErrorsItemResponseArray $errors;
 }
