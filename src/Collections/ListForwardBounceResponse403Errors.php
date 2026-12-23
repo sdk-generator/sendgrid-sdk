@@ -1,0 +1,12 @@
+<?php
+declare(strict_types=1);
+
+namespace SendGridSDK\Collections;
+
+use \SendGridSDK\DTO\ListForwardBounceResponse403ErrorsItem;
+use \TypedArray\TypedCollection;
+
+final class ListForwardBounceResponse403Errors extends TypedCollection
+{
+    protected ListForwardBounceResponse403ErrorsItem $type;
+}

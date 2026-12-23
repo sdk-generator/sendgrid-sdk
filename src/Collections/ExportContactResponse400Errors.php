@@ -1,0 +1,12 @@
+<?php
+declare(strict_types=1);
+
+namespace SendGridSDK\Collections;
+
+use \SendGridSDK\DTO\ContactsError;
+use \TypedArray\TypedCollection;
+
+final class ExportContactResponse400Errors extends TypedCollection
+{
+    protected ContactsError $type;
+}

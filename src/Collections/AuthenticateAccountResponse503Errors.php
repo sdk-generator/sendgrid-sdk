@@ -1,0 +1,12 @@
+<?php
+declare(strict_types=1);
+
+namespace SendGridSDK\Collections;
+
+use \SendGridSDK\DTO\AccountProvisioningErrorResponse;
+use \TypedArray\TypedCollection;
+
+final class AuthenticateAccountResponse503Errors extends TypedCollection
+{
+    protected AccountProvisioningErrorResponse $type;
+}

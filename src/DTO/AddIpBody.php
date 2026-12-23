@@ -1,0 +1,25 @@
+<?php
+declare(strict_types=1);
+
+namespace SendGridSDK\DTO;
+
+use \SDKRuntime\Attributes\{Items, Required};
+use \SDKRuntime\Models\DTO;
+use \SendGridSDK\Collections\Strings;
+use \SendGridSDK\Enums\IpAddressManagementItems;
+
+final class AddIpBody extends DTO
+{
+    public bool $include_region;
+
+    #[Required]
+    public bool $is_auto_warmup;
+
+    #[Required]
+    public bool $is_parent_assigned;
+
+    public IpAddressManagementItems $region;
+
+    #[Items(max: 100)]
+    public Strings $subusers;
+}

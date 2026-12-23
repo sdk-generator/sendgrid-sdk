@@ -1,0 +1,27 @@
+<?php
+declare(strict_types=1);
+
+namespace SendGridSDK\DTO;
+
+use \SDKRuntime\Models\DTO;
+use \SendGridSDK\Collections\GetValidationsEmailJobsJobId200ResponseResultErrors;
+use \SendGridSDK\Enums\EmailValidationStatus;
+
+final class GetValidationsEmailJobsJobId200ResponseResult extends DTO
+{
+    public GetValidationsEmailJobsJobId200ResponseResultErrors $errors;
+
+    public float $finished_at;
+
+    public string $id;
+
+    public bool $is_download_available;
+
+    public float $segments;
+
+    public float $segments_processed;
+
+    public float $started_at;
+
+    public EmailValidationStatus $status;
+}

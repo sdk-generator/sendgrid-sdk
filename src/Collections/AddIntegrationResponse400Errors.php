@@ -1,0 +1,12 @@
+<?php
+declare(strict_types=1);
+
+namespace SendGridSDK\Collections;
+
+use \SendGridSDK\DTO\InvalidRequest;
+use \TypedArray\TypedCollection;
+
+final class AddIntegrationResponse400Errors extends TypedCollection
+{
+    protected InvalidRequest $type;
+}

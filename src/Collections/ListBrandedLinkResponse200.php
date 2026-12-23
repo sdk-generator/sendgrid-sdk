@@ -1,0 +1,12 @@
+<?php
+declare(strict_types=1);
+
+namespace SendGridSDK\Collections;
+
+use \SendGridSDK\DTO\LinkBranding200;
+use \TypedArray\TypedCollection;
+
+final class ListBrandedLinkResponse200 extends TypedCollection
+{
+    protected LinkBranding200 $type;
+}

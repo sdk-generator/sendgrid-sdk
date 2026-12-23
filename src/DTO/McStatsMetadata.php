@@ -1,0 +1,17 @@
+<?php
+declare(strict_types=1);
+
+namespace SendGridSDK\DTO;
+
+use \SDKRuntime\Models\DTO;
+
+final class McStatsMetadata extends DTO
+{
+    public float $count;
+
+    public string $next;
+
+    public string $prev;
+
+    public string $self;
+}

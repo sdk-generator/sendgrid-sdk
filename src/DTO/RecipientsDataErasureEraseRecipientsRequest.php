@@ -1,0 +1,14 @@
+<?php
+declare(strict_types=1);
+
+namespace SendGridSDK\DTO;
+
+use \SDKRuntime\Attributes\{Items, Required};
+use \SDKRuntime\Models\DTO;
+use \SendGridSDK\Collections\Strings;
+
+final class RecipientsDataErasureEraseRecipientsRequest extends DTO
+{
+    #[Required, Items(min: 1, max: 5000)]
+    public Strings $email_addresses;
+}
