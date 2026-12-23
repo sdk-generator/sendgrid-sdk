@@ -7,21 +7,20 @@ use \UnexpectedValueException;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{
-    ContactsError, GetContactByIdentifiersBody, GetContactByIdentifiersResponse200, GetContactByIdentifiersResponse500,
-    McContactsErrorResponse
-};
+use \SendGridSDK\DTOs\{ContactsError, McContactsErrorResponse};
+use \SendGridSDK\DTOs\V3\Marketing\Contacts\Search\Identifiers\ByIdentifierType\Post;
+use \SendGridSDK\DTOs\V3\Marketing\Contacts\Search\Identifiers\ByIdentifierType\Post\{Response200, Response500};
 use \SendGridSDK\Path\IdentifierTypePath;
 
 final class V3MarketingContactsSearchIdentifiersApi extends SendGridSDK
 {
     public static function postByIdentifierType(
         IdentifierTypePath $path,
-        GetContactByIdentifiersBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): GetContactByIdentifiersResponse200 {
-        /** @var GetContactByIdentifiersResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v3/marketing/contacts/search/identifiers/{identifier_type}',
@@ -33,7 +32,7 @@ final class V3MarketingContactsSearchIdentifiersApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetContactByIdentifiersResponse200::class, 400 => ContactsError::class, 401 => McContactsErrorResponse::class, 403 => McContactsErrorResponse::class, 404 => ContactsError::class, 500 => GetContactByIdentifiersResponse500::class],
+            responses: [200 => Response200::class, 400 => ContactsError::class, 401 => McContactsErrorResponse::class, 403 => McContactsErrorResponse::class, 404 => ContactsError::class, 500 => Response500::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

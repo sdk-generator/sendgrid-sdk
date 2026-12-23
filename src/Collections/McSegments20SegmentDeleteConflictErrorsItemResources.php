@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\McSegments20InUseResource;
+use \SendGridSDK\DTOs\McSegments20InUseResource;
 use \TypedArray\TypedCollection;
 
 final class McSegments20SegmentDeleteConflictErrorsItemResources extends TypedCollection

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\CustomFieldsError;
+use \SendGridSDK\DTOs\CustomFieldsError;
 use \TypedArray\TypedCollection;
 
 final class UpdateFieldDefinitionResponse400Errors extends TypedCollection

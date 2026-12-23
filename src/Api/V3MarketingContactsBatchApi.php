@@ -8,18 +8,18 @@ use \stdClass;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{
-    ListBatchedContactBody, ListBatchedContactResponse200, ListBatchedContactResponse500, McContactsErrorResponse
-};
+use \SendGridSDK\DTOs\McContactsErrorResponse;
+use \SendGridSDK\DTOs\V3\Marketing\Contacts\Batch\Post;
+use \SendGridSDK\DTOs\V3\Marketing\Contacts\Batch\Post\{Response200, Response500};
 
 final class V3MarketingContactsBatchApi extends SendGridSDK
 {
     public static function post(
-        ListBatchedContactBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): ListBatchedContactResponse200 {
-        /** @var ListBatchedContactResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v3/marketing/contacts/batch',
@@ -30,7 +30,7 @@ final class V3MarketingContactsBatchApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => ListBatchedContactResponse200::class, 401 => McContactsErrorResponse::class, 403 => McContactsErrorResponse::class, 404 => stdClass::class, 500 => ListBatchedContactResponse500::class],
+            responses: [200 => Response200::class, 401 => McContactsErrorResponse::class, 403 => McContactsErrorResponse::class, 404 => stdClass::class, 500 => Response500::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

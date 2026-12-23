@@ -8,7 +8,7 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{TransactionalTemplateVersionCreate, TransactionalTemplateVersionOutput};
+use \SendGridSDK\DTOs\{TransactionalTemplateVersionCreate, TransactionalTemplateVersionOutput};
 use \SendGridSDK\Headers\OnBehalfOfHeaders08248966;
 use \SendGridSDK\Path\TemplateIdVersionIdPathd775acee;
 

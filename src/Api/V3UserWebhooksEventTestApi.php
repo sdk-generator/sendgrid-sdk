@@ -6,7 +6,7 @@ namespace SendGridSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\EventWebhookTestRequest;
+use \SendGridSDK\DTOs\EventWebhookTestRequest;
 use \SendGridSDK\Headers\OnBehalfOfHeaders08248966;
 
 final class V3UserWebhooksEventTestApi extends SendGridSDK

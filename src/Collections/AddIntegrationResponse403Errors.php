@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\Forbidden;
+use \SendGridSDK\DTOs\Forbidden;
 use \TypedArray\TypedCollection;
 
 final class AddIntegrationResponse403Errors extends TypedCollection

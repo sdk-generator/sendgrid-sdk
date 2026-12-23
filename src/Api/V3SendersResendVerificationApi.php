@@ -7,7 +7,7 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{ResetSenderVerificationResponse400, ResetSenderVerificationResponse404};
+use \SendGridSDK\DTOs\V3\Senders\BySenderId\ResendVerification\Post\{Response400, Response404};
 use \SendGridSDK\Headers\OnBehalfOfHeaders08248966;
 
 final class V3SendersResendVerificationApi extends SendGridSDK
@@ -28,7 +28,7 @@ final class V3SendersResendVerificationApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [204 => null, 400 => ResetSenderVerificationResponse400::class, 404 => ResetSenderVerificationResponse404::class],
+            responses: [204 => null, 400 => Response400::class, 404 => Response404::class],
             connector: self::connection($connector, $server),
         );
     }

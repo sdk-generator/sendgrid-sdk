@@ -13,6 +13,8 @@ Send mail, manage marketing contacts, lists and campaigns, templates, suppressio
 
 ## Runtime 4 preview
 
+Import [`From`](docs/OPERATIONS.md#dto-imports) from `SendGridSDK\DTOs\Sender`.
+
 Use [`McContactsStatus`](docs/OPERATIONS.md#enum-example) for `ContactExport::$status`. The sections below describe the published Runtime 3 package.
 
 ## Why this SDK

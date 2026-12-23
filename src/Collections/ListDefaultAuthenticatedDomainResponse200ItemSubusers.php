@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\ListDefaultAuthenticatedDomainResponse200ItemSubusersItem;
+use \SendGridSDK\DTOs\V3\Whitelabel\Domains\DefaultModel\Get\Response200\Item\Subusers\Item;
 use \TypedArray\TypedCollection;
 
 final class ListDefaultAuthenticatedDomainResponse200ItemSubusers extends TypedCollection
 {
-    protected ListDefaultAuthenticatedDomainResponse200ItemSubusersItem $type;
+    protected Item $type;
 }

@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\ListDeviceStatResponse200Item;
+use \SendGridSDK\DTOs\V3\Devices\Stats\Get\Response200\Item;
 use \TypedArray\TypedCollection;
 
 final class ListDeviceStatResponse200 extends TypedCollection
 {
-    protected ListDeviceStatResponse200Item $type;
+    protected Item $type;
 }

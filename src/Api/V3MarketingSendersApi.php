@@ -8,10 +8,10 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{
-    CreateSenderMcSendersBody, CreateSenderMcSendersResponse500, ListSenderMcSendersResponse200, McSendersErrorResponse,
-    Sender, SenderRequest
-};
+use \SendGridSDK\DTOs\{McSendersErrorResponse, Sender, SenderRequest};
+use \SendGridSDK\DTOs\V3\Marketing\Senders\Post;
+use \SendGridSDK\DTOs\V3\Marketing\Senders\Get\Response200;
+use \SendGridSDK\DTOs\V3\Marketing\Senders\Post\Response500;
 use \SendGridSDK\Headers\OnBehalfOfHeaders08248966;
 
 final class V3MarketingSendersApi extends SendGridSDK
@@ -20,8 +20,8 @@ final class V3MarketingSendersApi extends SendGridSDK
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): ListSenderMcSendersResponse200 {
-        /** @var ListSenderMcSendersResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/marketing/senders',
@@ -31,14 +31,14 @@ final class V3MarketingSendersApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => ListSenderMcSendersResponse200::class, 404 => McSendersErrorResponse::class],
+            responses: [200 => Response200::class, 404 => McSendersErrorResponse::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
     }
 
     public static function post(
-        CreateSenderMcSendersBody|null $body = null,
+        Post|null $body = null,
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
@@ -55,7 +55,7 @@ final class V3MarketingSendersApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [201 => Sender::class, 401 => McSendersErrorResponse::class, 403 => McSendersErrorResponse::class, 404 => McSendersErrorResponse::class, 500 => CreateSenderMcSendersResponse500::class],
+            responses: [201 => Sender::class, 401 => McSendersErrorResponse::class, 403 => McSendersErrorResponse::class, 404 => McSendersErrorResponse::class, 500 => Response500::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

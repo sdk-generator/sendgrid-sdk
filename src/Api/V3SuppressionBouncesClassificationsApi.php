@@ -7,10 +7,9 @@ use \UnexpectedValueException;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{
-    GetSuppressionBouncesClassificationsResponse200, ListSuppressionBouncesClassificationsResponse200,
-    SuppressionsErrorResponse
-};
+use \SendGridSDK\DTOs\SuppressionsErrorResponse;
+use \SendGridSDK\DTOs\V3\Suppression\Bounces\Classifications\ByClassification\Get\Response200 as Response2002;
+use \SendGridSDK\DTOs\V3\Suppression\Bounces\Classifications\Get\Response200;
 use \SendGridSDK\Headers\{AcceptOnBehalfOfHeaders0f554899, AcceptOnBehalfOfHeaders84968f38};
 use \SendGridSDK\Path\ClassificationPath;
 use \SendGridSDK\Query\EndDateStartDateQuery;
@@ -22,8 +21,8 @@ final class V3SuppressionBouncesClassificationsApi extends SendGridSDK
         AcceptOnBehalfOfHeaders0f554899 $headers = new AcceptOnBehalfOfHeaders0f554899(),
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): ListSuppressionBouncesClassificationsResponse200 {
-        /** @var ListSuppressionBouncesClassificationsResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/suppression/bounces/classifications',
@@ -34,7 +33,7 @@ final class V3SuppressionBouncesClassificationsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => ListSuppressionBouncesClassificationsResponse200::class, 401 => SuppressionsErrorResponse::class],
+            responses: [200 => Response200::class, 401 => SuppressionsErrorResponse::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -46,7 +45,7 @@ final class V3SuppressionBouncesClassificationsApi extends SendGridSDK
         AcceptOnBehalfOfHeaders84968f38 $headers = new AcceptOnBehalfOfHeaders84968f38(),
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): GetSuppressionBouncesClassificationsResponse200 {
+    ): Response2002 {
         return self::call(
             method: Methods::GET,
             uri: '/v3/suppression/bounces/classifications/{classification}',
@@ -58,7 +57,7 @@ final class V3SuppressionBouncesClassificationsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetSuppressionBouncesClassificationsResponse200::class],
+            responses: [200 => Response2002::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\CategoryStats;
+use \SendGridSDK\DTOs\CategoryStats;
 use \TypedArray\TypedCollection;
 
 final class ListCategoryStatResponse200 extends TypedCollection

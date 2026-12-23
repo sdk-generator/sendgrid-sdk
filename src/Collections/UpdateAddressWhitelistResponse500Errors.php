@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\UpdateAddressWhitelistResponse500ErrorsItem;
+use \SendGridSDK\DTOs\V3\MailSettings\AddressWhitelist\Patch\Response500\Errors\Item;
 use \TypedArray\TypedCollection;
 
 final class UpdateAddressWhitelistResponse500Errors extends TypedCollection
 {
-    protected UpdateAddressWhitelistResponse500ErrorsItem $type;
+    protected Item $type;
 }

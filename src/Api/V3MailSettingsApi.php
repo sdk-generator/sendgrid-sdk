@@ -7,9 +7,8 @@ use \UnexpectedValueException;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{
-    ListMailSettingResponse200, ListMailSettingResponse400, ListMailSettingResponse401, ListMailSettingResponse403,
-    ListMailSettingResponse404, ListMailSettingResponse500
+use \SendGridSDK\DTOs\V3\MailSettings\Get\{
+    Response200, Response400, Response401, Response403, Response404, Response500
 };
 use \SendGridSDK\Headers\OnBehalfOfHeaders08248966;
 use \SendGridSDK\Query\LimitOffsetQuery;
@@ -21,8 +20,8 @@ final class V3MailSettingsApi extends SendGridSDK
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): ListMailSettingResponse200 {
-        /** @var ListMailSettingResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/mail_settings',
@@ -33,7 +32,7 @@ final class V3MailSettingsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => ListMailSettingResponse200::class, 400 => ListMailSettingResponse400::class, 401 => ListMailSettingResponse401::class, 403 => ListMailSettingResponse403::class, 404 => ListMailSettingResponse404::class, 500 => ListMailSettingResponse500::class],
+            responses: [200 => Response200::class, 400 => Response400::class, 401 => Response401::class, 403 => Response403::class, 404 => Response404::class, 500 => Response500::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

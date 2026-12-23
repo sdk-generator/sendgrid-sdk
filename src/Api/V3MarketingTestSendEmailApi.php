@@ -8,12 +8,13 @@ use \stdClass;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{McTestErrorResponse, SendTestMarketingEmailBody};
+use \SendGridSDK\DTOs\McTestErrorResponse;
+use \SendGridSDK\DTOs\V3\Marketing\Test\SendEmail\Post;
 
 final class V3MarketingTestSendEmailApi extends SendGridSDK
 {
     public static function post(
-        SendTestMarketingEmailBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
         string|int|null $server = null,
     ): stdClass {

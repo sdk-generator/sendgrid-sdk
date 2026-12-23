@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Update [DTO imports](docs/OPERATIONS.md#dto-imports) for the Runtime 4 preview. Named types follow the schema and inline types follow the route.
 - Use `McContactsStatus` for `ContactExport::$status`. The wire values are unchanged.
 
 ## [0.5.0] — 2026-12-11

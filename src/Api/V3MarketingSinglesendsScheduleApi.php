@@ -8,9 +8,11 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{
-    DeleteScheduledSingleSendResponse404, DeleteScheduledSingleSendResponse500, ScheduleSingleSendBody,
-    ScheduleSingleSendResponse201, ScheduleSingleSendResponse404, ScheduleSingleSendResponse500, SinglesendSchedule
+use \SendGridSDK\DTOs\SinglesendSchedule;
+use \SendGridSDK\DTOs\V3\Marketing\Singlesends\ById\Schedule\Put;
+use \SendGridSDK\DTOs\V3\Marketing\Singlesends\ById\Schedule\Delete\{Response404, Response500};
+use \SendGridSDK\DTOs\V3\Marketing\Singlesends\ById\Schedule\Put\{
+    Response201, Response404 as Response4042, Response500 as Response5002
 };
 
 final class V3MarketingSinglesendsScheduleApi extends SendGridSDK
@@ -30,7 +32,7 @@ final class V3MarketingSinglesendsScheduleApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => SinglesendSchedule::class, 404 => DeleteScheduledSingleSendResponse404::class, 500 => DeleteScheduledSingleSendResponse500::class],
+            responses: [200 => SinglesendSchedule::class, 404 => Response404::class, 500 => Response500::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -38,11 +40,11 @@ final class V3MarketingSinglesendsScheduleApi extends SendGridSDK
 
     public static function putById(
         string $id,
-        ScheduleSingleSendBody|null $body = null,
+        Put|null $body = null,
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): ScheduleSingleSendResponse201 {
-        /** @var ScheduleSingleSendResponse201 $result */
+    ): Response201 {
+        /** @var Response201 $result */
         $result = self::call(
             method: Methods::PUT,
             uri: '/v3/marketing/singlesends/{id}/schedule',
@@ -54,7 +56,7 @@ final class V3MarketingSinglesendsScheduleApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [201 => ScheduleSingleSendResponse201::class, 404 => ScheduleSingleSendResponse404::class, 500 => ScheduleSingleSendResponse500::class],
+            responses: [201 => Response201::class, 404 => Response4042::class, 500 => Response5002::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

@@ -9,7 +9,10 @@ use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
 use \SendGridSDK\Collections\ListIpIpsResponse200;
-use \SendGridSDK\DTO\{AddIpIpsBody, AddIpIpsResponse201, GetIpIpsResponse200, IpsErrorResponse};
+use \SendGridSDK\DTOs\IpsErrorResponse;
+use \SendGridSDK\DTOs\V3\Ips\Post;
+use \SendGridSDK\DTOs\V3\Ips\ByIpAddress\Get\Response200;
+use \SendGridSDK\DTOs\V3\Ips\Post\Response201;
 use \SendGridSDK\Query\ListIpIpsQuery;
 
 final class V3IpsApi extends SendGridSDK
@@ -34,11 +37,11 @@ final class V3IpsApi extends SendGridSDK
     }
 
     public static function post(
-        AddIpIpsBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
         string|int|null $server = 'https://api.sendgrid.com',
-    ): AddIpIpsResponse201 {
-        /** @var AddIpIpsResponse201 $result */
+    ): Response201 {
+        /** @var Response201 $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v3/ips',
@@ -49,7 +52,7 @@ final class V3IpsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [201 => AddIpIpsResponse201::class, 400 => IpsErrorResponse::class],
+            responses: [201 => Response201::class, 400 => IpsErrorResponse::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -59,7 +62,7 @@ final class V3IpsApi extends SendGridSDK
         string $ip_address,
         ?Connector $connector = null,
         string|int|null $server = 'https://api.sendgrid.com',
-    ): GetIpIpsResponse200 {
+    ): Response200 {
         return self::call(
             method: Methods::GET,
             uri: '/v3/ips/{ip_address}',
@@ -69,7 +72,7 @@ final class V3IpsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetIpIpsResponse200::class],
+            responses: [200 => Response200::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }

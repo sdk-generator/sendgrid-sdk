@@ -8,9 +8,8 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{
-    IpAddressManagementErrorResponse, ListSubUserAssignedToIpResponse200, ListSubUserAssignedToIpResponse401
-};
+use \SendGridSDK\DTOs\IpAddressManagementErrorResponse;
+use \SendGridSDK\DTOs\V3\SendIps\Ips\ByIp\Subusers\Get\{Response200, Response401};
 use \SendGridSDK\Query\ListSubUserAssignedToIpQuery;
 
 final class V3SendIpsIpsSubusersApi extends SendGridSDK
@@ -20,8 +19,8 @@ final class V3SendIpsIpsSubusersApi extends SendGridSDK
         ?ListSubUserAssignedToIpQuery $query = null,
         ?Connector $connector = null,
         string|int|null $server = 'https://api.sendgrid.com',
-    ): ListSubUserAssignedToIpResponse200 {
-        /** @var ListSubUserAssignedToIpResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/send_ips/ips/{ip}/subusers',
@@ -32,7 +31,7 @@ final class V3SendIpsIpsSubusersApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => ListSubUserAssignedToIpResponse200::class, 400 => IpAddressManagementErrorResponse::class, 401 => ['application/json' => IpAddressManagementErrorResponse::class, 'application/xml' => ListSubUserAssignedToIpResponse401::class], 500 => IpAddressManagementErrorResponse::class],
+            responses: [200 => Response200::class, 400 => IpAddressManagementErrorResponse::class, 401 => ['application/json' => IpAddressManagementErrorResponse::class, 'application/xml' => Response401::class], 500 => IpAddressManagementErrorResponse::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

@@ -1,0 +1,12 @@
+<?php
+declare(strict_types=1);
+
+namespace SendGridSDK\DTOs\V3\Partners\Accounts\ByAccountID\Sso\Post;
+
+use \SDKRuntime\Models\DTO;
+use \SendGridSDK\Collections\AuthenticateAccountResponse503Errors;
+
+final class Response503 extends DTO
+{
+    public AuthenticateAccountResponse503Errors $errors;
+}

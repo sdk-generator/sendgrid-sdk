@@ -8,10 +8,11 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{
+use \SendGridSDK\DTOs\{
     EmailValidationErrorResponse, GetValidationsEmailJobs200Response, GetValidationsEmailJobsJobId200Response,
-    ListEmailJobForVerificationBody, PutValidationsEmailJobs200Response
+    PutValidationsEmailJobs200Response
 };
+use \SendGridSDK\DTOs\V3\Validations\Email\Jobs\Put;
 
 final class V3ValidationsEmailJobsApi extends SendGridSDK
 {
@@ -35,7 +36,7 @@ final class V3ValidationsEmailJobsApi extends SendGridSDK
     }
 
     public static function put(
-        ListEmailJobForVerificationBody|null $body = null,
+        Put|null $body = null,
         ?Connector $connector = null,
         string|int|null $server = null,
     ): PutValidationsEmailJobs200Response {

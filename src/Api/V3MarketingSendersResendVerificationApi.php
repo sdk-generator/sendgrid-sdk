@@ -7,7 +7,7 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\McSendersErrorResponse;
+use \SendGridSDK\DTOs\McSendersErrorResponse;
 use \SendGridSDK\Headers\OnBehalfOfHeaders08248966;
 
 final class V3MarketingSendersResendVerificationApi extends SendGridSDK

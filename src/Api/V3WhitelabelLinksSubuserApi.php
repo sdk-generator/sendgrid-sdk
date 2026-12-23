@@ -8,7 +8,8 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{AssociateBrandedLinkWithSubuserBody, LinkBranding200};
+use \SendGridSDK\DTOs\LinkBranding200;
+use \SendGridSDK\DTOs\V3\Whitelabel\Links\ByLinkId\Subuser\Post;
 use \SendGridSDK\Query\{DisassociateBrandedLinkFromSubuserQuery, ListSubuserBrandedLinkQuery};
 
 final class V3WhitelabelLinksSubuserApi extends SendGridSDK
@@ -53,7 +54,7 @@ final class V3WhitelabelLinksSubuserApi extends SendGridSDK
 
     public static function postByLinkId(
         int $link_id,
-        AssociateBrandedLinkWithSubuserBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
         string|int|null $server = null,
     ): LinkBranding200 {

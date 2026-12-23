@@ -8,7 +8,7 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{MailBatchResponse, MailErrorResponse};
+use \SendGridSDK\DTOs\{MailBatchResponse, MailErrorResponse};
 use \SendGridSDK\Headers\OnBehalfOfHeaders2085cf27;
 
 final class V3MailBatchApi extends SendGridSDK

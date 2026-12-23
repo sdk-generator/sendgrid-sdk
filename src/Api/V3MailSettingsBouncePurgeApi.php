@@ -7,10 +7,11 @@ use \UnexpectedValueException;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{
-    ListBouncePurgeResponse400, ListBouncePurgeResponse401, ListBouncePurgeResponse403, ListBouncePurgeResponse404,
-    ListBouncePurgeResponse500, MailSettingsBouncePurge, UpdateBouncePurgeResponse400, UpdateBouncePurgeResponse401,
-    UpdateBouncePurgeResponse403, UpdateBouncePurgeResponse404, UpdateBouncePurgeResponse500
+use \SendGridSDK\DTOs\MailSettingsBouncePurge;
+use \SendGridSDK\DTOs\V3\MailSettings\BouncePurge\Get\{Response400, Response401, Response403, Response404, Response500};
+use \SendGridSDK\DTOs\V3\MailSettings\BouncePurge\Patch\{
+    Response400 as Response4002, Response401 as Response4012, Response403 as Response4032, Response404 as Response4042,
+    Response500 as Response5002
 };
 use \SendGridSDK\Headers\OnBehalfOfHeaders08248966;
 
@@ -31,7 +32,7 @@ final class V3MailSettingsBouncePurgeApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => MailSettingsBouncePurge::class, 400 => ListBouncePurgeResponse400::class, 401 => ListBouncePurgeResponse401::class, 403 => ListBouncePurgeResponse403::class, 404 => ListBouncePurgeResponse404::class, 500 => ListBouncePurgeResponse500::class],
+            responses: [200 => MailSettingsBouncePurge::class, 400 => Response400::class, 401 => Response401::class, 403 => Response403::class, 404 => Response404::class, 500 => Response500::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -55,7 +56,7 @@ final class V3MailSettingsBouncePurgeApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => MailSettingsBouncePurge::class, 400 => UpdateBouncePurgeResponse400::class, 401 => UpdateBouncePurgeResponse401::class, 403 => UpdateBouncePurgeResponse403::class, 404 => UpdateBouncePurgeResponse404::class, 500 => UpdateBouncePurgeResponse500::class],
+            responses: [200 => MailSettingsBouncePurge::class, 400 => Response4002::class, 401 => Response4012::class, 403 => Response4032::class, 404 => Response4042::class, 500 => Response5002::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

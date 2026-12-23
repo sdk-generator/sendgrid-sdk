@@ -7,7 +7,7 @@ use \UnexpectedValueException;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\TransactionalTemplateVersionOutput;
+use \SendGridSDK\DTOs\TransactionalTemplateVersionOutput;
 use \SendGridSDK\Headers\OnBehalfOfHeaders08248966;
 use \SendGridSDK\Path\TemplateIdVersionIdPath7764c32c;
 

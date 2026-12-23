@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\DeleteSegmentMcSegmentsResponse404ErrorsItem;
+use \SendGridSDK\DTOs\V3\Marketing\Segments\BySegmentId\Delete\Response404\Errors\Item;
 use \TypedArray\TypedCollection;
 
 final class DeleteSegmentMcSegmentsResponse404Errors extends TypedCollection
 {
-    protected DeleteSegmentMcSegmentsResponse404ErrorsItem $type;
+    protected Item $type;
 }

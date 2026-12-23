@@ -9,11 +9,14 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\{Headers, UriParams};
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{
-    CreateIpPoolBody, CreateIpPoolResponse201, CreateIpPoolResponse401, DeleteIpPoolResponse401, GetIpPoolResponse200,
-    GetIpPoolResponse401, IpAddressManagementErrorResponse, ListIpPoolResponse200, ListIpPoolResponse401,
-    UpdateIpPoolBody, UpdateIpPoolResponse200, UpdateIpPoolResponse401
-};
+use \SendGridSDK\DTOs\IpAddressManagementErrorResponse;
+use \SendGridSDK\DTOs\V3\SendIps\Pools\Post;
+use \SendGridSDK\DTOs\V3\SendIps\Pools\ByPoolid\Put;
+use \SendGridSDK\DTOs\V3\SendIps\Pools\ByPoolid\Delete\Response401 as Response4013;
+use \SendGridSDK\DTOs\V3\SendIps\Pools\ByPoolid\Get\{Response200 as Response2002, Response401 as Response4014};
+use \SendGridSDK\DTOs\V3\SendIps\Pools\ByPoolid\Put\{Response200 as Response2003, Response401 as Response4015};
+use \SendGridSDK\DTOs\V3\SendIps\Pools\Get\{Response200, Response401};
+use \SendGridSDK\DTOs\V3\SendIps\Pools\Post\{Response201, Response401 as Response4012};
 use \SendGridSDK\Query\{IncludeRegionQuery, ListIpPoolQuery};
 
 final class V3SendIpsPoolsApi extends SendGridSDK
@@ -23,9 +26,9 @@ final class V3SendIpsPoolsApi extends SendGridSDK
         ?Headers $headers = null,
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): ListIpPoolResponse200|stdClass {
+    ): Response200|stdClass {
         $connector = self::connection($connector, $server);
-        /** @var ListIpPoolResponse200|stdClass $result */
+        /** @var Response200|stdClass $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/send_ips/pools',
@@ -35,7 +38,7 @@ final class V3SendIpsPoolsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => ['application/json' => ListIpPoolResponse200::class, 'application/xml' => stdClass::class], 400 => IpAddressManagementErrorResponse::class, 401 => ['application/json' => IpAddressManagementErrorResponse::class, 'application/xml' => ListIpPoolResponse401::class], 500 => IpAddressManagementErrorResponse::class],
+            responses: [200 => ['application/json' => Response200::class, 'application/xml' => stdClass::class], 400 => IpAddressManagementErrorResponse::class, 401 => ['application/json' => IpAddressManagementErrorResponse::class, 'application/xml' => Response401::class], 500 => IpAddressManagementErrorResponse::class],
             headers: $headers ?? (isset($connector->headers['accept']) ? null : new Headers(['Accept' => 'application/json, application/xml'])),
             connector: $connector,
         ) ?? throw new UnexpectedValueException('Missing response body.');
@@ -43,11 +46,11 @@ final class V3SendIpsPoolsApi extends SendGridSDK
     }
 
     public static function post(
-        CreateIpPoolBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): CreateIpPoolResponse201 {
-        /** @var CreateIpPoolResponse201 $result */
+    ): Response201 {
+        /** @var Response201 $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v3/send_ips/pools',
@@ -58,7 +61,7 @@ final class V3SendIpsPoolsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [201 => CreateIpPoolResponse201::class, 400 => IpAddressManagementErrorResponse::class, 401 => ['application/json' => IpAddressManagementErrorResponse::class, 'application/xml' => CreateIpPoolResponse401::class], 500 => IpAddressManagementErrorResponse::class],
+            responses: [201 => Response201::class, 400 => IpAddressManagementErrorResponse::class, 401 => ['application/json' => IpAddressManagementErrorResponse::class, 'application/xml' => Response4012::class], 500 => IpAddressManagementErrorResponse::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -78,7 +81,7 @@ final class V3SendIpsPoolsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [204 => null, 400 => IpAddressManagementErrorResponse::class, 401 => ['application/json' => IpAddressManagementErrorResponse::class, 'application/xml' => DeleteIpPoolResponse401::class], 500 => IpAddressManagementErrorResponse::class],
+            responses: [204 => null, 400 => IpAddressManagementErrorResponse::class, 401 => ['application/json' => IpAddressManagementErrorResponse::class, 'application/xml' => Response4013::class], 500 => IpAddressManagementErrorResponse::class],
             connector: self::connection($connector, $server),
         );
     }
@@ -88,8 +91,8 @@ final class V3SendIpsPoolsApi extends SendGridSDK
         ?IncludeRegionQuery $query = null,
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): GetIpPoolResponse200 {
-        /** @var GetIpPoolResponse200 $result */
+    ): Response2002 {
+        /** @var Response2002 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/send_ips/pools/{poolid}',
@@ -100,7 +103,7 @@ final class V3SendIpsPoolsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetIpPoolResponse200::class, 400 => IpAddressManagementErrorResponse::class, 401 => ['application/json' => IpAddressManagementErrorResponse::class, 'application/xml' => GetIpPoolResponse401::class], 500 => IpAddressManagementErrorResponse::class],
+            responses: [200 => Response2002::class, 400 => IpAddressManagementErrorResponse::class, 401 => ['application/json' => IpAddressManagementErrorResponse::class, 'application/xml' => Response4014::class], 500 => IpAddressManagementErrorResponse::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -108,11 +111,11 @@ final class V3SendIpsPoolsApi extends SendGridSDK
 
     public static function putByPoolid(
         string $poolid,
-        UpdateIpPoolBody|null $body = null,
+        Put|null $body = null,
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): UpdateIpPoolResponse200 {
-        /** @var UpdateIpPoolResponse200 $result */
+    ): Response2003 {
+        /** @var Response2003 $result */
         $result = self::call(
             method: Methods::PUT,
             uri: '/v3/send_ips/pools/{poolid}',
@@ -124,7 +127,7 @@ final class V3SendIpsPoolsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => UpdateIpPoolResponse200::class, 400 => IpAddressManagementErrorResponse::class, 401 => ['application/json' => IpAddressManagementErrorResponse::class, 'application/xml' => UpdateIpPoolResponse401::class], 500 => IpAddressManagementErrorResponse::class],
+            responses: [200 => Response2003::class, 400 => IpAddressManagementErrorResponse::class, 401 => ['application/json' => IpAddressManagementErrorResponse::class, 'application/xml' => Response4015::class], 500 => IpAddressManagementErrorResponse::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

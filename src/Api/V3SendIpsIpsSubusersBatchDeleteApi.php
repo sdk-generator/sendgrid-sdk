@@ -7,13 +7,15 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{DeleteSubUsersFromIpBody, DeleteSubUsersFromIpResponse401, IpAddressManagementErrorResponse};
+use \SendGridSDK\DTOs\IpAddressManagementErrorResponse;
+use \SendGridSDK\DTOs\V3\SendIps\Ips\ByIp\SubusersBatchDelete\Post;
+use \SendGridSDK\DTOs\V3\SendIps\Ips\ByIp\SubusersBatchDelete\Post\Response401;
 
 final class V3SendIpsIpsSubusersBatchDeleteApi extends SendGridSDK
 {
     public static function postByIp(
         string $ip,
-        DeleteSubUsersFromIpBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
         string|int|null $server = 'https://api.sendgrid.com',
     ): void {
@@ -28,7 +30,7 @@ final class V3SendIpsIpsSubusersBatchDeleteApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [204 => null, 400 => IpAddressManagementErrorResponse::class, 401 => ['application/json' => IpAddressManagementErrorResponse::class, 'application/xml' => DeleteSubUsersFromIpResponse401::class], 500 => IpAddressManagementErrorResponse::class],
+            responses: [204 => null, 400 => IpAddressManagementErrorResponse::class, 401 => ['application/json' => IpAddressManagementErrorResponse::class, 'application/xml' => Response401::class], 500 => IpAddressManagementErrorResponse::class],
             connector: self::connection($connector, $server),
         );
     }

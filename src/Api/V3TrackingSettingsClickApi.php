@@ -7,7 +7,8 @@ use \UnexpectedValueException;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{ClickTracking, UpdateClickTrackingSettingBody};
+use \SendGridSDK\DTOs\ClickTracking;
+use \SendGridSDK\DTOs\V3\TrackingSettings\Click\Patch;
 use \SendGridSDK\Headers\OnBehalfOfHeaders08248966;
 
 final class V3TrackingSettingsClickApi extends SendGridSDK
@@ -32,7 +33,7 @@ final class V3TrackingSettingsClickApi extends SendGridSDK
     }
 
     public static function patch(
-        UpdateClickTrackingSettingBody|null $body = null,
+        Patch|null $body = null,
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,

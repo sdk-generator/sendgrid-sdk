@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\ListTeammateResponse200ResultItem;
+use \SendGridSDK\DTOs\V3\Teammates\Get\Response200\Result\Item;
 use \TypedArray\TypedCollection;
 
 final class ListTeammateResponse200Result extends TypedCollection
 {
-    protected ListTeammateResponse200ResultItem $type;
+    protected Item $type;
 }

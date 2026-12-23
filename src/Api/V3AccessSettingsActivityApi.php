@@ -7,7 +7,8 @@ use \UnexpectedValueException;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{IpAccessManagementErrorResponse, ListAccessActivityResponse200, ListAccessActivityResponse500};
+use \SendGridSDK\DTOs\IpAccessManagementErrorResponse;
+use \SendGridSDK\DTOs\V3\AccessSettings\Activity\Get\{Response200, Response500};
 use \SendGridSDK\Headers\OnBehalfOfHeaders08248966;
 use \SendGridSDK\Query\ListAccessActivityQuery;
 
@@ -18,8 +19,8 @@ final class V3AccessSettingsActivityApi extends SendGridSDK
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): ListAccessActivityResponse200 {
-        /** @var ListAccessActivityResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/access_settings/activity',
@@ -30,7 +31,7 @@ final class V3AccessSettingsActivityApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => ListAccessActivityResponse200::class, 401 => IpAccessManagementErrorResponse::class, 403 => IpAccessManagementErrorResponse::class, 404 => IpAccessManagementErrorResponse::class, 500 => ListAccessActivityResponse500::class],
+            responses: [200 => Response200::class, 401 => IpAccessManagementErrorResponse::class, 403 => IpAccessManagementErrorResponse::class, 404 => IpAccessManagementErrorResponse::class, 500 => Response500::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

@@ -9,14 +9,14 @@ use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
 use \SendGridSDK\Collections\SpamReportsResponse;
-use \SendGridSDK\DTO\DeleteSpamReportsBody;
+use \SendGridSDK\DTOs\V3\Suppression\SpamReports\Delete;
 use \SendGridSDK\Headers\OnBehalfOfHeaders650a29cd;
 use \SendGridSDK\Query\ListSpamReportQuery;
 
 final class V3SuppressionSpamReportsApi extends SendGridSDK
 {
     public static function delete(
-        DeleteSpamReportsBody|null $body = null,
+        Delete|null $body = null,
         OnBehalfOfHeaders650a29cd $headers = new OnBehalfOfHeaders650a29cd(),
         ?Connector $connector = null,
         string|int|null $server = null,

@@ -8,7 +8,7 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{McStatsErrorResponse, SinglesendsResponse};
+use \SendGridSDK\DTOs\{McStatsErrorResponse, SinglesendsResponse};
 use \SendGridSDK\Query\{GetSingleSendStatQuery, ListSingleSendStatQuery};
 
 final class V3MarketingStatsSinglesendsApi extends SendGridSDK

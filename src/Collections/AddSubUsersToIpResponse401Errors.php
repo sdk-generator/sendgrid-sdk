@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\AddSubUsersToIpResponse401ErrorsItem;
+use \SendGridSDK\DTOs\V3\SendIps\Ips\ByIp\SubusersBatchAdd\Post\Response401\Errors\Item;
 use \TypedArray\TypedCollection;
 
 final class AddSubUsersToIpResponse401Errors extends TypedCollection
 {
-    protected AddSubUsersToIpResponse401ErrorsItem $type;
+    protected Item $type;
 }

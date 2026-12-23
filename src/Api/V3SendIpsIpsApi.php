@@ -8,10 +8,13 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{
-    AddIpBody, AddIpResponse201, AddIpResponse401, GetIpResponse200, GetIpResponse401, IpAddressManagementErrorResponse,
-    ListIpResponse200, ListIpResponse401, UpdateIpBody, UpdateIpResponse200, UpdateIpResponse401
-};
+use \SendGridSDK\DTOs\IpAddressManagementErrorResponse;
+use \SendGridSDK\DTOs\V3\SendIps\Ips\Post;
+use \SendGridSDK\DTOs\V3\SendIps\Ips\ByIp\Patch;
+use \SendGridSDK\DTOs\V3\SendIps\Ips\ByIp\Get\{Response200 as Response2002, Response401 as Response4013};
+use \SendGridSDK\DTOs\V3\SendIps\Ips\ByIp\Patch\{Response200 as Response2003, Response401 as Response4014};
+use \SendGridSDK\DTOs\V3\SendIps\Ips\Get\{Response200, Response401};
+use \SendGridSDK\DTOs\V3\SendIps\Ips\Post\{Response201, Response401 as Response4012};
 use \SendGridSDK\Query\{IncludeRegionQuery, ListIpQuery};
 
 final class V3SendIpsIpsApi extends SendGridSDK
@@ -20,8 +23,8 @@ final class V3SendIpsIpsApi extends SendGridSDK
         ?ListIpQuery $query = null,
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): ListIpResponse200 {
-        /** @var ListIpResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/send_ips/ips',
@@ -31,18 +34,18 @@ final class V3SendIpsIpsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => ListIpResponse200::class, 400 => IpAddressManagementErrorResponse::class, 401 => ['application/json' => IpAddressManagementErrorResponse::class, 'application/xml' => ListIpResponse401::class], 500 => IpAddressManagementErrorResponse::class],
+            responses: [200 => Response200::class, 400 => IpAddressManagementErrorResponse::class, 401 => ['application/json' => IpAddressManagementErrorResponse::class, 'application/xml' => Response401::class], 500 => IpAddressManagementErrorResponse::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
     }
 
     public static function post(
-        AddIpBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
         string|int|null $server = 'https://api.sendgrid.com',
-    ): AddIpResponse201 {
-        /** @var AddIpResponse201 $result */
+    ): Response201 {
+        /** @var Response201 $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v3/send_ips/ips',
@@ -53,7 +56,7 @@ final class V3SendIpsIpsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [201 => AddIpResponse201::class, 400 => IpAddressManagementErrorResponse::class, 401 => ['application/json' => IpAddressManagementErrorResponse::class, 'application/xml' => AddIpResponse401::class], 500 => IpAddressManagementErrorResponse::class],
+            responses: [201 => Response201::class, 400 => IpAddressManagementErrorResponse::class, 401 => ['application/json' => IpAddressManagementErrorResponse::class, 'application/xml' => Response4012::class], 500 => IpAddressManagementErrorResponse::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -64,8 +67,8 @@ final class V3SendIpsIpsApi extends SendGridSDK
         ?IncludeRegionQuery $query = null,
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): GetIpResponse200 {
-        /** @var GetIpResponse200 $result */
+    ): Response2002 {
+        /** @var Response2002 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/send_ips/ips/{ip}',
@@ -76,7 +79,7 @@ final class V3SendIpsIpsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetIpResponse200::class, 400 => IpAddressManagementErrorResponse::class, 401 => ['application/json' => IpAddressManagementErrorResponse::class, 'application/xml' => GetIpResponse401::class], 500 => IpAddressManagementErrorResponse::class],
+            responses: [200 => Response2002::class, 400 => IpAddressManagementErrorResponse::class, 401 => ['application/json' => IpAddressManagementErrorResponse::class, 'application/xml' => Response4013::class], 500 => IpAddressManagementErrorResponse::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -84,11 +87,11 @@ final class V3SendIpsIpsApi extends SendGridSDK
 
     public static function patchByIp(
         string $ip,
-        UpdateIpBody|null $body = null,
+        Patch|null $body = null,
         ?Connector $connector = null,
         string|int|null $server = 'https://api.sendgrid.com',
-    ): UpdateIpResponse200 {
-        /** @var UpdateIpResponse200 $result */
+    ): Response2003 {
+        /** @var Response2003 $result */
         $result = self::call(
             method: Methods::PATCH,
             uri: '/v3/send_ips/ips/{ip}',
@@ -100,7 +103,7 @@ final class V3SendIpsIpsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => UpdateIpResponse200::class, 400 => IpAddressManagementErrorResponse::class, 401 => ['application/json' => IpAddressManagementErrorResponse::class, 'application/xml' => UpdateIpResponse401::class], 500 => IpAddressManagementErrorResponse::class],
+            responses: [200 => Response2003::class, 400 => IpAddressManagementErrorResponse::class, 401 => ['application/json' => IpAddressManagementErrorResponse::class, 'application/xml' => Response4014::class], 500 => IpAddressManagementErrorResponse::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

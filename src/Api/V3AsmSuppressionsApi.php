@@ -9,7 +9,7 @@ use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
 use \SendGridSDK\Collections\ListAsmSuppressionResponse200;
-use \SendGridSDK\DTO\GetAsmSuppressionResponse200;
+use \SendGridSDK\DTOs\V3\Asm\Suppressions\ByEmail\Get\Response200;
 use \SendGridSDK\Headers\OnBehalfOfHeaders650a29cd;
 
 final class V3AsmSuppressionsApi extends SendGridSDK
@@ -38,7 +38,7 @@ final class V3AsmSuppressionsApi extends SendGridSDK
         OnBehalfOfHeaders650a29cd $headers = new OnBehalfOfHeaders650a29cd(),
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): GetAsmSuppressionResponse200 {
+    ): Response200 {
         return self::call(
             method: Methods::GET,
             uri: '/v3/asm/suppressions/{email}',
@@ -49,7 +49,7 @@ final class V3AsmSuppressionsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetAsmSuppressionResponse200::class],
+            responses: [200 => Response200::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }

@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\ListAccessActivityResponse200ResultItem;
+use \SendGridSDK\DTOs\V3\AccessSettings\Activity\Get\Response200\Result\Item;
 use \TypedArray\TypedCollection;
 
 final class ListAccessActivityResponse200Result extends TypedCollection
 {
-    protected ListAccessActivityResponse200ResultItem $type;
+    protected Item $type;
 }

@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\ListExportRecipientResponse200ResultItem;
+use \SendGridSDK\DTOs\V3\Contactdb\Exports\Get\Response200\Result\Item;
 use \TypedArray\TypedCollection;
 
 final class ListExportRecipientResponse200Result extends TypedCollection
 {
-    protected ListExportRecipientResponse200ResultItem $type;
+    protected Item $type;
 }

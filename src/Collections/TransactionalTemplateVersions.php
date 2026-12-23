@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\TransactionalTemplatesVersionOutputLean;
+use \SendGridSDK\DTOs\TransactionalTemplatesVersionOutputLean;
 use \TypedArray\TypedCollection;
 
 final class TransactionalTemplateVersions extends TypedCollection

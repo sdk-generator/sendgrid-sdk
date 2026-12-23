@@ -8,11 +8,10 @@ use \stdClass;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{
-    DeleteSegmentMcSegmentsResponse404, DeleteSegmentMcSegmentsResponse500, FullSegment,
-    GetSegmentMcSegmentsResponse404, GetSegmentMcSegmentsResponse500, ListSegmentMcSegmentsResponse200,
-    ListSegmentMcSegmentsResponse500, McSegmentsErrorResponse, McSegmentsSegmentDeleteConflict
-};
+use \SendGridSDK\DTOs\{FullSegment, McSegmentsErrorResponse, McSegmentsSegmentDeleteConflict};
+use \SendGridSDK\DTOs\V3\Marketing\Segments\BySegmentId\Delete\{Response404, Response500 as Response5002};
+use \SendGridSDK\DTOs\V3\Marketing\Segments\BySegmentId\Get\{Response404 as Response4042, Response500 as Response5003};
+use \SendGridSDK\DTOs\V3\Marketing\Segments\Get\{Response200, Response500};
 use \SendGridSDK\Path\SegmentIdPathd341b5df;
 use \SendGridSDK\Query\{GetSegmentMcSegmentsQuery, ListSegmentMcSegmentsQuery};
 
@@ -22,8 +21,8 @@ final class V3MarketingSegmentsApi extends SendGridSDK
         ?ListSegmentMcSegmentsQuery $query = null,
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): ListSegmentMcSegmentsResponse200 {
-        /** @var ListSegmentMcSegmentsResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/marketing/segments',
@@ -33,7 +32,7 @@ final class V3MarketingSegmentsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => ListSegmentMcSegmentsResponse200::class, 401 => McSegmentsErrorResponse::class, 403 => McSegmentsErrorResponse::class, 404 => McSegmentsErrorResponse::class, 500 => ListSegmentMcSegmentsResponse500::class],
+            responses: [200 => Response200::class, 401 => McSegmentsErrorResponse::class, 403 => McSegmentsErrorResponse::class, 404 => McSegmentsErrorResponse::class, 500 => Response500::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -54,7 +53,7 @@ final class V3MarketingSegmentsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [202 => stdClass::class, 400 => McSegmentsSegmentDeleteConflict::class, 401 => McSegmentsErrorResponse::class, 403 => McSegmentsErrorResponse::class, 404 => DeleteSegmentMcSegmentsResponse404::class, 500 => DeleteSegmentMcSegmentsResponse500::class],
+            responses: [202 => stdClass::class, 400 => McSegmentsSegmentDeleteConflict::class, 401 => McSegmentsErrorResponse::class, 403 => McSegmentsErrorResponse::class, 404 => Response404::class, 500 => Response5002::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -77,7 +76,7 @@ final class V3MarketingSegmentsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => FullSegment::class, 401 => McSegmentsErrorResponse::class, 403 => McSegmentsErrorResponse::class, 404 => GetSegmentMcSegmentsResponse404::class, 500 => GetSegmentMcSegmentsResponse500::class],
+            responses: [200 => FullSegment::class, 401 => McSegmentsErrorResponse::class, 403 => McSegmentsErrorResponse::class, 404 => Response4042::class, 500 => Response5003::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

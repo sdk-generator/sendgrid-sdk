@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\DeleteScheduledSendResponse500ErrorsItem;
+use \SendGridSDK\DTOs\V3\User\ScheduledSends\ByBatchId\Delete\Response500\Errors\Item;
 use \TypedArray\TypedCollection;
 
 final class DeleteScheduledSendResponse500Errors extends TypedCollection
 {
-    protected DeleteScheduledSendResponse500ErrorsItem $type;
+    protected Item $type;
 }

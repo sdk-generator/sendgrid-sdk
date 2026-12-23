@@ -8,10 +8,10 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{
-    GetMessageResponse200, GetMessageResponse400, GetMessageResponse404, GetMessageResponse429, ListMessageResponse200,
-    ListMessageResponse400, ListMessageResponse429
+use \SendGridSDK\DTOs\V3\Messages\ByMsgId\Get\{
+    Response200 as Response2002, Response400 as Response4002, Response404, Response429 as Response4292
 };
+use \SendGridSDK\DTOs\V3\Messages\Get\{Response200, Response400, Response429};
 use \SendGridSDK\Query\ListMessageQuery;
 
 final class V3MessagesApi extends SendGridSDK
@@ -20,8 +20,8 @@ final class V3MessagesApi extends SendGridSDK
         ListMessageQuery $query,
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): ListMessageResponse200 {
-        /** @var ListMessageResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/messages',
@@ -31,7 +31,7 @@ final class V3MessagesApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => ListMessageResponse200::class, 400 => ListMessageResponse400::class, 429 => ListMessageResponse429::class],
+            responses: [200 => Response200::class, 400 => Response400::class, 429 => Response429::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -41,8 +41,8 @@ final class V3MessagesApi extends SendGridSDK
         string $msg_id,
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): GetMessageResponse200 {
-        /** @var GetMessageResponse200 $result */
+    ): Response2002 {
+        /** @var Response2002 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/messages/{msg_id}',
@@ -52,7 +52,7 @@ final class V3MessagesApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetMessageResponse200::class, 400 => GetMessageResponse400::class, 404 => GetMessageResponse404::class, 429 => GetMessageResponse429::class],
+            responses: [200 => Response2002::class, 400 => Response4002::class, 404 => Response404::class, 429 => Response4292::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

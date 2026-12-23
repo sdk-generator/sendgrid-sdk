@@ -9,14 +9,15 @@ use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
 use \SendGridSDK\Collections\{GetSuppressionBouncesResponse200, ListSuppressionBouncesResponse200};
-use \SendGridSDK\DTO\{DeleteSuppressionBouncesBody, SuppressionsErrorResponse};
+use \SendGridSDK\DTOs\SuppressionsErrorResponse;
+use \SendGridSDK\DTOs\V3\Suppression\Bounces\Delete;
 use \SendGridSDK\Headers\{AcceptOnBehalfOfHeaders3586f442, OnBehalfOfHeaders650a29cd};
 use \SendGridSDK\Query\ListSuppressionBouncesQuery;
 
 final class V3SuppressionBouncesApi extends SendGridSDK
 {
     public static function delete(
-        DeleteSuppressionBouncesBody|null $body = null,
+        Delete|null $body = null,
         OnBehalfOfHeaders650a29cd $headers = new OnBehalfOfHeaders650a29cd(),
         ?Connector $connector = null,
         string|int|null $server = null,

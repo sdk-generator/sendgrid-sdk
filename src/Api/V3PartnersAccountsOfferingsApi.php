@@ -8,13 +8,14 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{
-    AccountProvisioningAssignedOfferingList, AccountProvisioningOfferingList, ListAccountOfferingResponse400,
-    ListAccountOfferingResponse401, ListAccountOfferingResponse403, ListAccountOfferingResponse404,
-    ListAccountOfferingResponse500, ListAccountOfferingResponse502, ListAccountOfferingResponse503,
-    ListAccountOfferingResponse504, UpdateAccountOfferingBody, UpdateAccountOfferingResponse400,
-    UpdateAccountOfferingResponse401, UpdateAccountOfferingResponse403, UpdateAccountOfferingResponse500,
-    UpdateAccountOfferingResponse502, UpdateAccountOfferingResponse503, UpdateAccountOfferingResponse504
+use \SendGridSDK\DTOs\{AccountProvisioningAssignedOfferingList, AccountProvisioningOfferingList};
+use \SendGridSDK\DTOs\V3\Partners\Accounts\ByAccountID\Offerings\Put;
+use \SendGridSDK\DTOs\V3\Partners\Accounts\ByAccountID\Offerings\Get\{
+    Response400, Response401, Response403, Response404, Response500, Response502, Response503, Response504
+};
+use \SendGridSDK\DTOs\V3\Partners\Accounts\ByAccountID\Offerings\Put\{
+    Response400 as Response4002, Response401 as Response4012, Response403 as Response4032, Response500 as Response5002,
+    Response502 as Response5022, Response503 as Response5032, Response504 as Response5042
 };
 
 final class V3PartnersAccountsOfferingsApi extends SendGridSDK
@@ -34,7 +35,7 @@ final class V3PartnersAccountsOfferingsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => AccountProvisioningAssignedOfferingList::class, 400 => ListAccountOfferingResponse400::class, 401 => ListAccountOfferingResponse401::class, 403 => ListAccountOfferingResponse403::class, 404 => ListAccountOfferingResponse404::class, 500 => ListAccountOfferingResponse500::class, 502 => ListAccountOfferingResponse502::class, 503 => ListAccountOfferingResponse503::class, 504 => ListAccountOfferingResponse504::class],
+            responses: [200 => AccountProvisioningAssignedOfferingList::class, 400 => Response400::class, 401 => Response401::class, 403 => Response403::class, 404 => Response404::class, 500 => Response500::class, 502 => Response502::class, 503 => Response503::class, 504 => Response504::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -42,7 +43,7 @@ final class V3PartnersAccountsOfferingsApi extends SendGridSDK
 
     public static function putByAccountID(
         string $accountID,
-        UpdateAccountOfferingBody $body,
+        Put $body,
         ?Connector $connector = null,
         string|int|null $server = null,
     ): AccountProvisioningOfferingList {
@@ -58,7 +59,7 @@ final class V3PartnersAccountsOfferingsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => AccountProvisioningOfferingList::class, 400 => UpdateAccountOfferingResponse400::class, 401 => UpdateAccountOfferingResponse401::class, 403 => UpdateAccountOfferingResponse403::class, 500 => UpdateAccountOfferingResponse500::class, 502 => UpdateAccountOfferingResponse502::class, 503 => UpdateAccountOfferingResponse503::class, 504 => UpdateAccountOfferingResponse504::class],
+            responses: [200 => AccountProvisioningOfferingList::class, 400 => Response4002::class, 401 => Response4012::class, 403 => Response4032::class, 500 => Response5002::class, 502 => Response5022::class, 503 => Response5032::class, 504 => Response5042::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

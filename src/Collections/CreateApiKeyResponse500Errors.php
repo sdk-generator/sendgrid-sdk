@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\CreateApiKeyResponse500ErrorsItem;
+use \SendGridSDK\DTOs\V3\ApiKeys\Post\Response500\Errors\Item;
 use \TypedArray\TypedCollection;
 
 final class CreateApiKeyResponse500Errors extends TypedCollection
 {
-    protected CreateApiKeyResponse500ErrorsItem $type;
+    protected Item $type;
 }

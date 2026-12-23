@@ -8,7 +8,7 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SendGridSDK\SendGridSDK;
 use \SendGridSDK\Collections\ListCategoryStatsResponse200;
-use \SendGridSDK\DTO\ListCategoryStatsResponse400;
+use \SendGridSDK\DTOs\V3\Categories\Get\Response400;
 use \SendGridSDK\Headers\OnBehalfOfHeaders08248966;
 use \SendGridSDK\Query\ListCategoryStatsQuery;
 
@@ -31,7 +31,7 @@ final class V3CategoriesApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => ListCategoryStatsResponse200::class, 400 => ListCategoryStatsResponse400::class],
+            responses: [200 => ListCategoryStatsResponse200::class, 400 => Response400::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

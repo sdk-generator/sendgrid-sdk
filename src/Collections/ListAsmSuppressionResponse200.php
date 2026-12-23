@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\ListAsmSuppressionResponse200Item;
+use \SendGridSDK\DTOs\V3\Asm\Suppressions\Get\Response200\Item;
 use \TypedArray\TypedCollection;
 
 final class ListAsmSuppressionResponse200 extends TypedCollection
 {
-    protected ListAsmSuppressionResponse200Item $type;
+    protected Item $type;
 }

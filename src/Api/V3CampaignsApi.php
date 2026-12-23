@@ -9,10 +9,10 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{
-    Campaigns2xx, GetCampaignResponse200, ListCampaignResponse200, LmcCampaignsErrorResponse, PostCampaignsRequest,
-    UpdateCampaignBody
-};
+use \SendGridSDK\DTOs\{Campaigns2xx, LmcCampaignsErrorResponse, PostCampaignsRequest};
+use \SendGridSDK\DTOs\V3\Campaigns\ByCampaignId\Patch;
+use \SendGridSDK\DTOs\V3\Campaigns\ByCampaignId\Get\Response200 as Response2002;
+use \SendGridSDK\DTOs\V3\Campaigns\Get\Response200;
 use \SendGridSDK\Headers\OnBehalfOfHeaders08248966;
 use \SendGridSDK\Query\ListCampaignQuery;
 
@@ -23,7 +23,7 @@ final class V3CampaignsApi extends SendGridSDK
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): ListCampaignResponse200 {
+    ): Response200 {
         return self::call(
             method: Methods::GET,
             uri: '/v3/campaigns',
@@ -34,7 +34,7 @@ final class V3CampaignsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => ListCampaignResponse200::class],
+            responses: [200 => Response200::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }
@@ -89,8 +89,8 @@ final class V3CampaignsApi extends SendGridSDK
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): GetCampaignResponse200 {
-        /** @var GetCampaignResponse200 $result */
+    ): Response2002 {
+        /** @var Response2002 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/campaigns/{campaign_id}',
@@ -101,7 +101,7 @@ final class V3CampaignsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetCampaignResponse200::class, 401 => stdClass::class, 404 => stdClass::class],
+            responses: [200 => Response2002::class, 401 => stdClass::class, 404 => stdClass::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -109,7 +109,7 @@ final class V3CampaignsApi extends SendGridSDK
 
     public static function patchByCampaignId(
         int $campaign_id,
-        UpdateCampaignBody|null $body = null,
+        Patch|null $body = null,
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,

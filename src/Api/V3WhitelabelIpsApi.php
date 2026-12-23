@@ -9,7 +9,8 @@ use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
 use \SendGridSDK\Collections\ListReverseDnsResponse200;
-use \SendGridSDK\DTO\{ReverseDns, SetUpReverseDnsBody};
+use \SendGridSDK\DTOs\ReverseDns;
+use \SendGridSDK\DTOs\V3\Whitelabel\Ips\Post;
 use \SendGridSDK\Headers\OnBehalfOfHeaders08248966;
 use \SendGridSDK\Query\ListReverseDnsQuery;
 
@@ -37,7 +38,7 @@ final class V3WhitelabelIpsApi extends SendGridSDK
     }
 
     public static function post(
-        SetUpReverseDnsBody|null $body = null,
+        Post|null $body = null,
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,

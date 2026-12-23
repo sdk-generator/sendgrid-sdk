@@ -8,18 +8,21 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{
-    CreateFieldDefinitionBody, CreateFieldDefinitionResponse200, CreateFieldDefinitionResponse400,
-    DeleteFieldDefinitionResponse404, ListFieldDefinitionResponse200, UpdateFieldDefinitionBody,
-    UpdateFieldDefinitionResponse200, UpdateFieldDefinitionResponse400, UpdateFieldDefinitionResponse404
+use \SendGridSDK\DTOs\V3\Marketing\FieldDefinitions\Post;
+use \SendGridSDK\DTOs\V3\Marketing\FieldDefinitions\ByCustomFieldId\Patch;
+use \SendGridSDK\DTOs\V3\Marketing\FieldDefinitions\ByCustomFieldId\Delete\Response404;
+use \SendGridSDK\DTOs\V3\Marketing\FieldDefinitions\ByCustomFieldId\Patch\{
+    Response200 as Response2003, Response400 as Response4002, Response404 as Response4042
 };
+use \SendGridSDK\DTOs\V3\Marketing\FieldDefinitions\Get\Response200;
+use \SendGridSDK\DTOs\V3\Marketing\FieldDefinitions\Post\{Response200 as Response2002, Response400};
 
 final class V3MarketingFieldDefinitionsApi extends SendGridSDK
 {
     public static function get(
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): ListFieldDefinitionResponse200 {
+    ): Response200 {
         return self::call(
             method: Methods::GET,
             uri: '/v3/marketing/field_definitions',
@@ -28,17 +31,17 @@ final class V3MarketingFieldDefinitionsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => ListFieldDefinitionResponse200::class],
+            responses: [200 => Response200::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }
 
     public static function post(
-        CreateFieldDefinitionBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): CreateFieldDefinitionResponse200 {
-        /** @var CreateFieldDefinitionResponse200 $result */
+    ): Response2002 {
+        /** @var Response2002 $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v3/marketing/field_definitions',
@@ -49,7 +52,7 @@ final class V3MarketingFieldDefinitionsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => CreateFieldDefinitionResponse200::class, 400 => CreateFieldDefinitionResponse400::class],
+            responses: [200 => Response2002::class, 400 => Response400::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -69,18 +72,18 @@ final class V3MarketingFieldDefinitionsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [204 => null, 404 => DeleteFieldDefinitionResponse404::class],
+            responses: [204 => null, 404 => Response404::class],
             connector: self::connection($connector, $server),
         );
     }
 
     public static function patchByCustomFieldId(
         string $custom_field_id,
-        UpdateFieldDefinitionBody|null $body = null,
+        Patch|null $body = null,
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): UpdateFieldDefinitionResponse200 {
-        /** @var UpdateFieldDefinitionResponse200 $result */
+    ): Response2003 {
+        /** @var Response2003 $result */
         $result = self::call(
             method: Methods::PATCH,
             uri: '/v3/marketing/field_definitions/{custom_field_id}',
@@ -92,7 +95,7 @@ final class V3MarketingFieldDefinitionsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => UpdateFieldDefinitionResponse200::class, 400 => UpdateFieldDefinitionResponse400::class, 404 => UpdateFieldDefinitionResponse404::class],
+            responses: [200 => Response2003::class, 400 => Response4002::class, 404 => Response4042::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

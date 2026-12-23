@@ -7,13 +7,15 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{DeleteIpsFromIpPoolBody, DeleteIpsFromIpPoolResponse401, IpAddressManagementErrorResponse};
+use \SendGridSDK\DTOs\IpAddressManagementErrorResponse;
+use \SendGridSDK\DTOs\V3\SendIps\Pools\ByPoolid\IpsBatchDelete\Post;
+use \SendGridSDK\DTOs\V3\SendIps\Pools\ByPoolid\IpsBatchDelete\Post\Response401;
 
 final class V3SendIpsPoolsIpsBatchDeleteApi extends SendGridSDK
 {
     public static function postByPoolid(
         string $poolid,
-        DeleteIpsFromIpPoolBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
         string|int|null $server = null,
     ): void {
@@ -28,7 +30,7 @@ final class V3SendIpsPoolsIpsBatchDeleteApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [204 => null, 400 => IpAddressManagementErrorResponse::class, 401 => ['application/json' => IpAddressManagementErrorResponse::class, 'application/xml' => DeleteIpsFromIpPoolResponse401::class], 500 => IpAddressManagementErrorResponse::class],
+            responses: [204 => null, 400 => IpAddressManagementErrorResponse::class, 401 => ['application/json' => IpAddressManagementErrorResponse::class, 'application/xml' => Response401::class], 500 => IpAddressManagementErrorResponse::class],
             connector: self::connection($connector, $server),
         );
     }

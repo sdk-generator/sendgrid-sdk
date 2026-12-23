@@ -7,11 +7,13 @@ use \UnexpectedValueException;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{
-    ListForwardBounceResponse400, ListForwardBounceResponse401, ListForwardBounceResponse403,
-    ListForwardBounceResponse404, ListForwardBounceResponse500, MailSettingsForwardBounce,
-    UpdateForwardBounceResponse400, UpdateForwardBounceResponse401, UpdateForwardBounceResponse403,
-    UpdateForwardBounceResponse404, UpdateForwardBounceResponse500
+use \SendGridSDK\DTOs\MailSettingsForwardBounce;
+use \SendGridSDK\DTOs\V3\MailSettings\ForwardBounce\Get\{
+    Response400, Response401, Response403, Response404, Response500
+};
+use \SendGridSDK\DTOs\V3\MailSettings\ForwardBounce\Patch\{
+    Response400 as Response4002, Response401 as Response4012, Response403 as Response4032, Response404 as Response4042,
+    Response500 as Response5002
 };
 use \SendGridSDK\Headers\OnBehalfOfHeaders08248966;
 
@@ -32,7 +34,7 @@ final class V3MailSettingsForwardBounceApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => MailSettingsForwardBounce::class, 400 => ListForwardBounceResponse400::class, 401 => ListForwardBounceResponse401::class, 403 => ListForwardBounceResponse403::class, 404 => ListForwardBounceResponse404::class, 500 => ListForwardBounceResponse500::class],
+            responses: [200 => MailSettingsForwardBounce::class, 400 => Response400::class, 401 => Response401::class, 403 => Response403::class, 404 => Response404::class, 500 => Response500::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -56,7 +58,7 @@ final class V3MailSettingsForwardBounceApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => MailSettingsForwardBounce::class, 400 => UpdateForwardBounceResponse400::class, 401 => UpdateForwardBounceResponse401::class, 403 => UpdateForwardBounceResponse403::class, 404 => UpdateForwardBounceResponse404::class, 500 => UpdateForwardBounceResponse500::class],
+            responses: [200 => MailSettingsForwardBounce::class, 400 => Response4002::class, 401 => Response4012::class, 403 => Response4032::class, 404 => Response4042::class, 500 => Response5002::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

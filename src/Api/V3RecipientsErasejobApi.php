@@ -9,11 +9,8 @@ use \Psr\Http\Message\ResponseInterface;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{
-    EraseRecipientEmailDataResponse400, EraseRecipientEmailDataResponse401, EraseRecipientEmailDataResponse403,
-    EraseRecipientEmailDataResponse404, EraseRecipientEmailDataResponse500, RecipientsDataErasureEraseRecipientsRequest,
-    RecipientsDataErasureJobId
-};
+use \SendGridSDK\DTOs\{RecipientsDataErasureEraseRecipientsRequest, RecipientsDataErasureJobId};
+use \SendGridSDK\DTOs\V3\Recipients\Erasejob\Post\{Response400, Response401, Response403, Response404, Response500};
 use \SendGridSDK\Headers\{
     EraseRecipientEmailDataResponse400Headers, EraseRecipientEmailDataResponse401Headers,
     EraseRecipientEmailDataResponse403Headers, EraseRecipientEmailDataResponse404Headers,
@@ -50,7 +47,7 @@ final class V3RecipientsErasejobApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [202 => RecipientsDataErasureJobId::class, 400 => EraseRecipientEmailDataResponse400::class, 401 => EraseRecipientEmailDataResponse401::class, 403 => EraseRecipientEmailDataResponse403::class, 404 => EraseRecipientEmailDataResponse404::class, 429 => null, 500 => EraseRecipientEmailDataResponse500::class],
+            responses: [202 => RecipientsDataErasureJobId::class, 400 => Response400::class, 401 => Response401::class, 403 => Response403::class, 404 => Response404::class, 429 => null, 500 => Response500::class],
             onResponse: $onResponse,
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');

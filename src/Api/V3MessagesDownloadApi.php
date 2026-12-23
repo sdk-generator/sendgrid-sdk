@@ -8,10 +8,8 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{
-    DownloadCsvResponse200, DownloadCsvResponse404, DownloadCsvResponse500, RequestCsvResponse202,
-    RequestCsvResponse400, RequestCsvResponse429, RequestCsvResponse500
-};
+use \SendGridSDK\DTOs\V3\Messages\Download\ByDownloadUuid\Get\{Response200, Response404, Response500 as Response5002};
+use \SendGridSDK\DTOs\V3\Messages\Download\Post\{Response202, Response400, Response429, Response500};
 use \SendGridSDK\Query\RequestCsvQuery;
 
 final class V3MessagesDownloadApi extends SendGridSDK
@@ -20,8 +18,8 @@ final class V3MessagesDownloadApi extends SendGridSDK
         ?RequestCsvQuery $query = null,
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): RequestCsvResponse202 {
-        /** @var RequestCsvResponse202 $result */
+    ): Response202 {
+        /** @var Response202 $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v3/messages/download',
@@ -31,7 +29,7 @@ final class V3MessagesDownloadApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [202 => RequestCsvResponse202::class, 400 => RequestCsvResponse400::class, 429 => RequestCsvResponse429::class, 500 => RequestCsvResponse500::class],
+            responses: [202 => Response202::class, 400 => Response400::class, 429 => Response429::class, 500 => Response500::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -41,8 +39,8 @@ final class V3MessagesDownloadApi extends SendGridSDK
         string $download_uuid,
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): DownloadCsvResponse200 {
-        /** @var DownloadCsvResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/messages/download/{download_uuid}',
@@ -52,7 +50,7 @@ final class V3MessagesDownloadApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => DownloadCsvResponse200::class, 404 => DownloadCsvResponse404::class, 500 => DownloadCsvResponse500::class],
+            responses: [200 => Response200::class, 404 => Response404::class, 500 => Response5002::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

@@ -7,7 +7,9 @@ use \UnexpectedValueException;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{ListEmailResponse200, UpdateEmailBody, UpdateEmailResponse200};
+use \SendGridSDK\DTOs\V3\User\Email\Put;
+use \SendGridSDK\DTOs\V3\User\Email\Get\Response200;
+use \SendGridSDK\DTOs\V3\User\Email\Put\Response200 as Response2002;
 use \SendGridSDK\Headers\OnBehalfOfHeaders08248966;
 
 final class V3UserEmailApi extends SendGridSDK
@@ -16,7 +18,7 @@ final class V3UserEmailApi extends SendGridSDK
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): ListEmailResponse200 {
+    ): Response200 {
         return self::call(
             method: Methods::GET,
             uri: '/v3/user/email',
@@ -26,17 +28,17 @@ final class V3UserEmailApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => ListEmailResponse200::class],
+            responses: [200 => Response200::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }
 
     public static function put(
-        UpdateEmailBody|null $body = null,
+        Put|null $body = null,
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): UpdateEmailResponse200 {
+    ): Response2002 {
         return self::call(
             method: Methods::PUT,
             uri: '/v3/user/email',
@@ -48,7 +50,7 @@ final class V3UserEmailApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => UpdateEmailResponse200::class],
+            responses: [200 => Response2002::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }

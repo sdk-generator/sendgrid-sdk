@@ -7,7 +7,7 @@ use \UnexpectedValueException;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\SubscriptionTrackingSettings;
+use \SendGridSDK\DTOs\SubscriptionTrackingSettings;
 use \SendGridSDK\Headers\OnBehalfOfHeaders08248966;
 
 final class V3TrackingSettingsSubscriptionApi extends SendGridSDK

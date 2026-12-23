@@ -7,17 +7,16 @@ use \UnexpectedValueException;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{
-    ListVerifiedSenderDomainResponse200, ListVerifiedSenderDomainResponse500, VerifiedSendersErrorResponse
-};
+use \SendGridSDK\DTOs\VerifiedSendersErrorResponse;
+use \SendGridSDK\DTOs\V3\VerifiedSenders\Domains\Get\{Response200, Response500};
 
 final class V3VerifiedSendersDomainsApi extends SendGridSDK
 {
     public static function get(
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): ListVerifiedSenderDomainResponse200 {
-        /** @var ListVerifiedSenderDomainResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/verified_senders/domains',
@@ -26,7 +25,7 @@ final class V3VerifiedSendersDomainsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => ListVerifiedSenderDomainResponse200::class, 401 => VerifiedSendersErrorResponse::class, 403 => VerifiedSendersErrorResponse::class, 404 => VerifiedSendersErrorResponse::class, 500 => ListVerifiedSenderDomainResponse500::class],
+            responses: [200 => Response200::class, 401 => VerifiedSendersErrorResponse::class, 403 => VerifiedSendersErrorResponse::class, 404 => VerifiedSendersErrorResponse::class, 500 => Response500::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

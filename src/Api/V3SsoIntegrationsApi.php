@@ -9,7 +9,7 @@ use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
 use \SendGridSDK\Collections\{ListSsoIntegrationResponse200, SsoErrorResponse};
-use \SendGridSDK\DTO\{PostPatchIntegrationRequest, SsoIntegration};
+use \SendGridSDK\DTOs\{PostPatchIntegrationRequest, SsoIntegration};
 use \SendGridSDK\Query\SiQuery;
 
 final class V3SsoIntegrationsApi extends SendGridSDK

@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\ListSuppressionBouncesClassificationsResponse200ResultItemStatsItem;
+use \SendGridSDK\DTOs\V3\Suppression\Bounces\Classifications\Get\Response200\Result\Item\Stats\Item;
 use \TypedArray\TypedCollection;
 
 final class ListSuppressionBouncesClassificationsResponse200ResultItemStats extends TypedCollection
 {
-    protected ListSuppressionBouncesClassificationsResponse200ResultItemStatsItem $type;
+    protected Item $type;
 }

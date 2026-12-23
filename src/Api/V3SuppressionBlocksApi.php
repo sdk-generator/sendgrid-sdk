@@ -9,14 +9,14 @@ use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
 use \SendGridSDK\Collections\BlocksResponse;
-use \SendGridSDK\DTO\DeleteSuppressionBlocksBody;
+use \SendGridSDK\DTOs\V3\Suppression\Blocks\Delete;
 use \SendGridSDK\Headers\OnBehalfOfHeaders650a29cd;
 use \SendGridSDK\Query\ListSuppressionBlockQuery;
 
 final class V3SuppressionBlocksApi extends SendGridSDK
 {
     public static function delete(
-        DeleteSuppressionBlocksBody|null $body = null,
+        Delete|null $body = null,
         OnBehalfOfHeaders650a29cd $headers = new OnBehalfOfHeaders650a29cd(),
         ?Connector $connector = null,
         string|int|null $server = null,

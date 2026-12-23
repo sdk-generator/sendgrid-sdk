@@ -7,7 +7,7 @@ use \UnexpectedValueException;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{SegmentError, SegmentRefresh202, SegmentRefreshRequest};
+use \SendGridSDK\DTOs\{SegmentError, SegmentRefresh202, SegmentRefreshRequest};
 use \SendGridSDK\Path\SegmentIdPathd341b5df;
 
 final class V3MarketingSegments20RefreshApi extends SendGridSDK

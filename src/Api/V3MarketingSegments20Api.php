@@ -8,7 +8,7 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{
+use \SendGridSDK\DTOs\{
     AllSegments200, ErrorsSegmentV2, McSegments20SegmentDeleteConflict, Segment2xx, SegmentUpdate, SegmentWriteV2
 };
 use \SendGridSDK\Query\{GetSegmentMcSegments20Query, ListSegmentMcSegments20Query};

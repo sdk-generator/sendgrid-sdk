@@ -10,9 +10,8 @@ use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
 use \SendGridSDK\Collections\{AddRecipientBody, Strings, UpdateRecipientBody};
-use \SendGridSDK\DTO\{
-    ContactdbRecipient200, ContactdbRecipientResponse201, ListRecipientResponse200, LmcContactdbErrorResponse
-};
+use \SendGridSDK\DTOs\{ContactdbRecipient200, ContactdbRecipientResponse201, LmcContactdbErrorResponse};
+use \SendGridSDK\DTOs\V3\Contactdb\Recipients\Get\Response200;
 use \SendGridSDK\Headers\OnBehalfOfHeaders08248966;
 use \SendGridSDK\Query\ListRecipientQuery;
 
@@ -47,8 +46,8 @@ final class V3ContactdbRecipientsApi extends SendGridSDK
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): ListRecipientResponse200 {
-        /** @var ListRecipientResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/contactdb/recipients',
@@ -59,7 +58,7 @@ final class V3ContactdbRecipientsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => ListRecipientResponse200::class, 400 => stdClass::class, 401 => LmcContactdbErrorResponse::class],
+            responses: [200 => Response200::class, 400 => stdClass::class, 401 => LmcContactdbErrorResponse::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

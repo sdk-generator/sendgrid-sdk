@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\DeletePendingTeammateResponse404ErrorsItem;
+use \SendGridSDK\DTOs\V3\Teammates\Pending\ByToken\Delete\Response404\Errors\Item;
 use \TypedArray\TypedCollection;
 
 final class DeletePendingTeammateResponse404Errors extends TypedCollection
 {
-    protected DeletePendingTeammateResponse404ErrorsItem $type;
+    protected Item $type;
 }

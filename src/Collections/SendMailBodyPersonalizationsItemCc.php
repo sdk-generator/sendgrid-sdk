@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\MailTo;
+use \SendGridSDK\DTOs\MailTo;
 use \TypedArray\TypedCollection;
 
 final class SendMailBodyPersonalizationsItemCc extends TypedCollection

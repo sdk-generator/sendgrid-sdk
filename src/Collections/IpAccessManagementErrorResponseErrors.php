@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\IpAccessManagementErrorResponseErrorsItem;
+use \SendGridSDK\DTOs\IpAccessManagementErrorResponse\Errors\Item;
 use \TypedArray\TypedCollection;
 
 final class IpAccessManagementErrorResponseErrors extends TypedCollection
 {
-    protected IpAccessManagementErrorResponseErrorsItem $type;
+    protected Item $type;
 }

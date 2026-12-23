@@ -7,10 +7,8 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{
-    AuthenticateAccountResponse401, AuthenticateAccountResponse403, AuthenticateAccountResponse404,
-    AuthenticateAccountResponse500, AuthenticateAccountResponse502, AuthenticateAccountResponse503,
-    AuthenticateAccountResponse504
+use \SendGridSDK\DTOs\V3\Partners\Accounts\ByAccountID\Sso\Post\{
+    Response401, Response403, Response404, Response500, Response502, Response503, Response504
 };
 
 final class V3PartnersAccountsSsoApi extends SendGridSDK
@@ -29,7 +27,7 @@ final class V3PartnersAccountsSsoApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [303 => null, 401 => AuthenticateAccountResponse401::class, 403 => AuthenticateAccountResponse403::class, 404 => AuthenticateAccountResponse404::class, 500 => AuthenticateAccountResponse500::class, 502 => AuthenticateAccountResponse502::class, 503 => AuthenticateAccountResponse503::class, 504 => AuthenticateAccountResponse504::class, '2XX' => null],
+            responses: [303 => null, 401 => Response401::class, 403 => Response403::class, 404 => Response404::class, 500 => Response500::class, 502 => Response502::class, 503 => Response503::class, 504 => Response504::class, '2XX' => null],
             connector: self::connection($connector, $server),
         );
     }

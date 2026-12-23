@@ -8,10 +8,10 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{
-    CreateTemplateBody, DuplicateTemplateBody, ListTemplateTemplatesResponse200, ListTemplateTemplatesResponse400,
-    TransactionalTemplate, UpdateTemplateTemplatesBody
-};
+use \SendGridSDK\DTOs\TransactionalTemplate;
+use \SendGridSDK\DTOs\V3\Templates\Post;
+use \SendGridSDK\DTOs\V3\Templates\ByTemplateId\{Patch, Post as Post2};
+use \SendGridSDK\DTOs\V3\Templates\Get\{Response200, Response400};
 use \SendGridSDK\Headers\OnBehalfOfHeaders08248966;
 use \SendGridSDK\Query\ListTemplateTemplatesQuery;
 
@@ -22,8 +22,8 @@ final class V3TemplatesApi extends SendGridSDK
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): ListTemplateTemplatesResponse200 {
-        /** @var ListTemplateTemplatesResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/templates',
@@ -34,14 +34,14 @@ final class V3TemplatesApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => ListTemplateTemplatesResponse200::class, 400 => ListTemplateTemplatesResponse400::class],
+            responses: [200 => Response200::class, 400 => Response400::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
     }
 
     public static function post(
-        CreateTemplateBody|null $body = null,
+        Post|null $body = null,
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
@@ -106,7 +106,7 @@ final class V3TemplatesApi extends SendGridSDK
 
     public static function patchByTemplateId(
         string $template_id,
-        UpdateTemplateTemplatesBody|null $body = null,
+        Patch|null $body = null,
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
@@ -130,7 +130,7 @@ final class V3TemplatesApi extends SendGridSDK
 
     public static function postByTemplateId(
         string $template_id,
-        DuplicateTemplateBody|null $body = null,
+        Post2|null $body = null,
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,

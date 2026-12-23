@@ -9,10 +9,11 @@ use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
 use \SendGridSDK\Collections\Integers;
-use \SendGridSDK\DTO\{
-    ContactdbList2xx, CreateContactDbListBody, ListContactDbListResponse200, LmcContactdbErrorResponse,
-    UpdateContactDbListBody, UpdateContactDbListResponse200
-};
+use \SendGridSDK\DTOs\{ContactdbList2xx, LmcContactdbErrorResponse};
+use \SendGridSDK\DTOs\V3\Contactdb\Lists\Post;
+use \SendGridSDK\DTOs\V3\Contactdb\Lists\ByListId\Patch;
+use \SendGridSDK\DTOs\V3\Contactdb\Lists\ByListId\Patch\Response200 as Response2002;
+use \SendGridSDK\DTOs\V3\Contactdb\Lists\Get\Response200;
 use \SendGridSDK\Headers\OnBehalfOfHeaders08248966;
 use \SendGridSDK\Query\DeleteContactDbListQuery;
 
@@ -44,7 +45,7 @@ final class V3ContactdbListsApi extends SendGridSDK
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): ListContactDbListResponse200 {
+    ): Response200 {
         return self::call(
             method: Methods::GET,
             uri: '/v3/contactdb/lists',
@@ -54,13 +55,13 @@ final class V3ContactdbListsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => ListContactDbListResponse200::class],
+            responses: [200 => Response200::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }
 
     public static function post(
-        CreateContactDbListBody|null $body = null,
+        Post|null $body = null,
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
@@ -131,12 +132,12 @@ final class V3ContactdbListsApi extends SendGridSDK
 
     public static function patchByListId(
         int $list_id,
-        UpdateContactDbListBody|null $body = null,
+        Patch|null $body = null,
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): UpdateContactDbListResponse200 {
-        /** @var UpdateContactDbListResponse200 $result */
+    ): Response2002 {
+        /** @var Response2002 $result */
         $result = self::call(
             method: Methods::PATCH,
             uri: '/v3/contactdb/lists/{list_id}',
@@ -149,7 +150,7 @@ final class V3ContactdbListsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => UpdateContactDbListResponse200::class, 400 => LmcContactdbErrorResponse::class, 404 => LmcContactdbErrorResponse::class],
+            responses: [200 => Response2002::class, 400 => LmcContactdbErrorResponse::class, 404 => LmcContactdbErrorResponse::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

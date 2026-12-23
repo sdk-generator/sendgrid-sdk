@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\DeleteAllowedIpsResponse500ErrorsItem;
+use \SendGridSDK\DTOs\V3\AccessSettings\Whitelist\Delete\Response500\Errors\Item;
 use \TypedArray\TypedCollection;
 
 final class DeleteAllowedIpsResponse500Errors extends TypedCollection
 {
-    protected DeleteAllowedIpsResponse500ErrorsItem $type;
+    protected Item $type;
 }

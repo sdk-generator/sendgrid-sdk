@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\PostSsoTeammatesRequestSubuserAccessItem;
+use \SendGridSDK\DTOs\PostSsoTeammatesRequest\SubuserAccess\Item;
 use \TypedArray\TypedCollection;
 
 final class PostSsoTeammatesRequestSubuserAccess extends TypedCollection
 {
-    protected PostSsoTeammatesRequestSubuserAccessItem $type;
+    protected Item $type;
 }

@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\McContactsErrorResponseErrorsItem;
+use \SendGridSDK\DTOs\McContactsErrorResponse\Errors\Item;
 use \TypedArray\TypedCollection;
 
 final class McContactsErrorResponseErrors extends TypedCollection
 {
-    protected McContactsErrorResponseErrorsItem $type;
+    protected Item $type;
 }

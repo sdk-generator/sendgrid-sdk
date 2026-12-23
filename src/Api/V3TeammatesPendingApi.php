@@ -8,7 +8,8 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{DeletePendingTeammateResponse404, ListPendingTeammateResponse200};
+use \SendGridSDK\DTOs\V3\Teammates\Pending\ByToken\Delete\Response404;
+use \SendGridSDK\DTOs\V3\Teammates\Pending\Get\Response200;
 use \SendGridSDK\Headers\OnBehalfOfHeaders08248966;
 
 final class V3TeammatesPendingApi extends SendGridSDK
@@ -17,7 +18,7 @@ final class V3TeammatesPendingApi extends SendGridSDK
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): ListPendingTeammateResponse200 {
+    ): Response200 {
         return self::call(
             method: Methods::GET,
             uri: '/v3/teammates/pending',
@@ -27,7 +28,7 @@ final class V3TeammatesPendingApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => ListPendingTeammateResponse200::class],
+            responses: [200 => Response200::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }
@@ -48,7 +49,7 @@ final class V3TeammatesPendingApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [204 => null, 404 => DeletePendingTeammateResponse404::class],
+            responses: [204 => null, 404 => Response404::class],
             connector: self::connection($connector, $server),
         );
     }

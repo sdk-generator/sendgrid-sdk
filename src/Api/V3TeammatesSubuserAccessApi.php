@@ -8,9 +8,8 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{
-    ListSubuserByTemplateResponse200, ListSubuserByTemplateResponse400, ListSubuserByTemplateResponse401,
-    ListSubuserByTemplateResponse403, ListSubuserByTemplateResponse500
+use \SendGridSDK\DTOs\V3\Teammates\ByTeammateName\SubuserAccess\Get\{
+    Response200, Response400, Response401, Response403, Response500
 };
 use \SendGridSDK\Query\ListSubuserByTemplateQuery;
 
@@ -21,8 +20,8 @@ final class V3TeammatesSubuserAccessApi extends SendGridSDK
         ?ListSubuserByTemplateQuery $query = null,
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): ListSubuserByTemplateResponse200 {
-        /** @var ListSubuserByTemplateResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/teammates/{teammate_name}/subuser_access',
@@ -33,7 +32,7 @@ final class V3TeammatesSubuserAccessApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => ListSubuserByTemplateResponse200::class, 400 => ListSubuserByTemplateResponse400::class, 401 => ListSubuserByTemplateResponse401::class, 403 => ListSubuserByTemplateResponse403::class, 500 => ListSubuserByTemplateResponse500::class],
+            responses: [200 => Response200::class, 400 => Response400::class, 401 => Response401::class, 403 => Response403::class, 500 => Response500::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

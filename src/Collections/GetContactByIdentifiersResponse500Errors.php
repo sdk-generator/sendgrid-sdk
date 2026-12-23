@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\GetContactByIdentifiersResponse500ErrorsItem;
+use \SendGridSDK\DTOs\V3\Marketing\Contacts\Search\Identifiers\ByIdentifierType\Post\Response500\Errors\Item;
 use \TypedArray\TypedCollection;
 
 final class GetContactByIdentifiersResponse500Errors extends TypedCollection
 {
-    protected GetContactByIdentifiersResponse500ErrorsItem $type;
+    protected Item $type;
 }

@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\AutmoationsLinkStatsResponseResultsItem;
+use \SendGridSDK\DTOs\AutmoationsLinkStatsResponse\Results\Item;
 use \TypedArray\TypedCollection;
 
 final class AutmoationsLinkStatsResponseResults extends TypedCollection
 {
-    protected AutmoationsLinkStatsResponseResultsItem $type;
+    protected Item $type;
 }

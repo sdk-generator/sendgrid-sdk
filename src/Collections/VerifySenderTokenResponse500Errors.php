@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\VerifySenderTokenResponse500ErrorsItem;
+use \SendGridSDK\DTOs\V3\VerifiedSenders\Verify\ByToken\Get\Response500\Errors\Item;
 use \TypedArray\TypedCollection;
 
 final class VerifySenderTokenResponse500Errors extends TypedCollection
 {
-    protected VerifySenderTokenResponse500ErrorsItem $type;
+    protected Item $type;
 }

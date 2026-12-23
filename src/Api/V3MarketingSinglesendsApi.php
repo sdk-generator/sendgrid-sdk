@@ -8,13 +8,17 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{
-    CreateSingleSendResponse400, CreateSingleSendResponse500, DeleteSingleSendResponse404, DeleteSingleSendResponse500,
-    DeleteSingleSendsResponse404, DeleteSingleSendsResponse500, DuplicateSingleSendBody, DuplicateSingleSendResponse404,
-    DuplicateSingleSendResponse500, GetSingleSendResponse404, GetSingleSendResponse500, ListSingleSendResponse200,
-    ListSingleSendResponse500, SinglesendRequest, SinglesendResponse, UpdateSingleSendResponse400,
-    UpdateSingleSendResponse404, UpdateSingleSendResponse500
+use \SendGridSDK\DTOs\{SinglesendRequest, SinglesendResponse};
+use \SendGridSDK\DTOs\V3\Marketing\Singlesends\ById\Post;
+use \SendGridSDK\DTOs\V3\Marketing\Singlesends\ById\Delete\{Response404 as Response4042, Response500 as Response5004};
+use \SendGridSDK\DTOs\V3\Marketing\Singlesends\ById\Get\{Response404 as Response4043, Response500 as Response5005};
+use \SendGridSDK\DTOs\V3\Marketing\Singlesends\ById\Patch\{
+    Response400 as Response4002, Response404 as Response4044, Response500 as Response5006
 };
+use \SendGridSDK\DTOs\V3\Marketing\Singlesends\ById\Post\{Response404 as Response4045, Response500 as Response5007};
+use \SendGridSDK\DTOs\V3\Marketing\Singlesends\Delete\{Response404, Response500};
+use \SendGridSDK\DTOs\V3\Marketing\Singlesends\Get\{Response200, Response500 as Response5002};
+use \SendGridSDK\DTOs\V3\Marketing\Singlesends\Post\{Response400, Response500 as Response5003};
 use \SendGridSDK\Query\{DeleteSingleSendsQuery, PageSizePageTokenQuery};
 
 final class V3MarketingSinglesendsApi extends SendGridSDK
@@ -33,7 +37,7 @@ final class V3MarketingSinglesendsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [204 => null, 404 => DeleteSingleSendsResponse404::class, 500 => DeleteSingleSendsResponse500::class],
+            responses: [204 => null, 404 => Response404::class, 500 => Response500::class],
             connector: self::connection($connector, $server),
         );
     }
@@ -42,8 +46,8 @@ final class V3MarketingSinglesendsApi extends SendGridSDK
         ?PageSizePageTokenQuery $query = null,
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): ListSingleSendResponse200 {
-        /** @var ListSingleSendResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/marketing/singlesends',
@@ -53,7 +57,7 @@ final class V3MarketingSinglesendsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => ListSingleSendResponse200::class, 500 => ListSingleSendResponse500::class],
+            responses: [200 => Response200::class, 500 => Response5002::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -75,7 +79,7 @@ final class V3MarketingSinglesendsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [201 => SinglesendResponse::class, 400 => CreateSingleSendResponse400::class, 500 => CreateSingleSendResponse500::class],
+            responses: [201 => SinglesendResponse::class, 400 => Response400::class, 500 => Response5003::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -95,7 +99,7 @@ final class V3MarketingSinglesendsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [204 => null, 404 => DeleteSingleSendResponse404::class, 500 => DeleteSingleSendResponse500::class],
+            responses: [204 => null, 404 => Response4042::class, 500 => Response5004::class],
             connector: self::connection($connector, $server),
         );
     }
@@ -115,7 +119,7 @@ final class V3MarketingSinglesendsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => SinglesendResponse::class, 404 => GetSingleSendResponse404::class, 500 => GetSingleSendResponse500::class],
+            responses: [200 => SinglesendResponse::class, 404 => Response4043::class, 500 => Response5005::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -139,7 +143,7 @@ final class V3MarketingSinglesendsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [202 => SinglesendResponse::class, 400 => UpdateSingleSendResponse400::class, 404 => UpdateSingleSendResponse404::class, 500 => UpdateSingleSendResponse500::class],
+            responses: [202 => SinglesendResponse::class, 400 => Response4002::class, 404 => Response4044::class, 500 => Response5006::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -147,7 +151,7 @@ final class V3MarketingSinglesendsApi extends SendGridSDK
 
     public static function postById(
         string $id,
-        DuplicateSingleSendBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
         string|int|null $server = null,
     ): SinglesendResponse {
@@ -163,7 +167,7 @@ final class V3MarketingSinglesendsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [201 => SinglesendResponse::class, 404 => DuplicateSingleSendResponse404::class, 500 => DuplicateSingleSendResponse500::class],
+            responses: [201 => SinglesendResponse::class, 404 => Response4045::class, 500 => Response5007::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

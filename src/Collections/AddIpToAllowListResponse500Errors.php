@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\AddIpToAllowListResponse500ErrorsItem;
+use \SendGridSDK\DTOs\V3\AccessSettings\Whitelist\Post\Response500\Errors\Item;
 use \TypedArray\TypedCollection;
 
 final class AddIpToAllowListResponse500Errors extends TypedCollection
 {
-    protected AddIpToAllowListResponse500ErrorsItem $type;
+    protected Item $type;
 }

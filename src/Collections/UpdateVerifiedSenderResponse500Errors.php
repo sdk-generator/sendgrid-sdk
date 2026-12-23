@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\UpdateVerifiedSenderResponse500ErrorsItem;
+use \SendGridSDK\DTOs\V3\VerifiedSenders\ById\Patch\Response500\Errors\Item;
 use \TypedArray\TypedCollection;
 
 final class UpdateVerifiedSenderResponse500Errors extends TypedCollection
 {
-    protected UpdateVerifiedSenderResponse500ErrorsItem $type;
+    protected Item $type;
 }

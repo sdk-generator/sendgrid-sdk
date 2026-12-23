@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\ListDeleteConflictErrorsItem;
+use \SendGridSDK\DTOs\ListDeleteConflict\Errors\Item;
 use \TypedArray\TypedCollection;
 
 final class ListDeleteConflictErrors extends TypedCollection
 {
-    protected ListDeleteConflictErrorsItem $type;
+    protected Item $type;
 }

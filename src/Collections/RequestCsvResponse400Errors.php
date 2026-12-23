@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\RequestCsvResponse400ErrorsItem;
+use \SendGridSDK\DTOs\V3\Messages\Download\Post\Response400\Errors\Item;
 use \TypedArray\TypedCollection;
 
 final class RequestCsvResponse400Errors extends TypedCollection
 {
-    protected RequestCsvResponse400ErrorsItem $type;
+    protected Item $type;
 }

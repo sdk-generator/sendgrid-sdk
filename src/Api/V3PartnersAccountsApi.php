@@ -8,14 +8,18 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{
-    AccountProvisioningAccountId, CreateAccountBody, CreateAccountResponse400, CreateAccountResponse401,
-    CreateAccountResponse403, CreateAccountResponse500, CreateAccountResponse502, CreateAccountResponse503,
-    CreateAccountResponse504, DeleteAccountResponse400, DeleteAccountResponse401, DeleteAccountResponse403,
-    DeleteAccountResponse404, DeleteAccountResponse500, DeleteAccountResponse502, DeleteAccountResponse503,
-    DeleteAccountResponse504, ListAccountResponse200, ListAccountResponse400, ListAccountResponse401,
-    ListAccountResponse403, ListAccountResponse404, ListAccountResponse500, ListAccountResponse502,
-    ListAccountResponse503, ListAccountResponse504
+use \SendGridSDK\DTOs\AccountProvisioningAccountId;
+use \SendGridSDK\DTOs\V3\Partners\Accounts\Post;
+use \SendGridSDK\DTOs\V3\Partners\Accounts\ByAccountID\Delete\{
+    Response400 as Response4003, Response401 as Response4013, Response403 as Response4033, Response404 as Response4042,
+    Response500 as Response5003, Response502 as Response5023, Response503 as Response5033, Response504 as Response5043
+};
+use \SendGridSDK\DTOs\V3\Partners\Accounts\Get\{
+    Response200, Response400, Response401, Response403, Response404, Response500, Response502, Response503, Response504
+};
+use \SendGridSDK\DTOs\V3\Partners\Accounts\Post\{
+    Response400 as Response4002, Response401 as Response4012, Response403 as Response4032, Response500 as Response5002,
+    Response502 as Response5022, Response503 as Response5032, Response504 as Response5042
 };
 use \SendGridSDK\Headers\TTestAccountHeaders;
 use \SendGridSDK\Query\ListAccountQuery;
@@ -26,8 +30,8 @@ final class V3PartnersAccountsApi extends SendGridSDK
         ?ListAccountQuery $query = null,
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): ListAccountResponse200 {
-        /** @var ListAccountResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/partners/accounts',
@@ -37,14 +41,14 @@ final class V3PartnersAccountsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => ListAccountResponse200::class, 400 => ListAccountResponse400::class, 401 => ListAccountResponse401::class, 403 => ListAccountResponse403::class, 404 => ListAccountResponse404::class, 500 => ListAccountResponse500::class, 502 => ListAccountResponse502::class, 503 => ListAccountResponse503::class, 504 => ListAccountResponse504::class],
+            responses: [200 => Response200::class, 400 => Response400::class, 401 => Response401::class, 403 => Response403::class, 404 => Response404::class, 500 => Response500::class, 502 => Response502::class, 503 => Response503::class, 504 => Response504::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
     }
 
     public static function post(
-        CreateAccountBody $body,
+        Post $body,
         TTestAccountHeaders $headers = new TTestAccountHeaders(),
         ?Connector $connector = null,
         string|int|null $server = null,
@@ -61,7 +65,7 @@ final class V3PartnersAccountsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [201 => AccountProvisioningAccountId::class, 400 => CreateAccountResponse400::class, 401 => CreateAccountResponse401::class, 403 => CreateAccountResponse403::class, 500 => CreateAccountResponse500::class, 502 => CreateAccountResponse502::class, 503 => CreateAccountResponse503::class, 504 => CreateAccountResponse504::class],
+            responses: [201 => AccountProvisioningAccountId::class, 400 => Response4002::class, 401 => Response4012::class, 403 => Response4032::class, 500 => Response5002::class, 502 => Response5022::class, 503 => Response5032::class, 504 => Response5042::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -81,7 +85,7 @@ final class V3PartnersAccountsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [204 => null, 400 => DeleteAccountResponse400::class, 401 => DeleteAccountResponse401::class, 403 => DeleteAccountResponse403::class, 404 => DeleteAccountResponse404::class, 500 => DeleteAccountResponse500::class, 502 => DeleteAccountResponse502::class, 503 => DeleteAccountResponse503::class, 504 => DeleteAccountResponse504::class],
+            responses: [204 => null, 400 => Response4003::class, 401 => Response4013::class, 403 => Response4033::class, 404 => Response4042::class, 500 => Response5003::class, 502 => Response5023::class, 503 => Response5033::class, 504 => Response5043::class],
             connector: self::connection($connector, $server),
         );
     }

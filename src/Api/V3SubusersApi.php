@@ -10,7 +10,9 @@ use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
 use \SendGridSDK\Collections\ListSubuserResponse200;
-use \SendGridSDK\DTO\{CreateSubuserBody, SubuserPost, SubusersErrorResponse, UpdateSubuserBody};
+use \SendGridSDK\DTOs\{SubuserPost, SubusersErrorResponse};
+use \SendGridSDK\DTOs\V3\Subusers\Post;
+use \SendGridSDK\DTOs\V3\Subusers\BySubuserName\Patch;
 use \SendGridSDK\Query\ListSubuserQuery;
 
 final class V3SubusersApi extends SendGridSDK
@@ -37,7 +39,7 @@ final class V3SubusersApi extends SendGridSDK
     }
 
     public static function post(
-        CreateSubuserBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
         string|int|null $server = null,
     ): SubuserPost {
@@ -79,7 +81,7 @@ final class V3SubusersApi extends SendGridSDK
 
     public static function patchBySubuserName(
         string $subuser_name,
-        UpdateSubuserBody|null $body = null,
+        Patch|null $body = null,
         ?Connector $connector = null,
         string|int|null $server = null,
     ): void {

@@ -9,11 +9,14 @@ use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
 use \SendGridSDK\Collections\{GetScheduledSendResponse200, ListScheduledSendResponse200};
-use \SendGridSDK\DTO\{
-    CreateScheduledSendBody, CreateScheduledSendResponse500, DeleteScheduledSendResponse500,
-    GetScheduledSendResponse500, ListScheduledSendResponse500, ScheduledSendStatus, ScheduledSendsErrorResponse,
-    UpdateScheduledSendBody, UpdateScheduledSendResponse500
-};
+use \SendGridSDK\DTOs\{ScheduledSendStatus, ScheduledSendsErrorResponse};
+use \SendGridSDK\DTOs\V3\User\ScheduledSends\Post;
+use \SendGridSDK\DTOs\V3\User\ScheduledSends\ByBatchId\Patch;
+use \SendGridSDK\DTOs\V3\User\ScheduledSends\ByBatchId\Delete\Response500 as Response5003;
+use \SendGridSDK\DTOs\V3\User\ScheduledSends\ByBatchId\Get\Response500 as Response5004;
+use \SendGridSDK\DTOs\V3\User\ScheduledSends\ByBatchId\Patch\Response500 as Response5005;
+use \SendGridSDK\DTOs\V3\User\ScheduledSends\Get\Response500;
+use \SendGridSDK\DTOs\V3\User\ScheduledSends\Post\Response500 as Response5002;
 use \SendGridSDK\Headers\OnBehalfOfHeaders08248966;
 
 final class V3UserScheduledSendsApi extends SendGridSDK
@@ -33,14 +36,14 @@ final class V3UserScheduledSendsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => ListScheduledSendResponse200::class, 400 => ScheduledSendsErrorResponse::class, 401 => ScheduledSendsErrorResponse::class, 403 => ScheduledSendsErrorResponse::class, 404 => ScheduledSendsErrorResponse::class, 500 => ListScheduledSendResponse500::class],
+            responses: [200 => ListScheduledSendResponse200::class, 400 => ScheduledSendsErrorResponse::class, 401 => ScheduledSendsErrorResponse::class, 403 => ScheduledSendsErrorResponse::class, 404 => ScheduledSendsErrorResponse::class, 500 => Response500::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
     }
 
     public static function post(
-        CreateScheduledSendBody|null $body = null,
+        Post|null $body = null,
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
@@ -57,7 +60,7 @@ final class V3UserScheduledSendsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [201 => ScheduledSendStatus::class, 400 => ScheduledSendsErrorResponse::class, 401 => ScheduledSendsErrorResponse::class, 403 => ScheduledSendsErrorResponse::class, 404 => ScheduledSendsErrorResponse::class, 500 => CreateScheduledSendResponse500::class],
+            responses: [201 => ScheduledSendStatus::class, 400 => ScheduledSendsErrorResponse::class, 401 => ScheduledSendsErrorResponse::class, 403 => ScheduledSendsErrorResponse::class, 404 => ScheduledSendsErrorResponse::class, 500 => Response5002::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -79,7 +82,7 @@ final class V3UserScheduledSendsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [204 => null, 400 => ScheduledSendsErrorResponse::class, 401 => ScheduledSendsErrorResponse::class, 403 => ScheduledSendsErrorResponse::class, 404 => ScheduledSendsErrorResponse::class, 500 => DeleteScheduledSendResponse500::class],
+            responses: [204 => null, 400 => ScheduledSendsErrorResponse::class, 401 => ScheduledSendsErrorResponse::class, 403 => ScheduledSendsErrorResponse::class, 404 => ScheduledSendsErrorResponse::class, 500 => Response5003::class],
             connector: self::connection($connector, $server),
         );
     }
@@ -101,7 +104,7 @@ final class V3UserScheduledSendsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetScheduledSendResponse200::class, 400 => ScheduledSendsErrorResponse::class, 401 => ScheduledSendsErrorResponse::class, 403 => ScheduledSendsErrorResponse::class, 404 => ScheduledSendsErrorResponse::class, 500 => GetScheduledSendResponse500::class],
+            responses: [200 => GetScheduledSendResponse200::class, 400 => ScheduledSendsErrorResponse::class, 401 => ScheduledSendsErrorResponse::class, 403 => ScheduledSendsErrorResponse::class, 404 => ScheduledSendsErrorResponse::class, 500 => Response5004::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -109,7 +112,7 @@ final class V3UserScheduledSendsApi extends SendGridSDK
 
     public static function patchByBatchId(
         string $batch_id,
-        UpdateScheduledSendBody|null $body = null,
+        Patch|null $body = null,
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
@@ -126,7 +129,7 @@ final class V3UserScheduledSendsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [204 => null, 400 => ScheduledSendsErrorResponse::class, 401 => ScheduledSendsErrorResponse::class, 403 => ScheduledSendsErrorResponse::class, 404 => ScheduledSendsErrorResponse::class, 500 => UpdateScheduledSendResponse500::class],
+            responses: [204 => null, 400 => ScheduledSendsErrorResponse::class, 401 => ScheduledSendsErrorResponse::class, 403 => ScheduledSendsErrorResponse::class, 404 => ScheduledSendsErrorResponse::class, 500 => Response5005::class],
             connector: self::connection($connector, $server),
         );
     }

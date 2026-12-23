@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\ListGeoStatResponse200Item;
+use \SendGridSDK\DTOs\V3\Geo\Stats\Get\Response200\Item;
 use \TypedArray\TypedCollection;
 
 final class ListGeoStatResponse200 extends TypedCollection
 {
-    protected ListGeoStatResponse200Item $type;
+    protected Item $type;
 }

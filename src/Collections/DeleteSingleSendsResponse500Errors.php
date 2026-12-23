@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\DeleteSingleSendsResponse500ErrorsItem;
+use \SendGridSDK\DTOs\V3\Marketing\Singlesends\Delete\Response500\Errors\Item;
 use \TypedArray\TypedCollection;
 
 final class DeleteSingleSendsResponse500Errors extends TypedCollection
 {
-    protected DeleteSingleSendsResponse500ErrorsItem $type;
+    protected Item $type;
 }

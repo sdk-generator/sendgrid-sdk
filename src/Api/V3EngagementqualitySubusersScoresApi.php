@@ -6,10 +6,7 @@ namespace SendGridSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{
-    ListSubuserEngagementQualityScoreResponse200, ListSubuserEngagementQualityScoreResponse400,
-    ListSubuserEngagementQualityScoreResponse500
-};
+use \SendGridSDK\DTOs\V3\Engagementquality\Subusers\Scores\Get\{Response200, Response400, Response500};
 use \SendGridSDK\Headers\OnBehalfOfHeaders08248966;
 use \SendGridSDK\Query\ListSubuserEngagementQualityScoreQuery;
 
@@ -20,8 +17,8 @@ final class V3EngagementqualitySubusersScoresApi extends SendGridSDK
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): ListSubuserEngagementQualityScoreResponse200|null {
-        /** @var ListSubuserEngagementQualityScoreResponse200|null $result */
+    ): Response200|null {
+        /** @var Response200|null $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/engagementquality/subusers/scores',
@@ -32,7 +29,7 @@ final class V3EngagementqualitySubusersScoresApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => ListSubuserEngagementQualityScoreResponse200::class, 202 => null, 400 => ListSubuserEngagementQualityScoreResponse400::class, 401 => 'mixed', 403 => null, 404 => null, 500 => ListSubuserEngagementQualityScoreResponse500::class],
+            responses: [200 => Response200::class, 202 => null, 400 => Response400::class, 401 => 'mixed', 403 => null, 404 => null, 500 => Response500::class],
             connector: self::connection($connector, $server),
         );
         return $result;

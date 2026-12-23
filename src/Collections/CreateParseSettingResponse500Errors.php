@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\CreateParseSettingResponse500ErrorsItem;
+use \SendGridSDK\DTOs\V3\User\Webhooks\Parse\Settings\Post\Response500\Errors\Item;
 use \TypedArray\TypedCollection;
 
 final class CreateParseSettingResponse500Errors extends TypedCollection
 {
-    protected CreateParseSettingResponse500ErrorsItem $type;
+    protected Item $type;
 }

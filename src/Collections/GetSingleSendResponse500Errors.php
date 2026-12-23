@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\GetSingleSendResponse500ErrorsItem;
+use \SendGridSDK\DTOs\V3\Marketing\Singlesends\ById\Get\Response500\Errors\Item;
 use \TypedArray\TypedCollection;
 
 final class GetSingleSendResponse500Errors extends TypedCollection
 {
-    protected GetSingleSendResponse500ErrorsItem $type;
+    protected Item $type;
 }

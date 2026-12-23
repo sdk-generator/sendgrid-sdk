@@ -9,7 +9,8 @@ use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
 use \SendGridSDK\Collections\Strings;
-use \SendGridSDK\DTO\{AddSuppressionToAsmGroupResponse201, SuppressionsRequest};
+use \SendGridSDK\DTOs\SuppressionsRequest;
+use \SendGridSDK\DTOs\V3\Asm\Groups\ByGroupId\Suppressions\Post\Response201;
 use \SendGridSDK\Headers\OnBehalfOfHeaders650a29cd;
 use \SendGridSDK\Path\EmailGroupIdPath;
 
@@ -42,7 +43,7 @@ final class V3AsmGroupsSuppressionsApi extends SendGridSDK
         OnBehalfOfHeaders650a29cd $headers = new OnBehalfOfHeaders650a29cd(),
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): AddSuppressionToAsmGroupResponse201 {
+    ): Response201 {
         return self::call(
             method: Methods::POST,
             uri: '/v3/asm/groups/{group_id}/suppressions',
@@ -55,7 +56,7 @@ final class V3AsmGroupsSuppressionsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [201 => AddSuppressionToAsmGroupResponse201::class],
+            responses: [201 => Response201::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }

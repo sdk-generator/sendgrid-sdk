@@ -1,8 +1,16 @@
 # SendGrid SDK for PHP: operations
 
+## DTO imports
+
+In the Runtime 4 preview, named DTOs follow the schema hierarchy. Inline DTOs follow the route and HTTP verb. See [`From`](../src/DTOs/Sender/From.php) in this SDK.
+
+```php
+use \SendGridSDK\DTOs\Sender\From;
+```
+
 ## Enum example
 
-For [`ContactExport`](../src/DTO/ContactExport.php), check that `status` is set before comparing it with [`McContactsStatus`](../src/Enums/McContactsStatus.php). The following Runtime 4 example uses the wire value `failure`.
+For [`ContactExport`](../src/DTOs/ContactExport.php), check that `status` is set before comparing it with [`McContactsStatus`](../src/Enums/McContactsStatus.php). The following Runtime 4 example uses the wire value `failure`.
 
 ```php
 use \SendGridSDK\Enums\McContactsStatus;

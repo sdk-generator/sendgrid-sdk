@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\ContactdbRecipient200RecipientsItem;
+use \SendGridSDK\DTOs\ContactdbRecipient200\Recipients\Item;
 use \TypedArray\TypedCollection;
 
 final class ContactdbRecipient200Recipients extends TypedCollection
 {
-    protected ContactdbRecipient200RecipientsItem $type;
+    protected Item $type;
 }

@@ -7,18 +7,18 @@ use \UnexpectedValueException;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{
-    ListContactByEmailBody, ListContactByEmailResponse200, ListContactByEmailResponse500, McContactsErrorResponse
-};
+use \SendGridSDK\DTOs\McContactsErrorResponse;
+use \SendGridSDK\DTOs\V3\Marketing\Contacts\Search\Emails\Post;
+use \SendGridSDK\DTOs\V3\Marketing\Contacts\Search\Emails\Post\{Response200, Response500};
 
 final class V3MarketingContactsSearchEmailsApi extends SendGridSDK
 {
     public static function post(
-        ListContactByEmailBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): ListContactByEmailResponse200 {
-        /** @var ListContactByEmailResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v3/marketing/contacts/search/emails',
@@ -29,7 +29,7 @@ final class V3MarketingContactsSearchEmailsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => ListContactByEmailResponse200::class, 400 => McContactsErrorResponse::class, 401 => McContactsErrorResponse::class, 403 => McContactsErrorResponse::class, 404 => McContactsErrorResponse::class, 500 => ListContactByEmailResponse500::class],
+            responses: [200 => Response200::class, 400 => McContactsErrorResponse::class, 401 => McContactsErrorResponse::class, 403 => McContactsErrorResponse::class, 404 => McContactsErrorResponse::class, 500 => Response500::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

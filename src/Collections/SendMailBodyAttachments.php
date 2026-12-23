@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\SendMailBodyAttachmentsItem;
+use \SendGridSDK\DTOs\V3\Mail\Send\Post\Attachments\Item;
 use \TypedArray\TypedCollection;
 
 final class SendMailBodyAttachments extends TypedCollection
 {
-    protected SendMailBodyAttachmentsItem $type;
+    protected Item $type;
 }

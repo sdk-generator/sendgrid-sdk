@@ -6,12 +6,13 @@ namespace SendGridSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{EmailDnsRecordBody, EmailDnsRecordResponse400};
+use \SendGridSDK\DTOs\V3\Whitelabel\Dns\Email\Post;
+use \SendGridSDK\DTOs\V3\Whitelabel\Dns\Email\Post\Response400;
 
 final class V3WhitelabelDnsEmailApi extends SendGridSDK
 {
     public static function post(
-        EmailDnsRecordBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
         string|int|null $server = null,
     ): void {
@@ -25,7 +26,7 @@ final class V3WhitelabelDnsEmailApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [204 => null, 400 => EmailDnsRecordResponse400::class],
+            responses: [204 => null, 400 => Response400::class],
             connector: self::connection($connector, $server),
         );
     }

@@ -8,9 +8,10 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{
-    GetSignedEventWebhookResponse200, GetSignedEventWebhookResponse404, UpdateSignedEventWebhookBody,
-    UpdateSignedEventWebhookResponse200, UpdateSignedEventWebhookResponse404
+use \SendGridSDK\DTOs\V3\User\Webhooks\Event\Settings\Signed\ById\Patch;
+use \SendGridSDK\DTOs\V3\User\Webhooks\Event\Settings\Signed\ById\Get\{Response200, Response404};
+use \SendGridSDK\DTOs\V3\User\Webhooks\Event\Settings\Signed\ById\Patch\{
+    Response200 as Response2002, Response404 as Response4042
 };
 use \SendGridSDK\Headers\OnBehalfOfHeaders08248966;
 
@@ -21,8 +22,8 @@ final class V3UserWebhooksEventSettingsSignedApi extends SendGridSDK
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): GetSignedEventWebhookResponse200 {
-        /** @var GetSignedEventWebhookResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/user/webhooks/event/settings/signed/{id}',
@@ -33,7 +34,7 @@ final class V3UserWebhooksEventSettingsSignedApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetSignedEventWebhookResponse200::class, 404 => GetSignedEventWebhookResponse404::class],
+            responses: [200 => Response200::class, 404 => Response404::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -41,12 +42,12 @@ final class V3UserWebhooksEventSettingsSignedApi extends SendGridSDK
 
     public static function patchById(
         string $id,
-        UpdateSignedEventWebhookBody|null $body = null,
+        Patch|null $body = null,
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): UpdateSignedEventWebhookResponse200 {
-        /** @var UpdateSignedEventWebhookResponse200 $result */
+    ): Response2002 {
+        /** @var Response2002 $result */
         $result = self::call(
             method: Methods::PATCH,
             uri: '/v3/user/webhooks/event/settings/signed/{id}',
@@ -59,7 +60,7 @@ final class V3UserWebhooksEventSettingsSignedApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => UpdateSignedEventWebhookResponse200::class, 404 => UpdateSignedEventWebhookResponse404::class],
+            responses: [200 => Response2002::class, 404 => Response4042::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

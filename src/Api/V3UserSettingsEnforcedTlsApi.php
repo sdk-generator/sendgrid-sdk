@@ -7,10 +7,9 @@ use \UnexpectedValueException;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{
-    EnforcedTlsErrorResponse, EnforcedTlsRequestResponse, ListEnforcedTlsSettingResponse500,
-    UpdateEnforcedTlsSettingResponse500
-};
+use \SendGridSDK\DTOs\{EnforcedTlsErrorResponse, EnforcedTlsRequestResponse};
+use \SendGridSDK\DTOs\V3\User\Settings\EnforcedTls\Get\Response500;
+use \SendGridSDK\DTOs\V3\User\Settings\EnforcedTls\Patch\Response500 as Response5002;
 use \SendGridSDK\Headers\OnBehalfOfHeaders08248966;
 
 final class V3UserSettingsEnforcedTlsApi extends SendGridSDK
@@ -30,7 +29,7 @@ final class V3UserSettingsEnforcedTlsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => EnforcedTlsRequestResponse::class, 401 => EnforcedTlsErrorResponse::class, 403 => EnforcedTlsErrorResponse::class, 404 => EnforcedTlsErrorResponse::class, 500 => ListEnforcedTlsSettingResponse500::class],
+            responses: [200 => EnforcedTlsRequestResponse::class, 401 => EnforcedTlsErrorResponse::class, 403 => EnforcedTlsErrorResponse::class, 404 => EnforcedTlsErrorResponse::class, 500 => Response500::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -54,7 +53,7 @@ final class V3UserSettingsEnforcedTlsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => EnforcedTlsRequestResponse::class, 401 => EnforcedTlsErrorResponse::class, 403 => EnforcedTlsErrorResponse::class, 404 => EnforcedTlsErrorResponse::class, 500 => UpdateEnforcedTlsSettingResponse500::class],
+            responses: [200 => EnforcedTlsRequestResponse::class, 401 => EnforcedTlsErrorResponse::class, 403 => EnforcedTlsErrorResponse::class, 404 => EnforcedTlsErrorResponse::class, 500 => Response5002::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

@@ -9,7 +9,7 @@ use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
 use \SendGridSDK\Collections\Strings;
-use \SendGridSDK\DTO\SuppressionsRequest;
+use \SendGridSDK\DTOs\SuppressionsRequest;
 use \SendGridSDK\Headers\OnBehalfOfHeaders650a29cd;
 
 final class V3AsmGroupsSuppressionsSearchApi extends SendGridSDK

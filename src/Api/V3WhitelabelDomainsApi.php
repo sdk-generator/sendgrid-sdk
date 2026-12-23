@@ -9,7 +9,9 @@ use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
 use \SendGridSDK\Collections\{ListAuthenticatedDomainResponse200, UpdateAuthenticatedDomainResponse200};
-use \SendGridSDK\DTO\{AuthenticateDomainBody, AuthenticatedDomain, UpdateAuthenticatedDomainBody};
+use \SendGridSDK\DTOs\AuthenticatedDomain;
+use \SendGridSDK\DTOs\V3\Whitelabel\Domains\Post;
+use \SendGridSDK\DTOs\V3\Whitelabel\Domains\ByDomainId\Patch;
 use \SendGridSDK\Headers\OnBehalfOfHeaders08248966;
 use \SendGridSDK\Query\ListAuthenticatedDomainQuery;
 
@@ -37,7 +39,7 @@ final class V3WhitelabelDomainsApi extends SendGridSDK
     }
 
     public static function post(
-        AuthenticateDomainBody|null $body = null,
+        Post|null $body = null,
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
@@ -102,7 +104,7 @@ final class V3WhitelabelDomainsApi extends SendGridSDK
 
     public static function patchByDomainId(
         string $domain_id,
-        UpdateAuthenticatedDomainBody|null $body = null,
+        Patch|null $body = null,
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,

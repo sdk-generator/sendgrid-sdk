@@ -8,7 +8,9 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{CreateGlobalSuppressionResponse201, GetGlobalSuppressionResponse200, SuppressionsRequest};
+use \SendGridSDK\DTOs\SuppressionsRequest;
+use \SendGridSDK\DTOs\V3\Asm\Suppressions\GlobalModel\ByEmail\Get\Response200;
+use \SendGridSDK\DTOs\V3\Asm\Suppressions\GlobalModel\Post\Response201;
 use \SendGridSDK\Headers\OnBehalfOfHeaders650a29cd;
 
 final class V3AsmSuppressionsGlobalApi extends SendGridSDK
@@ -18,7 +20,7 @@ final class V3AsmSuppressionsGlobalApi extends SendGridSDK
         OnBehalfOfHeaders650a29cd $headers = new OnBehalfOfHeaders650a29cd(),
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): CreateGlobalSuppressionResponse201 {
+    ): Response201 {
         return self::call(
             method: Methods::POST,
             uri: '/v3/asm/suppressions/global',
@@ -30,7 +32,7 @@ final class V3AsmSuppressionsGlobalApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [201 => CreateGlobalSuppressionResponse201::class],
+            responses: [201 => Response201::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }
@@ -61,7 +63,7 @@ final class V3AsmSuppressionsGlobalApi extends SendGridSDK
         OnBehalfOfHeaders650a29cd $headers = new OnBehalfOfHeaders650a29cd(),
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): GetGlobalSuppressionResponse200 {
+    ): Response200 {
         return self::call(
             method: Methods::GET,
             uri: '/v3/asm/suppressions/global/{email}',
@@ -72,7 +74,7 @@ final class V3AsmSuppressionsGlobalApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetGlobalSuppressionResponse200::class],
+            responses: [200 => Response200::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }

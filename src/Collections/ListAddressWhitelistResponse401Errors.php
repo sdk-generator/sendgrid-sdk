@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\ListAddressWhitelistResponse401ErrorsItem;
+use \SendGridSDK\DTOs\V3\MailSettings\AddressWhitelist\Get\Response401\Errors\Item;
 use \TypedArray\TypedCollection;
 
 final class ListAddressWhitelistResponse401Errors extends TypedCollection
 {
-    protected ListAddressWhitelistResponse401ErrorsItem $type;
+    protected Item $type;
 }

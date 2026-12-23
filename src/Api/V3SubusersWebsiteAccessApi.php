@@ -7,13 +7,13 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\UpdateSubuserWebsiteAccessBody;
+use \SendGridSDK\DTOs\V3\Subusers\BySubuserName\WebsiteAccess\Patch;
 
 final class V3SubusersWebsiteAccessApi extends SendGridSDK
 {
     public static function patchBySubuserName(
         string $subuser_name,
-        UpdateSubuserWebsiteAccessBody|null $body = null,
+        Patch|null $body = null,
         ?Connector $connector = null,
         string|int|null $server = null,
     ): void {

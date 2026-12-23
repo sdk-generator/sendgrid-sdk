@@ -8,10 +8,11 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{
-    GetScheduledCampaignResponse200, LmcCampaignsErrorResponse, ScheduleCampaignBody, ScheduleCampaignResponse201,
-    UpdateScheduledCampaignBody, UpdateScheduledCampaignResponse200
-};
+use \SendGridSDK\DTOs\LmcCampaignsErrorResponse;
+use \SendGridSDK\DTOs\V3\Campaigns\ByCampaignId\Schedules\{Patch, Post};
+use \SendGridSDK\DTOs\V3\Campaigns\ByCampaignId\Schedules\Get\Response200;
+use \SendGridSDK\DTOs\V3\Campaigns\ByCampaignId\Schedules\Patch\Response200 as Response2002;
+use \SendGridSDK\DTOs\V3\Campaigns\ByCampaignId\Schedules\Post\Response201;
 use \SendGridSDK\Headers\OnBehalfOfHeaders08248966;
 
 final class V3CampaignsSchedulesApi extends SendGridSDK
@@ -42,8 +43,8 @@ final class V3CampaignsSchedulesApi extends SendGridSDK
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): GetScheduledCampaignResponse200 {
-        /** @var GetScheduledCampaignResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/campaigns/{campaign_id}/schedules',
@@ -54,7 +55,7 @@ final class V3CampaignsSchedulesApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetScheduledCampaignResponse200::class, 404 => LmcCampaignsErrorResponse::class],
+            responses: [200 => Response200::class, 404 => LmcCampaignsErrorResponse::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -62,12 +63,12 @@ final class V3CampaignsSchedulesApi extends SendGridSDK
 
     public static function patchByCampaignId(
         int $campaign_id,
-        UpdateScheduledCampaignBody|null $body = null,
+        Patch|null $body = null,
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): UpdateScheduledCampaignResponse200 {
-        /** @var UpdateScheduledCampaignResponse200 $result */
+    ): Response2002 {
+        /** @var Response2002 $result */
         $result = self::call(
             method: Methods::PATCH,
             uri: '/v3/campaigns/{campaign_id}/schedules',
@@ -80,7 +81,7 @@ final class V3CampaignsSchedulesApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => UpdateScheduledCampaignResponse200::class, 400 => LmcCampaignsErrorResponse::class, 403 => LmcCampaignsErrorResponse::class, 404 => LmcCampaignsErrorResponse::class],
+            responses: [200 => Response2002::class, 400 => LmcCampaignsErrorResponse::class, 403 => LmcCampaignsErrorResponse::class, 404 => LmcCampaignsErrorResponse::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -88,12 +89,12 @@ final class V3CampaignsSchedulesApi extends SendGridSDK
 
     public static function postByCampaignId(
         int $campaign_id,
-        ScheduleCampaignBody|null $body = null,
+        Post|null $body = null,
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): ScheduleCampaignResponse201 {
-        /** @var ScheduleCampaignResponse201 $result */
+    ): Response201 {
+        /** @var Response201 $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v3/campaigns/{campaign_id}/schedules',
@@ -106,7 +107,7 @@ final class V3CampaignsSchedulesApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [201 => ScheduleCampaignResponse201::class, 400 => LmcCampaignsErrorResponse::class, 401 => LmcCampaignsErrorResponse::class, 403 => LmcCampaignsErrorResponse::class, 404 => LmcCampaignsErrorResponse::class],
+            responses: [201 => Response201::class, 400 => LmcCampaignsErrorResponse::class, 401 => LmcCampaignsErrorResponse::class, 403 => LmcCampaignsErrorResponse::class, 404 => LmcCampaignsErrorResponse::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

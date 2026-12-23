@@ -8,7 +8,8 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{ApiErrors, DesignDuplicateInput, DesignOutput, ListPreBuiltDesignResponse200};
+use \SendGridSDK\DTOs\{ApiErrors, DesignDuplicateInput, DesignOutput};
+use \SendGridSDK\DTOs\V3\Designs\PreBuilts\Get\Response200;
 use \SendGridSDK\Query\PageSizePageTokenSummaryQuery;
 
 final class V3DesignsPreBuiltsApi extends SendGridSDK
@@ -17,7 +18,7 @@ final class V3DesignsPreBuiltsApi extends SendGridSDK
         ?PageSizePageTokenSummaryQuery $query = null,
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): ListPreBuiltDesignResponse200 {
+    ): Response200 {
         return self::call(
             method: Methods::GET,
             uri: '/v3/designs/pre-builts',
@@ -27,7 +28,7 @@ final class V3DesignsPreBuiltsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => ListPreBuiltDesignResponse200::class],
+            responses: [200 => Response200::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }

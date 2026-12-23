@@ -8,7 +8,7 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{AutmoationsLinkStatsResponse, McStatsErrorResponse};
+use \SendGridSDK\DTOs\{AutmoationsLinkStatsResponse, McStatsErrorResponse};
 use \SendGridSDK\Query\ListClickTrackingStatQuery;
 
 final class V3MarketingStatsAutomationsLinksApi extends SendGridSDK

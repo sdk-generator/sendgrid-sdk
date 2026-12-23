@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\AlertsErrorResponseErrorsItem;
+use \SendGridSDK\DTOs\AlertsErrorResponse\Errors\Item;
 use \TypedArray\TypedCollection;
 
 final class AlertsErrorResponseErrors extends TypedCollection
 {
-    protected AlertsErrorResponseErrorsItem $type;
+    protected Item $type;
 }

@@ -9,10 +9,12 @@ use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
 use \SendGridSDK\Collections\ListAlertResponse200;
-use \SendGridSDK\DTO\{
-    AlertsErrorResponse, CreateAlertBody, CreateAlertResponse201, GetAlertResponse200, UpdateAlertBody,
-    UpdateAlertResponse200
-};
+use \SendGridSDK\DTOs\AlertsErrorResponse;
+use \SendGridSDK\DTOs\V3\Alerts\Post;
+use \SendGridSDK\DTOs\V3\Alerts\ByAlertId\Patch;
+use \SendGridSDK\DTOs\V3\Alerts\ByAlertId\Get\Response200;
+use \SendGridSDK\DTOs\V3\Alerts\ByAlertId\Patch\Response200 as Response2002;
+use \SendGridSDK\DTOs\V3\Alerts\Post\Response201;
 use \SendGridSDK\Headers\OnBehalfOfHeaders08248966;
 
 final class V3AlertsApi extends SendGridSDK
@@ -37,12 +39,12 @@ final class V3AlertsApi extends SendGridSDK
     }
 
     public static function post(
-        CreateAlertBody|null $body = null,
+        Post|null $body = null,
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): CreateAlertResponse201 {
-        /** @var CreateAlertResponse201 $result */
+    ): Response201 {
+        /** @var Response201 $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v3/alerts',
@@ -54,7 +56,7 @@ final class V3AlertsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [201 => CreateAlertResponse201::class, 400 => AlertsErrorResponse::class],
+            responses: [201 => Response201::class, 400 => AlertsErrorResponse::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -86,7 +88,7 @@ final class V3AlertsApi extends SendGridSDK
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): GetAlertResponse200 {
+    ): Response200 {
         return self::call(
             method: Methods::GET,
             uri: '/v3/alerts/{alert_id}',
@@ -97,18 +99,18 @@ final class V3AlertsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetAlertResponse200::class],
+            responses: [200 => Response200::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }
 
     public static function patchByAlertId(
         int $alert_id,
-        UpdateAlertBody|null $body = null,
+        Patch|null $body = null,
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): UpdateAlertResponse200 {
+    ): Response2002 {
         return self::call(
             method: Methods::PATCH,
             uri: '/v3/alerts/{alert_id}',
@@ -121,7 +123,7 @@ final class V3AlertsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => UpdateAlertResponse200::class],
+            responses: [200 => Response2002::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }

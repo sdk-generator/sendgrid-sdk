@@ -7,10 +7,8 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{
-    ResendVerifiedSenderResponse400, ResendVerifiedSenderResponse404, ResendVerifiedSenderResponse500,
-    VerifiedSendersErrorResponse
-};
+use \SendGridSDK\DTOs\VerifiedSendersErrorResponse;
+use \SendGridSDK\DTOs\V3\VerifiedSenders\Resend\ById\Post\{Response400, Response404, Response500};
 
 final class V3VerifiedSendersResendApi extends SendGridSDK
 {
@@ -28,7 +26,7 @@ final class V3VerifiedSendersResendApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [204 => null, 400 => ResendVerifiedSenderResponse400::class, 401 => VerifiedSendersErrorResponse::class, 403 => VerifiedSendersErrorResponse::class, 404 => ResendVerifiedSenderResponse404::class, 500 => ResendVerifiedSenderResponse500::class],
+            responses: [204 => null, 400 => Response400::class, 401 => VerifiedSendersErrorResponse::class, 403 => VerifiedSendersErrorResponse::class, 404 => Response404::class, 500 => Response500::class],
             connector: self::connection($connector, $server),
         );
     }

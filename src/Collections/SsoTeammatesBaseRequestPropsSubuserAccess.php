@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\SsoTeammatesBaseRequestPropsSubuserAccessItem;
+use \SendGridSDK\DTOs\SsoTeammatesBaseRequestProps\SubuserAccess\Item;
 use \TypedArray\TypedCollection;
 
 final class SsoTeammatesBaseRequestPropsSubuserAccess extends TypedCollection
 {
-    protected SsoTeammatesBaseRequestPropsSubuserAccessItem $type;
+    protected Item $type;
 }

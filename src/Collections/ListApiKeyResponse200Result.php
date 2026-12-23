@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\ApiKeyResponse;
+use \SendGridSDK\DTOs\ApiKeyResponse;
 use \TypedArray\TypedCollection;
 
 final class ListApiKeyResponse200Result extends TypedCollection

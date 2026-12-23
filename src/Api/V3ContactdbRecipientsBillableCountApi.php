@@ -7,7 +7,7 @@ use \UnexpectedValueException;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{ContactdbRecipientCount200, LmcContactdbErrorResponse};
+use \SendGridSDK\DTOs\{ContactdbRecipientCount200, LmcContactdbErrorResponse};
 use \SendGridSDK\Headers\OnBehalfOfHeaders08248966;
 
 final class V3ContactdbRecipientsBillableCountApi extends SendGridSDK

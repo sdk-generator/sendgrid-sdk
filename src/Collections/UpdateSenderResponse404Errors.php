@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\UpdateSenderResponse404ErrorsItem;
+use \SendGridSDK\DTOs\V3\Senders\BySenderId\Patch\Response404\Errors\Item;
 use \TypedArray\TypedCollection;
 
 final class UpdateSenderResponse404Errors extends TypedCollection
 {
-    protected UpdateSenderResponse404ErrorsItem $type;
+    protected Item $type;
 }

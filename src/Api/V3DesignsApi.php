@@ -8,9 +8,9 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{
-    ApiError, ApiErrors, DesignDuplicateInput, DesignInput, DesignOutput, ListDesignResponse200, UpdateDesignBody
-};
+use \SendGridSDK\DTOs\{ApiError, ApiErrors, DesignDuplicateInput, DesignInput, DesignOutput};
+use \SendGridSDK\DTOs\V3\Designs\ById\Patch;
+use \SendGridSDK\DTOs\V3\Designs\Get\Response200;
 use \SendGridSDK\Query\PageSizePageTokenSummaryQuery;
 
 final class V3DesignsApi extends SendGridSDK
@@ -19,7 +19,7 @@ final class V3DesignsApi extends SendGridSDK
         ?PageSizePageTokenSummaryQuery $query = null,
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): ListDesignResponse200 {
+    ): Response200 {
         return self::call(
             method: Methods::GET,
             uri: '/v3/designs',
@@ -29,7 +29,7 @@ final class V3DesignsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => ListDesignResponse200::class],
+            responses: [200 => Response200::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }
@@ -98,7 +98,7 @@ final class V3DesignsApi extends SendGridSDK
 
     public static function patchById(
         string $id,
-        UpdateDesignBody|null $body = null,
+        Patch|null $body = null,
         ?Connector $connector = null,
         string|int|null $server = null,
     ): DesignOutput {

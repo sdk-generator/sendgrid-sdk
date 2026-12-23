@@ -8,9 +8,9 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{
-    ContactdbSegments, ContactdbSegmentsId200, ListSegmentResponse200, LmcContactdbErrorResponse, UpdateSegmentBody
-};
+use \SendGridSDK\DTOs\{ContactdbSegments, ContactdbSegmentsId200, LmcContactdbErrorResponse};
+use \SendGridSDK\DTOs\V3\Contactdb\Segments\BySegmentId\Patch;
+use \SendGridSDK\DTOs\V3\Contactdb\Segments\Get\Response200;
 use \SendGridSDK\Headers\OnBehalfOfHeaders08248966;
 use \SendGridSDK\Query\DeleteSegmentQuery;
 
@@ -20,8 +20,8 @@ final class V3ContactdbSegmentsApi extends SendGridSDK
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): ListSegmentResponse200 {
-        /** @var ListSegmentResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/contactdb/segments',
@@ -31,7 +31,7 @@ final class V3ContactdbSegmentsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => ListSegmentResponse200::class, 401 => LmcContactdbErrorResponse::class],
+            responses: [200 => Response200::class, 401 => LmcContactdbErrorResponse::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -109,7 +109,7 @@ final class V3ContactdbSegmentsApi extends SendGridSDK
 
     public static function patchBySegmentId(
         int $segment_id,
-        UpdateSegmentBody|null $body = null,
+        Patch|null $body = null,
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,

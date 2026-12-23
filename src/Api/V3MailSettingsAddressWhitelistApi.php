@@ -7,11 +7,14 @@ use \UnexpectedValueException;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{
-    ListAddressWhitelistResponse400, ListAddressWhitelistResponse401, ListAddressWhitelistResponse403,
-    ListAddressWhitelistResponse404, ListAddressWhitelistResponse500, MailSettingsAddressWhitelabel200,
-    UpdateAddressWhitelistBody, UpdateAddressWhitelistResponse400, UpdateAddressWhitelistResponse401,
-    UpdateAddressWhitelistResponse403, UpdateAddressWhitelistResponse404, UpdateAddressWhitelistResponse500
+use \SendGridSDK\DTOs\MailSettingsAddressWhitelabel200;
+use \SendGridSDK\DTOs\V3\MailSettings\AddressWhitelist\Patch;
+use \SendGridSDK\DTOs\V3\MailSettings\AddressWhitelist\Get\{
+    Response400, Response401, Response403, Response404, Response500
+};
+use \SendGridSDK\DTOs\V3\MailSettings\AddressWhitelist\Patch\{
+    Response400 as Response4002, Response401 as Response4012, Response403 as Response4032, Response404 as Response4042,
+    Response500 as Response5002
 };
 use \SendGridSDK\Headers\OnBehalfOfHeaders08248966;
 
@@ -32,14 +35,14 @@ final class V3MailSettingsAddressWhitelistApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => MailSettingsAddressWhitelabel200::class, 400 => ListAddressWhitelistResponse400::class, 401 => ListAddressWhitelistResponse401::class, 403 => ListAddressWhitelistResponse403::class, 404 => ListAddressWhitelistResponse404::class, 500 => ListAddressWhitelistResponse500::class],
+            responses: [200 => MailSettingsAddressWhitelabel200::class, 400 => Response400::class, 401 => Response401::class, 403 => Response403::class, 404 => Response404::class, 500 => Response500::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
     }
 
     public static function patch(
-        UpdateAddressWhitelistBody|null $body = null,
+        Patch|null $body = null,
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
@@ -56,7 +59,7 @@ final class V3MailSettingsAddressWhitelistApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => MailSettingsAddressWhitelabel200::class, 400 => UpdateAddressWhitelistResponse400::class, 401 => UpdateAddressWhitelistResponse401::class, 403 => UpdateAddressWhitelistResponse403::class, 404 => UpdateAddressWhitelistResponse404::class, 500 => UpdateAddressWhitelistResponse500::class],
+            responses: [200 => MailSettingsAddressWhitelabel200::class, 400 => Response4002::class, 401 => Response4012::class, 403 => Response4032::class, 404 => Response4042::class, 500 => Response5002::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

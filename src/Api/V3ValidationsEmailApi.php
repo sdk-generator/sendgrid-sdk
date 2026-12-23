@@ -7,15 +7,16 @@ use \UnexpectedValueException;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{ValidateEmailBody, ValidateEmailResponse200};
+use \SendGridSDK\DTOs\V3\Validations\Email\Post;
+use \SendGridSDK\DTOs\V3\Validations\Email\Post\Response200;
 
 final class V3ValidationsEmailApi extends SendGridSDK
 {
     public static function post(
-        ValidateEmailBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): ValidateEmailResponse200 {
+    ): Response200 {
         return self::call(
             method: Methods::POST,
             uri: '/v3/validations/email',
@@ -26,7 +27,7 @@ final class V3ValidationsEmailApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => ValidateEmailResponse200::class],
+            responses: [200 => Response200::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }

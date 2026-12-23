@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace SendGridSDK\Collections;
 
 use \SDKRuntime\Attributes\Discriminator;
-use \SendGridSDK\DTO\{
+use \SendGridSDK\DTOs\{
     BounceEvent, ClickEvent, DeferredEvent, DeliveredEvent, DroppedEvent, GroupResubscribeEvent, GroupUnsubscribeEvent,
     OpenEvent, ProcessedEvent, ReceivedEvent, SpamReportEvent, UnsubscribeEvent
 };

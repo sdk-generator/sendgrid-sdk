@@ -9,14 +9,14 @@ use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
 use \SendGridSDK\Collections\{GetInvalidEmailResponse200, ListInvalidEmailResponse200};
-use \SendGridSDK\DTO\DeleteInvalidEmailsBody;
+use \SendGridSDK\DTOs\V3\Suppression\InvalidEmails\Delete;
 use \SendGridSDK\Headers\OnBehalfOfHeaders650a29cd;
 use \SendGridSDK\Query\ListInvalidEmailQuery;
 
 final class V3SuppressionInvalidEmailsApi extends SendGridSDK
 {
     public static function delete(
-        DeleteInvalidEmailsBody|null $body = null,
+        Delete|null $body = null,
         OnBehalfOfHeaders650a29cd $headers = new OnBehalfOfHeaders650a29cd(),
         ?Connector $connector = null,
         string|int|null $server = null,

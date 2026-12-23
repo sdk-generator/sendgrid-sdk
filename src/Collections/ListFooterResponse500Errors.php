@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\ListFooterResponse500ErrorsItem;
+use \SendGridSDK\DTOs\V3\MailSettings\Footer\Get\Response500\Errors\Item;
 use \TypedArray\TypedCollection;
 
 final class ListFooterResponse500Errors extends TypedCollection
 {
-    protected ListFooterResponse500ErrorsItem $type;
+    protected Item $type;
 }

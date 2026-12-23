@@ -8,9 +8,9 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{
-    ContactdbCustomFieldId2xx, CreateCustomFieldBody, ListCustomFieldResponse200, LmcContactdbErrorResponse
-};
+use \SendGridSDK\DTOs\{ContactdbCustomFieldId2xx, LmcContactdbErrorResponse};
+use \SendGridSDK\DTOs\V3\Contactdb\CustomFields\Post;
+use \SendGridSDK\DTOs\V3\Contactdb\CustomFields\Get\Response200;
 use \SendGridSDK\Headers\OnBehalfOfHeaders08248966;
 
 final class V3ContactdbCustomFieldsApi extends SendGridSDK
@@ -19,8 +19,8 @@ final class V3ContactdbCustomFieldsApi extends SendGridSDK
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): ListCustomFieldResponse200 {
-        /** @var ListCustomFieldResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/v3/contactdb/custom_fields',
@@ -30,14 +30,14 @@ final class V3ContactdbCustomFieldsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => ListCustomFieldResponse200::class, 401 => LmcContactdbErrorResponse::class],
+            responses: [200 => Response200::class, 401 => LmcContactdbErrorResponse::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
     }
 
     public static function post(
-        CreateCustomFieldBody|null $body = null,
+        Post|null $body = null,
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,

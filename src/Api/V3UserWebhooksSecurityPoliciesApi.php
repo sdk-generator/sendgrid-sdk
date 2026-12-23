@@ -8,11 +8,13 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{
-    CreateSecurityPolicyBody, CreateSecurityPolicyResponse201, DeleteSecurityPolicyResponse200,
-    GetSecurityPolicyResponse200, ListAllSecurityPoliciesResponse200, UpdateSecurityPolicyBody,
-    UpdateSecurityPolicyResponse200
-};
+use \SendGridSDK\DTOs\V3\User\Webhooks\Security\Policies\Post;
+use \SendGridSDK\DTOs\V3\User\Webhooks\Security\Policies\ById\Patch;
+use \SendGridSDK\DTOs\V3\User\Webhooks\Security\Policies\ById\Delete\Response200 as Response2002;
+use \SendGridSDK\DTOs\V3\User\Webhooks\Security\Policies\ById\Get\Response200 as Response2003;
+use \SendGridSDK\DTOs\V3\User\Webhooks\Security\Policies\ById\Patch\Response200 as Response2004;
+use \SendGridSDK\DTOs\V3\User\Webhooks\Security\Policies\Get\Response200;
+use \SendGridSDK\DTOs\V3\User\Webhooks\Security\Policies\Post\Response201;
 use \SendGridSDK\Headers\OnBehalfOfHeaders08248966;
 use \SendGridSDK\Query\DeleteSecurityPolicyQuery;
 
@@ -22,7 +24,7 @@ final class V3UserWebhooksSecurityPoliciesApi extends SendGridSDK
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): ListAllSecurityPoliciesResponse200 {
+    ): Response200 {
         return self::call(
             method: Methods::GET,
             uri: '/v3/user/webhooks/security/policies',
@@ -32,17 +34,17 @@ final class V3UserWebhooksSecurityPoliciesApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => ListAllSecurityPoliciesResponse200::class],
+            responses: [200 => Response200::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }
 
     public static function post(
-        CreateSecurityPolicyBody|null $body = null,
+        Post|null $body = null,
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): CreateSecurityPolicyResponse201 {
+    ): Response201 {
         return self::call(
             method: Methods::POST,
             uri: '/v3/user/webhooks/security/policies',
@@ -54,7 +56,7 @@ final class V3UserWebhooksSecurityPoliciesApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [201 => CreateSecurityPolicyResponse201::class],
+            responses: [201 => Response201::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }
@@ -65,7 +67,7 @@ final class V3UserWebhooksSecurityPoliciesApi extends SendGridSDK
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): DeleteSecurityPolicyResponse200 {
+    ): Response2002 {
         return self::call(
             method: Methods::DELETE,
             uri: '/v3/user/webhooks/security/policies/{id}',
@@ -77,7 +79,7 @@ final class V3UserWebhooksSecurityPoliciesApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => DeleteSecurityPolicyResponse200::class],
+            responses: [200 => Response2002::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }
@@ -87,7 +89,7 @@ final class V3UserWebhooksSecurityPoliciesApi extends SendGridSDK
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): GetSecurityPolicyResponse200 {
+    ): Response2003 {
         return self::call(
             method: Methods::GET,
             uri: '/v3/user/webhooks/security/policies/{id}',
@@ -98,18 +100,18 @@ final class V3UserWebhooksSecurityPoliciesApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetSecurityPolicyResponse200::class],
+            responses: [200 => Response2003::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }
 
     public static function patchById(
         string $id,
-        UpdateSecurityPolicyBody|null $body = null,
+        Patch|null $body = null,
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): UpdateSecurityPolicyResponse200 {
+    ): Response2004 {
         return self::call(
             method: Methods::PATCH,
             uri: '/v3/user/webhooks/security/policies/{id}',
@@ -122,7 +124,7 @@ final class V3UserWebhooksSecurityPoliciesApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => UpdateSecurityPolicyResponse200::class],
+            responses: [200 => Response2004::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }

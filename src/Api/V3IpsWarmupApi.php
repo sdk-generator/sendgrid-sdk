@@ -9,7 +9,10 @@ use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
 use \SendGridSDK\Collections\IpWarmup200;
-use \SendGridSDK\DTO\{GetWarmUpIpResponse404, StopIpWarmUpResponse404, WarmUpIpBody, WarmUpIpResponse404};
+use \SendGridSDK\DTOs\V3\Ips\Warmup\Post;
+use \SendGridSDK\DTOs\V3\Ips\Warmup\ByIpAddress\Delete\Response404 as Response4042;
+use \SendGridSDK\DTOs\V3\Ips\Warmup\ByIpAddress\Get\Response404 as Response4043;
+use \SendGridSDK\DTOs\V3\Ips\Warmup\Post\Response404;
 
 final class V3IpsWarmupApi extends SendGridSDK
 {
@@ -31,7 +34,7 @@ final class V3IpsWarmupApi extends SendGridSDK
     }
 
     public static function post(
-        WarmUpIpBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
         string|int|null $server = null,
     ): IpWarmup200 {
@@ -46,7 +49,7 @@ final class V3IpsWarmupApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => IpWarmup200::class, 404 => WarmUpIpResponse404::class],
+            responses: [200 => IpWarmup200::class, 404 => Response404::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -66,7 +69,7 @@ final class V3IpsWarmupApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [204 => null, 404 => StopIpWarmUpResponse404::class],
+            responses: [204 => null, 404 => Response4042::class],
             connector: self::connection($connector, $server),
         );
     }
@@ -86,7 +89,7 @@ final class V3IpsWarmupApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => IpWarmup200::class, 404 => GetWarmUpIpResponse404::class],
+            responses: [200 => IpWarmup200::class, 404 => Response4043::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\UpdateBouncePurgeResponse500ErrorsItem;
+use \SendGridSDK\DTOs\V3\MailSettings\BouncePurge\Patch\Response500\Errors\Item;
 use \TypedArray\TypedCollection;
 
 final class UpdateBouncePurgeResponse500Errors extends TypedCollection
 {
-    protected UpdateBouncePurgeResponse500ErrorsItem $type;
+    protected Item $type;
 }

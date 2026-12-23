@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\ListEnforcedTlsSettingResponse500ErrorsItem;
+use \SendGridSDK\DTOs\V3\User\Settings\EnforcedTls\Get\Response500\Errors\Item;
 use \TypedArray\TypedCollection;
 
 final class ListEnforcedTlsSettingResponse500Errors extends TypedCollection
 {
-    protected ListEnforcedTlsSettingResponse500ErrorsItem $type;
+    protected Item $type;
 }

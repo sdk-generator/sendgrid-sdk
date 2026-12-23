@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\DeleteApiKeyResponse500ErrorsItem;
+use \SendGridSDK\DTOs\V3\ApiKeys\ByApiKeyId\Delete\Response500\Errors\Item;
 use \TypedArray\TypedCollection;
 
 final class DeleteApiKeyResponse500Errors extends TypedCollection
 {
-    protected DeleteApiKeyResponse500ErrorsItem $type;
+    protected Item $type;
 }

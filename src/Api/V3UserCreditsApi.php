@@ -7,7 +7,7 @@ use \UnexpectedValueException;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\ListCreditResponse200;
+use \SendGridSDK\DTOs\V3\User\Credits\Get\Response200;
 use \SendGridSDK\Headers\OnBehalfOfHeaders08248966;
 
 final class V3UserCreditsApi extends SendGridSDK
@@ -16,7 +16,7 @@ final class V3UserCreditsApi extends SendGridSDK
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): ListCreditResponse200 {
+    ): Response200 {
         return self::call(
             method: Methods::GET,
             uri: '/v3/user/credits',
@@ -26,7 +26,7 @@ final class V3UserCreditsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => ListCreditResponse200::class],
+            responses: [200 => Response200::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }

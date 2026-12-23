@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\CreateIpPoolResponse401ErrorsItem;
+use \SendGridSDK\DTOs\V3\SendIps\Pools\Post\Response401\Errors\Item;
 use \TypedArray\TypedCollection;
 
 final class CreateIpPoolResponse401Errors extends TypedCollection
 {
-    protected CreateIpPoolResponse401ErrorsItem $type;
+    protected Item $type;
 }

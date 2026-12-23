@@ -7,11 +7,12 @@ use \UnexpectedValueException;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{
-    ListTemplateResponse400, ListTemplateResponse401, ListTemplateResponse403, ListTemplateResponse404,
-    ListTemplateResponse500, MailSettingsTemplate200, UpdateTemplateBody, UpdateTemplateResponse200,
-    UpdateTemplateResponse400, UpdateTemplateResponse401, UpdateTemplateResponse403, UpdateTemplateResponse404,
-    UpdateTemplateResponse500
+use \SendGridSDK\DTOs\MailSettingsTemplate200;
+use \SendGridSDK\DTOs\V3\MailSettings\Template\Patch;
+use \SendGridSDK\DTOs\V3\MailSettings\Template\Get\{Response400, Response401, Response403, Response404, Response500};
+use \SendGridSDK\DTOs\V3\MailSettings\Template\Patch\{
+    Response200, Response400 as Response4002, Response401 as Response4012, Response403 as Response4032, Response404 as
+    Response4042, Response500 as Response5002
 };
 use \SendGridSDK\Headers\OnBehalfOfHeaders08248966;
 
@@ -32,19 +33,19 @@ final class V3MailSettingsTemplateApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => MailSettingsTemplate200::class, 400 => ListTemplateResponse400::class, 401 => ListTemplateResponse401::class, 403 => ListTemplateResponse403::class, 404 => ListTemplateResponse404::class, 500 => ListTemplateResponse500::class],
+            responses: [200 => MailSettingsTemplate200::class, 400 => Response400::class, 401 => Response401::class, 403 => Response403::class, 404 => Response404::class, 500 => Response500::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
     }
 
     public static function patch(
-        UpdateTemplateBody|null $body = null,
+        Patch|null $body = null,
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): UpdateTemplateResponse200 {
-        /** @var UpdateTemplateResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::PATCH,
             uri: '/v3/mail_settings/template',
@@ -56,7 +57,7 @@ final class V3MailSettingsTemplateApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => UpdateTemplateResponse200::class, 400 => UpdateTemplateResponse400::class, 401 => UpdateTemplateResponse401::class, 403 => UpdateTemplateResponse403::class, 404 => UpdateTemplateResponse404::class, 500 => UpdateTemplateResponse500::class],
+            responses: [200 => Response200::class, 400 => Response4002::class, 401 => Response4012::class, 403 => Response4032::class, 404 => Response4042::class, 500 => Response5002::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

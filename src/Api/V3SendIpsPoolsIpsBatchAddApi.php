@@ -8,19 +8,19 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{
-    AddIpsToIpPoolBody, AddIpsToIpPoolResponse200, AddIpsToIpPoolResponse401, IpAddressManagementErrorResponse
-};
+use \SendGridSDK\DTOs\IpAddressManagementErrorResponse;
+use \SendGridSDK\DTOs\V3\SendIps\Pools\ByPoolid\IpsBatchAdd\Post;
+use \SendGridSDK\DTOs\V3\SendIps\Pools\ByPoolid\IpsBatchAdd\Post\{Response200, Response401};
 
 final class V3SendIpsPoolsIpsBatchAddApi extends SendGridSDK
 {
     public static function postByPoolid(
         string $poolid,
-        AddIpsToIpPoolBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): AddIpsToIpPoolResponse200 {
-        /** @var AddIpsToIpPoolResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v3/send_ips/pools/{poolid}/ips:batchAdd',
@@ -32,7 +32,7 @@ final class V3SendIpsPoolsIpsBatchAddApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => AddIpsToIpPoolResponse200::class, 400 => IpAddressManagementErrorResponse::class, 401 => ['application/json' => IpAddressManagementErrorResponse::class, 'application/xml' => AddIpsToIpPoolResponse401::class], 500 => IpAddressManagementErrorResponse::class],
+            responses: [200 => Response200::class, 400 => IpAddressManagementErrorResponse::class, 401 => ['application/json' => IpAddressManagementErrorResponse::class, 'application/xml' => Response401::class], 500 => IpAddressManagementErrorResponse::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

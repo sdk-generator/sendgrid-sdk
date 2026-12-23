@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\ListSubuserByTemplateResponse401ErrorsItem;
+use \SendGridSDK\DTOs\V3\Teammates\ByTeammateName\SubuserAccess\Get\Response401\Errors\Item;
 use \TypedArray\TypedCollection;
 
 final class ListSubuserByTemplateResponse401Errors extends TypedCollection
 {
-    protected ListSubuserByTemplateResponse401ErrorsItem $type;
+    protected Item $type;
 }

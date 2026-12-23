@@ -8,11 +8,15 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{
-    DeleteTeammateResponse404, GetTeammateResponse200, InviteTeammateBody, InviteTeammateResponse201,
-    InviteTeammateResponse400, ListTeammateResponse200, UpdateTeammateBody, UpdateTeammateResponse200,
-    UpdateTeammateResponse400, UpdateTeammateResponse404
+use \SendGridSDK\DTOs\V3\Teammates\Post;
+use \SendGridSDK\DTOs\V3\Teammates\ByUsername\Patch;
+use \SendGridSDK\DTOs\V3\Teammates\ByUsername\Delete\Response404;
+use \SendGridSDK\DTOs\V3\Teammates\ByUsername\Get\Response200 as Response2002;
+use \SendGridSDK\DTOs\V3\Teammates\ByUsername\Patch\{
+    Response200 as Response2003, Response400 as Response4002, Response404 as Response4042
 };
+use \SendGridSDK\DTOs\V3\Teammates\Get\Response200;
+use \SendGridSDK\DTOs\V3\Teammates\Post\{Response201, Response400};
 use \SendGridSDK\Headers\OnBehalfOfHeaders08248966;
 use \SendGridSDK\Query\ListTeammateQuery;
 
@@ -23,7 +27,7 @@ final class V3TeammatesApi extends SendGridSDK
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): ListTeammateResponse200 {
+    ): Response200 {
         return self::call(
             method: Methods::GET,
             uri: '/v3/teammates',
@@ -34,18 +38,18 @@ final class V3TeammatesApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => ListTeammateResponse200::class],
+            responses: [200 => Response200::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }
 
     public static function post(
-        InviteTeammateBody|null $body = null,
+        Post|null $body = null,
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): InviteTeammateResponse201 {
-        /** @var InviteTeammateResponse201 $result */
+    ): Response201 {
+        /** @var Response201 $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v3/teammates',
@@ -57,7 +61,7 @@ final class V3TeammatesApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [201 => InviteTeammateResponse201::class, 400 => InviteTeammateResponse400::class],
+            responses: [201 => Response201::class, 400 => Response400::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -79,7 +83,7 @@ final class V3TeammatesApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [204 => null, 404 => DeleteTeammateResponse404::class],
+            responses: [204 => null, 404 => Response404::class],
             connector: self::connection($connector, $server),
         );
     }
@@ -89,7 +93,7 @@ final class V3TeammatesApi extends SendGridSDK
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): GetTeammateResponse200 {
+    ): Response2002 {
         return self::call(
             method: Methods::GET,
             uri: '/v3/teammates/{username}',
@@ -100,19 +104,19 @@ final class V3TeammatesApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => GetTeammateResponse200::class],
+            responses: [200 => Response2002::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }
 
     public static function patchByUsername(
         string $username,
-        UpdateTeammateBody|null $body = null,
+        Patch|null $body = null,
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): UpdateTeammateResponse200 {
-        /** @var UpdateTeammateResponse200 $result */
+    ): Response2003 {
+        /** @var Response2003 $result */
         $result = self::call(
             method: Methods::PATCH,
             uri: '/v3/teammates/{username}',
@@ -125,7 +129,7 @@ final class V3TeammatesApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => UpdateTeammateResponse200::class, 400 => UpdateTeammateResponse400::class, 404 => UpdateTeammateResponse404::class],
+            responses: [200 => Response2003::class, 400 => Response4002::class, 404 => Response4042::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

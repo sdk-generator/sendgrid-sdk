@@ -6,13 +6,14 @@ namespace SendGridSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{MailErrorResponse, SendMailBody};
+use \SendGridSDK\DTOs\MailErrorResponse;
+use \SendGridSDK\DTOs\V3\Mail\Send\Post;
 use \SendGridSDK\Headers\ContentEncodingHeaders;
 
 final class V3MailSendApi extends SendGridSDK
 {
     public static function post(
-        SendMailBody|null $body = null,
+        Post|null $body = null,
         ContentEncodingHeaders $headers = new ContentEncodingHeaders(),
         ?Connector $connector = null,
         string|int|null $server = null,

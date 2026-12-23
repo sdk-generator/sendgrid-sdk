@@ -8,7 +8,7 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{SubuserCredits, SubuserCreditsRequest, SubusersErrorResponse};
+use \SendGridSDK\DTOs\{SubuserCredits, SubuserCreditsRequest, SubusersErrorResponse};
 
 final class V3SubusersCreditsApi extends SendGridSDK
 {

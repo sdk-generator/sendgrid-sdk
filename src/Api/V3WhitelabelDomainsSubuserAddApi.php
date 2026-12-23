@@ -8,13 +8,14 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{AssociateSubuserWithDomainMultipleBody, AuthenticatedDomainSpf};
+use \SendGridSDK\DTOs\AuthenticatedDomainSpf;
+use \SendGridSDK\DTOs\V3\Whitelabel\Domains\ByDomainId\SubuserAdd\Post;
 
 final class V3WhitelabelDomainsSubuserAddApi extends SendGridSDK
 {
     public static function postByDomainId(
         int $domain_id,
-        AssociateSubuserWithDomainMultipleBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
         string|int|null $server = null,
     ): AuthenticatedDomainSpf {

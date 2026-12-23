@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\UpdateForwardBounceResponse403ErrorsItem;
+use \SendGridSDK\DTOs\V3\MailSettings\ForwardBounce\Patch\Response403\Errors\Item;
 use \TypedArray\TypedCollection;
 
 final class UpdateForwardBounceResponse403Errors extends TypedCollection
 {
-    protected UpdateForwardBounceResponse403ErrorsItem $type;
+    protected Item $type;
 }

@@ -6,9 +6,7 @@ namespace SendGridSDK\Api;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{
-    ListEngagementQualityScoreResponse200, ListEngagementQualityScoreResponse400, ListEngagementQualityScoreResponse500
-};
+use \SendGridSDK\DTOs\V3\Engagementquality\Scores\Get\{Response200, Response400, Response500};
 use \SendGridSDK\Headers\OnBehalfOfHeaders08248966;
 use \SendGridSDK\Query\ListEngagementQualityScoreQuery;
 
@@ -30,7 +28,7 @@ final class V3EngagementqualityScoresApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => ListEngagementQualityScoreResponse200::class, 202 => 'mixed', 400 => ListEngagementQualityScoreResponse400::class, 401 => 'mixed', 500 => ListEngagementQualityScoreResponse500::class],
+            responses: [200 => Response200::class, 202 => 'mixed', 400 => Response400::class, 401 => 'mixed', 500 => Response500::class],
             connector: self::connection($connector, $server),
         );
     }

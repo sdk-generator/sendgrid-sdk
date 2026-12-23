@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\ListIpAssignedToIpPoolResponse200ResultItemPoolsItem;
+use \SendGridSDK\DTOs\V3\SendIps\Pools\ByPoolid\Ips\Get\Response200\Result\Item\Pools\Item;
 use \TypedArray\TypedCollection;
 
 final class ListIpAssignedToIpPoolResponse200ResultItemPools extends TypedCollection
 {
-    protected ListIpAssignedToIpPoolResponse200ResultItemPoolsItem $type;
+    protected Item $type;
 }

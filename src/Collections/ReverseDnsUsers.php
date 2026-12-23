@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\ReverseDnsUsersItem;
+use \SendGridSDK\DTOs\ReverseDns\Users\Item;
 use \TypedArray\TypedCollection;
 
 final class ReverseDnsUsers extends TypedCollection
 {
-    protected ReverseDnsUsersItem $type;
+    protected Item $type;
 }

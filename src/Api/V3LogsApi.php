@@ -7,7 +7,7 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{
+use \SendGridSDK\DTOs\{
     EmailLogsGetMessageByIdResponse, EmailLogsGetMessagesByFilterRequest, EmailLogsGetMessagesByFilterResponse,
     LogsErrorResponse
 };

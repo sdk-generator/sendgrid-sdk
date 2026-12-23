@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\ContactdbRecipient200;
+use \SendGridSDK\DTOs\ContactdbRecipient200;
 use \TypedArray\TypedCollection;
 
 final class ListSearchRecipientResponse200Recipients extends TypedCollection

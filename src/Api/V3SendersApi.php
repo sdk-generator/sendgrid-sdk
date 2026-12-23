@@ -8,11 +8,15 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{
-    CreateSenderBody, CreateSenderResponse400, DeleteSenderResponse403, DeleteSenderResponse404, GetSenderResponse404,
-    ListSenderResponse200, SenderId, SenderIdRequest, UpdateSenderResponse400, UpdateSenderResponse403,
-    UpdateSenderResponse404
+use \SendGridSDK\DTOs\{SenderId, SenderIdRequest};
+use \SendGridSDK\DTOs\V3\Senders\Post;
+use \SendGridSDK\DTOs\V3\Senders\BySenderId\Delete\{Response403, Response404};
+use \SendGridSDK\DTOs\V3\Senders\BySenderId\Get\Response404 as Response4042;
+use \SendGridSDK\DTOs\V3\Senders\BySenderId\Patch\{
+    Response400 as Response4002, Response403 as Response4032, Response404 as Response4043
 };
+use \SendGridSDK\DTOs\V3\Senders\Get\Response200;
+use \SendGridSDK\DTOs\V3\Senders\Post\Response400;
 use \SendGridSDK\Headers\OnBehalfOfHeaders08248966;
 
 final class V3SendersApi extends SendGridSDK
@@ -21,7 +25,7 @@ final class V3SendersApi extends SendGridSDK
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): ListSenderResponse200 {
+    ): Response200 {
         return self::call(
             method: Methods::GET,
             uri: '/v3/senders',
@@ -31,13 +35,13 @@ final class V3SendersApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => ListSenderResponse200::class],
+            responses: [200 => Response200::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }
 
     public static function post(
-        CreateSenderBody|null $body = null,
+        Post|null $body = null,
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
@@ -54,7 +58,7 @@ final class V3SendersApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [201 => SenderId::class, 400 => CreateSenderResponse400::class],
+            responses: [201 => SenderId::class, 400 => Response400::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -76,7 +80,7 @@ final class V3SendersApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [204 => null, 403 => DeleteSenderResponse403::class, 404 => DeleteSenderResponse404::class],
+            responses: [204 => null, 403 => Response403::class, 404 => Response404::class],
             connector: self::connection($connector, $server),
         );
     }
@@ -98,7 +102,7 @@ final class V3SendersApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => SenderId::class, 404 => GetSenderResponse404::class],
+            responses: [200 => SenderId::class, 404 => Response4042::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -124,7 +128,7 @@ final class V3SendersApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => SenderId::class, 400 => UpdateSenderResponse400::class, 403 => UpdateSenderResponse403::class, 404 => UpdateSenderResponse404::class],
+            responses: [200 => SenderId::class, 400 => Response4002::class, 403 => Response4032::class, 404 => Response4043::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

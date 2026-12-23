@@ -8,7 +8,8 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{AddIpToAuthenticatedDomainBody, AuthenticatedDomainSpf};
+use \SendGridSDK\DTOs\AuthenticatedDomainSpf;
+use \SendGridSDK\DTOs\V3\Whitelabel\Domains\ById\Ips\Post;
 use \SendGridSDK\Headers\OnBehalfOfHeaders08248966;
 use \SendGridSDK\Path\IdIpPath;
 
@@ -16,7 +17,7 @@ final class V3WhitelabelDomainsIpsApi extends SendGridSDK
 {
     public static function postById(
         int $id,
-        AddIpToAuthenticatedDomainBody|null $body = null,
+        Post|null $body = null,
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,

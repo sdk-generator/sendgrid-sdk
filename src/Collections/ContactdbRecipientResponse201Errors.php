@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\ContactdbRecipientResponse201ErrorsItem;
+use \SendGridSDK\DTOs\ContactdbRecipientResponse201\Errors\Item;
 use \TypedArray\TypedCollection;
 
 final class ContactdbRecipientResponse201Errors extends TypedCollection
 {
-    protected ContactdbRecipientResponse201ErrorsItem $type;
+    protected Item $type;
 }

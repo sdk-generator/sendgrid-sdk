@@ -9,12 +9,14 @@ use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
 use \SendGridSDK\Collections\SsoErrorResponse;
-use \SendGridSDK\DTO\{CreateSsoCertificateBody, SsoCertificateBody, UpdateSsoCertificateBody};
+use \SendGridSDK\DTOs\SsoCertificateBody;
+use \SendGridSDK\DTOs\V3\Sso\Certificates\Post;
+use \SendGridSDK\DTOs\V3\Sso\Certificates\ByCertId\Patch;
 
 final class V3SsoCertificatesApi extends SendGridSDK
 {
     public static function post(
-        CreateSsoCertificateBody|null $body = null,
+        Post|null $body = null,
         ?Connector $connector = null,
         string|int|null $server = null,
     ): SsoCertificateBody {
@@ -79,7 +81,7 @@ final class V3SsoCertificatesApi extends SendGridSDK
 
     public static function patchByCertId(
         string $cert_id,
-        UpdateSsoCertificateBody|null $body = null,
+        Patch|null $body = null,
         ?Connector $connector = null,
         string|int|null $server = null,
     ): SsoCertificateBody {

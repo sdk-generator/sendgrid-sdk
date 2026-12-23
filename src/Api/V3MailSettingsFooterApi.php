@@ -7,10 +7,11 @@ use \UnexpectedValueException;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{
-    ListFooterResponse400, ListFooterResponse401, ListFooterResponse403, ListFooterResponse404, ListFooterResponse500,
-    MailSettingsFooter, UpdateFooterResponse400, UpdateFooterResponse401, UpdateFooterResponse403,
-    UpdateFooterResponse404, UpdateFooterResponse500
+use \SendGridSDK\DTOs\MailSettingsFooter;
+use \SendGridSDK\DTOs\V3\MailSettings\Footer\Get\{Response400, Response401, Response403, Response404, Response500};
+use \SendGridSDK\DTOs\V3\MailSettings\Footer\Patch\{
+    Response400 as Response4002, Response401 as Response4012, Response403 as Response4032, Response404 as Response4042,
+    Response500 as Response5002
 };
 use \SendGridSDK\Headers\OnBehalfOfHeaders08248966;
 
@@ -31,7 +32,7 @@ final class V3MailSettingsFooterApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => MailSettingsFooter::class, 400 => ListFooterResponse400::class, 401 => ListFooterResponse401::class, 403 => ListFooterResponse403::class, 404 => ListFooterResponse404::class, 500 => ListFooterResponse500::class],
+            responses: [200 => MailSettingsFooter::class, 400 => Response400::class, 401 => Response401::class, 403 => Response403::class, 404 => Response404::class, 500 => Response500::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -55,7 +56,7 @@ final class V3MailSettingsFooterApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => MailSettingsFooter::class, 400 => UpdateFooterResponse400::class, 401 => UpdateFooterResponse401::class, 403 => UpdateFooterResponse403::class, 404 => UpdateFooterResponse404::class, 500 => UpdateFooterResponse500::class],
+            responses: [200 => MailSettingsFooter::class, 400 => Response4002::class, 401 => Response4012::class, 403 => Response4032::class, 404 => Response4042::class, 500 => Response5002::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

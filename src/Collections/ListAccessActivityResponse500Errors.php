@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\ListAccessActivityResponse500ErrorsItem;
+use \SendGridSDK\DTOs\V3\AccessSettings\Activity\Get\Response500\Errors\Item;
 use \TypedArray\TypedCollection;
 
 final class ListAccessActivityResponse500Errors extends TypedCollection
 {
-    protected ListAccessActivityResponse500ErrorsItem $type;
+    protected Item $type;
 }

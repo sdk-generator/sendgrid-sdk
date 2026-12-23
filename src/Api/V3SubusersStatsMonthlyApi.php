@@ -8,7 +8,7 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\SubuserStats;
+use \SendGridSDK\DTOs\SubuserStats;
 use \SendGridSDK\Query\{ListMonthlyStatQuery, ListSubuserMonthlyStatQuery};
 
 final class V3SubusersStatsMonthlyApi extends SendGridSDK

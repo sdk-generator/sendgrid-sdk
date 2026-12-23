@@ -8,7 +8,7 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{ValidateReverseDnsResponse200, ValidateReverseDnsResponse404, ValidateReverseDnsResponse500};
+use \SendGridSDK\DTOs\V3\Whitelabel\Ips\ById\Validate\Post\{Response200, Response404, Response500};
 use \SendGridSDK\Headers\OnBehalfOfHeaders08248966;
 
 final class V3WhitelabelIpsValidateApi extends SendGridSDK
@@ -18,8 +18,8 @@ final class V3WhitelabelIpsValidateApi extends SendGridSDK
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): ValidateReverseDnsResponse200 {
-        /** @var ValidateReverseDnsResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::POST,
             uri: '/v3/whitelabel/ips/{id}/validate',
@@ -30,7 +30,7 @@ final class V3WhitelabelIpsValidateApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => ValidateReverseDnsResponse200::class, 404 => ValidateReverseDnsResponse404::class, 500 => ValidateReverseDnsResponse500::class],
+            responses: [200 => Response200::class, 404 => Response404::class, 500 => Response500::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

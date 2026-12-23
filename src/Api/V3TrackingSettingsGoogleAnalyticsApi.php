@@ -7,7 +7,7 @@ use \UnexpectedValueException;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\GoogleAnalyticsSettings;
+use \SendGridSDK\DTOs\GoogleAnalyticsSettings;
 use \SendGridSDK\Headers\OnBehalfOfHeaders08248966;
 
 final class V3TrackingSettingsGoogleAnalyticsApi extends SendGridSDK

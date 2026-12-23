@@ -8,16 +8,17 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{
-    AddIpToAllowListBody, AddIpToAllowListResponse500, DeleteAllowedIpsBody, DeleteAllowedIpsResponse500,
-    IpAccessManagement2xx, IpAccessManagementErrorResponse, ListAllowedIpResponse500
-};
+use \SendGridSDK\DTOs\{IpAccessManagement2xx, IpAccessManagementErrorResponse};
+use \SendGridSDK\DTOs\V3\AccessSettings\Whitelist\{Delete, Post};
+use \SendGridSDK\DTOs\V3\AccessSettings\Whitelist\Delete\Response500;
+use \SendGridSDK\DTOs\V3\AccessSettings\Whitelist\Get\Response500 as Response5002;
+use \SendGridSDK\DTOs\V3\AccessSettings\Whitelist\Post\Response500 as Response5003;
 use \SendGridSDK\Headers\OnBehalfOfHeaders08248966;
 
 final class V3AccessSettingsWhitelistApi extends SendGridSDK
 {
     public static function delete(
-        DeleteAllowedIpsBody|null $body = null,
+        Delete|null $body = null,
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
@@ -33,7 +34,7 @@ final class V3AccessSettingsWhitelistApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [204 => null, 401 => IpAccessManagementErrorResponse::class, 403 => IpAccessManagementErrorResponse::class, 404 => IpAccessManagementErrorResponse::class, 500 => DeleteAllowedIpsResponse500::class],
+            responses: [204 => null, 401 => IpAccessManagementErrorResponse::class, 403 => IpAccessManagementErrorResponse::class, 404 => IpAccessManagementErrorResponse::class, 500 => Response500::class],
             connector: self::connection($connector, $server),
         );
     }
@@ -53,14 +54,14 @@ final class V3AccessSettingsWhitelistApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => IpAccessManagement2xx::class, 401 => IpAccessManagementErrorResponse::class, 403 => IpAccessManagementErrorResponse::class, 404 => IpAccessManagementErrorResponse::class, 500 => ListAllowedIpResponse500::class],
+            responses: [200 => IpAccessManagement2xx::class, 401 => IpAccessManagementErrorResponse::class, 403 => IpAccessManagementErrorResponse::class, 404 => IpAccessManagementErrorResponse::class, 500 => Response5002::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
     }
 
     public static function post(
-        AddIpToAllowListBody|null $body = null,
+        Post|null $body = null,
         OnBehalfOfHeaders08248966 $headers = new OnBehalfOfHeaders08248966(),
         ?Connector $connector = null,
         string|int|null $server = null,
@@ -77,7 +78,7 @@ final class V3AccessSettingsWhitelistApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [201 => IpAccessManagement2xx::class, 401 => IpAccessManagementErrorResponse::class, 403 => IpAccessManagementErrorResponse::class, 404 => IpAccessManagementErrorResponse::class, 500 => AddIpToAllowListResponse500::class],
+            responses: [201 => IpAccessManagement2xx::class, 401 => IpAccessManagementErrorResponse::class, 403 => IpAccessManagementErrorResponse::class, 404 => IpAccessManagementErrorResponse::class, 500 => Response5003::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

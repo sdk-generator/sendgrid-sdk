@@ -9,7 +9,8 @@ use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
 use \SendGridSDK\Collections\Strings;
-use \SendGridSDK\DTO\{SubusersErrorResponse, UpdateSubuserIpResponse200};
+use \SendGridSDK\DTOs\SubusersErrorResponse;
+use \SendGridSDK\DTOs\V3\Subusers\BySubuserName\Ips\Put\Response200;
 
 final class V3SubusersIpsApi extends SendGridSDK
 {
@@ -18,8 +19,8 @@ final class V3SubusersIpsApi extends SendGridSDK
         Strings|null $body = null,
         ?Connector $connector = null,
         string|int|null $server = null,
-    ): UpdateSubuserIpResponse200 {
-        /** @var UpdateSubuserIpResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::PUT,
             uri: '/v3/subusers/{subuser_name}/ips',
@@ -31,7 +32,7 @@ final class V3SubusersIpsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => UpdateSubuserIpResponse200::class, 401 => SubusersErrorResponse::class],
+            responses: [200 => Response200::class, 401 => SubusersErrorResponse::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

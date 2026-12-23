@@ -8,11 +8,13 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\{
-    CreateEventWebhookResponse400, DeleteEventWebhookResponse404, EventWebhookNoDatesResponse, EventWebhookRequest,
-    EventWebhookUnsignedResponse, GetEventWebhookResponse404, UpdateEventWebhookResponse400,
-    UpdateEventWebhookResponse404
+use \SendGridSDK\DTOs\{EventWebhookNoDatesResponse, EventWebhookRequest, EventWebhookUnsignedResponse};
+use \SendGridSDK\DTOs\V3\User\Webhooks\Event\Settings\ById\Delete\Response404;
+use \SendGridSDK\DTOs\V3\User\Webhooks\Event\Settings\ById\Get\Response404 as Response4042;
+use \SendGridSDK\DTOs\V3\User\Webhooks\Event\Settings\ById\Patch\{
+    Response400 as Response4002, Response404 as Response4043
 };
+use \SendGridSDK\DTOs\V3\User\Webhooks\Event\Settings\Post\Response400;
 use \SendGridSDK\Headers\OnBehalfOfHeaders08248966;
 use \SendGridSDK\Query\IncludeModelQuery;
 
@@ -36,7 +38,7 @@ final class V3UserWebhooksEventSettingsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [201 => EventWebhookUnsignedResponse::class, 400 => CreateEventWebhookResponse400::class],
+            responses: [201 => EventWebhookUnsignedResponse::class, 400 => Response400::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -58,7 +60,7 @@ final class V3UserWebhooksEventSettingsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [204 => null, 404 => DeleteEventWebhookResponse404::class],
+            responses: [204 => null, 404 => Response404::class],
             connector: self::connection($connector, $server),
         );
     }
@@ -82,7 +84,7 @@ final class V3UserWebhooksEventSettingsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => EventWebhookNoDatesResponse::class, 404 => GetEventWebhookResponse404::class],
+            responses: [200 => EventWebhookNoDatesResponse::class, 404 => Response4042::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
@@ -110,7 +112,7 @@ final class V3UserWebhooksEventSettingsApi extends SendGridSDK
                     'BearerAuth' => [],
                 ],
             ],
-            responses: [200 => EventWebhookUnsignedResponse::class, 400 => UpdateEventWebhookResponse400::class, 404 => UpdateEventWebhookResponse404::class],
+            responses: [200 => EventWebhookUnsignedResponse::class, 400 => Response4002::class, 404 => Response4043::class],
             connector: self::connection($connector, $server),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

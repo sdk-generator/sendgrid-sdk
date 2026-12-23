@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\ImportContactResponse500ErrorsItem;
+use \SendGridSDK\DTOs\V3\Marketing\Contacts\Imports\Put\Response500\Errors\Item;
 use \TypedArray\TypedCollection;
 
 final class ImportContactResponse500Errors extends TypedCollection
 {
-    protected ImportContactResponse500ErrorsItem $type;
+    protected Item $type;
 }

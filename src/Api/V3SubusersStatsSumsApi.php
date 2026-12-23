@@ -7,7 +7,7 @@ use \UnexpectedValueException;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SendGridSDK\SendGridSDK;
-use \SendGridSDK\DTO\CategoryStats;
+use \SendGridSDK\DTOs\CategoryStats;
 use \SendGridSDK\Query\ListStatSumQuery;
 
 final class V3SubusersStatsSumsApi extends SendGridSDK

@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\ListForwardSpamResponse401ErrorsItem;
+use \SendGridSDK\DTOs\V3\MailSettings\ForwardSpam\Get\Response401\Errors\Item;
 use \TypedArray\TypedCollection;
 
 final class ListForwardSpamResponse401Errors extends TypedCollection
 {
-    protected ListForwardSpamResponse401ErrorsItem $type;
+    protected Item $type;
 }

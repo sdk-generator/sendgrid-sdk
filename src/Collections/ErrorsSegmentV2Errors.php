@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\ErrorsSegmentV2ErrorsItem;
+use \SendGridSDK\DTOs\ErrorsSegmentV2\Errors\Item;
 use \TypedArray\TypedCollection;
 
 final class ErrorsSegmentV2Errors extends TypedCollection
 {
-    protected ErrorsSegmentV2ErrorsItem $type;
+    protected Item $type;
 }

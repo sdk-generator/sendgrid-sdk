@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\UpdateRecipientBodyItem;
+use \SendGridSDK\DTOs\V3\Contactdb\Recipients\Patch\Item;
 use \TypedArray\TypedCollection;
 
 final class UpdateRecipientBody extends TypedCollection
 {
-    protected UpdateRecipientBodyItem $type;
+    protected Item $type;
 }

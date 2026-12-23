@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-use \SendGridSDK\DTO\AccountProvisioningErrorResponse;
+use \SendGridSDK\DTOs\AccountProvisioningErrorResponse;
 use \TypedArray\TypedCollection;
 
 final class CreateAccountResponse400Errors extends TypedCollection

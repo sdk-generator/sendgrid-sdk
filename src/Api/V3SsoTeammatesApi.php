@@ -9,7 +9,9 @@ use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 use \SendGridSDK\SendGridSDK;
 use \SendGridSDK\Collections\SsoErrorResponse;
-use \SendGridSDK\DTO\{PatchSsoTeammates200, PostSsoTeammates201, PostSsoTeammatesRequest, SsoTeammatesBaseRequestProps};
+use \SendGridSDK\DTOs\{
+    PatchSsoTeammates200, PostSsoTeammates201, PostSsoTeammatesRequest, SsoTeammatesBaseRequestProps
+};
 
 final class V3SsoTeammatesApi extends SendGridSDK
 {
