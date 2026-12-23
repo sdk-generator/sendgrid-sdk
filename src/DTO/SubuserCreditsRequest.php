@@ -5,15 +5,15 @@ namespace SendGridSDK\DTO;
 
 use \SDKRuntime\Attributes\{Range, Required};
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Enums\{ResetFrequency, SubusersType};
+use \SendGridSDK\Enums\{ResetFrequency1, SubusersType1};
 
 final class SubuserCreditsRequest extends DTO
 {
-    public ResetFrequency $reset_frequency;
+    public ResetFrequency1 $reset_frequency;
 
     #[Range(min: 1)]
     public int $total;
 
     #[Required]
-    public SubusersType $type;
+    public SubusersType1 $type;
 }

@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace SendGridSDK\DTO;
 
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Enums\EmailActivityStatus;
+use \SendGridSDK\Enums\EmailActivityStatus3;
 
 final class EmailActivityResponseBaseProps extends DTO
 {
@@ -12,7 +12,7 @@ final class EmailActivityResponseBaseProps extends DTO
 
     public string $msg_id;
 
-    public EmailActivityStatus $status;
+    public EmailActivityStatus3 $status;
 
     public string $subject;
 

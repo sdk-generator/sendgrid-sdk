@@ -6,7 +6,7 @@ namespace SendGridSDK\DTO;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 use \SendGridSDK\Collections\Strings;
-use \SendGridSDK\Enums\McSegments20Type;
+use \SendGridSDK\Enums\McSegmentsType;
 
 final class McSegmentsInUseResource extends DTO
 {
@@ -14,5 +14,5 @@ final class McSegmentsInUseResource extends DTO
     public Strings $ids;
 
     #[Required]
-    public McSegments20Type $type;
+    public McSegmentsType $type;
 }

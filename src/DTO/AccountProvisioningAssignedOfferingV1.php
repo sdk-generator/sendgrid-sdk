@@ -5,7 +5,7 @@ namespace SendGridSDK\DTO;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Enums\AccountProvisioningType;
+use \SendGridSDK\Enums\AccountProvisioningType1;
 
 final class AccountProvisioningAssignedOfferingV1 extends DTO
 {
@@ -19,5 +19,5 @@ final class AccountProvisioningAssignedOfferingV1 extends DTO
     public string $start_date;
 
     #[Required]
-    public AccountProvisioningType $type;
+    public AccountProvisioningType1 $type;
 }

@@ -5,11 +5,11 @@ namespace SendGridSDK\DTO;
 
 use \SDKRuntime\Models\DTO;
 use \SendGridSDK\Collections\Strings;
-use \SendGridSDK\Enums\LmcContactdbFileType;
+use \SendGridSDK\Enums\McContactsFileType;
 
 final class ExportContactBody extends DTO
 {
-    public LmcContactdbFileType $file_type;
+    public McContactsFileType $file_type;
 
     public Strings $list_ids;
 

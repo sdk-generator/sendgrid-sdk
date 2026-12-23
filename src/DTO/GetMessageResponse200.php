@@ -6,7 +6,7 @@ namespace SendGridSDK\DTO;
 use \SDKRuntime\Attributes\{Length, Pattern, Range, Required};
 use \SDKRuntime\Models\DTO;
 use \SendGridSDK\Collections\{GetMessageResponse200Events, Strings};
-use \SendGridSDK\Enums\{EmailActivityStatus, OutboundIpType};
+use \SendGridSDK\Enums\{EmailActivityStatus3, OutboundIpType};
 
 final class GetMessageResponse200 extends DTO
 {
@@ -35,7 +35,7 @@ final class GetMessageResponse200 extends DTO
     #[Required]
     public OutboundIpType $outbound_ip_type;
 
-    public EmailActivityStatus $status;
+    public EmailActivityStatus3 $status;
 
     public string $subject;
 

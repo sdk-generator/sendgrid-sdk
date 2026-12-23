@@ -5,11 +5,11 @@ namespace SendGridSDK\Query;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Request\QueryParams;
-use \SendGridSDK\Enums\AggregatedBy1;
+use \SendGridSDK\Enums\WebhooksAggregatedBy;
 
 final class ListParseStaticQuery extends QueryParams
 {
-    public AggregatedBy1 $aggregated_by;
+    public WebhooksAggregatedBy $aggregated_by;
 
     public string $end_date;
 

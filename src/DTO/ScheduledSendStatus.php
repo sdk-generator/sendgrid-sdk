@@ -5,7 +5,7 @@ namespace SendGridSDK\DTO;
 
 use \SDKRuntime\Attributes\{Pattern, Required};
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Enums\ScheduledSendsStatus;
+use \SendGridSDK\Enums\ScheduledSendsStatus2;
 
 final class ScheduledSendStatus extends DTO
 {
@@ -13,5 +13,5 @@ final class ScheduledSendStatus extends DTO
     public string $batch_id;
 
     #[Required]
-    public ScheduledSendsStatus $status;
+    public ScheduledSendsStatus2 $status;
 }

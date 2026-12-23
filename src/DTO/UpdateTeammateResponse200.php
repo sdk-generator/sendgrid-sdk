@@ -5,7 +5,7 @@ namespace SendGridSDK\DTO;
 
 use \SDKRuntime\Models\DTO;
 use \SendGridSDK\Collections\Strings;
-use \SendGridSDK\Enums\UserType;
+use \SendGridSDK\Enums\UserType2;
 
 final class UpdateTeammateResponse200 extends DTO
 {
@@ -31,7 +31,7 @@ final class UpdateTeammateResponse200 extends DTO
 
     public string $state;
 
-    public UserType $user_type;
+    public UserType2 $user_type;
 
     public string $username;
 

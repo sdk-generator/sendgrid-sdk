@@ -5,12 +5,12 @@ namespace SendGridSDK\DTO;
 
 use \SDKRuntime\Attributes\{Range, Required};
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Enums\AbPhase;
+use \SendGridSDK\Enums\AbPhase1;
 
 final class SinglesendsLinkStatsResponseResultsItem extends DTO
 {
     #[Required]
-    public AbPhase $ab_phase;
+    public AbPhase1 $ab_phase;
 
     #[Required]
     public string $ab_variation;

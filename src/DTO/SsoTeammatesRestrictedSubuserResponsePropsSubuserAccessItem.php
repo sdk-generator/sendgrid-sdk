@@ -5,7 +5,7 @@ namespace SendGridSDK\DTO;
 
 use \SDKRuntime\Models\DTO;
 use \SendGridSDK\Collections\Strings;
-use \SendGridSDK\Enums\PermissionType;
+use \SendGridSDK\Enums\PermissionType1;
 
 final class SsoTeammatesRestrictedSubuserResponsePropsSubuserAccessItem extends DTO
 {
@@ -15,7 +15,7 @@ final class SsoTeammatesRestrictedSubuserResponsePropsSubuserAccessItem extends 
 
     public int $id;
 
-    public PermissionType $permission_type;
+    public PermissionType1 $permission_type;
 
     public Strings $scopes;
 

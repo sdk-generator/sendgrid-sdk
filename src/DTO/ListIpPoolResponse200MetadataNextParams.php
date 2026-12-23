@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace SendGridSDK\DTO;
 
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Enums\IpAddressManagementRegion1;
+use \SendGridSDK\Enums\Region4;
 
 final class ListIpPoolResponse200MetadataNextParams extends DTO
 {
@@ -16,5 +16,5 @@ final class ListIpPoolResponse200MetadataNextParams extends DTO
 
     public string $limit;
 
-    public IpAddressManagementRegion1 $region;
+    public Region4 $region;
 }

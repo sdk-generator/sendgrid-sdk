@@ -5,7 +5,7 @@ namespace SendGridSDK\DTO;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Enums\SubusersRegion1;
+use \SendGridSDK\Enums\SubusersRegion3;
 
 final class SubuserPost extends DTO
 {
@@ -14,7 +14,7 @@ final class SubuserPost extends DTO
     #[Required]
     public string $email;
 
-    public SubusersRegion1 $region;
+    public SubusersRegion3 $region;
 
     #[Required]
     public float $user_id;

@@ -5,10 +5,10 @@ namespace SendGridSDK\DTO;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Enums\ScheduledSendsStatus;
+use \SendGridSDK\Enums\ScheduledSendsStatus1;
 
 final class UpdateScheduledSendBody extends DTO
 {
     #[Required]
-    public ScheduledSendsStatus $status;
+    public ScheduledSendsStatus1 $status;
 }

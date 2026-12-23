@@ -6,7 +6,7 @@ namespace SendGridSDK\DTO;
 use \SDKRuntime\Attributes\{Items, Required};
 use \SDKRuntime\Models\DTO;
 use \SendGridSDK\Collections\Strings;
-use \SendGridSDK\Enums\IpAddressManagementItems;
+use \SendGridSDK\Enums\IpAddressManagementRegion3;
 
 final class AddIpBody extends DTO
 {
@@ -18,7 +18,7 @@ final class AddIpBody extends DTO
     #[Required]
     public bool $is_parent_assigned;
 
-    public IpAddressManagementItems $region;
+    public IpAddressManagementRegion3 $region;
 
     #[Items(max: 100)]
     public Strings $subusers;

@@ -5,14 +5,14 @@ namespace SendGridSDK\DTO;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Enums\FieldType;
+use \SendGridSDK\Enums\FieldType2;
 
 final class CreateFieldDefinitionResponse200 extends DTO
 {
     public McCustomFieldsMetadata $_metadata;
 
     #[Required]
-    public FieldType $field_type;
+    public FieldType2 $field_type;
 
     #[Required]
     public string $id;

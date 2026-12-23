@@ -5,7 +5,7 @@ namespace SendGridSDK\DTO;
 
 use \SDKRuntime\Models\DTO;
 use \SendGridSDK\Collections\GetValidationsEmailJobsJobId200ResponseResultErrors;
-use \SendGridSDK\Enums\EmailValidationStatus;
+use \SendGridSDK\Enums\EmailValidationStatus1;
 
 final class GetValidationsEmailJobsJobId200ResponseResult extends DTO
 {
@@ -23,5 +23,5 @@ final class GetValidationsEmailJobsJobId200ResponseResult extends DTO
 
     public float $started_at;
 
-    public EmailValidationStatus $status;
+    public EmailValidationStatus1 $status;
 }

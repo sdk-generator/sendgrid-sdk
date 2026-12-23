@@ -5,7 +5,7 @@ namespace SendGridSDK\DTO;
 
 use \SDKRuntime\Attributes\{Length, Pattern, Range, Required};
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Enums\{BounceType1, EventName};
+use \SendGridSDK\Enums\{EmailActivityBounceType, EventName};
 
 final class GetMessageResponse200EventsItem extends DTO
 {
@@ -13,7 +13,7 @@ final class GetMessageResponse200EventsItem extends DTO
     public int $attempt_num;
 
     #[Required]
-    public BounceType1 $bounce_type;
+    public EmailActivityBounceType $bounce_type;
 
     #[Required]
     public EventName $event_name;

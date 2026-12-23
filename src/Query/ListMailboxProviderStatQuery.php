@@ -5,11 +5,11 @@ namespace SendGridSDK\Query;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Request\QueryParams;
-use \SendGridSDK\Enums\AggregatedBy1;
+use \SendGridSDK\Enums\AggregatedBy3;
 
 final class ListMailboxProviderStatQuery extends QueryParams
 {
-    public AggregatedBy1 $aggregated_by;
+    public AggregatedBy3 $aggregated_by;
 
     public string $end_date;
 

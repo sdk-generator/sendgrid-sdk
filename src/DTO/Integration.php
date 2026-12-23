@@ -4,11 +4,11 @@ declare(strict_types=1);
 namespace SendGridSDK\DTO;
 
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Enums\Destination;
+use \SendGridSDK\Enums\Destination3;
 
 final class Integration extends DTO
 {
-    public Destination $destination;
+    public Destination3 $destination;
 
     public IntegrationFilters $filters;
 

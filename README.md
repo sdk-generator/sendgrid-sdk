@@ -11,6 +11,10 @@ Send mail, manage marketing contacts, lists and campaigns, templates, suppressio
 
 > Unofficial. Not affiliated with, endorsed by or supported by Twilio SendGrid. See [NOTICE.md](NOTICE.md).
 
+## Runtime 4 preview
+
+Use [`McContactsStatus`](docs/OPERATIONS.md#enum-example) for `ContactExport::$status`. The sections below describe the published Runtime 3 package.
+
 ## Why this SDK
 
 - All 46 SendGrid v3 product contracts in one package: one Composer dependency, one configuration, one error type.

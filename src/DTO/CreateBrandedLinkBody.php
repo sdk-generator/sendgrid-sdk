@@ -5,7 +5,7 @@ namespace SendGridSDK\DTO;
 
 use \SDKRuntime\Attributes\{Required, Schema};
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Enums\IpAddressManagementItems;
+use \SendGridSDK\Enums\LinkBrandingRegion;
 
 #[Schema('{"properties":{"default":{"allOf":[{"enum":[false,true]}]}}}')]
 final class CreateBrandedLinkBody extends DTO
@@ -15,7 +15,7 @@ final class CreateBrandedLinkBody extends DTO
     #[Required]
     public string $domain;
 
-    public IpAddressManagementItems $region;
+    public LinkBrandingRegion $region;
 
     public string $subdomain;
 }

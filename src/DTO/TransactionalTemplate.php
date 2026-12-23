@@ -6,12 +6,12 @@ namespace SendGridSDK\DTO;
 use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 use \SendGridSDK\Collections\TransactionalTemplateVersions;
-use \SendGridSDK\Enums\Generation;
+use \SendGridSDK\Enums\Generation1;
 
 final class TransactionalTemplate extends DTO
 {
     #[Required]
-    public Generation $generation;
+    public Generation1 $generation;
 
     #[Required, Length(min: 36, max: 36)]
     public string $id;

@@ -6,7 +6,7 @@ namespace SendGridSDK\DTO;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 use \SendGridSDK\Collections\Strings;
-use \SendGridSDK\Enums\LmcContactdbStatus;
+use \SendGridSDK\Enums\McContactsStatus;
 
 final class ContactExport extends DTO
 {
@@ -28,7 +28,7 @@ final class ContactExport extends DTO
     public string $message;
 
     #[Required]
-    public LmcContactdbStatus $status;
+    public McContactsStatus $status;
 
     #[Required]
     public string $updated_at;

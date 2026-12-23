@@ -1,5 +1,17 @@
 # SendGrid SDK for PHP: operations
 
+## Enum example
+
+For [`ContactExport`](../src/DTO/ContactExport.php), check that `status` is set before comparing it with [`McContactsStatus`](../src/Enums/McContactsStatus.php). The following Runtime 4 example uses the wire value `failure`.
+
+```php
+use \SendGridSDK\Enums\McContactsStatus;
+
+$matches = isset($record->status) && $record->status === McContactsStatus::Failure;
+```
+
+## Published Runtime 3 operations
+
 391 operations. Each is a static method of a facade class (`SendGridSDK\...`); configure the SDK once with `TwilioSendGridV3APISDK::configure()`, then call them. The same operations are available on a connection object: `Client::connect($configuration)->resource(ResourceClass::class)`.
 
 | Operation | HTTP | Path | Call |

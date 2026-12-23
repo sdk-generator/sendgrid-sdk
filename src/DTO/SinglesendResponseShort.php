@@ -6,7 +6,7 @@ namespace SendGridSDK\DTO;
 use \SDKRuntime\Attributes\{Items, Length, NullableField, Required, Schema};
 use \SDKRuntime\Models\DTO;
 use \SendGridSDK\Collections\Strings;
-use \SendGridSDK\Enums\McSinglesendsItems;
+use \SendGridSDK\Enums\McSinglesendsStatus3;
 
 #[Schema('{"properties":{"categories":{"uniqueItems":true}}}')]
 final class SinglesendResponseShort extends DTO
@@ -32,7 +32,7 @@ final class SinglesendResponseShort extends DTO
     public string $send_at;
 
     #[Required]
-    public McSinglesendsItems $status;
+    public McSinglesendsStatus3 $status;
 
     #[Required]
     public string $updated_at;

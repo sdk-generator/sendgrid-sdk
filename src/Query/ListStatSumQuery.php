@@ -5,7 +5,7 @@ namespace SendGridSDK\Query;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Request\QueryParams;
-use \SendGridSDK\Enums\SortByDirection;
+use \SendGridSDK\Enums\SortByDirection2;
 
 final class ListStatSumQuery extends QueryParams
 {
@@ -17,7 +17,7 @@ final class ListStatSumQuery extends QueryParams
 
     public int $offset;
 
-    public SortByDirection $sort_by_direction;
+    public SortByDirection2 $sort_by_direction;
 
     public string $sort_by_metric;
 

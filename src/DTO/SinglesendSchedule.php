@@ -5,12 +5,12 @@ namespace SendGridSDK\DTO;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Enums\McSinglesendsItems;
+use \SendGridSDK\Enums\McSinglesendsStatus1;
 
 final class SinglesendSchedule extends DTO
 {
     #[Required]
     public string $send_at;
 
-    public McSinglesendsItems $status;
+    public McSinglesendsStatus1 $status;
 }

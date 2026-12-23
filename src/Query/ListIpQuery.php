@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace SendGridSDK\Query;
 
 use \SDKRuntime\Request\QueryParams;
-use \SendGridSDK\Enums\IpAddressManagementRegion1;
+use \SendGridSDK\Enums\Region7;
 
 final class ListIpQuery extends QueryParams
 {
@@ -28,7 +28,7 @@ final class ListIpQuery extends QueryParams
 
     public string $pool;
 
-    public IpAddressManagementRegion1 $region;
+    public Region7 $region;
 
     public int $start_added_at;
 }

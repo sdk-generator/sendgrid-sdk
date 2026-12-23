@@ -5,7 +5,7 @@ namespace SendGridSDK\DTO;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Enums\AlertsType;
+use \SendGridSDK\Enums\Type2;
 
 final class GetAlertResponse200 extends DTO
 {
@@ -23,7 +23,7 @@ final class GetAlertResponse200 extends DTO
     public int $percentage;
 
     #[Required]
-    public AlertsType $type;
+    public Type2 $type;
 
     #[Required]
     public int $updated_at;

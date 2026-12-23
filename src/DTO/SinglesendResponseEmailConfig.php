@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace SendGridSDK\DTO;
 
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Enums\Editor;
+use \SendGridSDK\Enums\Editor1;
 
 final class SinglesendResponseEmailConfig extends DTO
 {
@@ -12,7 +12,7 @@ final class SinglesendResponseEmailConfig extends DTO
 
     public string $design_id;
 
-    public Editor $editor;
+    public Editor1 $editor;
 
     public bool $generate_plain_content;
 

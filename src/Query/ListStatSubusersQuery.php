@@ -5,11 +5,11 @@ namespace SendGridSDK\Query;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Request\QueryParams;
-use \SendGridSDK\Enums\AggregatedBy1;
+use \SendGridSDK\Enums\SubusersAggregatedBy;
 
 final class ListStatSubusersQuery extends QueryParams
 {
-    public AggregatedBy1 $aggregated_by;
+    public SubusersAggregatedBy $aggregated_by;
 
     public string $end_date;
 

@@ -5,11 +5,11 @@ namespace SendGridSDK\Query;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Request\QueryParams;
-use \SendGridSDK\Enums\AggregatedBy1;
+use \SendGridSDK\Enums\StatsAggregatedBy;
 
 final class ListCategoryStatQuery extends QueryParams
 {
-    public AggregatedBy1 $aggregated_by;
+    public StatsAggregatedBy $aggregated_by;
 
     #[Required]
     public string $categories;

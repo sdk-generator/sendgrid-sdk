@@ -5,10 +5,10 @@ namespace SendGridSDK\Path;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Request\UriParams;
-use \SendGridSDK\Enums\Classification;
+use \SendGridSDK\Enums\Classification1;
 
 final class ClassificationPath extends UriParams
 {
     #[Required]
-    public Classification $classification;
+    public Classification1 $classification;
 }

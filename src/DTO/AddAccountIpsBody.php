@@ -5,7 +5,7 @@ namespace SendGridSDK\DTO;
 
 use \SDKRuntime\Attributes\{Range, Required};
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Enums\IpAddressManagementItems;
+use \SendGridSDK\Enums\IpProvisioningRegion1;
 
 final class AddAccountIpsBody extends DTO
 {
@@ -13,5 +13,5 @@ final class AddAccountIpsBody extends DTO
     public int $count;
 
     #[Required]
-    public IpAddressManagementItems $region;
+    public IpProvisioningRegion1 $region;
 }

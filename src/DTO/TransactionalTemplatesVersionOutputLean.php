@@ -5,13 +5,13 @@ namespace SendGridSDK\DTO;
 
 use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Enums\{Active, Editor};
+use \SendGridSDK\Enums\{Active1, Editor1};
 
 final class TransactionalTemplatesVersionOutputLean extends DTO
 {
-    public Active $active;
+    public Active1 $active;
 
-    public Editor $editor;
+    public Editor1 $editor;
 
     public bool $generate_plain_content;
 
