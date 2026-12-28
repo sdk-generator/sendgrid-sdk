@@ -3,18 +3,17 @@ declare(strict_types=1);
 
 namespace SendGridSDK\DTOs;
 
-use \SDKRuntime\Attributes\{Length, Required, Schema};
+use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\{Segment2xxContactsSample, Strings};
+use \SendGridSDK\Collections\{ContactResponseArray, Strings};
 
-#[Schema('{"properties":{"parent_list_ids":{"uniqueItems":true}}}')]
 final class Segment2xx extends DTO
 {
     #[Required]
     public int $contacts_count;
 
     #[Required]
-    public Segment2xxContactsSample $contacts_sample;
+    public ContactResponseArray $contacts_sample;
 
     #[Required]
     public string $created_at;

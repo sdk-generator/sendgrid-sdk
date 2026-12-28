@@ -5,10 +5,10 @@ namespace SendGridSDK\DTOs\V3\Marketing\Segments\BySegmentId\Delete;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\DeleteSegmentMcSegmentsResponse404Errors;
+use \SendGridSDK\Collections\V3\Marketing\Segments\BySegmentId\Delete\Response404\Errors;
 
 final class Response404 extends DTO
 {
     #[Required]
-    public DeleteSegmentMcSegmentsResponse404Errors $errors;
+    public Errors $errors;
 }

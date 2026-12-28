@@ -5,10 +5,10 @@ namespace SendGridSDK\DTOs\V3\Contactdb\Lists\Get;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\ListContactDbListResponse200Lists;
+use \SendGridSDK\Collections\ContactdbList2xxArray;
 
 final class Response200 extends DTO
 {
     #[Required]
-    public ListContactDbListResponse200Lists $lists;
+    public ContactdbList2xxArray $lists;
 }

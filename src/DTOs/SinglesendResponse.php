@@ -3,16 +3,16 @@ declare(strict_types=1);
 
 namespace SendGridSDK\DTOs;
 
-use \SDKRuntime\Attributes\{Items, Length, Schema};
+use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\{SinglesendResponseWarnings, Strings};
+use \SendGridSDK\Collections\Strings;
+use \SendGridSDK\Collections\SinglesendResponse\Warnings;
 use \SendGridSDK\DTOs\SinglesendResponse\{EmailConfig, SendTo};
 use \SendGridSDK\Enums\McSinglesendsStatus2;
 
-#[Schema('{"properties":{"categories":{"uniqueItems":true}}}')]
 final class SinglesendResponse extends DTO
 {
-    #[Items(max: 10)]
+    #[Length(max: 10)]
     public Strings $categories;
 
     public string $created_at;
@@ -32,5 +32,5 @@ final class SinglesendResponse extends DTO
 
     public string $updated_at;
 
-    public SinglesendResponseWarnings $warnings;
+    public Warnings $warnings;
 }

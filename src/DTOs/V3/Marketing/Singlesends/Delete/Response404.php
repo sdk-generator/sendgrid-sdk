@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace SendGridSDK\DTOs\V3\Marketing\Singlesends\Delete;
 
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\DeleteSingleSendsResponse404Errors;
+use \SendGridSDK\Collections\V3\Marketing\Singlesends\Delete\Response404\Errors;
 
 final class Response404 extends DTO
 {
-    public DeleteSingleSendsResponse404Errors $errors;
+    public Errors $errors;
 }

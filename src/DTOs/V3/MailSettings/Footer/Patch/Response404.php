@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace SendGridSDK\DTOs\V3\MailSettings\Footer\Patch;
 
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\UpdateFooterResponse404Errors;
+use \SendGridSDK\Collections\V3\MailSettings\Footer\Patch\Response404\Errors;
 
 final class Response404 extends DTO
 {
-    public UpdateFooterResponse404Errors $errors;
+    public Errors $errors;
 }

@@ -3,13 +3,12 @@ declare(strict_types=1);
 
 namespace SendGridSDK\DTOs\V3\Marketing\Contacts\Imports\Put;
 
-use \SDKRuntime\Attributes\{Required, Schema};
+use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\ImportContactResponse400Errors;
+use \SendGridSDK\Collections\ContactsErrorArray;
 
-#[Schema('{"properties":{"errors":{"uniqueItems":true}}}')]
 final class Response400 extends DTO
 {
     #[Required]
-    public ImportContactResponse400Errors $errors;
+    public ContactsErrorArray $errors;
 }

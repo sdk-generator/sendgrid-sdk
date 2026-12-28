@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace SendGridSDK\DTOs\V3\Marketing\Contacts\Search\Post;
 
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\SearchContactResponse400Errors;
+use \SendGridSDK\Collections\V3\Marketing\Contacts\Search\Post\Response400\Errors;
 
 final class Response400 extends DTO
 {
-    public SearchContactResponse400Errors $errors;
+    public Errors $errors;
 }

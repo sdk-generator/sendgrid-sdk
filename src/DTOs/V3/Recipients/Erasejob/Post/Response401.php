@@ -5,10 +5,10 @@ namespace SendGridSDK\DTOs\V3\Recipients\Erasejob\Post;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\EraseRecipientEmailDataResponse401Errors;
+use \SendGridSDK\Collections\RecipientsDataErasureErrorV1Array;
 
 final class Response401 extends DTO
 {
     #[Required]
-    public EraseRecipientEmailDataResponse401Errors $errors;
+    public RecipientsDataErasureErrorV1Array $errors;
 }

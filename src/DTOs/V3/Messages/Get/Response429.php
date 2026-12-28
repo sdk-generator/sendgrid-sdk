@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace SendGridSDK\DTOs\V3\Messages\Get;
 
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\ListMessageResponse429Errors;
+use \SendGridSDK\Collections\V3\Messages\Get\Response429\Errors;
 
 final class Response429 extends DTO
 {
-    public ListMessageResponse429Errors $errors;
+    public Errors $errors;
 }

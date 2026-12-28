@@ -5,10 +5,10 @@ namespace SendGridSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\EmailLogsGetMessagesByFilterResponseMessages;
+use \SendGridSDK\Collections\EmailLogsMessageArray;
 
 final class EmailLogsGetMessagesByFilterResponse extends DTO
 {
     #[Required]
-    public EmailLogsGetMessagesByFilterResponseMessages $messages;
+    public EmailLogsMessageArray $messages;
 }

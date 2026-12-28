@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace SendGridSDK\DTOs\V3\User\Settings\EnforcedTls\Patch;
 
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\UpdateEnforcedTlsSettingResponse500Errors;
+use \SendGridSDK\Collections\V3\User\Settings\EnforcedTls\Patch\Response500\Errors;
 
 final class Response500 extends DTO
 {
-    public UpdateEnforcedTlsSettingResponse500Errors $errors;
+    public Errors $errors;
 }

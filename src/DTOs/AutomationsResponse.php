@@ -5,12 +5,12 @@ namespace SendGridSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\AutomationsResponseResults;
+use \SendGridSDK\Collections\AutomationsResponse\Results;
 
 final class AutomationsResponse extends DTO
 {
     public McStatsMetadata $_metadata;
 
     #[Required]
-    public AutomationsResponseResults $results;
+    public Results $results;
 }

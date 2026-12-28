@@ -5,7 +5,7 @@ namespace SendGridSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\SinglesendsResponseResults;
+use \SendGridSDK\Collections\SinglesendsResponse\Results;
 
 final class SinglesendsResponse extends DTO
 {
@@ -13,5 +13,5 @@ final class SinglesendsResponse extends DTO
     public McStatsMetadata $_metadata;
 
     #[Required]
-    public SinglesendsResponseResults $results;
+    public Results $results;
 }

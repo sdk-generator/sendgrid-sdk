@@ -5,7 +5,7 @@ namespace SendGridSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\SinglesendsLinkStatsResponseResults;
+use \SendGridSDK\Collections\SinglesendsLinkStatsResponse\Results;
 
 final class SinglesendsLinkStatsResponse extends DTO
 {
@@ -13,7 +13,7 @@ final class SinglesendsLinkStatsResponse extends DTO
     public LinkTrackingMetadata $_metadata;
 
     #[Required]
-    public SinglesendsLinkStatsResponseResults $results;
+    public Results $results;
 
     public int $total_clicks;
 }

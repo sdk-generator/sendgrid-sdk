@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace SendGridSDK\DTOs\V3\Marketing\Integrations\ById\Get;
 
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\FindIntegrationByIdResponse403Errors;
+use \SendGridSDK\Collections\ForbiddenArray;
 
 final class Response403 extends DTO
 {
-    public FindIntegrationByIdResponse403Errors $errors;
+    public ForbiddenArray $errors;
 }

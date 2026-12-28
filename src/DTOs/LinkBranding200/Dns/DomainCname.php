@@ -3,11 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\DTOs\LinkBranding200\Dns;
 
-use \SDKRuntime\Attributes\{Required, Schema};
+use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 use \SendGridSDK\Enums\LinkBrandingType;
 
-#[Schema('{"properties":{"valid":{"allOf":[{"enum":[false,true]}]}}}')]
 final class DomainCname extends DTO
 {
     #[Required]

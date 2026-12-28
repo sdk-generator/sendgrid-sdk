@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace SendGridSDK\DTOs\V3\MailSettings\BouncePurge\Get;
 
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\ListBouncePurgeResponse400Errors;
+use \SendGridSDK\Collections\V3\MailSettings\BouncePurge\Get\Response400\Errors;
 
 final class Response400 extends DTO
 {
-    public ListBouncePurgeResponse400Errors $errors;
+    public Errors $errors;
 }

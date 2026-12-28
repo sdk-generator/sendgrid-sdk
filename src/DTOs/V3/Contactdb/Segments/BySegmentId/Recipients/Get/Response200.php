@@ -5,10 +5,10 @@ namespace SendGridSDK\DTOs\V3\Contactdb\Segments\BySegmentId\Recipients\Get;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\ListRecipientForSegmentResponse200Recipients;
+use \SendGridSDK\Collections\ContactdbRecipient200Array;
 
 final class Response200 extends DTO
 {
     #[Required]
-    public ListRecipientForSegmentResponse200Recipients $recipients;
+    public ContactdbRecipient200Array $recipients;
 }

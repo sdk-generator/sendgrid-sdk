@@ -5,10 +5,10 @@ namespace SendGridSDK\DTOs\V3\Whitelabel\Ips\ById\Validate\Post;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\ValidateReverseDnsResponse500Errors;
+use \SendGridSDK\Collections\V3\Whitelabel\Ips\ById\Validate\Post\Response500\Errors;
 
 final class Response500 extends DTO
 {
     #[Required]
-    public ValidateReverseDnsResponse500Errors $errors;
+    public Errors $errors;
 }

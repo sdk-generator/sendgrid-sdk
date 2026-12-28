@@ -5,10 +5,10 @@ namespace SendGridSDK\DTOs\V3\Partners\Accounts\ByAccountID\State\Put;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\UpdateAccountStateResponse400Errors;
+use \SendGridSDK\Collections\AccountProvisioningErrorResponseArray;
 
 final class Response400 extends DTO
 {
     #[Required]
-    public UpdateAccountStateResponse400Errors $errors;
+    public AccountProvisioningErrorResponseArray $errors;
 }

@@ -5,7 +5,7 @@ namespace SendGridSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\TransactionalTemplateVersionOutputWarnings;
+use \SendGridSDK\Collections\TransactionalTemplateWarningArray;
 use \SendGridSDK\Enums\{Active1, Editor1};
 
 final class TransactionalTemplateVersionOutput extends DTO
@@ -36,5 +36,5 @@ final class TransactionalTemplateVersionOutput extends DTO
 
     public string $updated_at;
 
-    public TransactionalTemplateVersionOutputWarnings $warnings;
+    public TransactionalTemplateWarningArray $warnings;
 }

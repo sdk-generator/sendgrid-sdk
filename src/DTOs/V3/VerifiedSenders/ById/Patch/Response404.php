@@ -5,10 +5,10 @@ namespace SendGridSDK\DTOs\V3\VerifiedSenders\ById\Patch;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\UpdateVerifiedSenderResponse404Errors;
+use \SendGridSDK\Collections\V3\VerifiedSenders\ById\Patch\Response404\Errors;
 
 final class Response404 extends DTO
 {
     #[Required]
-    public UpdateVerifiedSenderResponse404Errors $errors;
+    public Errors $errors;
 }

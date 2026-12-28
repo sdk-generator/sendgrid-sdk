@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace SendGridSDK\DTOs\V3\SendIps\Ips\Get\Response200\Result;
 
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\ListIpResponse200ResultItemPools;
+use \SendGridSDK\Collections\V3\SendIps\Ips\Get\Response200\Result\Item\Pools;
 use \SendGridSDK\Enums\IpAddressManagementRegion;
 
 final class Item extends DTO
@@ -21,7 +21,7 @@ final class Item extends DTO
 
     public ?bool $is_parent_assigned;
 
-    public ListIpResponse200ResultItemPools $pools;
+    public Pools $pools;
 
     public IpAddressManagementRegion $region;
 

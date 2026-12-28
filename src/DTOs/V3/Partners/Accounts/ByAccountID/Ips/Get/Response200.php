@@ -5,7 +5,7 @@ namespace SendGridSDK\DTOs\V3\Partners\Accounts\ByAccountID\Ips\Get;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\ListAccountIpsResponse200Result;
+use \SendGridSDK\Collections\V3\Partners\Accounts\ByAccountID\Ips\Get\Response200\Result;
 use \SendGridSDK\DTOs\IpProvisioningPagination;
 
 final class Response200 extends DTO
@@ -14,5 +14,5 @@ final class Response200 extends DTO
     public IpProvisioningPagination $pages;
 
     #[Required]
-    public ListAccountIpsResponse200Result $result;
+    public Result $result;
 }

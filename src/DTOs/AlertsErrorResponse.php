@@ -4,11 +4,11 @@ declare(strict_types=1);
 namespace SendGridSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\AlertsErrorResponseErrors;
+use \SendGridSDK\Collections\AlertsErrorResponse\Errors;
 
 final class AlertsErrorResponse extends DTO
 {
-    public AlertsErrorResponseErrors $errors;
+    public Errors $errors;
 
     public string $id;
 }

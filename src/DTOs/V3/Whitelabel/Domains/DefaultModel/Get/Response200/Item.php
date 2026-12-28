@@ -5,7 +5,8 @@ namespace SendGridSDK\DTOs\V3\Whitelabel\Domains\DefaultModel\Get\Response200;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\{ListDefaultAuthenticatedDomainResponse200ItemSubusers, Strings};
+use \SendGridSDK\Collections\Strings;
+use \SendGridSDK\Collections\V3\Whitelabel\Domains\DefaultModel\Get\Response200\Item\Subusers;
 use \SendGridSDK\DTOs\V3\Whitelabel\Domains\DefaultModel\Get\Response200\Item\Dns;
 
 final class Item extends DTO
@@ -39,7 +40,7 @@ final class Item extends DTO
     #[Required]
     public string $subdomain;
 
-    public ListDefaultAuthenticatedDomainResponse200ItemSubusers $subusers;
+    public Subusers $subusers;
 
     #[Required]
     public float $user_id;

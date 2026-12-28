@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace SendGridSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\AccountProvisioningAssignedOfferingListOfferings;
+use \SendGridSDK\Collections\AccountProvisioningAssignedOfferingV1Array;
 
 final class AccountProvisioningAssignedOfferingList extends DTO
 {
-    public AccountProvisioningAssignedOfferingListOfferings $offerings;
+    public AccountProvisioningAssignedOfferingV1Array $offerings;
 }

@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace SendGridSDK\DTOs\V3\Marketing\Integrations\Delete;
 
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\DeleteIntegrationResponse403Errors;
+use \SendGridSDK\Collections\ForbiddenArray;
 
 final class Response403 extends DTO
 {
-    public DeleteIntegrationResponse403Errors $errors;
+    public ForbiddenArray $errors;
 }

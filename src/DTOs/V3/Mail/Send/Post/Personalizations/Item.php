@@ -4,23 +4,20 @@ declare(strict_types=1);
 namespace SendGridSDK\DTOs\V3\Mail\Send\Post\Personalizations;
 
 use \stdClass;
-use \SDKRuntime\Attributes\{Items, Length, Required, Schema};
+use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\{
-    SendMailBodyPersonalizationsItemBcc, SendMailBodyPersonalizationsItemCc, SendMailBodyPersonalizationsItemTo,
-    StringMap
-};
+use \SendGridSDK\Collections\{MailToArray, StringMap};
 use \SendGridSDK\DTOs\MailFrom;
 
-#[Schema('{"properties":{"custom_args":{"maxProperties":10000}}}')]
 final class Item extends DTO
 {
-    #[Items(max: 1000)]
-    public SendMailBodyPersonalizationsItemBcc $bcc;
+    #[Length(max: 1000)]
+    public MailToArray $bcc;
 
-    #[Items(max: 1000)]
-    public SendMailBodyPersonalizationsItemCc $cc;
+    #[Length(max: 1000)]
+    public MailToArray $cc;
 
+    #[Length(max: 10000)]
     public stdClass $custom_args;
 
     public stdClass $dynamic_template_data;
@@ -34,8 +31,9 @@ final class Item extends DTO
     #[Length(min: 1)]
     public string $subject;
 
+    #[Length(max: 10000)]
     public StringMap $substitutions;
 
     #[Required]
-    public SendMailBodyPersonalizationsItemTo $to;
+    public MailToArray $to;
 }

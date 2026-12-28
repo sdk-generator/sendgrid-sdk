@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace SendGridSDK\DTOs\V3\MailSettings\ForwardBounce\Get;
 
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\ListForwardBounceResponse500Errors;
+use \SendGridSDK\Collections\V3\MailSettings\ForwardBounce\Get\Response500\Errors;
 
 final class Response500 extends DTO
 {
-    public ListForwardBounceResponse500Errors $errors;
+    public Errors $errors;
 }

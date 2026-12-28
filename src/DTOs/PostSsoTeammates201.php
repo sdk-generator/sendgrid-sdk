@@ -4,7 +4,8 @@ declare(strict_types=1);
 namespace SendGridSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\{PostSsoTeammates201SubuserAccess, Strings};
+use \SendGridSDK\Collections\Strings;
+use \SendGridSDK\Collections\PostSsoTeammates201\SubuserAccess;
 
 final class PostSsoTeammates201 extends DTO
 {
@@ -22,5 +23,5 @@ final class PostSsoTeammates201 extends DTO
 
     public Strings $scopes;
 
-    public PostSsoTeammates201SubuserAccess $subuser_access;
+    public SubuserAccess $subuser_access;
 }

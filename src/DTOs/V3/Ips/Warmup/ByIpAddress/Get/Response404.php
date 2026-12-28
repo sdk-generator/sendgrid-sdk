@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace SendGridSDK\DTOs\V3\Ips\Warmup\ByIpAddress\Get;
 
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\GetWarmUpIpResponse404Errors;
+use \SendGridSDK\Collections\V3\Ips\Warmup\ByIpAddress\Get\Response404\Errors;
 
 final class Response404 extends DTO
 {
-    public GetWarmUpIpResponse404Errors $errors;
+    public Errors $errors;
 }

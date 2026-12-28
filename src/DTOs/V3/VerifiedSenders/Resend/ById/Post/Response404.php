@@ -5,10 +5,10 @@ namespace SendGridSDK\DTOs\V3\VerifiedSenders\Resend\ById\Post;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\ResendVerifiedSenderResponse404Errors;
+use \SendGridSDK\Collections\V3\VerifiedSenders\Resend\ById\Post\Response404\Errors;
 
 final class Response404 extends DTO
 {
     #[Required]
-    public ResendVerifiedSenderResponse404Errors $errors;
+    public Errors $errors;
 }

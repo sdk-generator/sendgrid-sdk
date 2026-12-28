@@ -3,11 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\DTOs;
 
-use \SDKRuntime\Attributes\{Required, Schema};
+use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 use \SendGridSDK\DTOs\LinkBranding200\Dns;
 
-#[Schema('{"properties":{"default":{"allOf":[{"enum":[false,true]}]},"legacy":{"allOf":[{"enum":[false,true]}]},"valid":{"allOf":[{"enum":[false,true]}]}}}')]
 final class LinkBranding200 extends DTO
 {
     #[Required]

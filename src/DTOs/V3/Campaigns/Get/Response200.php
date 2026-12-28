@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace SendGridSDK\DTOs\V3\Campaigns\Get;
 
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\ListCampaignResponse200Result;
+use \SendGridSDK\Collections\Campaigns2xxArray;
 
 final class Response200 extends DTO
 {
-    public ListCampaignResponse200Result $result;
+    public Campaigns2xxArray $result;
 }

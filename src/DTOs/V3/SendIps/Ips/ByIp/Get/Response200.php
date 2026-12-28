@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace SendGridSDK\DTOs\V3\SendIps\Ips\ByIp\Get;
 
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\GetIpResponse200Pools;
+use \SendGridSDK\Collections\V3\SendIps\Ips\ByIp\Get\Response200\Pools;
 
 final class Response200 extends DTO
 {
@@ -20,7 +20,7 @@ final class Response200 extends DTO
 
     public bool $is_parent_assigned;
 
-    public GetIpResponse200Pools $pools;
+    public Pools $pools;
 
     public string $region;
 

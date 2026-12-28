@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace SendGridSDK\DTOs\V3\Marketing\Singlesends\Post;
 
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\CreateSingleSendResponse400Errors;
+use \SendGridSDK\Collections\V3\Marketing\Singlesends\Post\Response400\Errors;
 
 final class Response400 extends DTO
 {
-    public CreateSingleSendResponse400Errors $errors;
+    public Errors $errors;
 }

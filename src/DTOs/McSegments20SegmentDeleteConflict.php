@@ -5,10 +5,10 @@ namespace SendGridSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\McSegments20SegmentDeleteConflictErrors;
+use \SendGridSDK\Collections\McSegments20SegmentDeleteConflict\Errors;
 
 final class McSegments20SegmentDeleteConflict extends DTO
 {
     #[Required]
-    public McSegments20SegmentDeleteConflictErrors $errors;
+    public Errors $errors;
 }

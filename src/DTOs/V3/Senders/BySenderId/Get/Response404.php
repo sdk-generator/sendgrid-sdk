@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace SendGridSDK\DTOs\V3\Senders\BySenderId\Get;
 
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\GetSenderResponse404Errors;
+use \SendGridSDK\Collections\V3\Senders\BySenderId\Get\Response404\Errors;
 
 final class Response404 extends DTO
 {
-    public GetSenderResponse404Errors $errors;
+    public Errors $errors;
 }

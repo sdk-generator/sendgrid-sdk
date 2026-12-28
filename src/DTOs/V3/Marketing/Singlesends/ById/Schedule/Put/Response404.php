@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace SendGridSDK\DTOs\V3\Marketing\Singlesends\ById\Schedule\Put;
 
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\ScheduleSingleSendResponse404Errors;
+use \SendGridSDK\Collections\V3\Marketing\Singlesends\ById\Schedule\Put\Response404\Errors;
 
 final class Response404 extends DTO
 {
-    public ScheduleSingleSendResponse404Errors $errors;
+    public Errors $errors;
 }

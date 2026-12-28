@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace SendGridSDK\DTOs;
 
-use \SDKRuntime\Attributes\{Items, Length};
+use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
 use \SendGridSDK\Collections\Strings;
 use \SendGridSDK\DTOs\ContactRequest\CustomFields;
@@ -16,7 +16,7 @@ final class ContactRequest extends DTO
     #[Length(max: 100)]
     public string $address_line_2;
 
-    #[Items(min: 0, max: 5)]
+    #[Length(min: 0, max: 5)]
     public Strings $alternate_emails;
 
     #[Length(max: 254)]

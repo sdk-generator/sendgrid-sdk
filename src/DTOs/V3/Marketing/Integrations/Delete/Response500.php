@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace SendGridSDK\DTOs\V3\Marketing\Integrations\Delete;
 
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\DeleteIntegrationResponse500Errors;
+use \SendGridSDK\Collections\InternalErrorArray;
 
 final class Response500 extends DTO
 {
-    public DeleteIntegrationResponse500Errors $errors;
+    public InternalErrorArray $errors;
 }

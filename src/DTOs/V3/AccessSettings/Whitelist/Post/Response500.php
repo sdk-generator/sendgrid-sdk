@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace SendGridSDK\DTOs\V3\AccessSettings\Whitelist\Post;
 
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\AddIpToAllowListResponse500Errors;
+use \SendGridSDK\Collections\V3\AccessSettings\Whitelist\Post\Response500\Errors;
 
 final class Response500 extends DTO
 {
-    public AddIpToAllowListResponse500Errors $errors;
+    public Errors $errors;
 }

@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace SendGridSDK\DTOs\V3\SendIps\Ips\Post;
 
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\AddIpResponse401Errors;
+use \SendGridSDK\Collections\V3\SendIps\Ips\Post\Response401\Errors;
 
 final class Response401 extends DTO
 {
-    public AddIpResponse401Errors $errors;
+    public Errors $errors;
 }

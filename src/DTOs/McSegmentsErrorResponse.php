@@ -4,11 +4,11 @@ declare(strict_types=1);
 namespace SendGridSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\McSegmentsErrorResponseErrors;
+use \SendGridSDK\Collections\McSegmentsErrorResponse\Errors;
 
 final class McSegmentsErrorResponse extends DTO
 {
-    public McSegmentsErrorResponseErrors $errors;
+    public Errors $errors;
 
     public string $id;
 }

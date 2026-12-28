@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace SendGridSDK\DTOs\V3\Partners\Accounts\ByAccountID\Delete;
 
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\DeleteAccountResponse404Errors;
+use \SendGridSDK\Collections\AccountProvisioningErrorResponseArray;
 
 final class Response404 extends DTO
 {
-    public DeleteAccountResponse404Errors $errors;
+    public AccountProvisioningErrorResponseArray $errors;
 }

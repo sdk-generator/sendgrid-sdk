@@ -5,7 +5,7 @@ namespace SendGridSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\ReverseDnsUsers;
+use \SendGridSDK\Collections\ReverseDns\Users;
 use \SendGridSDK\DTOs\ReverseDns\ARecord;
 
 final class ReverseDns extends DTO
@@ -33,7 +33,7 @@ final class ReverseDns extends DTO
     public string $subdomain;
 
     #[Required]
-    public ReverseDnsUsers $users;
+    public Users $users;
 
     #[Required]
     public bool $valid;

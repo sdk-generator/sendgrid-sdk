@@ -5,13 +5,13 @@ namespace SendGridSDK\DTOs\ContactdbRecipient200\Recipients;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\ContactdbRecipient200RecipientsItemCustomFields;
+use \SendGridSDK\Collections\ContactdbCustomFieldIdValueArray;
 
 final class Item extends DTO
 {
     public float $created_at;
 
-    public ContactdbRecipient200RecipientsItemCustomFields $custom_fields;
+    public ContactdbCustomFieldIdValueArray $custom_fields;
 
     #[Required]
     public string $email;

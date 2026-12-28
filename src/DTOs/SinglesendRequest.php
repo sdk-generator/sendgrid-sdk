@@ -3,15 +3,14 @@ declare(strict_types=1);
 
 namespace SendGridSDK\DTOs;
 
-use \SDKRuntime\Attributes\{Items, Length, Required, Schema};
+use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \SendGridSDK\Collections\Strings;
 use \SendGridSDK\DTOs\SinglesendRequest\{EmailConfig, SendTo};
 
-#[Schema('{"properties":{"categories":{"uniqueItems":true}}}')]
 final class SinglesendRequest extends DTO
 {
-    #[Items(max: 10)]
+    #[Length(max: 10)]
     public Strings $categories;
 
     public EmailConfig $email_config;

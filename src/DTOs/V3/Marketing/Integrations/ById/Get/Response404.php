@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace SendGridSDK\DTOs\V3\Marketing\Integrations\ById\Get;
 
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\FindIntegrationByIdResponse404Errors;
+use \SendGridSDK\Collections\IntegrationNotFoundArray;
 
 final class Response404 extends DTO
 {
-    public FindIntegrationByIdResponse404Errors $errors;
+    public IntegrationNotFoundArray $errors;
 }

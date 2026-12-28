@@ -5,10 +5,10 @@ namespace SendGridSDK\DTOs\V3\Partners\Accounts\ByAccountID\Delete;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\DeleteAccountResponse400Errors;
+use \SendGridSDK\Collections\AccountProvisioningErrorResponseArray;
 
 final class Response400 extends DTO
 {
     #[Required]
-    public DeleteAccountResponse400Errors $errors;
+    public AccountProvisioningErrorResponseArray $errors;
 }

@@ -5,7 +5,7 @@ namespace SendGridSDK\DTOs\McSegments20SegmentDeleteConflict\Errors;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\McSegments20SegmentDeleteConflictErrorsItemResources;
+use \SendGridSDK\Collections\McSegments20InUseResourceArray;
 
 final class Item extends DTO
 {
@@ -15,5 +15,5 @@ final class Item extends DTO
     #[Required]
     public string $message;
 
-    public McSegments20SegmentDeleteConflictErrorsItemResources $resources;
+    public McSegments20InUseResourceArray $resources;
 }

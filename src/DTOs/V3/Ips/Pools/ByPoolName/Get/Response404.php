@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace SendGridSDK\DTOs\V3\Ips\Pools\ByPoolName\Get;
 
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\GetIpPoolIpsResponse404Errors;
+use \SendGridSDK\Collections\V3\Ips\Pools\ByPoolName\Get\Response404\Errors;
 
 final class Response404 extends DTO
 {
-    public GetIpPoolIpsResponse404Errors $errors;
+    public Errors $errors;
 }

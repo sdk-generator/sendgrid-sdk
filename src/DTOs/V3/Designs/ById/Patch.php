@@ -3,14 +3,13 @@ declare(strict_types=1);
 
 namespace SendGridSDK\DTOs\V3\Designs\ById;
 
-use \SDKRuntime\Attributes\{Items, Length, Schema};
+use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
 use \SendGridSDK\Collections\Strings;
 
-#[Schema('{"properties":{"categories":{"uniqueItems":true}}}')]
 final class Patch extends DTO
 {
-    #[Items(max: 10)]
+    #[Length(max: 10)]
     public Strings $categories;
 
     public bool $generate_plain_content;

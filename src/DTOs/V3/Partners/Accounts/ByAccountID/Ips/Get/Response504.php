@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace SendGridSDK\DTOs\V3\Partners\Accounts\ByAccountID\Ips\Get;
 
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\ListAccountIpsResponse504Errors;
+use \SendGridSDK\Collections\IpProvisioningErrorResponseArray;
 
 final class Response504 extends DTO
 {
-    public ListAccountIpsResponse504Errors $errors;
+    public IpProvisioningErrorResponseArray $errors;
 }

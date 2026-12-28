@@ -4,9 +4,8 @@ declare(strict_types=1);
 namespace SendGridSDK\DTOs\V3\Contactdb\Exports\Get\Response200\Result;
 
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\{
-    ListExportRecipientResponse200ResultItemLists, ListExportRecipientResponse200ResultItemSegments, Strings
-};
+use \SendGridSDK\Collections\Strings;
+use \SendGridSDK\Collections\V3\Contactdb\Exports\Get\Response200\Result\Item\{Lists, Segments};
 use \SendGridSDK\DTOs\V3\Contactdb\Exports\Get\Response200\Result\Item\Metadata;
 
 final class Item extends DTO
@@ -23,9 +22,9 @@ final class Item extends DTO
 
     public string $id;
 
-    public ListExportRecipientResponse200ResultItemLists $lists;
+    public Lists $lists;
 
-    public ListExportRecipientResponse200ResultItemSegments $segments;
+    public Segments $segments;
 
     public string $status;
 

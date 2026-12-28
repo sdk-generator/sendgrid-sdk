@@ -4,11 +4,11 @@ declare(strict_types=1);
 namespace SendGridSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\WebhooksErrorResponseErrors;
+use \SendGridSDK\Collections\WebhooksErrorResponse\Errors;
 
 final class WebhooksErrorResponse extends DTO
 {
-    public WebhooksErrorResponseErrors $errors;
+    public Errors $errors;
 
     public string $id;
 }

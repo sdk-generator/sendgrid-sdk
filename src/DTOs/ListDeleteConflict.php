@@ -5,10 +5,10 @@ namespace SendGridSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\ListDeleteConflictErrors;
+use \SendGridSDK\Collections\ListDeleteConflict\Errors;
 
 final class ListDeleteConflict extends DTO
 {
     #[Required]
-    public ListDeleteConflictErrors $errors;
+    public Errors $errors;
 }

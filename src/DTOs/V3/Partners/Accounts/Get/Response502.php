@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace SendGridSDK\DTOs\V3\Partners\Accounts\Get;
 
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\ListAccountResponse502Errors;
+use \SendGridSDK\Collections\AccountProvisioningErrorResponseArray;
 
 final class Response502 extends DTO
 {
-    public ListAccountResponse502Errors $errors;
+    public AccountProvisioningErrorResponseArray $errors;
 }

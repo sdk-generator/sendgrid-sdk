@@ -5,7 +5,8 @@ namespace SendGridSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\{ContactdbRecipientResponse201Errors, Numbers, Strings};
+use \SendGridSDK\Collections\{Numbers, Strings};
+use \SendGridSDK\Collections\ContactdbRecipientResponse201\Errors;
 
 final class ContactdbRecipientResponse201 extends DTO
 {
@@ -14,7 +15,7 @@ final class ContactdbRecipientResponse201 extends DTO
 
     public Numbers $error_indices;
 
-    public ContactdbRecipientResponse201Errors $errors;
+    public Errors $errors;
 
     #[Required]
     public float $new_count;

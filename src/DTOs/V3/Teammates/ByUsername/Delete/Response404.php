@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace SendGridSDK\DTOs\V3\Teammates\ByUsername\Delete;
 
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\DeleteTeammateResponse404Errors;
+use \SendGridSDK\Collections\V3\Teammates\ByUsername\Delete\Response404\Errors;
 
 final class Response404 extends DTO
 {
-    public DeleteTeammateResponse404Errors $errors;
+    public Errors $errors;
 }

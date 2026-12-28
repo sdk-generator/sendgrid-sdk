@@ -5,12 +5,12 @@ namespace SendGridSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\ContactdbSegmentsConditions;
+use \SendGridSDK\Collections\ContactdbSegmentsConditionsArray;
 
 final class ContactdbSegments extends DTO
 {
     #[Required]
-    public ContactdbSegmentsConditions $conditions;
+    public ContactdbSegmentsConditionsArray $conditions;
 
     public int $list_id;
 

@@ -5,10 +5,10 @@ namespace SendGridSDK\DTOs\V3\VerifiedSenders\Post;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\CreateVerifiedSenderResponse400Errors;
+use \SendGridSDK\Collections\V3\VerifiedSenders\Post\Response400\Errors;
 
 final class Response400 extends DTO
 {
     #[Required]
-    public CreateVerifiedSenderResponse400Errors $errors;
+    public Errors $errors;
 }

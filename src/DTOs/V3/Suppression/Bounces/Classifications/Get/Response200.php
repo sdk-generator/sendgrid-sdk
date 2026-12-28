@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace SendGridSDK\DTOs\V3\Suppression\Bounces\Classifications\Get;
 
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\ListSuppressionBouncesClassificationsResponse200Result;
+use \SendGridSDK\Collections\V3\Suppression\Bounces\Classifications\Get\Response200\Result;
 
 final class Response200 extends DTO
 {
-    public ListSuppressionBouncesClassificationsResponse200Result $result;
+    public Result $result;
 }

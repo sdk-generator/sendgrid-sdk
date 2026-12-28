@@ -3,11 +3,11 @@ declare(strict_types=1);
 
 namespace SendGridSDK\DTOs;
 
-use \SDKRuntime\Attributes\{Length, Schema};
+use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\{SinglesendSearchStatus, Strings};
+use \SendGridSDK\Collections\Strings;
+use \SendGridSDK\Collections\SinglesendSearch\Status;
 
-#[Schema('{"properties":{"categories":{"uniqueItems":true},"status":{"uniqueItems":true}}}')]
 final class SinglesendSearch extends DTO
 {
     public Strings $categories;
@@ -15,5 +15,5 @@ final class SinglesendSearch extends DTO
     #[Length(min: 1, max: 100)]
     public string $name;
 
-    public SinglesendSearchStatus $status;
+    public Status $status;
 }

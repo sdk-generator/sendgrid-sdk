@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace SendGridSDK\DTOs;
 
-use \SDKRuntime\Attributes\{Items, Range};
+use \SDKRuntime\Attributes\{Length, Range};
 use \SDKRuntime\Models\DTO;
 use \SendGridSDK\Collections\Strings;
 
@@ -14,6 +14,6 @@ final class EmailLogsGetMessagesByFilterRequest extends DTO
 
     public string $query;
 
-    #[Items(max: 1)]
+    #[Length(max: 1)]
     public Strings $subusers;
 }

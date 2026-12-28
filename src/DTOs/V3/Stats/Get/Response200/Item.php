@@ -5,7 +5,7 @@ namespace SendGridSDK\DTOs\V3\Stats\Get\Response200;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\ListStatResponse200ItemStats;
+use \SendGridSDK\Collections\V3\Stats\Get\Response200\Item\Stats;
 
 final class Item extends DTO
 {
@@ -13,5 +13,5 @@ final class Item extends DTO
     public string $date;
 
     #[Required]
-    public ListStatResponse200ItemStats $stats;
+    public Stats $stats;
 }

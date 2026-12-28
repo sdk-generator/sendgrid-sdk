@@ -4,27 +4,25 @@ declare(strict_types=1);
 namespace SendGridSDK\DTOs\V3\Mail\Send;
 
 use \stdClass;
-use \SDKRuntime\Attributes\{Items, Length, Required, Schema};
+use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\{
-    SendMailBodyAttachments, SendMailBodyContent, SendMailBodyPersonalizations, SendMailBodyReplyToList, Strings
-};
+use \SendGridSDK\Collections\{MailToArray, Strings};
+use \SendGridSDK\Collections\V3\Mail\Send\Post\{Attachments, Content, Personalizations};
 use \SendGridSDK\DTOs\{MailFrom, MailTo};
 use \SendGridSDK\DTOs\V3\Mail\Send\Post\{Asm, MailSettings, TrackingSettings};
 
-#[Schema('{"properties":{"categories":{"uniqueItems":true},"personalizations":{"uniqueItems":false},"reply_to_list":{"uniqueItems":true}}}')]
 final class Post extends DTO
 {
     public Asm $asm;
 
-    public SendMailBodyAttachments $attachments;
+    public Attachments $attachments;
 
     public string $batch_id;
 
-    #[Items(max: 10)]
+    #[Length(max: 10)]
     public Strings $categories;
 
-    public SendMailBodyContent $content;
+    public Content $content;
 
     public string $custom_args;
 
@@ -38,13 +36,13 @@ final class Post extends DTO
 
     public MailSettings $mail_settings;
 
-    #[Required, Items(max: 1000)]
-    public SendMailBodyPersonalizations $personalizations;
+    #[Required, Length(max: 1000)]
+    public Personalizations $personalizations;
 
     public MailTo $reply_to;
 
-    #[Items(max: 1000)]
-    public SendMailBodyReplyToList $reply_to_list;
+    #[Length(max: 1000)]
+    public MailToArray $reply_to_list;
 
     public int $send_at;
 

@@ -5,10 +5,10 @@ namespace SendGridSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\AccountProvisioningCatalogCatalog;
+use \SendGridSDK\Collections\AccountProvisioningCatalog\Catalog;
 
 final class AccountProvisioningCatalog extends DTO
 {
     #[Required]
-    public AccountProvisioningCatalogCatalog $catalog;
+    public Catalog $catalog;
 }

@@ -5,7 +5,8 @@ namespace SendGridSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\{PostSsoTeammatesRequestSubuserAccess, Strings};
+use \SendGridSDK\Collections\Strings;
+use \SendGridSDK\Collections\PostSsoTeammatesRequest\SubuserAccess;
 use \SendGridSDK\Enums\Persona;
 
 final class PostSsoTeammatesRequest extends DTO
@@ -27,5 +28,5 @@ final class PostSsoTeammatesRequest extends DTO
 
     public Strings $scopes;
 
-    public PostSsoTeammatesRequestSubuserAccess $subuser_access;
+    public SubuserAccess $subuser_access;
 }

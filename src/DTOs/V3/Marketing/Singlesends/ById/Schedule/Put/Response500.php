@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace SendGridSDK\DTOs\V3\Marketing\Singlesends\ById\Schedule\Put;
 
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\ScheduleSingleSendResponse500Errors;
+use \SendGridSDK\Collections\V3\Marketing\Singlesends\ById\Schedule\Put\Response500\Errors;
 
 final class Response500 extends DTO
 {
-    public ScheduleSingleSendResponse500Errors $errors;
+    public Errors $errors;
 }

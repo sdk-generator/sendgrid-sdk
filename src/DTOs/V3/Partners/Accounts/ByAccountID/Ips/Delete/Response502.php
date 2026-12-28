@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace SendGridSDK\DTOs\V3\Partners\Accounts\ByAccountID\Ips\Delete;
 
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\RemoveAccountIpsResponse502Errors;
+use \SendGridSDK\Collections\IpProvisioningErrorResponseArray;
 
 final class Response502 extends DTO
 {
-    public RemoveAccountIpsResponse502Errors $errors;
+    public IpProvisioningErrorResponseArray $errors;
 }

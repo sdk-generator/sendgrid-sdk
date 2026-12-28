@@ -5,10 +5,10 @@ namespace SendGridSDK\DTOs\IntegrationInput;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\IntegrationInputFiltersEmailEvents;
+use \SendGridSDK\Collections\IntegrationInput\Filters\EmailEvents;
 
 final class Filters extends DTO
 {
     #[Required]
-    public IntegrationInputFiltersEmailEvents $email_events;
+    public EmailEvents $email_events;
 }

@@ -5,10 +5,10 @@ namespace SendGridSDK\DTOs\V3\Partners\Accounts\ByAccountID\Offerings;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\UpdateAccountOfferingBodyOfferings;
+use \SendGridSDK\Collections\AccountProvisioningOfferingV1Array;
 
 final class Put extends DTO
 {
     #[Required]
-    public UpdateAccountOfferingBodyOfferings $offerings;
+    public AccountProvisioningOfferingV1Array $offerings;
 }

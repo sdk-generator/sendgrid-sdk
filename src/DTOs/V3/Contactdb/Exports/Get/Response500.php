@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace SendGridSDK\DTOs\V3\Contactdb\Exports\Get;
 
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\ListExportRecipientResponse500Errors;
+use \SendGridSDK\Collections\V3\Contactdb\Exports\Get\Response500\Errors;
 
 final class Response500 extends DTO
 {
-    public ListExportRecipientResponse500Errors $errors;
+    public Errors $errors;
 }

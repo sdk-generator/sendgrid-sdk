@@ -3,11 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\DTOs\V3\Whitelabel\Links;
 
-use \SDKRuntime\Attributes\{Required, Schema};
+use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 use \SendGridSDK\Enums\LinkBrandingRegion;
 
-#[Schema('{"properties":{"default":{"allOf":[{"enum":[false,true]}]}}}')]
 final class Post extends DTO
 {
     public bool $default;

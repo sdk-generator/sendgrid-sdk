@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace SendGridSDK\DTOs\V3\Teammates\ByUsername\Patch;
 
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\UpdateTeammateResponse404Errors;
+use \SendGridSDK\Collections\V3\Teammates\ByUsername\Patch\Response404\Errors;
 
 final class Response404 extends DTO
 {
-    public UpdateTeammateResponse404Errors $errors;
+    public Errors $errors;
 }

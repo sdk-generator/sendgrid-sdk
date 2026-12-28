@@ -4,9 +4,9 @@ declare(strict_types=1);
 namespace SendGridSDK\DTOs\V3\MailSettings\BouncePurge\Patch;
 
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\UpdateBouncePurgeResponse401Errors;
+use \SendGridSDK\Collections\V3\MailSettings\BouncePurge\Patch\Response401\Errors;
 
 final class Response401 extends DTO
 {
-    public UpdateBouncePurgeResponse401Errors $errors;
+    public Errors $errors;
 }

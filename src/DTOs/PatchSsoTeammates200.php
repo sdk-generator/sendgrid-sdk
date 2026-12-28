@@ -4,7 +4,8 @@ declare(strict_types=1);
 namespace SendGridSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\{PatchSsoTeammates200SubuserAccess, Strings};
+use \SendGridSDK\Collections\Strings;
+use \SendGridSDK\Collections\PatchSsoTeammates200\SubuserAccess;
 use \SendGridSDK\Enums\UserType;
 
 final class PatchSsoTeammates200 extends DTO
@@ -37,7 +38,7 @@ final class PatchSsoTeammates200 extends DTO
 
     public string $state;
 
-    public PatchSsoTeammates200SubuserAccess $subuser_access;
+    public SubuserAccess $subuser_access;
 
     public UserType $user_type;
 

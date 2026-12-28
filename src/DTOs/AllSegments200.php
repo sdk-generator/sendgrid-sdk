@@ -3,11 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\DTOs;
 
-use \SDKRuntime\Attributes\{Length, Required, Schema};
+use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \SendGridSDK\Collections\Strings;
 
-#[Schema('{"properties":{"parent_list_ids":{"uniqueItems":true}}}')]
 final class AllSegments200 extends DTO
 {
     public McSegments20Metadata $_metadata;

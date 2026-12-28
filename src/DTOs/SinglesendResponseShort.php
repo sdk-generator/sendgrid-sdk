@@ -3,18 +3,17 @@ declare(strict_types=1);
 
 namespace SendGridSDK\DTOs;
 
-use \SDKRuntime\Attributes\{Items, Length, NullableField, Required, Schema};
+use \SDKRuntime\Attributes\{Length, NullableField, Required};
 use \SDKRuntime\Models\DTO;
 use \SendGridSDK\Collections\Strings;
 use \SendGridSDK\Enums\McSinglesendsStatus3;
 
-#[Schema('{"properties":{"categories":{"uniqueItems":true}}}')]
 final class SinglesendResponseShort extends DTO
 {
     #[Required, NullableField]
     public ?AbTestSummary $abtest;
 
-    #[Required, Items(max: 10)]
+    #[Required, Length(max: 10)]
     public Strings $categories;
 
     #[Required]

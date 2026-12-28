@@ -5,10 +5,10 @@ namespace SendGridSDK\DTOs\V3\Marketing\Segments\Get;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\ListSegmentMcSegmentsResponse500Errors;
+use \SendGridSDK\Collections\V3\Marketing\Segments\Get\Response500\Errors;
 
 final class Response500 extends DTO
 {
     #[Required]
-    public ListSegmentMcSegmentsResponse500Errors $errors;
+    public Errors $errors;
 }

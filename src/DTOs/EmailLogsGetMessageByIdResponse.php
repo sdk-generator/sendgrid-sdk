@@ -3,9 +3,10 @@ declare(strict_types=1);
 
 namespace SendGridSDK\DTOs;
 
-use \SDKRuntime\Attributes\{Items, Length, Pattern, Required};
+use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\{EmailLogsGetMessageByIdResponseEvents, StringMap, Strings};
+use \SendGridSDK\Collections\{StringMap, Strings};
+use \SendGridSDK\Collections\EmailLogsGetMessageByIdResponse\Events;
 use \SendGridSDK\Enums\EmailLogsMessageStatus;
 
 final class EmailLogsGetMessageByIdResponse extends DTO
@@ -22,8 +23,8 @@ final class EmailLogsGetMessageByIdResponse extends DTO
 
     public StringMap $custom_args;
 
-    #[Required, Items(max: 100)]
-    public EmailLogsGetMessageByIdResponseEvents $events;
+    #[Required, Length(max: 100)]
+    public Events $events;
 
     #[Required]
     public string $from_email;

@@ -5,7 +5,7 @@ namespace SendGridSDK\DTOs;
 
 use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\TransactionalTemplateVersions;
+use \SendGridSDK\Collections\TransactionalTemplatesVersionOutputLeanArray;
 use \SendGridSDK\Enums\Generation1;
 
 final class TransactionalTemplate extends DTO
@@ -22,7 +22,7 @@ final class TransactionalTemplate extends DTO
     #[Required, Pattern('^(\\d{4}-\\d{2}-\\d{2}) ((\\d{2}):(\\d{2}):(\\d{2}))$')]
     public string $updated_at;
 
-    public TransactionalTemplateVersions $versions;
+    public TransactionalTemplatesVersionOutputLeanArray $versions;
 
     public TransactionalTemplateWarning $warning;
 }

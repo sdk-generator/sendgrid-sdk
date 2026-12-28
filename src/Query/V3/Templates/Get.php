@@ -1,0 +1,18 @@
+<?php
+declare(strict_types=1);
+
+namespace SendGridSDK\Query\V3\Templates;
+
+use \SDKRuntime\Attributes\{Range, Required};
+use \SDKRuntime\Request\QueryParams;
+use \SendGridSDK\Enums\Generations;
+
+final class Get extends QueryParams
+{
+    public Generations $generations;
+
+    #[Required, Range(min: 1, max: 200)]
+    public float $page_size;
+
+    public string $page_token;
+}

@@ -3,16 +3,15 @@ declare(strict_types=1);
 
 namespace SendGridSDK\DTOs\V3\Marketing\Test\SendEmail;
 
-use \SDKRuntime\Attributes\{Items, Required, Schema};
+use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 use \SendGridSDK\Collections\Strings;
 
-#[Schema('{"properties":{"emails":{"uniqueItems":true}}}')]
 final class Post extends DTO
 {
     public string $custom_unsubscribe_url;
 
-    #[Required, Items(min: 1, max: 10)]
+    #[Required, Length(min: 1, max: 10)]
     public Strings $emails;
 
     public string $from_address;

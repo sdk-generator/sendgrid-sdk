@@ -3,10 +3,9 @@ declare(strict_types=1);
 
 namespace SendGridSDK\DTOs\ContactResponse;
 
-use \SDKRuntime\Attributes\{Length, Schema};
+use \SDKRuntime\Attributes\Length;
 use \SDKRuntime\Models\DTO;
 
-#[Schema('{"minProperties":0}')]
 final class CustomFields extends DTO
 {
     #[Length(min: 0)]

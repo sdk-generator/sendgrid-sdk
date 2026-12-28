@@ -5,7 +5,8 @@ namespace SendGridSDK\DTOs\V3\Messages\ByMsgId\Get;
 
 use \SDKRuntime\Attributes\{Length, Pattern, Range, Required};
 use \SDKRuntime\Models\DTO;
-use \SendGridSDK\Collections\{GetMessageResponse200Events, Strings};
+use \SendGridSDK\Collections\Strings;
+use \SendGridSDK\Collections\V3\Messages\ByMsgId\Get\Response200\Events;
 use \SendGridSDK\Enums\{EmailActivityStatus3, OutboundIpType};
 
 final class Response200 extends DTO
@@ -20,7 +21,7 @@ final class Response200 extends DTO
     public Strings $categories;
 
     #[Required]
-    public GetMessageResponse200Events $events;
+    public Events $events;
 
     public string $from_email;
 

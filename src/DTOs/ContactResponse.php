@@ -3,12 +3,11 @@ declare(strict_types=1);
 
 namespace SendGridSDK\DTOs;
 
-use \SDKRuntime\Attributes\{Items, Length, Pattern, Required, Schema};
+use \SDKRuntime\Attributes\{Length, Pattern, Required};
 use \SDKRuntime\Models\DTO;
 use \SendGridSDK\Collections\Strings;
 use \SendGridSDK\DTOs\ContactResponse\CustomFields;
 
-#[Schema('{"properties":{"alternate_emails":{"uniqueItems":true},"list_ids":{"uniqueItems":true},"segment_ids":{"uniqueItems":true}}}')]
 final class ContactResponse extends DTO
 {
     #[Required, Length(min: 0)]
@@ -17,7 +16,7 @@ final class ContactResponse extends DTO
     #[Required, Length(min: 0)]
     public string $address_line_2;
 
-    #[Required, Items(min: 0)]
+    #[Required, Length(min: 0)]
     public Strings $alternate_emails;
 
     #[Length(max: 254)]
