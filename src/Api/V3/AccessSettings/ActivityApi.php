@@ -1,0 +1,39 @@
+<?php
+declare(strict_types=1);
+
+namespace SendGridSDK\Api\V3\AccessSettings;
+
+use \UnexpectedValueException;
+use \SDKClient\Methods;
+use \SDKRuntime\Connector;
+use \SendGridSDK\SendGridSDK;
+use \SendGridSDK\DTOs\IpAccessManagementErrorResponse;
+use \SendGridSDK\DTOs\V3\AccessSettings\Activity\Get\{Response200, Response500};
+use \SendGridSDK\Headers\V3\AccessSettings\Activity\Get as ActivityGet;
+use \SendGridSDK\Query\V3\AccessSettings\Activity\Get;
+
+final class ActivityApi extends SendGridSDK
+{
+    public static function get(
+        ?Get $query = null,
+        ActivityGet $headers = new ActivityGet(),
+        ?Connector $connector = null,
+        string|int|null $server = null,
+    ): Response200 {
+        /** @var Response200 $result */
+        $result = self::call(
+            method: Methods::GET,
+            uri: '/v3/access_settings/activity',
+            query: $query,
+            headers: $headers,
+            requirements: [
+                [
+                    'BearerAuth' => [],
+                ],
+            ],
+            responses: [200 => Response200::class, 401 => IpAccessManagementErrorResponse::class, 403 => IpAccessManagementErrorResponse::class, 404 => IpAccessManagementErrorResponse::class, 500 => Response500::class],
+            connector: self::connection($connector, $server),
+        ) ?? throw new UnexpectedValueException('Missing response body.');
+        return $result;
+    }
+}

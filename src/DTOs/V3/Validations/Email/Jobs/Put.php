@@ -1,28 +1,14 @@
 <?php
-
 declare(strict_types=1);
 
 namespace SendGridSDK\DTOs\V3\Validations\Email\Jobs;
 
-/**
- * Example: {"file_type":"csv"}
- */
-final class Put extends \SDKGenerator\Runtime\DTO
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+use \SendGridSDK\Enums\EmailValidationFileType;
+
+final class Put extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'file_type',
-    ];
-
-    /**
-     * The format of the file you wish to upload.
-     */
-    public \SendGridSDK\Enums\ValidationFileTypeEnum $file_type;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'file_type' => is_string($value) ? $this->file_type = \SendGridSDK\Enums\ValidationFileTypeEnum::from($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    #[Required]
+    public EmailValidationFileType $file_type;
 }

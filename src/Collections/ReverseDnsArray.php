@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\SendGridSDK\DTOs\ReverseDns> */
-final class ReverseDnsArray extends \TypedArray\TypedArray
+use \SendGridSDK\DTOs\ReverseDns;
+use \TypedArray\TypedCollection;
+
+final class ReverseDnsArray extends TypedCollection
 {
-    protected string $expected_type = \SendGridSDK\DTOs\ReverseDns::class;
+    protected ReverseDns $type;
 }

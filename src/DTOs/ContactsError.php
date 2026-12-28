@@ -1,32 +1,19 @@
 <?php
-
 declare(strict_types=1);
 
 namespace SendGridSDK\DTOs;
 
-/**
- * error
- * Example: {"field":"field_name","message":"error message"}
- */
-final class ContactsError extends \SDKGenerator\Runtime\DTO
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+
+final class ContactsError extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'message',
-    ];
-
     public string $error_id;
-    public string $field;
-    public string $message;
-    public string $parameter;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'error_id' => is_string($value) ? $this->error_id = $value : parent::assignMember($name, $value),
-            'field' => is_string($value) ? $this->field = $value : parent::assignMember($name, $value),
-            'message' => is_string($value) ? $this->message = $value : parent::assignMember($name, $value),
-            'parameter' => is_string($value) ? $this->parameter = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    public string $field;
+
+    #[Required]
+    public string $message;
+
+    public string $parameter;
 }

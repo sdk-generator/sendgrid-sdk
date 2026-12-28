@@ -1,0 +1,13 @@
+<?php
+declare(strict_types=1);
+
+namespace SendGridSDK\DTOs\IpAddressManagementErrorResponse\Errors;
+
+use \SDKRuntime\Models\DTO;
+
+final class Item extends DTO
+{
+    public string $field;
+
+    public string $message;
+}

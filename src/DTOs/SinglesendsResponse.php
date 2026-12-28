@@ -1,27 +1,17 @@
 <?php
-
 declare(strict_types=1);
 
 namespace SendGridSDK\DTOs;
 
-/**
- * SinglesendsResponse
- */
-final class SinglesendsResponse extends \SDKGenerator\Runtime\DTO
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+use \SendGridSDK\Collections\SinglesendsResponse\Results;
+
+final class SinglesendsResponse extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        '_metadata',
-        'results',
-    ];
+    #[Required]
+    public McStatsMetadata $_metadata;
 
-    public \SendGridSDK\DTOs\Mc\StatsMetadata $_metadata;
-    public \SendGridSDK\Collections\SinglesendsResponse\ResultsArray $results;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            '_metadata' => $value instanceof \stdClass ? $this->_metadata = new \SendGridSDK\DTOs\Mc\StatsMetadata($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    #[Required]
+    public Results $results;
 }

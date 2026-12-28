@@ -1,30 +1,17 @@
 <?php
-
 declare(strict_types=1);
 
 namespace SendGridSDK\DTOs\V3\Partners\Accounts;
 
-/**
- * CreateAccountParams
- */
-final class Post extends \SDKGenerator\Runtime\DTO
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+use \SendGridSDK\Collections\AccountProvisioningOfferingV1Array;
+use \SendGridSDK\DTOs\AccountProvisioningProfile;
+
+final class Post extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'offerings',
-    ];
+    #[Required]
+    public AccountProvisioningOfferingV1Array $offerings;
 
-    /**
-     * List of offering names to assign to account.
-     */
-    public \SendGridSDK\Collections\AccountProvisioning\OfferingV1Array $offerings;
-    public \SendGridSDK\DTOs\AccountProvisioning\Profile $profile;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'offerings' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->offerings = new \SendGridSDK\Collections\AccountProvisioning\OfferingV1Array(\SDKGenerator\Runtime\Hydrator::models($value, \SendGridSDK\DTOs\AccountProvisioning\OfferingV1::class)) : parent::assignMember($name, $value),
-            'profile' => $value instanceof \stdClass ? $this->profile = new \SendGridSDK\DTOs\AccountProvisioning\Profile($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    public AccountProvisioningProfile $profile;
 }

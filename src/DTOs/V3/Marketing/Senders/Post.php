@@ -1,62 +1,35 @@
 <?php
-
 declare(strict_types=1);
 
 namespace SendGridSDK\DTOs\V3\Marketing\Senders;
 
-final class Post extends \SDKGenerator\Runtime\DTO
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+use \SendGridSDK\DTOs\V3\Marketing\Senders\Post\{From, ReplyTo};
+
+final class Post extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'address',
-        'city',
-        'country',
-        'from',
-        'nickname',
-        'reply_to',
-    ];
-
-    /**
-     * The physical address of the Sender.
-     */
+    #[Required]
     public string $address;
-    /**
-     * Additional Sender address information.
-     */
-    public string $address_2;
-    /**
-     * The city of the Sender.
-     */
-    public string $city;
-    /**
-     * The country of the Sender.
-     */
-    public string $country;
-    public \SendGridSDK\DTOs\V3\Marketing\Senders\Post\SendersFromDTO $from;
-    /**
-     * A nickname for the Sender. Not used for sending.
-     */
-    public string $nickname;
-    public \SendGridSDK\DTOs\V3\Marketing\Senders\Post\ReplyToDTO $reply_to;
-    /**
-     * The state of the Sender.
-     */
-    public string $state;
-    /**
-     * The zipcode of the Sender.
-     */
-    public string $zip;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'address' => is_string($value) ? $this->address = $value : parent::assignMember($name, $value),
-            'address_2' => is_string($value) ? $this->address_2 = $value : parent::assignMember($name, $value),
-            'city' => is_string($value) ? $this->city = $value : parent::assignMember($name, $value),
-            'country' => is_string($value) ? $this->country = $value : parent::assignMember($name, $value),
-            'nickname' => is_string($value) ? $this->nickname = $value : parent::assignMember($name, $value),
-            'state' => is_string($value) ? $this->state = $value : parent::assignMember($name, $value),
-            'zip' => is_string($value) ? $this->zip = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    public string $address_2;
+
+    #[Required]
+    public string $city;
+
+    #[Required]
+    public string $country;
+
+    #[Required]
+    public From $from;
+
+    #[Required]
+    public string $nickname;
+
+    #[Required]
+    public ReplyTo $reply_to;
+
+    public string $state;
+
+    public string $zip;
 }

@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\SendGridSDK\DTOs\Subuser> */
-final class SubuserArray extends \TypedArray\TypedArray
+use \SendGridSDK\DTOs\Subuser;
+use \TypedArray\TypedCollection;
+
+final class SubuserArray extends TypedCollection
 {
-    protected string $expected_type = \SendGridSDK\DTOs\Subuser::class;
+    protected Subuser $type;
 }

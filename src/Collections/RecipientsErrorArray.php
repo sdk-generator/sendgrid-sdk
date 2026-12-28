@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\SendGridSDK\DTOs\RecipientsError> */
-final class RecipientsErrorArray extends \TypedArray\TypedArray
+use \SendGridSDK\DTOs\RecipientsError;
+use \TypedArray\TypedCollection;
+
+final class RecipientsErrorArray extends TypedCollection
 {
-    protected string $expected_type = \SendGridSDK\DTOs\RecipientsError::class;
+    protected RecipientsError $type;
 }

@@ -1,47 +1,19 @@
 <?php
-
 declare(strict_types=1);
 
 namespace SendGridSDK\DTOs\V3\Marketing\Contacts\Imports;
 
-final class Put extends \SDKGenerator\Runtime\DTO
+use \SDKRuntime\Attributes\{Length, Required, Wire};
+use \SDKRuntime\Models\DTO;
+use \SendGridSDK\Collections\{NullableStrings, Strings};
+
+final class Put extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'field_mappings',
-        'file_type',
-    ];
+    #[Required, Length(min: 1)]
+    public NullableStrings $field_mappings;
 
-    protected const array VALIDATION = [
-        'field_mappings' => [
-            'minItems' => 1,
-            'uniqueItems' => false,
-        ],
-    ];
+    #[Wire('file_type')]
+    public const string FILE_TYPE = 'csv';
 
-    /**
-     * Import file header to reserved/custom field mapping.
-     */
-    public \SendGridSDK\Collections\FieldMappingsArray $field_mappings {
-        set {
-            $this->assigning('field_mappings', $value);
-            $this->field_mappings = $value;
-        }
-    }
-    /**
-     * Upload file type.
-     */
-    public \SendGridSDK\Enums\FileType1Enum $file_type;
-    /**
-     * All contacts will be added to each of the specified lists.
-     */
-    public \TypedArray\StringArray $list_ids;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'file_type' => is_string($value) ? $this->file_type = \SendGridSDK\Enums\FileType1Enum::from($value) : parent::assignMember($name, $value),
-            'list_ids' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->list_ids = $list : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    public Strings $list_ids;
 }

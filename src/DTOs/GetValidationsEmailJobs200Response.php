@@ -1,13 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace SendGridSDK\DTOs;
 
-/**
- * GET Validations Email Jobs 200 Response
- */
-final class GetValidationsEmailJobs200Response extends \SDKGenerator\Runtime\DTO
+use \SDKRuntime\Models\DTO;
+use \SendGridSDK\Collections\GetValidationsEmailJobs200Response\Result;
+
+final class GetValidationsEmailJobs200Response extends DTO
 {
-    public \SendGridSDK\Collections\GetValidationsEmailJobs200Response\ResultArray $result;
+    public Result $result;
 }

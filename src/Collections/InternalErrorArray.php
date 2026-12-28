@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\SendGridSDK\DTOs\InternalError> */
-final class InternalErrorArray extends \TypedArray\TypedArray
+use \SendGridSDK\DTOs\InternalError;
+use \TypedArray\TypedCollection;
+
+final class InternalErrorArray extends TypedCollection
 {
-    protected string $expected_type = \SendGridSDK\DTOs\InternalError::class;
+    protected InternalError $type;
 }

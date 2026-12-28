@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\SendGridSDK\DTOs\SuppressionGroup> */
-final class SuppressionGroupArray extends \TypedArray\TypedArray
+use \SendGridSDK\DTOs\SuppressionGroup;
+use \TypedArray\TypedCollection;
+
+final class SuppressionGroupArray extends TypedCollection
 {
-    protected string $expected_type = \SendGridSDK\DTOs\SuppressionGroup::class;
+    protected SuppressionGroup $type;
 }

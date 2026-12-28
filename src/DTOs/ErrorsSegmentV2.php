@@ -1,19 +1,14 @@
 <?php
-
 declare(strict_types=1);
 
 namespace SendGridSDK\DTOs;
 
-/**
- * errors-seg
- *
- * If the request is incorrect, an array of errors will be returned.
- */
-final class ErrorsSegmentV2 extends \SDKGenerator\Runtime\DTO
-{
-    public const array REQUIRED_FIELDS = [
-        'errors',
-    ];
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+use \SendGridSDK\Collections\ErrorsSegmentV2\Errors;
 
-    public \SendGridSDK\Collections\ErrorsSegmentV2\ErrorsArray $errors;
+final class ErrorsSegmentV2 extends DTO
+{
+    #[Required]
+    public Errors $errors;
 }

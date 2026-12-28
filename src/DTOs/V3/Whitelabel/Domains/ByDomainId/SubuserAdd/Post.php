@@ -1,28 +1,13 @@
 <?php
-
 declare(strict_types=1);
 
 namespace SendGridSDK\DTOs\V3\Whitelabel\Domains\ByDomainId\SubuserAdd;
 
-/**
- * Example: {"username":"jdoe"}
- */
-final class Post extends \SDKGenerator\Runtime\DTO
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+
+final class Post extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'username',
-    ];
-
-    /**
-     * Username to associate with the authenticated domain.
-     */
+    #[Required]
     public string $username;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'username' => is_string($value) ? $this->username = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
 }

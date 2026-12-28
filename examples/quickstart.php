@@ -4,15 +4,16 @@ declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
 
-use SDKGenerator\Runtime\Security\SecurityCredentials;
-use SendGridSDK\Configuration;
-use SendGridSDK\TwilioSendGridV3APISDK;
-use SendGridSDK\V3\ApiKeys;
+use \SDKClient\Authentication\{Bearer, Security};
+use \SDKRuntime\Connector;
+use \SendGridSDK\Api\V3\ApiKeysApi;
 
-$configuration = new Configuration();
-$configuration->securityCredentials = new SecurityCredentials(['BearerAuth' => getenv('SENDGRID_API_KEY') ?: '']);
-TwilioSendGridV3APISDK::configure($configuration);
+$key = getenv('SENDGRID_API_KEY') ?: throw new RuntimeException('Set SENDGRID_API_KEY.');
+$connector = new Connector(
+    ApiKeysApi::SERVERS[0]['url'],
+    http_errors: true,
+    security: new Security(['BearerAuth' => new Bearer($key)]),
+);
 
-$keys = ApiKeys::get();
-
-echo json_encode($keys), "\n";
+$page = ApiKeysApi::get(connector: $connector);
+echo count($page->result), " keys on this page\n";

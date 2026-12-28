@@ -1,24 +1,11 @@
 <?php
-
 declare(strict_types=1);
 
 namespace SendGridSDK\DTOs\V3\Ips\Warmup;
 
-/**
- * Example: {"ip":"0.0.0.0"}
- */
-final class Post extends \SDKGenerator\Runtime\DTO
-{
-    /**
-     * The IP address that you want to begin warming up.
-     */
-    public string $ip;
+use \SDKRuntime\Models\DTO;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'ip' => is_string($value) ? $this->ip = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+final class Post extends DTO
+{
+    public string $ip;
 }

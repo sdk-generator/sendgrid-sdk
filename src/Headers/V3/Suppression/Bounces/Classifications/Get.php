@@ -1,25 +1,17 @@
 <?php
-
 declare(strict_types=1);
 
 namespace SendGridSDK\Headers\V3\Suppression\Bounces\Classifications;
 
-final class Get extends \SDKGenerator\Runtime\Headers
+use \SDKRuntime\Attributes\{Required, Wire};
+use \SDKRuntime\Request\Headers;
+use \SendGridSDK\Enums\Accept;
+
+final class Get extends Headers
 {
-    public const array REQUIRED_FIELDS = [
-        'Accept',
-    ];
+    #[Required]
+    public Accept $Accept;
 
-    public \SendGridSDK\Enums\AcceptEnum $Accept;
-    #[\SDKGenerator\Runtime\Wire('on-behalf-of')]
-    public ?string $onBehalfOf;
-
-    public function __construct(\SendGridSDK\Enums\AcceptEnum $Accept, string|null|\SDKGenerator\Runtime\Omitted $onBehalfOf = \SDKGenerator\Runtime\Omitted::Value)
-    {
-        $this->Accept = $Accept;
-        if ($onBehalfOf !== \SDKGenerator\Runtime\Omitted::Value) {
-            $this->onBehalfOf = $onBehalfOf;
-        }
-        $this->validateLevel('request');
-    }
+    #[Wire('on-behalf-of')]
+    public string $onBehalfOf;
 }

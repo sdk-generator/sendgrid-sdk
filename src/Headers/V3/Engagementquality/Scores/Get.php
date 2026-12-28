@@ -1,19 +1,13 @@
 <?php
-
 declare(strict_types=1);
 
 namespace SendGridSDK\Headers\V3\Engagementquality\Scores;
 
-final class Get extends \SDKGenerator\Runtime\Headers
-{
-    #[\SDKGenerator\Runtime\Wire('on-behalf-of')]
-    public ?string $onBehalfOf;
+use \SDKRuntime\Attributes\Wire;
+use \SDKRuntime\Request\Headers;
 
-    public function __construct(string|null|\SDKGenerator\Runtime\Omitted $onBehalfOf = \SDKGenerator\Runtime\Omitted::Value)
-    {
-        if ($onBehalfOf !== \SDKGenerator\Runtime\Omitted::Value) {
-            $this->onBehalfOf = $onBehalfOf;
-        }
-        $this->validateLevel('request');
-    }
+final class Get extends Headers
+{
+    #[Wire('on-behalf-of')]
+    public string $onBehalfOf;
 }

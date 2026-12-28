@@ -1,28 +1,14 @@
 <?php
-
 declare(strict_types=1);
 
 namespace SendGridSDK\DTOs\V3\Partners\Accounts\ByAccountID\Offerings;
 
-/**
- * OfferingsToAdd
- */
-final class Put extends \SDKGenerator\Runtime\DTO
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+use \SendGridSDK\Collections\AccountProvisioningOfferingV1Array;
+
+final class Put extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'offerings',
-    ];
-
-    /**
-     * List of offerings to assign to account.
-     */
-    public \SendGridSDK\Collections\AccountProvisioning\OfferingV1Array $offerings;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'offerings' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->offerings = new \SendGridSDK\Collections\AccountProvisioning\OfferingV1Array(\SDKGenerator\Runtime\Hydrator::models($value, \SendGridSDK\DTOs\AccountProvisioning\OfferingV1::class)) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    #[Required]
+    public AccountProvisioningOfferingV1Array $offerings;
 }

@@ -1,0 +1,14 @@
+<?php
+declare(strict_types=1);
+
+namespace SendGridSDK\DTOs\V3\Suppression\Bounces\Classifications\Get\Response200\Result;
+
+use \SDKRuntime\Models\DTO;
+use \SendGridSDK\Collections\V3\Suppression\Bounces\Classifications\Get\Response200\Result\Item\Stats;
+
+final class Item extends DTO
+{
+    public string $date;
+
+    public Stats $stats;
+}

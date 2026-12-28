@@ -1,25 +1,14 @@
 <?php
-
 declare(strict_types=1);
 
 namespace SendGridSDK\DTOs;
 
-/**
- * Example: {"errors":[{"field":"field_name","message":"error message"}]}
- */
-final class WebhooksErrorResponse extends \SDKGenerator\Runtime\DTO
-{
-    public \SendGridSDK\Collections\WebhooksErrorResponse\ErrorsArray $errors;
-    /**
-     * When applicable, this property value will be an error ID.
-     */
-    public string $id;
+use \SDKRuntime\Models\DTO;
+use \SendGridSDK\Collections\WebhooksErrorResponse\Errors;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+final class WebhooksErrorResponse extends DTO
+{
+    public Errors $errors;
+
+    public string $id;
 }

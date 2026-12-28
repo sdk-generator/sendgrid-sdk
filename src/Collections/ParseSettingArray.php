@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\SendGridSDK\DTOs\ParseSetting> */
-final class ParseSettingArray extends \TypedArray\TypedArray
+use \SendGridSDK\DTOs\ParseSetting;
+use \TypedArray\TypedCollection;
+
+final class ParseSettingArray extends TypedCollection
 {
-    protected string $expected_type = \SendGridSDK\DTOs\ParseSetting::class;
+    protected ParseSetting $type;
 }

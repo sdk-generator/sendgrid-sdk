@@ -1,42 +1,16 @@
 <?php
-
 declare(strict_types=1);
 
 namespace SendGridSDK\DTOs\V3\Marketing\Contacts;
 
-final class Put extends \SDKGenerator\Runtime\DTO
+use \SDKRuntime\Attributes\{Length, Required};
+use \SDKRuntime\Models\DTO;
+use \SendGridSDK\Collections\{ContactRequestArray, Strings};
+
+final class Put extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'contacts',
-    ];
+    #[Required, Length(min: 1, max: 30000)]
+    public ContactRequestArray $contacts;
 
-    protected const array VALIDATION = [
-        'contacts' => [
-            'minItems' => 1,
-            'maxItems' => 30000,
-        ],
-    ];
-
-    /**
-     * One or more contacts objects that you intend to upsert. Each contact needs to include at least one of `email`, `phone_number_id`, `external_id`, or `anonymous_id` as an identifier.
-     */
-    public \SendGridSDK\Collections\Contact\RequestArray $contacts {
-        set {
-            $this->assigning('contacts', $value);
-            $this->contacts = $value;
-        }
-    }
-    /**
-     * An array of List ID strings that this contact will be added to.
-     */
-    public \TypedArray\StringArray $list_ids;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'contacts' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->contacts = new \SendGridSDK\Collections\Contact\RequestArray(\SDKGenerator\Runtime\Hydrator::models($value, \SendGridSDK\DTOs\Contact\Request::class)) : parent::assignMember($name, $value),
-            'list_ids' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \TypedArray\StringArray::class, 'string')) !== null ? $this->list_ids = $list : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    public Strings $list_ids;
 }

@@ -1,47 +1,19 @@
 <?php
-
 declare(strict_types=1);
 
 namespace SendGridSDK\DTOs;
 
-/**
- * _metadata
- */
-final class TemplatesMetadata extends \SDKGenerator\Runtime\DTO
+use \SDKRuntime\Attributes\Range;
+use \SDKRuntime\Models\DTO;
+
+final class TemplatesMetadata extends DTO
 {
-    protected const array VALIDATION = [
-        'count' => [
-            'minimum' => 0,
-        ],
-    ];
+    #[Range(min: 0)]
+    public int $count;
 
-    public int $count {
-        set {
-            $this->assigning('count', $value);
-            $this->count = $value;
-        }
-    }
-    /**
-     * Format: uri
-     */
     public string $next;
-    /**
-     * Format: uri
-     */
-    public string $prev;
-    /**
-     * Format: uri
-     */
-    public string $self;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'count' => is_int($value) ? $this->count = $value : parent::assignMember($name, $value),
-            'next' => is_string($value) ? $this->next = $value : parent::assignMember($name, $value),
-            'prev' => is_string($value) ? $this->prev = $value : parent::assignMember($name, $value),
-            'self' => is_string($value) ? $this->self = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    public string $prev;
+
+    public string $self;
 }

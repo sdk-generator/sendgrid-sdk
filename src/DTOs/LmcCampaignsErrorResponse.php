@@ -1,25 +1,14 @@
 <?php
-
 declare(strict_types=1);
 
 namespace SendGridSDK\DTOs;
 
-/**
- * Example: {"errors":[{"field":"field_name","message":"error message"}]}
- */
-final class LmcCampaignsErrorResponse extends \SDKGenerator\Runtime\DTO
-{
-    public \SendGridSDK\Collections\LmcCampaignsErrorResponse\ErrorsArray $errors;
-    /**
-     * When applicable, this property value will be an error ID.
-     */
-    public string $id;
+use \SDKRuntime\Models\DTO;
+use \SendGridSDK\Collections\LmcCampaignsErrorResponse\Errors;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+final class LmcCampaignsErrorResponse extends DTO
+{
+    public Errors $errors;
+
+    public string $id;
 }

@@ -1,62 +1,22 @@
 <?php
-
 declare(strict_types=1);
 
 namespace SendGridSDK\DTOs\V3\Marketing\Contacts\Search\Emails;
 
-/**
- * Example: {"emails":["jane_doe&#64;example.com","john_doe&#64;example.com","joann_doe&#64;example.com"]}
- */
-final class Post extends \SDKGenerator\Runtime\DTO
+use \SDKRuntime\Attributes\{Length, Required};
+use \SDKRuntime\Models\DTO;
+use \SendGridSDK\Collections\Strings;
+
+final class Post extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'emails',
-    ];
+    #[Length(max: 254)]
+    public string $anonymous_id;
 
-    protected const array VALIDATION = [
-        'anonymous_id' => [
-            'maxLength' => 254,
-        ],
-        'external_id' => [
-            'maxLength' => 254,
-        ],
-    ];
+    #[Required]
+    public Strings $emails;
 
-    /**
-     * The contact's Anonymous ID.
-     */
-    public string $anonymous_id {
-        set {
-            $this->assigning('anonymous_id', $value);
-            $this->anonymous_id = $value;
-        }
-    }
-    /**
-     * One or more primary and/or alternate email addresses to search for in your Marketing Campaigns contacts.
-     */
-    public \SendGridSDK\Collections\StringMaxLength100Array $emails;
-    /**
-     * The contact's External ID.
-     */
-    public string $external_id {
-        set {
-            $this->assigning('external_id', $value);
-            $this->external_id = $value;
-        }
-    }
-    /**
-     * The contact's Phone Number ID. This is required to be a valid phone number.
-     */
+    #[Length(max: 254)]
+    public string $external_id;
+
     public string $phone_number_id;
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'anonymous_id' => is_string($value) ? $this->anonymous_id = $value : parent::assignMember($name, $value),
-            'emails' => ($list = \SDKGenerator\Runtime\Hydrator::scalars($value, \SendGridSDK\Collections\StringMaxLength100Array::class, 'string')) !== null ? $this->emails = $list : parent::assignMember($name, $value),
-            'external_id' => is_string($value) ? $this->external_id = $value : parent::assignMember($name, $value),
-            'phone_number_id' => is_string($value) ? $this->phone_number_id = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
 }

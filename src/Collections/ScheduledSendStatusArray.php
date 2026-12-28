@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\SendGridSDK\DTOs\ScheduledSendStatus> */
-final class ScheduledSendStatusArray extends \TypedArray\TypedArray
+use \SendGridSDK\DTOs\ScheduledSendStatus;
+use \TypedArray\TypedCollection;
+
+final class ScheduledSendStatusArray extends TypedCollection
 {
-    protected string $expected_type = \SendGridSDK\DTOs\ScheduledSendStatus::class;
+    protected ScheduledSendStatus $type;
 }

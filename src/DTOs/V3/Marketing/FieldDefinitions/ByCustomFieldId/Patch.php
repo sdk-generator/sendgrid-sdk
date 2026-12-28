@@ -1,37 +1,13 @@
 <?php
-
 declare(strict_types=1);
 
 namespace SendGridSDK\DTOs\V3\Marketing\FieldDefinitions\ByCustomFieldId;
 
-/**
- * Example: {"name":"new_custom_field_name"}
- */
-final class Patch extends \SDKGenerator\Runtime\DTO
+use \SDKRuntime\Attributes\{Length, Required};
+use \SDKRuntime\Models\DTO;
+
+final class Patch extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'name',
-    ];
-
-    protected const array VALIDATION = [
-        'name' => [
-            'minLength' => 1,
-            'maxLength' => 100,
-        ],
-    ];
-
-    public string $name {
-        set {
-            $this->assigning('name', $value);
-            $this->name = $value;
-        }
-    }
-
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    #[Required, Length(min: 1, max: 100)]
+    public string $name;
 }

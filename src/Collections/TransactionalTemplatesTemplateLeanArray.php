@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\SendGridSDK\DTOs\TransactionalTemplatesTemplateLean> */
-final class TransactionalTemplatesTemplateLeanArray extends \TypedArray\TypedArray
+use \SendGridSDK\DTOs\TransactionalTemplatesTemplateLean;
+use \TypedArray\TypedCollection;
+
+final class TransactionalTemplatesTemplateLeanArray extends TypedCollection
 {
-    protected string $expected_type = \SendGridSDK\DTOs\TransactionalTemplatesTemplateLean::class;
+    protected TransactionalTemplatesTemplateLean $type;
 }

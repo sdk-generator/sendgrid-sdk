@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace SendGridSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\SendGridSDK\DTOs\CategoryStats> */
-final class CategoryStatsArray extends \TypedArray\TypedArray
+use \SendGridSDK\DTOs\CategoryStats;
+use \TypedArray\TypedCollection;
+
+final class CategoryStatsArray extends TypedCollection
 {
-    protected string $expected_type = \SendGridSDK\DTOs\CategoryStats::class;
+    protected CategoryStats $type;
 }
