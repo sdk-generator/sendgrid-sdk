@@ -5,59 +5,61 @@
 [![PHPStan level max](https://img.shields.io/badge/PHPStan-level%20max-brightgreen.svg)](phpstan.neon)
 [![Packagist](https://img.shields.io/packagist/v/sdk-generator/sendgrid-sdk.svg)](https://packagist.org/packages/sdk-generator/sendgrid-sdk)
 
-**The whole Twilio SendGrid v3 API in one typed PHP package.**
+**Typed PHP access to the Twilio SendGrid v3 API.**
 
 Send mail, manage marketing contacts, lists and campaigns, templates, suppression lists, statistics, subusers, teammates and domain authentication from one SDK instead of one per product, with typed calls generated from the 46 SendGrid product contracts merged into one.
 
 > Unofficial. Not affiliated with, endorsed by or supported by Twilio SendGrid. See [NOTICE.md](NOTICE.md).
 
-## Runtime 4 preview
-
-Import [`From`](docs/OPERATIONS.md#dto-imports) from `SendGridSDK\DTOs\Sender`.
-
-Use [`McContactsStatus`](docs/OPERATIONS.md#enum-example) for `ContactExport::$status`. The sections below describe the published Runtime 3 package.
-
-## Why this SDK
-
-- All 46 SendGrid v3 product contracts in one package: one Composer dependency, one configuration, one error type.
-- Global and EU regional servers selectable in `Configuration`.
-- API key sent as a bearer token; typed models for every request and answer.
-- **Generated from the contract, never edited by hand.** `src/` is produced from `contract/sendgrid.json` by [sdk-generator](https://github.com/sdk-generator/sdk-generator) on top of the shared [sdk-runtime](https://github.com/sdk-generator/sdk-runtime): when the contract changes you regenerate, you do not patch.
-- **Typed end to end.** 391 operations with typed inputs and responses. A request is a model whose fields are checked where you assign them (PHP 8.4 property hooks); an answer is a model; a list is a typed collection. PHPStan at the maximum level reports no error on the whole SDK.
-- **One way to fail.** An HTTP answer the contract does not declare as success is an `ApiException` that keeps the raw response and, when the API documents it, the decoded error as a model. Network failures keep their own type.
-- **Production controls included.** PSR-18 HTTP client (Guzzle by default), timeouts (30 s / 10 s by default), retries with `Retry-After`, redirect policy, middleware and per-environment servers, all in one `Configuration` object.
-
 ## Install
 
-PHP 8.4 or later. The package uses sdk-runtime 3.x.
+Version `0.6.0` requires PHP 8.4 or later. Composer installs [SDK Runtime 5](https://github.com/sdk-generator/sdk-runtime/tree/v5.0.0), [SDK Client](https://github.com/sdk-generator/sdk-client) and [Typed Array 2](https://github.com/sdk-generator/typed-array) with the SDK.
 
 ```bash
-composer require sdk-generator/sendgrid-sdk
+composer require "sdk-generator/sendgrid-sdk:^0.6.0"
 ```
 
 ## Quick start
 
+Count API keys visible to your account without printing the key records. Set `SENDGRID_API_KEY` in your environment.
+
 ```php
 <?php
-use SDKGenerator\Runtime\Security\SecurityCredentials;
-use SendGridSDK\Configuration;
-use SendGridSDK\TwilioSendGridV3APISDK;
-use SendGridSDK\V3\ApiKeys;
+require __DIR__ . '/vendor/autoload.php';
 
-$configuration = new Configuration();
-$configuration->securityCredentials = new SecurityCredentials(['BearerAuth' => getenv('SENDGRID_API_KEY') ?: '']);
-TwilioSendGridV3APISDK::configure($configuration);
+use \SDKClient\Authentication\{Bearer, Security};
+use \SDKRuntime\Connector;
+use \SendGridSDK\Api\V3\ApiKeysApi;
 
-$keys = ApiKeys::get();
+$key = getenv('SENDGRID_API_KEY') ?: throw new RuntimeException('Set SENDGRID_API_KEY.');
+$connector = new Connector(
+    ApiKeysApi::SERVERS[0]['url'],
+    http_errors: true,
+    security: new Security(['BearerAuth' => new Bearer($key)]),
+);
 
-echo json_encode($keys), "\n";
+$page = ApiKeysApi::get(connector: $connector);
+echo count($page->result), " keys on this page\n";
 ```
 
-The same example is in [examples/quickstart.php](examples/quickstart.php). Every operation is listed in [docs/OPERATIONS.md](docs/OPERATIONS.md).
+Run [examples/quickstart.php](examples/quickstart.php) from a checkout after `composer install`. Browse the [operation index](docs/OPERATIONS.md#operation-index) for all 391 calls and their signatures.
+
+## Upgrading from 0.5.0
+
+The generated classes and method signatures have changed. The [previous guide](https://github.com/sdk-generator/sendgrid-sdk/blob/v0.5.0/README.md) covers the earlier release.
+
+- Import resources from `SendGridSDK\Api` and check the [DTO imports](docs/OPERATIONS.md#dto-imports). Named DTOs follow the schema hierarchy. Inline DTOs follow their route.
+- Replace `Configuration` with `SDKRuntime\Connector`. Pass `connector:` to keep accounts separate, or call `\SendGridSDK\SendGridSDK::connect($connector)` once to set a default for this SDK.
+- PHP checks native types on assignment. The runtime checks request constraints before sending. Extra JSON fields on a response DTO can appear in its next payload. Review them before reusing a response as input.
+- Use the enum declared on the property. See the [example](docs/OPERATIONS.md#enum-example).
+
+## Handling errors
+
+Keep `http_errors: true` on the connector. Catch `SDKRuntime\ApiException` for HTTP errors and failed response decoding. Read the status with `$error->response->getStatusCode()`. When available, `$error->error` contains the decoded error. A request that fails model validation raises `SDKRuntime\Models\ValidationException` before any HTTP call.
 
 ## What it covers
 
-391 operations. The biggest areas:
+391 operations. The table lists the largest areas.
 
 | Area | Operations |
 | --- | --- |
@@ -76,31 +78,12 @@ The same example is in [examples/quickstart.php](examples/quickstart.php). Every
 
 …and 25 more areas; the full list is in [docs/OPERATIONS.md](docs/OPERATIONS.md).
 
-## Handling errors
-
-```php
-use SDKGenerator\Runtime\ApiException;
-
-try {
-    // ... any call from the quick start
-} catch (ApiException $e) {
-    echo $e->response->status, "\n";   // the HTTP status
-    echo $e->response->body, "\n";     // the raw body, always kept
-    var_dump($e->error);                // the decoded error model, when the API documents one
-}
-```
-
-## Configuration
-
-`Configuration` is the only place to set anything: `baseUrl`, `securityCredentials`, `headers`, `timeout`, `connectTimeout`, `retryPolicy`, `redirectPolicy`, `middleware`, `httpClient` (any PSR-18 client), `serverVariables`. Use `Client::connect($configuration)` instead of the static facades when you need several independent connections.
-
 ## Good to know
 
 - SendGrid publishes an official PHP library (`sendgrid/sendgrid`); this one is generated and unofficial.
 - SendGrid publishes 46 separate contracts; the one in `contract/` is their merge (colliding names carry the product name, see NOTICE.md).
-- Operation class names follow the paths (`V3\Marketing\Contacts`); a few operationIds carry the product as a suffix where two products used the same one.
-- The public SDK follows the API contract. Pin a compatible version and review the changelog before upgrading.
-- The SDK has been checked against its contract (generation, static analysis, serialization of requests); it has not been run against the live service unless the section above says so. Use test credentials first.
+- The API resource names follow the request path, for example `SendGridSDK\Api\V3\ApiKeysApi`.
+- The quick start was checked with a simulated HTTP response. Run it against a test account or development endpoint before using real data.
 
 ## Documentation
 
